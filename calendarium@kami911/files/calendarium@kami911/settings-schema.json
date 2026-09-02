@@ -95,6 +95,7 @@
                 "use-manual-location",
                 "location-search",
                 "latitude", "longitude", "primary-tz",
+                "use-primary-tz-for-clock",
                 "city1-name", "city1-lat", "city1-lon", "city1-tz",
                 "city2-name", "city2-lat", "city2-lon", "city2-tz",
                 "city3-name", "city3-lat", "city3-lon", "city3-tz",
@@ -396,6 +397,13 @@
         "description": "Primary location timezone (IANA, e.g. Europe/Budapest)",
         "tooltip": "Timezone used for the primary location's sunrise/sunset and moonrise/moonset times. Filled automatically when using city search. Leave empty to use the computer's system timezone.",
         "dependency": "use-manual-location",
+        "indent": true
+    },
+    "use-primary-tz-for-clock": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Show the clock and date in the primary location's timezone",
+        "tooltip": "When off, the clock, date and calendar follow the computer's own time. When on, they use the primary location's timezone (from the field above, or the auto-detected system timezone).",
         "indent": true
     },
     "city1-name": {
