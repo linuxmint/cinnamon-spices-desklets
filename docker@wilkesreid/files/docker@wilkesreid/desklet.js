@@ -364,30 +364,46 @@ DockerManagerDesklet.prototype = {
     // Determine group state
     let allRunning = true;
     let ids = [];
+    let runningIds = [];
     for (let i = 0; i < group.containers.length; i++) {
       ids.push(group.containers[i].id);
-      if (group.containers[i].state !== "running") allRunning = false;
+      if (group.containers[i].state === "running") {
+        runningIds.push(group.containers[i].id);
+      } else {
+        allRunning = false;
+      }
     }
 
-    let btnLabel = allRunning ? "Stop All" : "Start All";
-    let action = allRunning ? "stop" : "start";
+    let makeBtn = (text, action, targetIds) => {
+      let btn = new St.Button({ style_class: "docker-action-btn" });
+      let btnText = new St.Label({
+        text: text,
+        style_class: "docker-action-btn-label",
+      });
+      btn.set_child(btnText);
+      btn.connect("clicked", () => {
+        if (this._actionInProgress) return;
+        btnText.set_text(this._spinnerFrames[0]);
+        btn.add_style_class_name("docker-action-btn-loading");
+        this._disableAllButtons();
+        this._startSpinner(btnText);
+        this._runDockerAction(action, targetIds);
+      });
+      return btn;
+    };
 
-    let btn = new St.Button({ style_class: "docker-action-btn" });
-    let btnText = new St.Label({
-      text: btnLabel,
-      style_class: "docker-action-btn-label",
-    });
-    btn.set_child(btnText);
-    btn.connect("clicked", () => {
-      if (this._actionInProgress) return;
-      btnText.set_text(this._spinnerFrames[0]);
-      btn.add_style_class_name("docker-action-btn-loading");
-      this._disableAllButtons();
-      this._startSpinner(btnText);
-      this._runDockerAction(action, ids);
-    });
-
-    headerBox.add(btn, { y_align: St.Align.MIDDLE });
+    // Partially running: offer "Stop Running" as well as "Start All"
+    if (runningIds.length > 0 && !allRunning) {
+      headerBox.add(makeBtn("Stop Running", "stop", runningIds), {
+        y_align: St.Align.MIDDLE,
+      });
+    }
+    headerBox.add(
+      allRunning
+        ? makeBtn("Stop All", "stop", ids)
+        : makeBtn("Start All", "start", ids),
+      { y_align: St.Align.MIDDLE },
+    );
     return headerBox;
   },
 
