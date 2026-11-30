@@ -325,7 +325,7 @@ class AppleMusicDesklet extends Desklet.Desklet {
 
             this._findActivePlayer();
         } catch (e) {
-            global.logError('apple-music@fedora DBus watch error: ' + e);
+            global.logError('liquid-music@draecal DBus watch error: ' + e);
         }
     }
 
@@ -338,7 +338,7 @@ class AppleMusicDesklet extends Desklet.Desklet {
                 this._connectPlayer(ciderBus || mprisNames[0]);
             }
         } catch (e) {
-            global.logError('apple-music@fedora ListNames error: ' + e);
+            global.logError('liquid-music@draecal ListNames error: ' + e);
         }
     }
 
@@ -384,7 +384,7 @@ class AppleMusicDesklet extends Desklet.Desklet {
             this._syncPositionFromDBus();
             this._startTicker();
         } catch (e) {
-            global.logError('apple-music@fedora connect error: ' + e);
+            global.logError('liquid-music@draecal connect error: ' + e);
         }
     }
 
@@ -751,9 +751,15 @@ class AppleMusicDesklet extends Desklet.Desklet {
                             this._applyLocalCover(localFile.get_path());
                         }
                         let prevFile = Gio.File.new_for_path(`${CACHE_PATH}_${requestId - 1}.img`);
-                        if (prevFile.query_exists(null)) {
-                            prevFile.delete(null);
-                        }
+                        prevFile.delete_async(GLib.PRIORITY_DEFAULT, null, (f, delRes) => {
+                            try {
+                                f.delete_finish(delRes);
+                            } catch (e) {
+                                if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
+                                    global.logError('liquid-music@draecal cache cleanup error: ' + e);
+                                }
+                            }
+                        });
                     } catch (e) {
                         if (requestId === this._artRequestId) {
                             this._resetCover();
