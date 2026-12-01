@@ -17,7 +17,7 @@ A rich, highly customizable calendar and astronomical information desklet for th
 - **Name Days** — Today plus up to 10 days lookahead, optional two-column layout (Hungarian, German, English, French, Spanish, Italian datasets)
 - **Alternate Calendars** — Julian, Hebrew, Islamic, and Persian date display
 - **Wikipedia** *(opt-in, internet required)* — On-this-day events/births/deaths and article of the day, with rotation, caching, and automatic English fallback
-- **Appearance** — Configurable icon size, text scale, and background opacity
+- **Appearance** — Configurable font (defaults to the desktop font), icon size, text scale, background opacity, and optional border
 
 Available in Hungarian, German, English, French, Spanish, and Italian.
 
