@@ -1,0 +1,88 @@
+# Spanish translation for calendarium@kami911
+# Copyright (C) 2024 kami911
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: calendarium@kami911 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-01 09:50+0100\n"
+"PO-Revision-Date: 2026-07-26 14:02-0400\n"
+"Last-Translator: Kalman „KAMI” Szalai <kami911@gmail.com>\n"
+"Language-Team: Spanish <es@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+
+#. settings-schema.json->use-manual-location->description
+msgid "Use manual location"
+msgstr ""
+
+#. settings-schema.json->use-manual-location->tooltip
+msgid ""
+"When off, the location is detected automatically from the computer's system "
+"timezone (falling back to Budapest, Hungary if it cannot be determined)."
+msgstr ""
+
+#. settings-schema.json->primary-tz->description
+msgid "Primary location timezone (IANA, e.g. Europe/Budapest)"
+msgstr ""
+
+#. settings-schema.json->primary-tz->tooltip
+msgid ""
+"Timezone used for the primary location's sunrise/sunset and moonrise/moonset "
+"times. Filled automatically when using city search. Leave empty to use the "
+"computer's system timezone."
+msgstr ""
+
+#. settings-schema.json->use-primary-tz-for-clock->description
+msgid "Show the clock and date in the primary location's timezone"
+msgstr ""
+
+#. settings-schema.json->use-primary-tz-for-clock->tooltip
+msgid ""
+"When off, the clock, date and calendar follow the computer's own time. When "
+"on, they use the primary location's timezone (from the field above, or the "
+"auto-detected system timezone)."
+msgstr ""
+
+#. settings-schema.json->font->description
+msgid "Font"
+msgstr ""
+
+#. settings-schema.json->font->tooltip
+msgid ""
+"Pick any font installed on your system. The size shown in the picker is "
+"ignored — use \"Text scale factor\" below to resize text."
+msgstr ""
+
+#. settings-schema.json->font-reset->description
+msgid "Reset font to default"
+msgstr ""
+
+#. settings-schema.json->show-border->description
+msgid "Draw a border around the desklet"
+msgstr ""
+
+#. settings-schema.json->border-width->units
+#. settings-schema.json->border-radius->units
+msgid "pixels"
+msgstr ""
+
+#. settings-schema.json->border-width->description
+msgid "Border width"
+msgstr ""
+
+#. settings-schema.json->border-color->description
+msgid "Border color"
+msgstr ""
+
+#. settings-schema.json->border-radius->description
+msgid "Corner radius"
+msgstr ""
+
+#. settings-schema.json->border-radius->tooltip
+msgid "0 = square corners"
+msgstr ""
