@@ -140,7 +140,7 @@
         "section-appearance": {
             "type": "section",
             "title": "Appearance",
-            "keys": ["icon-size", "text-scale", "bg-opacity",
+            "keys": ["text-scale", "font", "font-reset", "icon-size", "bg-opacity",
                      "show-border", "border-width", "border-color", "border-radius"]
         }
     },
@@ -663,6 +663,17 @@
         "indent": true
     },
 
+    "font": {
+        "type": "fontchooser",
+        "default": "",
+        "description": "Font",
+        "tooltip": "Pick any font installed on your system. The size shown in the picker is ignored — use \"Text scale factor\" below to resize text."
+    },
+    "font-reset": {
+        "type": "button",
+        "description": "Reset font to default",
+        "callback": "resetFont"
+    },
     "icon-size": {
         "type": "combobox",
         "default": "medium",

@@ -30,6 +30,7 @@ const Clutter  = imports.gi.Clutter;
 const GLib     = imports.gi.GLib;
 const Gio      = imports.gi.Gio;
 const Gettext  = imports.gettext;
+const Pango    = imports.gi.Pango;
 
 // ── UUID and paths ────────────────────────────────────────────────────────
 const UUID        = "calendarium@kami911";
@@ -238,6 +239,12 @@ CalendariumDesklet.prototype = {
         s.bind("show-french-republican", "show_french_republican", cb);
 
         // Appearance
+        s.bind("font",             "font_raw",         cb);
+        if (!this.font_raw) {
+            // First run (or a settings file predating this option): adopt
+            // the desktop's own font instead of a hardcoded one.
+            this.settings.setValue("font", this._getSystemFont());
+        }
         s.bind("icon-size",        "icon_size",        cb);
         s.bind("text-scale",       "text_scale",       cb);
         s.bind("bg-opacity",       "bg_opacity",       cb);
@@ -991,6 +998,37 @@ CalendariumDesklet.prototype = {
 
     // ── Appearance helpers ────────────────────────────────────────────────
 
+    // Extract just the font family name from the Pango font description
+    // string the native font chooser stores (e.g. "DejaVu Sans Bold 10" →
+    // "DejaVu Sans"). The size portion is intentionally ignored — "Text
+    // scale factor" is the single control for text size.
+    _getFontFamily: function() {
+        const fallback = "DejaVu Sans";
+        try {
+            let desc = Pango.font_description_from_string(this.font_raw || fallback);
+            return desc.get_family() || fallback;
+        } catch (e) {
+            return fallback;
+        }
+    },
+
+    // The desktop's own font (Cinnamon's "org.cinnamon.desktop.interface"
+    // font-name), used as the desklet's default instead of a hardcoded font.
+    _getSystemFont: function() {
+        const fallback = "DejaVu Sans 10";
+        try {
+            let desktopSettings = new Gio.Settings({ schema_id: "org.cinnamon.desktop.interface" });
+            return desktopSettings.get_string("font-name") || fallback;
+        } catch (e) {
+            return fallback;
+        }
+    },
+
+    // Settings "button" callback for the "Reset font to default" control.
+    resetFont: function() {
+        this.settings.setValue("font", this._getSystemFont());
+    },
+
     _getIconPx: function() {
         switch (this.icon_size) {
             case "small":  return 14;
@@ -1003,8 +1041,10 @@ CalendariumDesklet.prototype = {
         let s     = this.text_scale || 1.0;
         let basePx = Math.round(13 * s);
         let op    = Math.max(0, Math.min(1, this.bg_opacity || 0));
+        let family = this._getFontFamily();
         let containerStyle =
             "font-size: " + basePx + "px;" +
+            "font-family: \"" + family + "\";" +
             "background-color: rgba(0, 0, 0, " + op.toFixed(2) + ");";
 
         if (this.show_border) {
