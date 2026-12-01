@@ -1,0 +1,7 @@
+{
+  "uuid": "markdown-terminal@greenfild",
+  "name": "Markdown Terminal",
+  "description": "A Markdown note in a black terminal frame",
+  "prevent-decorations": true,
+  "max-instances": 1
+}

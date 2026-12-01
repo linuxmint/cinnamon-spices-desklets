@@ -1,0 +1,250 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "note-page",
+      "appearance-page"
+    ],
+    "note-page": {
+      "type": "page",
+      "title": "Note",
+      "sections": [
+        "note-section"
+      ]
+    },
+    "appearance-page": {
+      "type": "page",
+      "title": "Appearance",
+      "sections": [
+        "appearance-section"
+      ]
+    },
+    "note-section": {
+      "type": "section",
+      "title": "Editor",
+      "keys": [
+        "noteEditor",
+        "hideColorTags",
+        "interactiveCheckboxes",
+        "openLinks"
+      ]
+    },
+    "appearance-section": {
+      "type": "section",
+      "title": "Terminal frame",
+      "keys": [
+        "backgroundOpacity",
+        "deskletOpacity",
+        "showTitle",
+        "titleMode",
+        "title",
+        "titlePrefix",
+        "titleSuffix",
+        "accentColor",
+        "customLinkColor",
+        "linkColor",
+        "showBorder",
+        "borderWidth",
+        "textSize",
+        "textWeight",
+        "widthControl",
+        "heightControl",
+        "resizeButton",
+        "showScrollbar",
+        "clickThrough"
+      ]
+    }
+  },
+  "titleMode": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Frame title mode",
+    "options": {
+      "Default": "auto",
+      "Custom": "manual",
+      "File name": "file",
+      "notes": "notes"
+    }
+  },
+  "title": {
+    "type": "entry",
+    "default": "notes",
+    "description": "Custom title",
+    "dependency": "titleMode=manual"
+  },
+  "markdown": {
+    "type": "textview",
+    "default": "# Desktop\n\nA note with **bold text**, *italics*, and `code`.\n\n- [x] Add the desklet\n- [ ] Write your own notes\n\n> Right-click → Configure",
+    "description": "Markdown text",
+    "height": 300
+  },
+  "width": {
+    "type": "spinbutton",
+    "default": 360,
+    "min": 200,
+    "max": 1000,
+    "step": 1,
+    "units": "px",
+    "description": "Width"
+  },
+  "height": {
+    "type": "spinbutton",
+    "default": 360,
+    "min": 160,
+    "max": 1000,
+    "step": 1,
+    "units": "px",
+    "description": "Height"
+  },
+  "noteFile": {
+    "type": "filechooser",
+    "default": "",
+    "description": "Add a .txt or .md file",
+    "select-dir": false,
+    "tooltip": "Choose a UTF-8 encoded file"
+  },
+  "backgroundOpacity": {
+    "type": "spinbutton",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Background opacity"
+  },
+  "deskletOpacity": {
+    "type": "spinbutton",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Overall opacity"
+  },
+  "showTitle": {
+    "type": "switch",
+    "default": true,
+    "description": "Show title"
+  },
+  "accentColor": {
+    "type": "colorchooser",
+    "default": "#ffffff",
+    "description": "Accent color"
+  },
+  "showBorder": {
+    "type": "switch",
+    "default": true,
+    "description": "Show border"
+  },
+  "borderWidth": {
+    "type": "spinbutton",
+    "default": 1,
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "units": "px",
+    "description": "Border thickness"
+  },
+  "showScrollbar": {
+    "type": "switch",
+    "default": true,
+    "description": "Show scrollbar",
+    "tooltip": "The scrollbar appears when the content is too tall. The mouse wheel still works when the scrollbar is hidden."
+  },
+  "clickThrough": {
+    "type": "switch",
+    "default": false,
+    "description": "Click through",
+    "tooltip": "Clicks, scrolling, and dragging pass through the desklet. Turn this off in System Settings → Desklets."
+  },
+  "titlePrefix": {
+    "type": "entry",
+    "default": "|",
+    "description": "Characters before the title"
+  },
+  "titleSuffix": {
+    "type": "entry",
+    "default": "|",
+    "description": "Characters after the title"
+  },
+  "textSize": {
+    "type": "spinbutton",
+    "default": 13,
+    "min": 8,
+    "max": 48,
+    "step": 1,
+    "units": "px",
+    "description": "Text size"
+  },
+  "textWeight": {
+    "type": "combobox",
+    "default": "normal",
+    "description": "Text weight",
+    "options": {
+      "Regular": "normal",
+      "Semibold": "600",
+      "Bold": "bold"
+    }
+  },
+  "resizeButton": {
+    "type": "button",
+    "description": "Resize with the mouse",
+    "callback": "toggleResize",
+    "tooltip": "Click this button and drag a desklet edge. Click again to exit resize mode."
+  },
+  "interactiveCheckboxes": {
+    "type": "switch",
+    "default": true,
+    "description": "Toggle checkboxes with the mouse"
+  },
+  "fileTaskStates": {
+    "type": "generic",
+    "default": {}
+  },
+  "openLinks": {
+    "type": "switch",
+    "default": false,
+    "description": "Allow opening links"
+  },
+  "customLinkColor": {
+    "type": "switch",
+    "default": false,
+    "description": "Use a custom link color"
+  },
+  "linkColor": {
+    "type": "colorchooser",
+    "default": "#ffffff",
+    "description": "Link color",
+    "dependency": "customLinkColor"
+  },
+  "noteEditor": {
+    "type": "custom",
+    "file": "note-editor.py",
+    "widget": "NoteEditor"
+  },
+  "importedNote": {
+    "type": "generic",
+    "default": {}
+  },
+  "hideColorTags": {
+    "type": "switch",
+    "default": false,
+    "description": "Hide color tags in the editor"
+  },
+  "editorHeight": {
+    "type": "generic",
+    "default": 265
+  },
+  "widthControl": {
+    "type": "custom",
+    "file": "note-editor.py",
+    "widget": "DimensionControl",
+    "dimension": "width"
+  },
+  "heightControl": {
+    "type": "custom",
+    "file": "note-editor.py",
+    "widget": "DimensionControl",
+    "dimension": "height"
+  }
+}

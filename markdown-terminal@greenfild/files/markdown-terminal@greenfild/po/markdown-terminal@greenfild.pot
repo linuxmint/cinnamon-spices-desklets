@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Markdown Terminal\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "# Desktop\n\nA note with **bold text**, *italics*, and `code`.\n\n- [x] Add the desklet\n- [ ] Write your own notes\n\n> Right-click → Configure"
+msgstr ""
+
+msgid "A Markdown note in a black terminal frame"
+msgstr ""
+
+msgid "Accent color"
+msgstr ""
+
+msgid "Add a .txt or .md file"
+msgstr ""
+
+msgid "Add a note file"
+msgstr ""
+
+msgid "Allow opening links"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Background opacity"
+msgstr ""
+
+msgid "Bold"
+msgstr ""
+
+msgid "Border thickness"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Characters after the title"
+msgstr ""
+
+msgid "Characters before the title"
+msgstr ""
+
+msgid "Choose a local .txt or .md file."
+msgstr ""
+
+msgid "Choose a UTF-8 encoded file"
+msgstr ""
+
+msgid "Choose text background color"
+msgstr ""
+
+msgid "Choose text color"
+msgstr ""
+
+msgid "Click this button and drag a desklet edge. Click again to exit resize mode."
+msgstr ""
+
+msgid "Click through"
+msgstr ""
+
+msgid "Clicks, scrolling, and dragging pass through the desklet. Turn this off in System Settings → Desklets."
+msgstr ""
+
+msgid "Could not read the file as UTF-8 text."
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Custom title"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Drag to change the editor height"
+msgstr ""
+
+msgid "Editor"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "Frame title mode"
+msgstr ""
+
+msgid "Height"
+msgstr ""
+
+msgid "Hide color tags in the editor"
+msgstr ""
+
+msgid "Image unavailable"
+msgstr ""
+
+msgid "Link color"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Markdown and text files"
+msgstr ""
+
+msgid "Markdown text"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Overall opacity"
+msgstr ""
+
+msgid "px"
+msgstr ""
+
+msgid "Regular"
+msgstr ""
+
+msgid "Resize with the mouse"
+msgstr ""
+
+msgid "Return to my note"
+msgstr ""
+
+msgid "Semibold"
+msgstr ""
+
+msgid "Show border"
+msgstr ""
+
+msgid "Show scrollbar"
+msgstr ""
+
+msgid "Show title"
+msgstr ""
+
+msgid "Terminal frame"
+msgstr ""
+
+msgid "Text size"
+msgstr ""
+
+msgid "Text weight"
+msgstr ""
+
+msgid "The scrollbar appears when the content is too tall. The mouse wheel still works when the scrollbar is hidden."
+msgstr ""
+
+msgid "Toggle checkboxes with the mouse"
+msgstr ""
+
+msgid "Use a custom link color"
+msgstr ""
+
+msgid "Width"
+msgstr ""

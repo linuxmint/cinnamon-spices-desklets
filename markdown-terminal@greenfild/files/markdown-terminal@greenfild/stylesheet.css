@@ -1,0 +1,18 @@
+.markdown-terminal {
+    border-radius: 0;
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.markdown-terminal-title {
+    padding: 6px 12px;
+}
+
+.markdown-terminal-scroll {
+    min-height: 0;
+}
+
+.markdown-terminal-body {
+    padding: 10px 12px;
+}

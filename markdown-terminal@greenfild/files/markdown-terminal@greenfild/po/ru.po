@@ -1,0 +1,161 @@
+msgid ""
+msgstr "Project-Id-Version: Markdown Terminal\nPO-Revision-Date: 2026-12-01 22:22+0200\nLast-Translator: Markdown Terminal contributors\nLanguage-Team: Russian\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "# Desktop\n\nA note with **bold text**, *italics*, and `code`.\n\n- [x] Add the desklet\n- [ ] Write your own notes\n\n> Right-click → Configure"
+msgstr "# Рабочий стол\n\nЗаметка с **жирным текстом**, *курсивом* и `кодом`.\n\n- [x] Добавить десклет\n- [ ] Написать свои заметки\n\n> Правый клик → Настроить"
+
+msgid "A Markdown note in a black terminal frame"
+msgstr "Заметка Markdown в чёрной терминальной рамке"
+
+msgid "Accent color"
+msgstr "Акцентный цвет"
+
+msgid "Add a .txt or .md file"
+msgstr "Добавить файл .txt или .md"
+
+msgid "Add a note file"
+msgstr "Добавить файл заметки"
+
+msgid "Allow opening links"
+msgstr "Разрешить переход по ссылкам"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Background opacity"
+msgstr "Непрозрачность фона"
+
+msgid "Bold"
+msgstr "Жирный"
+
+msgid "Border thickness"
+msgstr "Толщина рамки"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Characters after the title"
+msgstr "Символы справа от заголовка"
+
+msgid "Characters before the title"
+msgstr "Символы слева от заголовка"
+
+msgid "Choose a local .txt or .md file."
+msgstr "Выберите локальный файл .txt или .md."
+
+msgid "Choose a UTF-8 encoded file"
+msgstr "Выберите файл в кодировке UTF-8"
+
+msgid "Choose text background color"
+msgstr "Выбрать цвет фона текста"
+
+msgid "Choose text color"
+msgstr "Выбрать цвет текста"
+
+msgid "Click this button and drag a desklet edge. Click again to exit resize mode."
+msgstr "Нажмите кнопку и потяните за край десклета. Повторное нажатие завершает режим."
+
+msgid "Click through"
+msgstr "Пропускать события мыши"
+
+msgid "Clicks, scrolling, and dragging pass through the desklet. Turn this off in System Settings → Desklets."
+msgstr "Клики, прокрутка и перетаскивание проходят мимо десклета. Отключить режим можно через Системные настройки → Десклеты."
+
+msgid "Could not read the file as UTF-8 text."
+msgstr "Не удалось прочитать файл как текст UTF-8."
+
+msgid "Custom"
+msgstr "Свой"
+
+msgid "Custom title"
+msgstr "Свой заголовок"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "Drag to change the editor height"
+msgstr "Потяните, чтобы изменить высоту редактора"
+
+msgid "Editor"
+msgstr "Редактор"
+
+msgid "File name"
+msgstr "Имя файла"
+
+msgid "Frame title mode"
+msgstr "Режим заголовка рамки"
+
+msgid "Height"
+msgstr "Высота"
+
+msgid "Hide color tags in the editor"
+msgstr "Скрывать теги цвета в редакторе"
+
+msgid "Image unavailable"
+msgstr "Изображение недоступно"
+
+msgid "Link color"
+msgstr "Цвет ссылок"
+
+msgid "Loading…"
+msgstr "Загрузка…"
+
+msgid "Markdown and text files"
+msgstr "Файлы Markdown и TXT"
+
+msgid "Markdown text"
+msgstr "Текст Markdown"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Overall opacity"
+msgstr "Общая непрозрачность"
+
+msgid "px"
+msgstr "пкс"
+
+msgid "Regular"
+msgstr "Обычный"
+
+msgid "Resize with the mouse"
+msgstr "Изменить размер мышью"
+
+msgid "Return to my note"
+msgstr "Вернуться к своей заметке"
+
+msgid "Semibold"
+msgstr "Полужирный"
+
+msgid "Show border"
+msgstr "Показывать рамку"
+
+msgid "Show scrollbar"
+msgstr "Показывать полосу прокрутки"
+
+msgid "Show title"
+msgstr "Показывать заголовок"
+
+msgid "Terminal frame"
+msgstr "Терминальная рамка"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "Text weight"
+msgstr "Жирность текста"
+
+msgid "The scrollbar appears when the content is too tall. The mouse wheel still works when the scrollbar is hidden."
+msgstr "Полоса появляется, когда содержимое не помещается по высоте. Прокрутка колёсиком доступна и при скрытой полосе."
+
+msgid "Toggle checkboxes with the mouse"
+msgstr "Переключать чекбоксы мышью"
+
+msgid "Use a custom link color"
+msgstr "Использовать отдельный цвет ссылок"
+
+msgid "Width"
+msgstr "Ширина"
