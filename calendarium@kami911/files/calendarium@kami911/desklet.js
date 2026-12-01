@@ -564,6 +564,58 @@ CalendariumDesklet.prototype = {
         this._labelTime.accessible_name = _("Current time");
         this._container.add_actor(this._labelTime);
 
+        // ── Sunrise & sunset ───────────────────────────────────────────────
+        this._sunRow = new St.BoxLayout({
+            vertical:    false,
+            style_class: "calendarium-sun-row"
+        });
+
+        this._labelSunrise = new St.Label({
+            reactive:    true,
+            style_class: "calendarium-sun",
+            text:        ""
+        });
+        this._labelSunrise.accessible_name = _("Sunrise");
+        this._sunriseTooltip = new Tooltips.Tooltip(this._labelSunrise, _("Sunrise"));
+
+        this._labelSunset = new St.Label({
+            reactive:    true,
+            style_class: "calendarium-sun",
+            text:        ""
+        });
+        this._labelSunset.accessible_name = _("Sunset");
+        this._sunsetTooltip = new Tooltips.Tooltip(this._labelSunset, _("Sunset"));
+
+        this._sunRow.add_actor(this._labelSunrise);
+        this._sunRow.add_actor(this._labelSunset);
+        this._container.add_actor(this._sunRow);
+
+        // Additional cities (up to 3 rows: name + time + UTC offset + sunrise + sunset)
+        // Additional cities — all 3 rows in a single GridLayout so columns
+        // align across rows (each column width = max of all cells in that column).
+        this._cityGrid = new St.Widget({ style_class: "calendarium-city-grid" });
+        let cityGL = new Clutter.GridLayout({ column_spacing: 8, row_spacing: 1 });
+        this._cityGrid.set_layout_manager(cityGL);
+
+        this._labelCity = [];
+        for (let i = 0; i < 3; i++) {
+            let nm = new St.Label({ style_class: "calendarium-city-name", text: "" });
+            let tm = new St.Label({ style_class: "calendarium-city-time", text: "" });
+            let tz = new St.Label({ style_class: "calendarium-city-tz",   text: "" });
+            let sr = new St.Label({ style_class: "calendarium-city", text: "" });
+            let ss = new St.Label({ style_class: "calendarium-city", text: "" });
+            sr.accessible_name = _("Sunrise");
+            ss.accessible_name = _("Sunset");
+            tm.accessible_name = _("Local time");
+            cityGL.attach(nm, 0, i, 1, 1);
+            cityGL.attach(tm, 1, i, 1, 1);
+            cityGL.attach(tz, 2, i, 1, 1);
+            cityGL.attach(sr, 3, i, 1, 1);
+            cityGL.attach(ss, 4, i, 1, 1);
+            this._labelCity.push({ name: nm, time: tm, tzLabel: tz, sunrise: sr, sunset: ss });
+        }
+        this._container.add_actor(this._cityGrid);
+
         // ── Calendar progress — two rows ──────────────────────────────────
         // Row 1: day-of-year  ·  new-year countdown
         this._progressRow1 = new St.BoxLayout({
@@ -714,58 +766,6 @@ CalendariumDesklet.prototype = {
         this._moonRiseRow.add_actor(this._labelMoonrise);
         this._moonRiseRow.add_actor(this._labelMoonset);
         this._container.add_actor(this._moonRiseRow);
-
-        // ── Sunrise & sunset ───────────────────────────────────────────────
-        this._sunRow = new St.BoxLayout({
-            vertical:    false,
-            style_class: "calendarium-sun-row"
-        });
-
-        this._labelSunrise = new St.Label({
-            reactive:    true,
-            style_class: "calendarium-sun",
-            text:        ""
-        });
-        this._labelSunrise.accessible_name = _("Sunrise");
-        this._sunriseTooltip = new Tooltips.Tooltip(this._labelSunrise, _("Sunrise"));
-
-        this._labelSunset = new St.Label({
-            reactive:    true,
-            style_class: "calendarium-sun",
-            text:        ""
-        });
-        this._labelSunset.accessible_name = _("Sunset");
-        this._sunsetTooltip = new Tooltips.Tooltip(this._labelSunset, _("Sunset"));
-
-        this._sunRow.add_actor(this._labelSunrise);
-        this._sunRow.add_actor(this._labelSunset);
-        this._container.add_actor(this._sunRow);
-
-        // Additional cities (up to 3 rows: name + time + UTC offset + sunrise + sunset)
-        // Additional cities — all 3 rows in a single GridLayout so columns
-        // align across rows (each column width = max of all cells in that column).
-        this._cityGrid = new St.Widget({ style_class: "calendarium-city-grid" });
-        let cityGL = new Clutter.GridLayout({ column_spacing: 8, row_spacing: 1 });
-        this._cityGrid.set_layout_manager(cityGL);
-
-        this._labelCity = [];
-        for (let i = 0; i < 3; i++) {
-            let nm = new St.Label({ style_class: "calendarium-city-name", text: "" });
-            let tm = new St.Label({ style_class: "calendarium-city-time", text: "" });
-            let tz = new St.Label({ style_class: "calendarium-city-tz",   text: "" });
-            let sr = new St.Label({ style_class: "calendarium-city", text: "" });
-            let ss = new St.Label({ style_class: "calendarium-city", text: "" });
-            sr.accessible_name = _("Sunrise");
-            ss.accessible_name = _("Sunset");
-            tm.accessible_name = _("Local time");
-            cityGL.attach(nm, 0, i, 1, 1);
-            cityGL.attach(tm, 1, i, 1, 1);
-            cityGL.attach(tz, 2, i, 1, 1);
-            cityGL.attach(sr, 3, i, 1, 1);
-            cityGL.attach(ss, 4, i, 1, 1);
-            this._labelCity.push({ name: nm, time: tm, tzLabel: tz, sunrise: sr, sunset: ss });
-        }
-        this._container.add_actor(this._cityGrid);
 
         // ── Zodiac (western + chinese in one row) ─────────────────────────
         this._zodiacRow = new St.BoxLayout({
