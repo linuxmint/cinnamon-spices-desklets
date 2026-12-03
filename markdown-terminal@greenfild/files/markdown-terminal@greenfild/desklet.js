@@ -283,7 +283,11 @@ function plainNoteMarkup(text, links) {
     return markup + linkify(text.slice(end), links) + '</span>'.repeat(depth);
 }
 
-const TASK_MARKER = /^([ \t]*(?:[-+*]|\d+[.)])[ \t]+\[)([ xX])(\][ \t]+)/;
+const TASK_MARKER = /^([ \t]*(?:[-+*]|\d+[.)])(?:[ \t]+|(?=\[[cCсС]\]))\[)([ xXcCсС])(\][ \t]+)/;
+const TASK_SQUARES = /[ \t]+([□■]+)([ \t]*)$/;
+const TASK_COUNT = /([ \t]+\\)([1-9]\d{0,2}|1000)(?::(\d{1,4}))?([ \t]*)$/;
+// Keep the first colored glyph out of Clutter's leading text run.
+const TEXT_RUN_PREFIX = '\u2060';
 
 function renderMarkdown(markdown, accent, fileStates = {}, links = null) {
     let codeFence = null;
@@ -341,10 +345,26 @@ function renderMarkdown(markdown, accent, fileStates = {}, links = null) {
                 inlineMarkup(quote[1], htmlStack, links) + '</i></span>';
         }
 
-        const item = line.match(/^(\s*)([-+*]|\d+[.)])[ \t]+(.*)$/);
+        const item = line.match(/^(\s*)([-+*]|\d+[.)])(?:[ \t]+|(?=\[[cCсС]\]))(.*)$/);
         if (item) {
             const task = line.match(TASK_MARKER);
             if (task) {
+                if (/[cCсС]/.test(task[2])) {
+                    const content = line.slice(task[0].length);
+                    const count = content.match(TASK_COUNT);
+                    const suffix = count || content.match(TASK_SQUARES);
+                    const total = Number(count?.[2]);
+                    const filled = Math.min(total, Number(count?.[3] || 0));
+                    const original = count ? '■'.repeat(filled) + '□'.repeat(total - filled)
+                        : suffix?.[1] || '□□□□□';
+                    const saved = fileStates[index]?.line === source ? fileStates[index] : null;
+                    const squares = saved?.displaySquares ||
+                        saved?.squares?.replace(/[□■]/g, square => square === '□' ? '■' : '□') || original;
+                    tasks.set(index, { line: source, original, squares, indent: item[1].length });
+                    const label = inlineMarkup(suffix ? content.slice(0, suffix.index) : content, htmlStack, links);
+                    return escapeMarkup(item[1]) + '<span foreground="' + accent + '">[c]</span> ' +
+                        label + ' <span foreground="' + accent + '">' + squares + '</span>';
+                }
                 const original = task[2] !== ' ';
                 const checked = fileStates[index]?.line === source ? fileStates[index].checked : original;
                 tasks.set(index, { line: source, original, checked, indent: item[1].length });
@@ -401,18 +421,36 @@ class MarkdownTerminal extends Desklet.Desklet {
         });
         this.body = new St.BoxLayout({ vertical: true, style_class: 'markdown-terminal-body' });
         this.noteBlocks = [];
+        this.mouseTargets = [];
+        this.surface = new St.Widget({ layout_manager: new Clutter.FixedLayout() });
         this.scroll.add_actor(this.body);
         this.frame.add_child(this.scroll);
-        this.setContent(this.frame);
+        this.surface.add_child(this.frame);
+        this.setContent(this.surface);
+        this.actor.connect('notify::mapped', () => {
+            if (this.actor.mapped) {
+                this.applyConfiguredSize();
+                this.queueMouseTargets();
+            }
+        });
+        this._draggable.connect('drag-end', () => {
+            if (this.autoWidth || this.autoHeight) {
+                this.applyConfiguredSize();
+            }
+        });
+        this.scroll.connect('notify::allocation', () => this.queueMouseTargets());
+        this.body.connect('notify::allocation', () => this.queueMouseTargets());
+        this.scroll.vscroll.adjustment.connect('notify::value', () => this.queueMouseTargets());
 
         this.settings = new Settings.DeskletSettings(this, metadata.uuid, instanceId);
         const appearanceKeys = ['backgroundOpacity',
             'deskletOpacity', 'showTitle', 'accentColor', 'showBorder', 'borderWidth',
-            'textSize', 'textWeight', 'customLinkColor', 'linkColor'];
+            'textSize', 'textWeight', 'customLinkColor', 'linkColor', 'cornerRadius',
+            'blurBackground', 'blurRadius'];
         for (const key of appearanceKeys) {
             this.settings.bind(key, key, this.refreshAppearance);
         }
-        for (const key of ['width', 'height']) {
+        for (const key of ['width', 'height', 'autoHeight', 'autoWidth']) {
             this.settings.bind(key, key, this.updateDimensions);
         }
         this.settings.bind('showScrollbar', 'showScrollbar', this.updateScrollbar);
@@ -432,6 +470,7 @@ class MarkdownTerminal extends Desklet.Desklet {
         this.settings.bind('openLinks', 'openLinks', this.renderNote);
         this.settings.bind('interactiveCheckboxes', 'interactiveCheckboxes', () => {
             this.pressedTask = null;
+            this.queueMouseTargets();
         });
         this.settings.bind('fileTaskStates', 'fileTaskStates', () => {
             if (JSON.stringify(this.fileTaskStates[this.activeFile]) !== this.renderedFileTaskState) {
@@ -442,8 +481,16 @@ class MarkdownTerminal extends Desklet.Desklet {
             this.accentColor = '#ffffff';
         }
         this.mouseActors = [];
-        this.actor.connect('captured-event', (_actor, event) =>
-            this.resizing ? this.handleResizeEvent(event) : this.handleNoteEvent(event));
+        this.settings.bind('rightClickMenu', 'rightClickMenu', this.updateMouseInput);
+        this.actor.connect('captured-event', (_actor, event) => {
+            if (this.resizingLayout) {
+                return this.handleResizeEvent(event);
+            }
+            if (this.rightClickMenu && !this.editingLayout) {
+                return this.handleNoteEvent(event);
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
         this.actor.connect('leave-event', () => {
             this.setHoveredLink(null);
             return Clutter.EVENT_PROPAGATE;
@@ -452,6 +499,10 @@ class MarkdownTerminal extends Desklet.Desklet {
             ? this.handleResizeEvent(event) : Clutter.EVENT_PROPAGATE);
         this.connect('destroy', () => {
             this.releaseResizePointer();
+            if (this.mouseTargetId) {
+                GLib.source_remove(this.mouseTargetId);
+            }
+            this.clearMouseTargets();
             this.cancelImageResize();
             if (this.fileLoad) {
                 this.fileLoad.cancel();
@@ -460,14 +511,16 @@ class MarkdownTerminal extends Desklet.Desklet {
             this.httpSession?.abort();
             this.settings.finalize();
         });
-        this.settings.bind('clickThrough', 'clickThrough', this.updateMouseInput);
-        this.updateMouseInput();
-        this.refreshAppearance();
+        this.setLayoutEditing(false);
         this.loadNote();
     }
 
     updateMouseInput() {
-        if (this.clickThrough && !this.resizing) {
+        this.clearMouseTargets();
+        if (!this.rightClickMenu) {
+            this._menu?.close();
+        }
+        if (!this.editingLayout && !this.rightClickMenu) {
             this.pressedTask = null;
             this.pressedLink = null;
             this.setHoveredLink(null);
@@ -481,6 +534,7 @@ class MarkdownTerminal extends Desklet.Desklet {
                     actor.reactive = false;
                 }
             }
+            this.queueMouseTargets();
         } else {
             for (const actor of this.mouseActors) {
                 actor.reactive = true;
@@ -493,29 +547,172 @@ class MarkdownTerminal extends Desklet.Desklet {
     }
 
     _trackMouse() {
-        if (!this.clickThrough || this.resizing) {
+        if (this.editingLayout || this.rightClickMenu) {
             super._trackMouse();
+        } else {
+            this.queueMouseTargets();
         }
     }
 
-    toggleResize() {
-        if (this.resizing) {
-            if (this.resizeDrag) {
-                this.actor.set_position(this.resizeDrag.x, this.resizeDrag.y);
-            }
-            this.endResize();
+    _onButtonReleaseEvent(actor, event) {
+        if (event.get_button() === 3 && !this.rightClickMenu) {
+            return Clutter.EVENT_PROPAGATE;
+        }
+        return super._onButtonReleaseEvent(actor, event);
+    }
+
+    _untrackMouse() {
+        super._untrackMouse();
+        this.clearMouseTargets();
+    }
+
+    clearMouseTargets() {
+        for (const actor of this.mouseTargets || []) {
+            Main.layoutManager.untrackChrome(actor);
+            actor.destroy();
+        }
+        this.mouseTargets = [];
+        this.mouseTargetGeometry = '';
+    }
+
+    queueMouseTargets() {
+        if (this.editingLayout || this.rightClickMenu || this.mouseTargetId) {
             return;
         }
-        this.resizing = true;
-        this.pressedLink = null;
-        this.setHoveredLink(null);
-        this._draggable.inhibit = true;
+        this.mouseTargetId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this.mouseTargetId = 0;
+            this.updateMouseTargets();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    updateMouseTargets() {
+        if (this.editingLayout || this.rightClickMenu || !this.actor.get_parent() ||
+            DeskletManager.hasMouseWindow()) {
+            this.clearMouseTargets();
+            return;
+        }
+        const [originX, originY] = this.surface.get_transformed_position();
+        const [scrollX, scrollY] = this.scroll.get_transformed_position();
+        const [width, height] = this.scroll.get_transformed_size();
+        const rectangles = [];
+        const encoder = new TextEncoder();
+        for (const view of this.noteBlocks) {
+            if (!view) {
+                continue;
+            }
+            const text = view.label.clutter_text;
+            const layout = text.get_layout();
+            const value = layout.get_text();
+            const ranges = this.openLinks ? [...view.links] : [];
+            if (this.interactiveCheckboxes && this.tasks.size && view.sourceLines) {
+                let offset = 0;
+                value.split('\n').forEach((line, index) => {
+                    const task = this.tasks.get(view.sourceLines[index]);
+                    const prefix = index === 0 && line.startsWith(TEXT_RUN_PREFIX) ? 1 : 0;
+                    const indent = (task?.indent || 0) + prefix;
+                    if (task && /^\[[ xc]\]/.test(line.slice(indent))) {
+                        const start = offset + encoder.encode(line.slice(0, indent)).length;
+                        ranges.push({ start, end: start + 3 });
+                    }
+                    offset += encoder.encode(line).length + 1;
+                });
+            }
+            const [textX, textY] = text.get_transformed_position();
+            const [offsetX, offsetY] = text.get_layout_offsets();
+            const bytes = encoder.encode(value);
+            for (const { start, end } of ranges) {
+                const rows = new Map();
+                for (let offset = start; offset < end; offset++) {
+                    if ((bytes[offset] & 0xc0) === 0x80) {
+                        continue;
+                    }
+                    const rect = layout.index_to_pos(offset);
+                    const x = textX + offsetX + rect.x / Pango.SCALE;
+                    const y = textY + offsetY + rect.y / Pango.SCALE;
+                    const w = rect.width / Pango.SCALE;
+                    const bottom = Math.min(scrollY + height, y + rect.height / Pango.SCALE);
+                    const top = Math.max(scrollY, y);
+                    const left = Math.max(scrollX, Math.min(x, x + w));
+                    const right = Math.min(scrollX + width, Math.max(x, x + w));
+                    if (right > left && bottom > top) {
+                        const row = rows.get(y) || [left, top, right, bottom];
+                        row[0] = Math.min(row[0], left);
+                        row[2] = Math.max(row[2], right);
+                        rows.set(y, row);
+                    }
+                }
+                for (const [left, top, right, bottom] of rows.values()) {
+                    rectangles.push([left - originX, top - originY, right - left, bottom - top]);
+                }
+            }
+        }
+        const geometry = JSON.stringify(rectangles);
+        if (geometry === this.mouseTargetGeometry) {
+            return;
+        }
+        this.clearMouseTargets();
+        this.mouseTargetGeometry = geometry;
+        for (const [x, y, width, height] of rectangles) {
+            const target = new St.Widget({ x, y, width, height, reactive: true });
+            target.connect('button-press-event', (_actor, event) => this.handleNoteEvent(event));
+            target.connect('button-release-event', (_actor, event) => {
+                this.handleNoteEvent(event);
+                return Clutter.EVENT_STOP;
+            });
+            target.connect('motion-event', (_actor, event) => this.handleNoteEvent(event));
+            target.connect('leave-event', () => {
+                this.setHoveredLink(null);
+                return Clutter.EVENT_PROPAGATE;
+            });
+            target.connect('scroll-event', () => Clutter.EVENT_STOP);
+            this.surface.add_child(target);
+            Main.layoutManager.addChrome(target, { doNotAdd: true });
+            this.mouseTargets.push(target);
+        }
+    }
+
+    beginLayoutEdit() {
+        this.setLayoutEditing(true);
+    }
+
+    endLayoutEdit() {
+        this.endResize();
+        this.setLayoutEditing(false);
+    }
+
+    beginResize() {
+        if (this.editingLayout) {
+            this.resizingLayout = true;
+            this._draggable.inhibit = true;
+            this.refreshAppearance();
+        }
+    }
+
+    endResize() {
+        this.cancelResize();
+        this.resizingLayout = false;
+        this._draggable.inhibit = !this.editingLayout;
+        this.refreshAppearance();
+    }
+
+    setLayoutEditing(editing) {
+        this.editingLayout = editing;
+        this._draggable.inhibit = !editing;
         this.updateMouseInput();
         this.refreshAppearance();
     }
 
+    cancelResize() {
+        if (this.resizeDrag) {
+            this.actor.set_position(this.resizeDrag.x, this.resizeDrag.y);
+            this.releaseResizePointer();
+            this.applyConfiguredSize();
+        }
+    }
+
     handleResizeEvent(event) {
-        if (!this.resizing) {
+        if (!this.resizingLayout) {
             return Clutter.EVENT_PROPAGATE;
         }
 
@@ -526,8 +723,8 @@ class MarkdownTerminal extends Desklet.Desklet {
             const width = this.frame.width;
             const height = this.frame.height;
             const edge = 12;
-            const horizontal = x < edge ? -1 : (x >= width - edge ? 1 : 0);
-            const vertical = y < edge ? -1 : (y >= height - edge ? 1 : 0);
+            const horizontal = this.autoWidth ? 0 : (x < edge ? -1 : (x >= width - edge ? 1 : 0));
+            const vertical = this.autoHeight ? 0 : (y < edge ? -1 : (y >= height - edge ? 1 : 0));
             if (inside && (horizontal || vertical)) {
                 const device = event.get_device();
                 if (!device) {
@@ -550,7 +747,7 @@ class MarkdownTerminal extends Desklet.Desklet {
 
         const drag = this.resizeDrag;
         if (drag && type === Clutter.EventType.KEY_PRESS && event.get_key_symbol() === Clutter.KEY_Escape) {
-            this.toggleResize();
+            this.cancelResize();
             return Clutter.EVENT_STOP;
         }
         if (drag && type === Clutter.EventType.MOTION) {
@@ -560,13 +757,13 @@ class MarkdownTerminal extends Desklet.Desklet {
         if (drag && type === Clutter.EventType.BUTTON_RELEASE && event.get_button() === 1) {
             this.releaseResizePointer();
             const { width, height, x, y } = this.applyResize(drag, ...event.get_coords());
-            if (width !== this.width) {
+            if (!this.autoWidth && width !== this.width) {
                 this.width = width;
             }
-            if (height !== this.height) {
+            if (!this.autoHeight && height !== this.height) {
                 this.height = height;
             }
-            this.endResize();
+            this.refreshAppearance();
             if (x !== drag.x || y !== drag.y) {
                 this.saveResizePosition(x, y);
             }
@@ -578,8 +775,10 @@ class MarkdownTerminal extends Desklet.Desklet {
     applyResize(drag, stageX, stageY) {
         const dx = (stageX - drag.stageX) * drag.scaleX;
         const dy = (stageY - drag.stageY) * drag.scaleY;
-        const width = Math.min(1000, Math.max(200, Math.round(drag.width + dx * drag.horizontal)));
-        const height = Math.min(1000, Math.max(160, Math.round(drag.height + dy * drag.vertical)));
+        const width = this.autoWidth ? drag.width :
+            Math.min(1000, Math.max(200, Math.round(drag.width + dx * drag.horizontal)));
+        const height = this.autoHeight ? this.getAutomaticHeight(width) :
+            Math.min(1000, Math.max(160, Math.round(drag.height + dy * drag.vertical)));
         const x = Math.round(drag.horizontal < 0 ? drag.x + drag.width - width : drag.x);
         const y = Math.round(drag.vertical < 0 ? drag.y + drag.height - height : drag.y);
         if (width !== drag.appliedWidth || height !== drag.appliedHeight) {
@@ -625,14 +824,6 @@ class MarkdownTerminal extends Desklet.Desklet {
         }
     }
 
-    endResize() {
-        this.releaseResizePointer();
-        this.resizing = false;
-        this._draggable.inhibit = false;
-        this.updateMouseInput();
-        this.refreshAppearance();
-    }
-
     updateScrollbar() {
         this.scroll.set_policy(St.PolicyType.NEVER,
             this.showScrollbar ? St.PolicyType.AUTOMATIC : St.PolicyType.EXTERNAL);
@@ -642,7 +833,7 @@ class MarkdownTerminal extends Desklet.Desklet {
         if (this.resizeDrag) {
             return;
         }
-        this.frame.set_size(this.width, this.height);
+        this.applyConfiguredSize();
         if (this.imageContext) {
             this.cancelImageResize();
             this.imageResizeId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
@@ -650,6 +841,43 @@ class MarkdownTerminal extends Desklet.Desklet {
                 this.renderNote();
                 return GLib.SOURCE_REMOVE;
             });
+        }
+    }
+
+    getAutomaticHeight(width) {
+        const border = this.showBorder ? this.borderWidth : 0;
+        const innerWidth = Math.max(1, width - 2 * border);
+        const [, bodyHeight] = this.body.get_preferred_height(innerWidth);
+        const [, titleHeight] = this.titleLabel.visible
+            ? this.titleLabel.get_preferred_height(innerWidth) : [0, 0];
+        const monitor = Main.layoutManager.findMonitorForActor(this.actor);
+        const area = monitor && global.workspace_manager.get_active_workspace().get_work_area_for_monitor(monitor.index);
+        const [, y] = this.actor.get_transformed_position();
+        const available = area ? Math.min(area.height, area.y + area.height - y) : 1000;
+        return Math.max(40, Math.min(Math.floor(available),
+            Math.ceil(bodyHeight + titleHeight + 2 * border)));
+    }
+
+    getWidthLimit() {
+        const monitor = Main.layoutManager.findMonitorForActor(this.actor);
+        const area = monitor && global.workspace_manager.get_active_workspace().get_work_area_for_monitor(monitor.index);
+        const [x] = this.actor.get_transformed_position();
+        return area ? Math.max(64, Math.min(area.width, Math.floor(area.x + area.width - x))) : 1000;
+    }
+
+    getAutomaticWidth() {
+        const border = this.showBorder ? this.borderWidth : 0;
+        const [, bodyWidth] = this.body.get_preferred_width(-1);
+        const [, titleWidth] = this.titleLabel.visible ? this.titleLabel.get_preferred_width(-1) : [0, 0];
+        return Math.min(this.getWidthLimit(), Math.max(64, Math.ceil(Math.max(bodyWidth, titleWidth) + 2 * border)));
+    }
+
+    applyConfiguredSize() {
+        if (!this.resizeDrag) {
+            const onStage = this.actor.get_stage();
+            const width = this.autoWidth && onStage ? this.getAutomaticWidth() : this.width;
+            const height = this.autoHeight && onStage ? this.getAutomaticHeight(width) : this.height;
+            this.frame.set_size(width, height);
         }
     }
 
@@ -668,19 +896,20 @@ class MarkdownTerminal extends Desklet.Desklet {
             : '#ffffff';
         const borderWidth = this.showBorder ? this.borderWidth : 0;
         const backgroundAlpha = this.backgroundOpacity / 100;
-        const activeBorder = this.resizing ? Math.max(borderWidth, 2) : borderWidth;
+        const activeBorder = this.resizingLayout ? Math.max(borderWidth, 2) : borderWidth;
         this.frame.set_style('background-color: rgba(0, 0, 0, ' + backgroundAlpha +
-            '); border: ' + activeBorder + 'px solid ' + this.accent + ';');
-        this.frame.set_opacity(this.resizing ? 255 : Math.round(this.deskletOpacity * 255 / 100));
+            '); border: ' + activeBorder + 'px solid ' + this.accent +
+            '; border-radius: ' + this.cornerRadius + 'px;' +
+            (this.blurBackground ? ' background-blur: ' + this.blurRadius + 'px;' : ''));
+        this.frame.set_opacity(this.resizingLayout ? 255 : Math.round(this.deskletOpacity * 255 / 100));
 
         this.refreshTitle();
         this.titleLabel.set_style('color: ' + this.accent + '; border-bottom: ' +
-            (this.showBorder ? 1 : 0) + 'px solid ' + this.accent + ';');
+            (this.showBorder ? 1 : 0) + 'px solid ' + this.accent +
+            '; padding: 6px ' + Math.max(12, Math.ceil(this.cornerRadius / 2)) + 'px;');
         const weight = ['normal', '600', 'bold'].includes(this.textWeight) ? this.textWeight : 'normal';
         this.body.set_style('font-size: ' + this.textSize + 'px; font-weight: ' + weight + ';');
-        if (!this.resizeDrag) {
-            this.frame.set_size(this.width, this.height);
-        }
+        this.applyConfiguredSize();
         this.renderNote();
     }
 
@@ -694,6 +923,9 @@ class MarkdownTerminal extends Desklet.Desklet {
         this.titleLabel.set_text([this.titlePrefix.trim(), title, this.titleSuffix.trim()]
             .filter(Boolean).join(' '));
         this.titleLabel.visible = this.showTitle && title.length > 0;
+        if (this.autoHeight || this.autoWidth) {
+            this.applyConfiguredSize();
+        }
     }
 
     loadNote() {
@@ -768,7 +1000,7 @@ class MarkdownTerminal extends Desklet.Desklet {
         this.tasks = rendered.tasks;
         const structure = JSON.stringify(rendered.blocks.map(block => block.image || null));
         const imageContext = rendered.blocks.some(block => block.image)
-            ? JSON.stringify([this.activeFile, this.width, this.borderWidth, this.showBorder])
+            ? JSON.stringify([this.activeFile, this.autoWidth ? 'auto' : this.width, this.borderWidth, this.showBorder])
             : '';
         if (structure !== this.blockStructure || imageContext !== this.imageContext) {
             this.imageLoad?.cancel();
@@ -798,13 +1030,18 @@ class MarkdownTerminal extends Desklet.Desklet {
                 view.sourceLines = block.sourceLines;
                 if (view.markup !== block.markup || view.linkKey !== linkKey) {
                     this.pressedTask = null;
-                    view.links = linkRanges(block.markup, urls);
+                    view.displayMarkup = TEXT_RUN_PREFIX + block.markup;
+                    view.links = linkRanges(view.displayMarkup, urls);
                     view.linkKey = linkKey;
-                    view.label.clutter_text.set_markup(visibleLinkMarkup(block.markup));
+                    view.label.clutter_text.set_markup(visibleLinkMarkup(view.displayMarkup));
                     view.markup = block.markup;
                 }
             }
         });
+        if (this.autoHeight || this.autoWidth) {
+            this.applyConfiguredSize();
+        }
+        this.queueMouseTargets();
     }
 
     createImage(attributes, cancellable) {
@@ -816,7 +1053,8 @@ class MarkdownTerminal extends Desklet.Desklet {
             return frame;
         }
         const border = this.showBorder ? this.borderWidth : 0;
-        const available = Math.max(1, this.width - 24 - border * 2);
+        const widthLimit = this.autoWidth && this.actor.get_stage() ? this.getWidthLimit() : this.width;
+        const available = Math.max(1, widthLimit - 24 - border * 2);
         const width = Math.min(available, Number(attributes.width) || available);
         const height = Math.min(1000, Number(attributes.height) || 1000);
         const decode = stream => {
@@ -832,6 +1070,9 @@ class MarkdownTerminal extends Desklet.Desklet {
                             content.set_data(pixbuf.get_pixels(), format, w, h, pixbuf.get_rowstride());
                             frame.set_child(new Clutter.Actor({ content, width: w, height: h }));
                             caption.destroy();
+                            if (this.autoHeight || this.autoWidth) {
+                                this.applyConfiguredSize();
+                            }
                         }
                     } catch (error) {
                         // Keep the alternative text when the resource cannot be decoded.
@@ -860,7 +1101,9 @@ class MarkdownTerminal extends Desklet.Desklet {
         } else {
             const parent = this.activeFile ? Gio.File.new_for_commandline_arg(this.activeFile).get_parent() : null;
             const base = parent?.get_path() || GLib.get_home_dir();
-            const file = Gio.File.new_for_commandline_arg_and_cwd(src, base);
+            const file = src === 'desklet:icon.png'
+                ? Gio.File.new_for_path(GLib.build_filenamev([this.metadata.path, 'icon.png']))
+                : Gio.File.new_for_commandline_arg_and_cwd(src, base);
             if (file.is_native()) {
                 file.read_async(GLib.PRIORITY_DEFAULT, cancellable, (source, result) => {
                     try {
@@ -875,9 +1118,6 @@ class MarkdownTerminal extends Desklet.Desklet {
     }
 
     handleNoteEvent(event) {
-        if (this.clickThrough) {
-            return Clutter.EVENT_PROPAGATE;
-        }
         const type = event.type();
         if (this.openLinks) {
             if (type === Clutter.EventType.MOTION) {
@@ -934,15 +1174,15 @@ class MarkdownTerminal extends Desklet.Desklet {
         }
         this.hoveredLink = link;
         if (previous && previous.view !== link?.view) {
-            previous.view.label.clutter_text.set_markup(visibleLinkMarkup(previous.view.markup));
+            previous.view.label.clutter_text.set_markup(visibleLinkMarkup(previous.view.displayMarkup));
         }
         if (link) {
-            link.view.label.clutter_text.set_markup(visibleLinkMarkup(link.view.markup, link.range.id));
+            link.view.label.clutter_text.set_markup(visibleLinkMarkup(link.view.displayMarkup, link.range.id));
         }
     }
 
     handleTaskEvent(event) {
-        if (this.clickThrough || !this.interactiveCheckboxes) {
+        if (!this.interactiveCheckboxes) {
             return Clutter.EVENT_PROPAGATE;
         }
         const type = event.type();
@@ -992,7 +1232,8 @@ class MarkdownTerminal extends Desklet.Desklet {
         const lines = new TextDecoder().decode(bytes.subarray(0, hit.offset)).split('\n');
         const index = block.sourceLines[lines.length - 1];
         const task = this.tasks.get(index);
-        const column = lines[lines.length - 1].length;
+        const column = lines[lines.length - 1].length -
+            (lines.length === 1 && lines[0].startsWith(TEXT_RUN_PREFIX) ? 1 : 0);
         return task && column >= task.indent && column < task.indent + 3 ? index : null;
     }
 
@@ -1011,13 +1252,16 @@ class MarkdownTerminal extends Desklet.Desklet {
 
     toggleTask(index) {
         const task = this.tasks.get(index);
+        const squares = task.squares && (task.squares.includes('□')
+            ? task.squares.replace('□', '■') : '□'.repeat(task.squares.length));
         if (this.activeFile && !this.importedNote?.uri) {
             const states = { ...this.fileTaskStates };
             const fileStates = { ...states[this.activeFile] };
-            if (task.checked !== task.original) {
+            if (task.squares ? squares === task.original : task.checked !== task.original) {
                 delete fileStates[index];
             } else {
-                fileStates[index] = { line: task.line, checked: !task.checked };
+                fileStates[index] = task.squares
+                    ? { line: task.line, displaySquares: squares } : { line: task.line, checked: !task.checked };
             }
             if (Object.keys(fileStates).length) {
                 states[this.activeFile] = fileStates;
@@ -1027,8 +1271,20 @@ class MarkdownTerminal extends Desklet.Desklet {
             this.fileTaskStates = states;
         } else {
             const lines = (this.activeFile ? this.fileText : this.getEditorText()).split(/(\r\n|\n|\r)/);
-            lines[index * 2] = lines[index * 2].replace(TASK_MARKER,
-                (_marker, prefix, _status, suffix) => prefix + (task.checked ? ' ' : 'x') + suffix);
+            const line = lines[index * 2];
+            if (task.squares) {
+                if (TASK_COUNT.test(line)) {
+                    const progress = squares.length - squares.replace(/■/g, '').length;
+                    lines[index * 2] = line.replace(TASK_COUNT, (_suffix, prefix, total, _done, space) =>
+                        prefix + total + (progress ? ':' + progress : '') + space);
+                } else {
+                    lines[index * 2] = TASK_SQUARES.test(line)
+                        ? line.replace(/([□■]+)([ \t]*)$/, squares + '$2') : line + ' ' + squares;
+                }
+            } else {
+                lines[index * 2] = line.replace(TASK_MARKER,
+                    (_marker, prefix, _status, suffix) => prefix + (task.checked ? ' ' : 'x') + suffix);
+            }
             const text = lines.join('');
             if (this.activeFile) {
                 this.importedNote = { uri: this.activeFile, text };

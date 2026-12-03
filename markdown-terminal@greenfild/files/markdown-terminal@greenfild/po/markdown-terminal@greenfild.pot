@@ -5,9 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "# Desktop\n\nA note with **bold text**, *italics*, and `code`.\n\n- [x] Add the desklet\n- [ ] Write your own notes\n\n> Right-click → Configure"
-msgstr ""
-
 msgid "A Markdown note in a black terminal frame"
 msgstr ""
 
@@ -54,15 +51,6 @@ msgid "Choose text background color"
 msgstr ""
 
 msgid "Choose text color"
-msgstr ""
-
-msgid "Click this button and drag a desklet edge. Click again to exit resize mode."
-msgstr ""
-
-msgid "Click through"
-msgstr ""
-
-msgid "Clicks, scrolling, and dragging pass through the desklet. Turn this off in System Settings → Desklets."
 msgstr ""
 
 msgid "Could not read the file as UTF-8 text."
@@ -125,9 +113,6 @@ msgstr ""
 msgid "Regular"
 msgstr ""
 
-msgid "Resize with the mouse"
-msgstr ""
-
 msgid "Return to my note"
 msgstr ""
 
@@ -162,4 +147,31 @@ msgid "Use a custom link color"
 msgstr ""
 
 msgid "Width"
+msgstr ""
+
+msgid "Fit height to content"
+msgstr ""
+
+msgid "Resize desklet with the mouse"
+msgstr ""
+
+msgid "Drag an edge to resize. Turn this off to move the desklet by dragging its center."
+msgstr ""
+
+msgid "Fit width to content"
+msgstr ""
+
+msgid "Corner radius"
+msgstr ""
+
+msgid "Blur the background"
+msgstr ""
+
+msgid "Lower background opacity to see the blur through the fill."
+msgstr ""
+
+msgid "Blur strength"
+msgstr ""
+
+msgid "Open the desklet menu on right-click"
 msgstr ""

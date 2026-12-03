@@ -4,6 +4,8 @@ from pathlib import Path
 
 import gi
 
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
 try:
     gi.require_version("GtkSource", "4")
 except ValueError:
@@ -22,12 +24,60 @@ HTML_STYLE_TAG = re.compile(
 )
 STYLE_ATTRIBUTE = re.compile(r'''\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')''', re.IGNORECASE)
 COLOR_SPAN = re.compile(r'<span style="(?:color|background-color):#[0-9a-f]{6}">', re.IGNORECASE)
+TASK_LINE = re.compile(r"^([ \t]*)(?:[-+*]|\d+[.)])(?:[ \t]+|(?=\[[cCсС]\]))\[([ xXcCсС])\][ \t]+")
 STYLE_TAGS = {
     "a", "b", "big", "blockquote", "code", "del", "div", "em", "font", "i", "kbd",
     "mark", "p", "pre", "s", "small", "span", "strike", "strong", "sub", "sup", "u",
     *(f"h{level}" for level in range(1, 7)),
 }
 NOTE_KEYS = ("markdown", "noteFile", "importedNote")
+
+
+class LayoutControl(SettingsWidget):
+    def __init__(self, _info, _key, settings):
+        super().__init__()
+        self.settings = settings
+        self.connection = Gio.bus_get_sync(Gio.BusType.SESSION)
+        self.window = None
+        self.button = Gtk.ToggleButton(label=_("Resize desklet with the mouse"))
+        self.button.set_tooltip_text(_("Drag an edge to resize. Turn this off to move the desklet by dragging its center."))
+        self.button.connect("toggled", self.on_toggled)
+        self.pack_start(self.button, True, True, 0)
+        self.connect("hierarchy-changed", self.connect_window)
+        self.connect("destroy", self.on_destroy)
+
+    def connect_window(self, _widget, _previous_toplevel):
+        window = self.get_toplevel()
+        if self.window is None and isinstance(window, Gtk.Window):
+            self.window = window
+            self.window_signals = [
+                window.connect("map", self.on_window_opened),
+                window.connect("unmap", self.on_window_closed),
+            ]
+            if window.get_mapped():
+                self.on_window_opened(window)
+
+    def send_mode(self, callback):
+        args = GLib.Variant("(sss)", (callback, self.settings.uuid, self.settings.instance_id))
+        self.connection.call("org.Cinnamon", "/org/Cinnamon", "org.Cinnamon", "activateCallback",
+                             args, None, Gio.DBusCallFlags.NONE, -1, None, None)
+
+    def on_window_opened(self, _window):
+        self.send_mode("beginLayoutEdit")
+
+    def on_window_closed(self, _window):
+        self.button.set_active(False)
+        self.send_mode("endLayoutEdit")
+
+    def on_toggled(self, button):
+        self.send_mode("beginResize" if button.get_active() else "endResize")
+
+    def on_destroy(self, _widget):
+        if self.window is not None:
+            for signal in self.window_signals:
+                self.window.disconnect(signal)
+            self.on_window_closed(self.window)
+            self.connection.flush_sync(None)
 
 
 class DimensionControl(SettingsWidget):
@@ -208,6 +258,8 @@ class NoteEditor(SettingsWidget):
             return False
         mods = event.state & Gtk.accelerator_get_default_mod_mask()
         key = Gdk.keyval_to_lower(event.keyval)
+        if not mods and key in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) and self.continue_task():
+            return True
         ctrl = Gdk.ModifierType.CONTROL_MASK
         if mods == ctrl and key == Gdk.KEY_z:
             if self.buffer.can_undo():
@@ -219,6 +271,29 @@ class NoteEditor(SettingsWidget):
                 self.buffer.redo()
             return True
         return False
+
+    def continue_task(self):
+        if self.buffer.get_has_selection():
+            return False
+        cursor = self.buffer.get_iter_at_mark(self.buffer.get_insert())
+        if not cursor.ends_line():
+            return False
+        start = cursor.copy()
+        start.set_line_offset(0)
+        line = self.buffer.get_text(start, cursor, False)
+        match = TASK_LINE.match(line)
+        if not match:
+            return False
+        self.buffer.begin_user_action()
+        try:
+            if line[match.end():].strip():
+                marker = "c" if match[2].lower() in ("c", "с") else " "
+                self.buffer.insert(cursor, f"\n{match[1]}- [{marker}] ")
+            else:
+                self.buffer.delete(start, cursor)
+        finally:
+            self.buffer.end_user_action()
+        return True
 
     def buffer_text(self):
         return self.buffer.get_text(*self.buffer.get_bounds(), True)

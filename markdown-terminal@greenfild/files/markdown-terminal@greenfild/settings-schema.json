@@ -45,13 +45,18 @@
         "linkColor",
         "showBorder",
         "borderWidth",
+        "cornerRadius",
+        "blurBackground",
+        "blurRadius",
         "textSize",
         "textWeight",
+        "autoWidth",
         "widthControl",
+        "autoHeight",
         "heightControl",
-        "resizeButton",
+        "layoutControl",
         "showScrollbar",
-        "clickThrough"
+        "rightClickMenu"
       ]
     }
   },
@@ -74,7 +79,7 @@
   },
   "markdown": {
     "type": "textview",
-    "default": "# Desktop\n\nA note with **bold text**, *italics*, and `code`.\n\n- [x] Add the desklet\n- [ ] Write your own notes\n\n> Right-click → Configure",
+    "default": "# Markdown Terminal\n\nNotes, plans, and small wins on your desktop.\n\n**Write down what matters**, add *details*, and mark `commands` as code.\n\n## Today's plan\n\n1. Pick one thing that matters.\n2. Break it into small steps.\n3. Check off what you finish.\n\n## Try clicking\n\n- [ ] Click [ ] to finish this task.\n- [x] This task is already done.\n- [c] Take five short breaks □□□□□\n- [c] Review ten new words \\10\n\n> Click [c] to fill a square. Once all squares are filled, click again to start a new round.\n\n## More than text\n\n<span style=\"color:#80cbc4;\">Highlight something in color.</span>\n<a href=\"https://cinnamon-spices.linuxmint.com/\">Explore Cinnamon Spices</a>\n\n<img src=\"desklet:icon.png\" alt=\"Markdown Terminal icon\" width=\"64\">\n\n---\n\nOpen **System Settings → Desklets → Configure** to edit this note or enable clickable links.",
     "description": "Markdown text",
     "height": 300
   },
@@ -151,12 +156,6 @@
     "description": "Show scrollbar",
     "tooltip": "The scrollbar appears when the content is too tall. The mouse wheel still works when the scrollbar is hidden."
   },
-  "clickThrough": {
-    "type": "switch",
-    "default": false,
-    "description": "Click through",
-    "tooltip": "Clicks, scrolling, and dragging pass through the desklet. Turn this off in System Settings → Desklets."
-  },
   "titlePrefix": {
     "type": "entry",
     "default": "|",
@@ -185,12 +184,6 @@
       "Semibold": "600",
       "Bold": "bold"
     }
-  },
-  "resizeButton": {
-    "type": "button",
-    "description": "Resize with the mouse",
-    "callback": "toggleResize",
-    "tooltip": "Click this button and drag a desklet edge. Click again to exit resize mode."
   },
   "interactiveCheckboxes": {
     "type": "switch",
@@ -239,12 +232,59 @@
     "type": "custom",
     "file": "note-editor.py",
     "widget": "DimensionControl",
-    "dimension": "width"
+    "dimension": "width",
+    "dependency": "!autoWidth"
   },
   "heightControl": {
     "type": "custom",
     "file": "note-editor.py",
     "widget": "DimensionControl",
-    "dimension": "height"
+    "dimension": "height",
+    "dependency": "!autoHeight"
+  },
+  "autoHeight": {
+    "type": "switch",
+    "default": false,
+    "description": "Fit height to content"
+  },
+  "layoutControl": {
+    "type": "custom",
+    "file": "note-editor.py",
+    "widget": "LayoutControl"
+  },
+  "autoWidth": {
+    "type": "switch",
+    "default": false,
+    "description": "Fit width to content"
+  },
+  "cornerRadius": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "units": "px",
+    "description": "Corner radius"
+  },
+  "blurBackground": {
+    "type": "switch",
+    "default": false,
+    "description": "Blur the background",
+    "tooltip": "Lower background opacity to see the blur through the fill."
+  },
+  "blurRadius": {
+    "type": "spinbutton",
+    "default": 12,
+    "min": 1,
+    "max": 32,
+    "step": 1,
+    "units": "px",
+    "description": "Blur strength",
+    "dependency": "blurBackground"
+  },
+  "rightClickMenu": {
+    "type": "switch",
+    "default": false,
+    "description": "Open the desklet menu on right-click"
   }
 }

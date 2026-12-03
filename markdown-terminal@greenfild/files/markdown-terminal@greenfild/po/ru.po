@@ -1,9 +1,6 @@
 msgid ""
 msgstr "Project-Id-Version: Markdown Terminal\nPO-Revision-Date: 2026-12-01 22:22+0200\nLast-Translator: Markdown Terminal contributors\nLanguage-Team: Russian\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
-msgid "# Desktop\n\nA note with **bold text**, *italics*, and `code`.\n\n- [x] Add the desklet\n- [ ] Write your own notes\n\n> Right-click → Configure"
-msgstr "# Рабочий стол\n\nЗаметка с **жирным текстом**, *курсивом* и `кодом`.\n\n- [x] Добавить десклет\n- [ ] Написать свои заметки\n\n> Правый клик → Настроить"
-
 msgid "A Markdown note in a black terminal frame"
 msgstr "Заметка Markdown в чёрной терминальной рамке"
 
@@ -51,15 +48,6 @@ msgstr "Выбрать цвет фона текста"
 
 msgid "Choose text color"
 msgstr "Выбрать цвет текста"
-
-msgid "Click this button and drag a desklet edge. Click again to exit resize mode."
-msgstr "Нажмите кнопку и потяните за край десклета. Повторное нажатие завершает режим."
-
-msgid "Click through"
-msgstr "Пропускать события мыши"
-
-msgid "Clicks, scrolling, and dragging pass through the desklet. Turn this off in System Settings → Desklets."
-msgstr "Клики, прокрутка и перетаскивание проходят мимо десклета. Отключить режим можно через Системные настройки → Десклеты."
 
 msgid "Could not read the file as UTF-8 text."
 msgstr "Не удалось прочитать файл как текст UTF-8."
@@ -121,9 +109,6 @@ msgstr "пкс"
 msgid "Regular"
 msgstr "Обычный"
 
-msgid "Resize with the mouse"
-msgstr "Изменить размер мышью"
-
 msgid "Return to my note"
 msgstr "Вернуться к своей заметке"
 
@@ -159,3 +144,30 @@ msgstr "Использовать отдельный цвет ссылок"
 
 msgid "Width"
 msgstr "Ширина"
+
+msgid "Fit height to content"
+msgstr "Подстраивать высоту под содержимое"
+
+msgid "Resize desklet with the mouse"
+msgstr "Изменить размер мышью"
+
+msgid "Drag an edge to resize. Turn this off to move the desklet by dragging its center."
+msgstr "Тяните за край, чтобы изменить размер. Выключите этот режим, чтобы снова перемещать десклет за середину."
+
+msgid "Fit width to content"
+msgstr "Подстраивать ширину под содержимое"
+
+msgid "Corner radius"
+msgstr "Радиус скругления"
+
+msgid "Blur the background"
+msgstr "Размывать подложку"
+
+msgid "Lower background opacity to see the blur through the fill."
+msgstr "Уменьшите непрозрачность фона, чтобы размытие стало видно."
+
+msgid "Blur strength"
+msgstr "Сила размытия"
+
+msgid "Open the desklet menu on right-click"
+msgstr "Открывать меню десклета по ПКМ"
