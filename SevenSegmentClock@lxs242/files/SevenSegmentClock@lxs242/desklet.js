@@ -126,6 +126,25 @@ SevenSegmentClockDesklet.prototype = {
 		this.settings.bind('unix-height', 'unix_height', this._on_settings_changed);
 		this.settings.bind('unix-divider', 'unix_divider', this._on_settings_changed);
 
+		this.settings.bind('show-uptime', 'show_uptime', this._on_layout_changed);
+		this.settings.bind('uptime-position', 'uptime_position', this._on_layout_changed);
+		this.settings.bind('uptime-height', 'uptime_height', this._on_settings_changed);
+		this.settings.bind('uptime-format', 'uptime_format', this._on_layout_changed);
+		this.settings.bind('uptime-divider', 'uptime_divider', this._on_settings_changed);
+
+		this.settings.bind('countdown-position', 'countdown_position', this._on_layout_changed);
+		this.settings.bind('countdown-height', 'countdown_height', this._on_settings_changed);
+		this.settings.bind('countdown-format', 'countdown_format', this._on_layout_changed);
+		this.settings.bind('countdown-divider', 'countdown_divider', this._on_settings_changed);
+		this.settings.bind('show-countdown-1', 'show_countdown_1', this._on_layout_changed);
+		this.settings.bind('countdown-1-target', 'countdown_1_target', this._on_settings_changed);
+		this.settings.bind('countdown-1-label', 'countdown_1_label', this._on_layout_changed);
+		this.settings.bind('show-countdown-2', 'show_countdown_2', this._on_layout_changed);
+		this.settings.bind('countdown-2-target', 'countdown_2_target', this._on_settings_changed);
+		this.settings.bind('countdown-2-label', 'countdown_2_label', this._on_layout_changed);
+		this.settings.bind('countdown-label-size', 'countdown_label_size', this._on_layout_changed);
+		this.settings.bind('countdown-label-color', 'countdown_label_color', this._on_layout_changed);
+
 		// some globals
 		this.updateId = null;
 		this.smallSecondsFraction = .6;
@@ -288,6 +307,33 @@ SevenSegmentClockDesklet.prototype = {
 		return svg;
 	}
 	
+	// build the ordered list of elements from the layout setting
+	,_getLayout: function() {
+		var names = { c: "clock", d: "date", u: "unix" };
+		var layout = [];
+		for(var i = 0; i < this.main_layout.length; i++)
+		{
+			if(names[this.main_layout[i]]) { layout.push(names[this.main_layout[i]]); }
+		}
+
+		// optional extra lines, each placed at the top or the bottom
+		var top = [], bottom = [];
+		if(this.show_uptime)
+		{
+			if(this.uptime_position == "top") { top.push("uptime"); } else { bottom.push("uptime"); }
+		}
+		if(this.show_countdown_1)
+		{
+			if(this.countdown_position == "top") { top.push("countdown1"); } else { bottom.push("countdown1"); }
+		}
+		if(this.show_countdown_2)
+		{
+			if(this.countdown_position == "top") { top.push("countdown2"); } else { bottom.push("countdown2"); }
+		}
+
+		return top.concat(layout).concat(bottom);
+	}
+
 	,_initLayout: function() {
 		
 		this.canvas = new St.BoxLayout({ vertical: true });
@@ -313,7 +359,7 @@ SevenSegmentClockDesklet.prototype = {
 		this.canvas.add(this.charset);
 
 		// prepare layout
-		let layout = this.main_layout.replace(/c/,"clock ").replace(/d/,"date ").replace(/u/,"unix ").trim().split(" ");
+		let layout = this._getLayout();
 		this.outputBox = {};
 		for(var l in layout)
 		{
@@ -326,12 +372,12 @@ SevenSegmentClockDesklet.prototype = {
 
 	,_updateUI: function() {
 		
-		let outputBox = this.main_layout.replace(/c/,"clock ").replace(/d/,"date ").replace(/u/,"unix ").trim().split(" ");
+		let outputBox = this._getLayout();
 		
 		var width, height, widthNew, heightNew;
 		var divWidth, divWidthNew;
 		var digit_location, num, div;
-		var divider, divider_type;
+		var divider, divider_type, row_label;
 		var firstV = false, firstH = false, x = 0;
 		this.digitBox = {};
 		this.digit_bin = {};
@@ -342,6 +388,7 @@ SevenSegmentClockDesklet.prototype = {
 			this.outputBox[outputBox[box]].destroy_all_children();
 			// reset vertical spacer to prevent inconsistency when settings are changed
 			this.outputBox[outputBox[box]].set_style("margin-top:0");
+			row_label = null;
 			
 			switch(outputBox[box])
 			{
@@ -375,6 +422,23 @@ SevenSegmentClockDesklet.prototype = {
 					heightNew = this.unix_height;
 					digit_location = 'ndnnndnnndnnn';
 				break;
+				case "uptime":
+					if(!this.show_uptime) { continue; }
+					heightNew = this.uptime_height;
+					digit_location = this._digitLocationFor(this.uptime_format, false);
+				break;
+				case "countdown1":
+					if(!this.show_countdown_1) { continue; }
+					heightNew = this.countdown_height;
+					digit_location = this._digitLocationFor(this.countdown_format, true);
+					row_label = this.countdown_1_label;
+				break;
+				case "countdown2":
+					if(!this.show_countdown_2) { continue; }
+					heightNew = this.countdown_height;
+					digit_location = this._digitLocationFor(this.countdown_format, true);
+					row_label = this.countdown_2_label;
+				break;
 			}
 			
 			// set vertical spacer
@@ -391,7 +455,24 @@ SevenSegmentClockDesklet.prototype = {
 			this.digitBox[outputBox[box]] = {};
 			this.digit_bin[outputBox[box]] = {};
 			this.dividerBox[outputBox[box]] = {};
-			
+
+			// optional text label to the left of a countdown row
+			if(row_label)
+			{
+				try
+				{
+					let lbl = new St.Label({ text: String(row_label) });
+					lbl.set_style("font-size:" +Math.max(9, Math.round(heightNew * (parseFloat(this.countdown_label_size) || 45) / 100)) +"px;"
+						+ "color:" +(this.countdown_label_color || "rgb(255,255,255)") +";"
+						+ "font-weight:bold;margin-right:" +Math.round(heightNew * 0.4) +"px;");
+					this.outputBox[outputBox[box]].add_actor(lbl);
+				}
+				catch(e)
+				{
+					global.logError("SevenSegmentClock: countdown label failed: " + e);
+				}
+			}
+
 			// draw digits
 			let loc = digit_location.split("");
 			num = -1; div = -1;
@@ -415,6 +496,9 @@ SevenSegmentClockDesklet.prototype = {
 						if(this.enable2SA && pos>=12) { divider_type = "dp"; }
 					break;
 					case "unix": divider_type = this.unix_divider; break;
+					case "uptime": divider_type = this.uptime_divider; break;
+					case "countdown1": divider_type = this.countdown_divider; break;
+					case "countdown2": divider_type = this.countdown_divider; break;
 				}
 
 				switch(loc[pos])
@@ -474,6 +558,9 @@ SevenSegmentClockDesklet.prototype = {
 							case "fspace":
 								divider = new St.Bin({ style: "width:" +widthNew.toString() +"px" });
 							break;
+							case "none":
+								divider = new St.Bin();
+							break;
 							case "cp":
 							case "dash":
 								if(divider_type != "dash")
@@ -519,7 +606,8 @@ SevenSegmentClockDesklet.prototype = {
 		}
 
 		// make the desklet not completely disappear when everything is switched off
-		if(!this.show_clock && !this.show_date && !this.show_unix)
+		if(!this.show_clock && !this.show_date && !this.show_unix && !this.show_uptime
+			&& !this.show_countdown_1 && !this.show_countdown_2)
 		{
 			this.outputBox.clock.add(new St.Label({ text: "\"" +_("Time is an illusion") +".\"\n\n― " +_("Albert Einstein") }));
 		} else {
@@ -573,11 +661,14 @@ SevenSegmentClockDesklet.prototype = {
 					{
 						if(t.get_second()%2 == 0) {
 							this.dividerBox.clock[i].set_source(this.digit[this.clock_divider]);
+							this.dividerBox.clock[i].show();
 						} else {
-							if(this.dark_enabled) {
+							// Clutter.Clone.set_source(null) throws on newer Clutter, so hide the clone instead
+							if(this.dark_enabled && this.digit[this.clock_divider+"0"]) {
 								this.dividerBox.clock[i].set_source(this.digit[this.clock_divider+"0"]);
+								this.dividerBox.clock[i].show();
 							} else {
-								this.dividerBox.clock[i].set_source(null);
+								this.dividerBox.clock[i].hide();
 							}
 						}
 					}
@@ -634,16 +725,116 @@ SevenSegmentClockDesklet.prototype = {
 			}
 		}
 
+		if(this.show_uptime)
+		{
+			this._setBoxDigits("uptime", this._getUptimeString());
+		}
+
+		if(this.show_countdown_1)
+		{
+			this._refreshCountdown("countdown1", this.countdown_1_target);
+		}
+
+		if(this.show_countdown_2)
+		{
+			this._refreshCountdown("countdown2", this.countdown_2_target);
+		}
+
 		// match the system time as close as possible and even closer when seconds are displayed
 		t = new Date();
-		if(this.show_clock && this.show_seconds || this.clock_blink || this.show_unix)
+		let uptimeHasSeconds = this.show_uptime && this.uptime_format != "dhm";
+		let countdownHasSeconds = (this.show_countdown_1 || this.show_countdown_2) && this.countdown_format != "dhm";
+		if(this.show_clock && this.show_seconds || this.clock_blink || this.show_unix || uptimeHasSeconds || countdownHasSeconds)
 		{
 			this.updateId = Mainloop.timeout_add((1000-t.getMilliseconds()), Lang.bind(this, this._refresh));
 		} else {
 			this.updateId = Mainloop.timeout_add_seconds((60-t.getSeconds()), Lang.bind(this, this._refresh));
 		}
 	}
-	
+
+	// uptime in seconds, read from /proc/uptime (includes time spent suspended)
+	,_getUptimeSeconds: function() {
+		try {
+			let [ok, contents] = GLib.file_get_contents("/proc/uptime");
+			if(ok) {
+				let text = imports.byteArray.toString(contents);
+				let seconds = parseFloat(text.split(" ")[0]);
+				if(!isNaN(seconds)) { return Math.floor(seconds); }
+			}
+		} catch(e) {
+			global.logError("SevenSegmentClock: could not read uptime: " + e);
+		}
+		return 0;
+	}
+
+	,_getUptimeString: function() {
+		return this._formatSpan(this._getUptimeSeconds(), this.uptime_format, false);
+	}
+
+	// layout of the digits for a duration: n = digit, d = divider
+	// wideDays gives the day field three digits (and the hour field five) for countdowns that are far out
+	,_digitLocationFor: function(format, wideDays) {
+		switch(format)
+		{
+			case "dhm": return wideDays ? 'nnndnndnn' : 'nndnndnn';
+			case "hms": return wideDays ? 'nnnnndnndnn' : 'nnnndnndnn';
+			default: return wideDays ? 'nnndnndnndnn' : 'nndnndnndnn';
+		}
+	}
+
+	,_formatSpan: function(seconds, format, wideDays) {
+		if(seconds < 0) { seconds = 0; }
+		seconds = Math.floor(seconds);
+		let days = Math.floor(seconds / 86400);
+		let hours = Math.floor(seconds % 86400 / 3600);
+		let minutes = Math.floor(seconds % 3600 / 60);
+		let secs = Math.floor(seconds % 60);
+		let pad = function(n, width) {
+			let s = n.toString();
+			while(s.length < width) { s = "0" + s; }
+			return s;
+		};
+		switch(format)
+		{
+			case "dhm": return pad(days, wideDays ? 3 : 2) + pad(hours,2) + pad(minutes,2);
+			case "hms": return pad(Math.floor(seconds / 3600), wideDays ? 5 : 4) + pad(minutes,2) + pad(secs,2);
+			default: return pad(days, wideDays ? 3 : 2) + pad(hours,2) + pad(minutes,2) + pad(secs,2);
+		}
+	}
+
+	,_setBoxDigits: function(box, text) {
+		let boxes = this.digitBox[box];
+		if(!boxes) { return; }
+		let arr = text.split("");
+		for(var a in arr) {
+			if(boxes[a]) { boxes[a].set_source(this.digit[arr[a]]); }
+		}
+	}
+
+	// seconds left until a local timestamp given as "YYYY-MM-DD HH:MM[:SS]", null when the text is not a valid date
+	,_getCountdownSeconds: function(target) {
+		let m = /^\s*(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?\s*$/.exec(target || "");
+		if(!m) { return null; }
+		let date = new Date(
+			parseInt(m[1],10), parseInt(m[2],10)-1, parseInt(m[3],10),
+			m[4] ? parseInt(m[4],10) : 0,
+			m[5] ? parseInt(m[5],10) : 0,
+			m[6] ? parseInt(m[6],10) : 0);
+		if(isNaN(date.getTime())) { return null; }
+		return Math.round((date.getTime() - (new Date()).getTime()) / 1000);
+	}
+
+	,_refreshCountdown: function(box, target) {
+		let boxes = this.digitBox[box];
+		if(!boxes) { return; }
+		let seconds = this._getCountdownSeconds(target);
+		if(seconds === null) {
+			// no valid target yet: show dashes instead of a bogus zero
+			for(var a in boxes) { boxes[a].set_source(this.digit["dash"]); }
+			return;
+		}
+		this._setBoxDigits(box, this._formatSpan(seconds, this.countdown_format, true));
+	}
 
 	,_on_layout_changed: function() {
 		if(this.updateId) {
