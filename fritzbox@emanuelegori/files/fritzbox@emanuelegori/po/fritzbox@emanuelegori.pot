@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 13:23+0100\n"
+"POT-Creation-Date: 2026-12-05 23:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,73 +17,73 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: desklet.js:56
+#: desklet.js:54
 msgid "Model:"
 msgstr ""
 
-#: desklet.js:57
+#: desklet.js:55
 msgid "Firmware:"
 msgstr ""
 
-#: desklet.js:58
+#: desklet.js:56
 msgid "WAN link:"
 msgstr ""
 
-#: desklet.js:59
+#: desklet.js:57
 msgid "WAN type:"
 msgstr ""
 
-#: desklet.js:60
+#: desklet.js:58
 msgid "Max ↓/↑:"
 msgstr ""
 
-#: desklet.js:61
+#: desklet.js:59
 msgid "Connection:"
 msgstr ""
 
-#: desklet.js:62
+#: desklet.js:60
 msgid "Last error:"
 msgstr ""
 
-#: desklet.js:63
+#: desklet.js:61
 msgid "Uptime:"
 msgstr ""
 
-#: desklet.js:64
+#: desklet.js:62
 msgid "Public IP:"
 msgstr ""
 
-#: desklet.js:65
+#: desklet.js:63
 msgid "Total ↓/↑:"
 msgstr ""
 
-#: desklet.js:66
+#: desklet.js:64
 msgid "Rate ↓/↑:"
 msgstr ""
 
-#: desklet.js:67
+#: desklet.js:65
 msgid "Firmware update:"
 msgstr ""
 
-#: desklet.js:284
+#: desklet.js:331
 msgid "Yes"
 msgstr ""
 
-#: desklet.js:284
+#: desklet.js:331
 msgid "No"
 msgstr ""
 
-#: desklet.js:343
+#: desklet.js:390
 #, javascript-format
 msgid "%dd %dh %dm"
 msgstr ""
 
-#: desklet.js:344
+#: desklet.js:391
 #, javascript-format
 msgid "%dh %dm"
 msgstr ""
 
-#: desklet.js:345
+#: desklet.js:392
 #, javascript-format
 msgid "%dm"
 msgstr ""
