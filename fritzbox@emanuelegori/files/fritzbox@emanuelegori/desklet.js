@@ -65,6 +65,12 @@ const ROWS = [
     { key: "updateAvailable",   label: _("Firmware update:"),  setting: "show-update-available" }
 ];
 
+// Model, firmware version and firmware update availability rarely change, so
+// they are refreshed only once an hour (in microseconds, as returned by
+// GLib.get_monotonic_time), and retried on every poll while they fail. This
+// still picks up a new FRITZ!OS version without a desklet reload.
+const SLOW_REFRESH_US = 3600 * 1000000;
+
 function MyDesklet(metadata, deskletId) {
     this._init(metadata, deskletId);
 }
@@ -78,6 +84,9 @@ MyDesklet.prototype = {
         this.updateId = 0;
         this.rows = {};
         this.state = {};
+        this._staticInfoAt = 0;
+        this._staticInfoPending = false;
+        this._uiInfoAt = 0;
 
         try {
             this.settings = new Settings.DeskletSettings(this, this.metadata["uuid"], this.instance_id);
@@ -100,7 +109,6 @@ MyDesklet.prototype = {
         }
 
         this._buildUI();
-        this._fetchStaticInfo();
         this._startTimer();
     },
 
@@ -190,17 +198,21 @@ MyDesklet.prototype = {
         }
     },
 
-    // Legge info statiche (modello/firmware) da /tr64desc.xml una tantum.
-    // Nota: usiamo curl via Util.spawn_async (array argv, shell-safe) perché il
-    // supporto Soup varia tra Cinnamon 5.0 (libsoup2) e 6.4 (libsoup3) e un
-    // ramo unico fallirebbe su un lato.
+    // Reads static info (model/firmware) from /tr64desc.xml. Called from
+    // _poll(): retried on every poll while it fails, then once an hour.
+    // curl is run through Util.spawn_async (argv array, shell-safe) because Soup
+    // support differs between Cinnamon 5.0 (libsoup2) and 6.4 (libsoup3), and a
+    // single code path would break on one of them.
     _fetchStaticInfo() {
         const url = "http://" + this.host + ":" + this.port + "/tr64desc.xml";
         const cmd = ["curl", "-s", "--max-time", String(this.timeout || 5), url];
+        this._staticInfoPending = true;
         Util.spawn_async(cmd, (out) => {
+            this._staticInfoPending = false;
             if (this._removed || !out) return;
             const model = this._extract(out, "modelName");
             const display = this._extract(out, "Display");
+            if (model || display) this._staticInfoAt = GLib.get_monotonic_time();
             if (model) this.state.model = model;
             if (display) {
                 const m = display.match(/^\d+\.(.+)$/);
@@ -212,6 +224,10 @@ MyDesklet.prototype = {
 
     _poll() {
         if (this._removed) return;
+        if ((this.showModel || this.showFirmware) && !this._staticInfoPending &&
+            GLib.get_monotonic_time() - this._staticInfoAt >= SLOW_REFRESH_US) {
+            this._fetchStaticInfo();
+        }
         const host = this.host || "fritz.box";
         const port = this.port || 49000;
         const timeout = this.timeout || 5;
@@ -268,7 +284,10 @@ MyDesklet.prototype = {
         if (this.showBytesTotal || this.showThroughput) need.add("addonInfos");
         if (this.showConnStatus || this.showConnError || this.showUptime) need.add("statusInfo");
         if (this.showPublicIp) need.add("externalIP");
-        if (this.showUpdateAvailable) need.add("uiInfo");
+        if (this.showUpdateAvailable &&
+            GLib.get_monotonic_time() - this._uiInfoAt >= SLOW_REFRESH_US) {
+            need.add("uiInfo");
+        }
         return Array.from(need);
     },
 
@@ -307,6 +326,8 @@ MyDesklet.prototype = {
                 this.state.publicIp = parsed.NewExternalIPAddress || "-";
                 break;
             case "uiInfo":
+                if (parsed.NewUpgradeAvailable == null) break;
+                this._uiInfoAt = GLib.get_monotonic_time();
                 this.state.updateAvailable = parsed.NewUpgradeAvailable === "1" ? _("Yes") : _("No");
                 break;
         }
