@@ -20,6 +20,16 @@ Each parameter is individually toggleable from the desklet configuration dialog.
 - Instantaneous throughput (down / up)
 - Firmware update availability
 
+### Refresh intervals
+
+Most values are refreshed at the polling interval set in the configuration
+dialog. Model name, firmware version and firmware update availability rarely
+change, so they are refreshed once an hour; this is enough to show the new
+version after a FRITZ!OS update without reloading the desklet. If one of these
+requests fails (for example because the router is restarting), it is retried
+at every polling interval until it succeeds. Clicking the desklet refreshes the
+other values immediately.
+
 ### How to read the values
 
 Some displayed values do not match the "online counters" page of the FRITZ!Box
@@ -48,6 +58,12 @@ UI, because they refer to different reset events:
 No AVM account, no login, and no credentials are required: all queries use the
 UPnP IGD service which exposes read-only information on the LAN.
 
+If your computer does not use the FRITZ!Box as its DNS server (for example
+because it uses Pi-hole or another resolver), the default host `fritz.box` may
+not resolve. Starting with FRITZ!OS 8.51 the `fritz.box` DNS suffix is no longer sent
+to home network devices via DHCP by default. In that case set the host to the
+router's IP address (for example `192.168.178.1`).
+
 ## Settings
 
 - **Connection**: host, port, polling interval, request timeout
@@ -56,10 +72,14 @@ UPnP IGD service which exposes read-only information on the LAN.
 
 ## Tested on
 
-- FRITZ!Box 6850 LTE, FRITZ!OS 8.25
+- FRITZ!Box 6850 LTE, FRITZ!OS 8.25 and 8.51
 
 The same IGD UPnP endpoints are implemented across the FRITZ!Box lineup, so the
 desklet should work on most DSL / fiber / cable / LTE models without changes.
+
+## Changelog
+
+See [CHANGELOG.md](files/fritzbox@emanuelegori/CHANGELOG.md).
 
 ## License
 
