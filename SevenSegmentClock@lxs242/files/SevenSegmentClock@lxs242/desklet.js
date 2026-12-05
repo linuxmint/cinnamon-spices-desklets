@@ -299,7 +299,11 @@ SevenSegmentClockDesklet.prototype = {
 		to make them disappear. Several attempts with style attributes didn't work.
 		There sure may be better solution for this, but hey, it works.
 		*/
-		if(this.charset) { this.charset.destroy_all_children(); }
+		if(this.charset) {
+			//detach, do not destroy: the digit actors are reused below
+			let kids = this.charset.get_children();
+			for(let k = 0; k < kids.length; k++) { this.charset.remove_actor(kids[k]); }
+		}
 		this.charset = new St.Widget();
 		for(var i in this.digit)
 		{
