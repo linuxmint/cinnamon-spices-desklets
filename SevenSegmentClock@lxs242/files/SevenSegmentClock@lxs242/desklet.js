@@ -131,6 +131,9 @@ SevenSegmentClockDesklet.prototype = {
 		this.settings.bind('uptime-height', 'uptime_height', this._on_settings_changed);
 		this.settings.bind('uptime-format', 'uptime_format', this._on_layout_changed);
 		this.settings.bind('uptime-divider', 'uptime_divider', this._on_settings_changed);
+		this.settings.bind('uptime-label', 'uptime_label', this._on_layout_changed);
+		this.settings.bind('uptime-label-size', 'uptime_label_size', this._on_layout_changed);
+		this.settings.bind('uptime-label-color', 'uptime_label_color', this._on_layout_changed);
 
 		this.settings.bind('countdown-position', 'countdown_position', this._on_layout_changed);
 		this.settings.bind('countdown-height', 'countdown_height', this._on_settings_changed);
@@ -377,7 +380,7 @@ SevenSegmentClockDesklet.prototype = {
 		var width, height, widthNew, heightNew;
 		var divWidth, divWidthNew;
 		var digit_location, num, div;
-		var divider, divider_type, row_label;
+		var divider, divider_type, row_label, row_label_size, row_label_color;
 		var firstV = false, firstH = false, x = 0;
 		this.digitBox = {};
 		this.digit_bin = {};
@@ -426,18 +429,25 @@ SevenSegmentClockDesklet.prototype = {
 					if(!this.show_uptime) { continue; }
 					heightNew = this.uptime_height;
 					digit_location = this._digitLocationFor(this.uptime_format, false);
+					row_label = this.uptime_label;
+					row_label_size = this.uptime_label_size;
+					row_label_color = this.uptime_label_color;
 				break;
 				case "countdown1":
 					if(!this.show_countdown_1) { continue; }
 					heightNew = this.countdown_height;
 					digit_location = this._digitLocationFor(this.countdown_format, true);
 					row_label = this.countdown_1_label;
+					row_label_size = this.countdown_label_size;
+					row_label_color = this.countdown_label_color;
 				break;
 				case "countdown2":
 					if(!this.show_countdown_2) { continue; }
 					heightNew = this.countdown_height;
 					digit_location = this._digitLocationFor(this.countdown_format, true);
 					row_label = this.countdown_2_label;
+					row_label_size = this.countdown_label_size;
+					row_label_color = this.countdown_label_color;
 				break;
 			}
 			
@@ -456,14 +466,14 @@ SevenSegmentClockDesklet.prototype = {
 			this.digit_bin[outputBox[box]] = {};
 			this.dividerBox[outputBox[box]] = {};
 
-			// optional text label to the left of a countdown row
+			// optional text label to the left of a row (uptime and countdowns)
 			if(row_label)
 			{
 				try
 				{
 					let lbl = new St.Label({ text: String(row_label) });
-					lbl.set_style("font-size:" +Math.max(9, Math.round(heightNew * (parseFloat(this.countdown_label_size) || 45) / 100)) +"px;"
-						+ "color:" +(this.countdown_label_color || "rgb(255,255,255)") +";"
+					lbl.set_style("font-size:" +Math.max(9, Math.round(heightNew * (parseFloat(row_label_size) || 45) / 100)) +"px;"
+						+ "color:" +(row_label_color || "rgb(255,255,255)") +";"
 						+ "font-weight:bold;margin-right:" +Math.round(heightNew * 0.4) +"px;");
 					this.outputBox[outputBox[box]].add_actor(lbl);
 				}

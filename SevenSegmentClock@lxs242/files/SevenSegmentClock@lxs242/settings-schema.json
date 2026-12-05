@@ -1,7 +1,7 @@
 {
 	"layout" : {
 		"type" : "layout"
-		,"pages" : ["general", "digit", "clock", "date-unix"]
+		,"pages" : ["general", "clock", "date", "unix", "uptime", "countdown", "digit"]
 
 		,"general" : {
 			"type" : "page"
@@ -18,10 +18,25 @@
 			,"title" : "Clock"
 			,"sections" : ["clock-appearance"]
 		}
-		,"date-unix" : {
+		,"date" : {
 			"type" : "page"
-			,"title" : "Date, Unix time, uptime and countdowns"
-			,"sections" : ["date-appearance", "unix-appearance", "uptime-appearance", "countdown-appearance"]
+			,"title" : "Date"
+			,"sections" : ["date-appearance"]
+		}
+		,"unix" : {
+			"type" : "page"
+			,"title" : "Unix time"
+			,"sections" : ["unix-appearance"]
+		}
+		,"uptime" : {
+			"type" : "page"
+			,"title" : "Uptime"
+			,"sections" : ["uptime-appearance"]
+		}
+		,"countdown" : {
+			"type" : "page"
+			,"title" : "Countdowns"
+			,"sections" : ["countdown-appearance"]
 		}
 		
 		
@@ -74,7 +89,8 @@
 		,"uptime-appearance" : {
 			"type" : "section"
 			,"title" : "Uptime appearance"
-			,"keys" : ["show-uptime", "uptime-position", "uptime-height", "uptime-format", "uptime-divider"]
+			,"keys" : ["show-uptime", "uptime-position", "uptime-height", "uptime-format", "uptime-divider",
+				"uptime-label", "uptime-label-size", "uptime-label-color"]
 		}
 
 		,"countdown-appearance" : {
@@ -438,6 +454,29 @@
 		}
 		,"dependency" : "show-uptime"
 		,"description" : "Divider type"
+	}
+	,"uptime-label" : {
+		"type" : "entry"
+		,"default" : ""
+		,"dependency" : "show-uptime"
+		,"description" : "Label"
+		,"tooltip" : "Text shown to the left of the uptime row, e.g. UPTIME. Leave blank for no label."
+	}
+	,"uptime-label-size" : {
+		"type" : "spinbutton"
+		,"default" : 45
+		,"min" : 20
+		,"max" : 120
+		,"step" : 5
+		,"units" : "percent"
+		,"dependency" : "show-uptime"
+		,"description" : "Label size relative to digit height"
+	}
+	,"uptime-label-color" : {
+		"type" : "colorchooser"
+		,"default" : "rgb(255,255,255)"
+		,"dependency" : "show-uptime"
+		,"description" : "Label color"
 	}
 
 	,"show-countdown-1" : {
