@@ -1,7 +1,7 @@
 {
 	"layout" : {
 		"type" : "layout"
-		,"pages" : ["general", "digit", "clock", "date-unix"]
+		,"pages" : ["general", "clock", "date", "unix", "uptime", "countdown", "digit"]
 
 		,"general" : {
 			"type" : "page"
@@ -18,10 +18,25 @@
 			,"title" : "Clock"
 			,"sections" : ["clock-appearance"]
 		}
-		,"date-unix" : {
+		,"date" : {
 			"type" : "page"
-			,"title" : "Date and Unix time"
-			,"sections" : ["date-appearance", "unix-appearance"]
+			,"title" : "Date"
+			,"sections" : ["date-appearance"]
+		}
+		,"unix" : {
+			"type" : "page"
+			,"title" : "Unix time"
+			,"sections" : ["unix-appearance"]
+		}
+		,"uptime" : {
+			"type" : "page"
+			,"title" : "Uptime"
+			,"sections" : ["uptime-appearance"]
+		}
+		,"countdown" : {
+			"type" : "page"
+			,"title" : "Countdowns"
+			,"sections" : ["countdown-appearance"]
 		}
 		
 		
@@ -69,6 +84,21 @@
 			"type" : "section"
 			,"title" : "Unix time appearance"
 			,"keys" : ["show-unix", "unix-height", "unix-divider"]
+		}
+
+		,"uptime-appearance" : {
+			"type" : "section"
+			,"title" : "Uptime appearance"
+			,"keys" : ["show-uptime", "uptime-position", "uptime-height", "uptime-format", "uptime-divider",
+				"uptime-label", "uptime-label-size", "uptime-label-color"]
+		}
+
+		,"countdown-appearance" : {
+			"type" : "section"
+			,"title" : "Countdowns"
+			,"keys" : ["show-countdown-1", "countdown-1-label", "countdown-1-target", "show-countdown-2", "countdown-2-label", "countdown-2-target",
+				"countdown-label-size", "countdown-label-color",
+				"countdown-position", "countdown-height", "countdown-format", "countdown-divider"]
 		}
 		
 	}
@@ -373,6 +403,174 @@
 			,"dash" : "dash"
 		}
 		,"description" : "Divider type"
+	}
+
+	,"show-uptime" : {
+		"type" : "switch"
+		,"default" : false
+		,"description" : "Show uptime"
+	}
+	,"uptime-position" : {
+		"type" : "combobox"
+		,"default" : "bottom"
+		,"options" : {
+			"Top" : "top"
+			,"Bottom" : "bottom"
+		}
+		,"dependency" : "show-uptime"
+		,"description" : "Position"
+	}
+	,"uptime-height" : {
+		"type": "spinbutton"
+		,"default" : 30
+		,"min" : 15
+		,"max" : 350
+		,"step" : 10
+		,"units" : "pixel"
+		,"dependency" : "show-uptime"
+		,"description" : "Digit height"
+	}
+	,"uptime-format" : {
+		"type" : "combobox"
+		,"default" : "dhms"
+		,"options" : {
+			"Days - Hours - Minutes - Seconds" : "dhms"
+			,"Days - Hours - Minutes" : "dhm"
+			,"Hours (total) - Minutes - Seconds" : "hms"
+		}
+		,"dependency" : "show-uptime"
+		,"description" : "Format"
+	}
+	,"uptime-divider" : {
+		"type" : "combobox"
+		,"default" : "cp"
+		,"options" : {
+			"none" : "none"
+			,"half space" : "hspace"
+			,"full space" : "fspace"
+			,"decimal point" : "dp"
+			,"colon" : "cp"
+			,"dash" : "dash"
+		}
+		,"dependency" : "show-uptime"
+		,"description" : "Divider type"
+	}
+	,"uptime-label" : {
+		"type" : "entry"
+		,"default" : ""
+		,"dependency" : "show-uptime"
+		,"description" : "Label"
+		,"tooltip" : "Text shown to the left of the uptime row, e.g. UPTIME. Leave blank for no label."
+	}
+	,"uptime-label-size" : {
+		"type" : "spinbutton"
+		,"default" : 45
+		,"min" : 20
+		,"max" : 120
+		,"step" : 5
+		,"units" : "percent"
+		,"dependency" : "show-uptime"
+		,"description" : "Label size relative to digit height"
+	}
+	,"uptime-label-color" : {
+		"type" : "colorchooser"
+		,"default" : "rgb(255,255,255)"
+		,"dependency" : "show-uptime"
+		,"description" : "Label color"
+	}
+
+	,"show-countdown-1" : {
+		"type" : "switch"
+		,"default" : false
+		,"description" : "Show first countdown"
+	}
+	,"countdown-1-target" : {
+		"type" : "entry"
+		,"default" : ""
+		,"dependency" : "show-countdown-1"
+		,"description" : "Target date and time"
+		,"tooltip" : "Local time, as YYYY-MM-DD HH:MM:SS. Hours, minutes and seconds are optional. Shows dashes while the text is not a valid date."
+	}
+	,"countdown-1-label" : {
+		"type" : "entry"
+		,"default" : ""
+		,"dependency" : "show-countdown-1"
+		,"description" : "Label of first countdown"
+		,"tooltip" : "Text shown to the left of the first countdown, e.g. what it is counting to. Leave blank for no label."
+	}
+	,"show-countdown-2" : {
+		"type" : "switch"
+		,"default" : false
+		,"description" : "Show second countdown"
+	}
+	,"countdown-2-target" : {
+		"type" : "entry"
+		,"default" : ""
+		,"dependency" : "show-countdown-2"
+		,"description" : "Target date and time"
+		,"tooltip" : "Local time, as YYYY-MM-DD HH:MM:SS. Hours, minutes and seconds are optional. Shows dashes while the text is not a valid date."
+	}
+	,"countdown-2-label" : {
+		"type" : "entry"
+		,"default" : ""
+		,"dependency" : "show-countdown-2"
+		,"description" : "Label of second countdown"
+		,"tooltip" : "Text shown to the left of the second countdown, e.g. what it is counting to. Leave blank for no label."
+	}
+	,"countdown-label-size" : {
+		"type" : "spinbutton"
+		,"default" : 45
+		,"min" : 20
+		,"max" : 120
+		,"step" : 5
+		,"units" : "percent"
+		,"description" : "Label size relative to digit height"
+	}
+	,"countdown-label-color" : {
+		"type" : "colorchooser"
+		,"default" : "rgb(255,255,255)"
+		,"description" : "Label color"
+	}
+	,"countdown-position" : {
+		"type" : "combobox"
+		,"default" : "bottom"
+		,"options" : {
+			"Top" : "top"
+			,"Bottom" : "bottom"
+		}
+		,"description" : "Position of the countdowns"
+	}
+	,"countdown-height" : {
+		"type" : "spinbutton"
+		,"default" : 30
+		,"min" : 15
+		,"max" : 350
+		,"step" : 10
+		,"units" : "pixel"
+		,"description" : "Digit height of the countdowns"
+	}
+	,"countdown-format" : {
+		"type" : "combobox"
+		,"default" : "dhms"
+		,"options" : {
+			"Days - Hours - Minutes - Seconds" : "dhms"
+			,"Days - Hours - Minutes" : "dhm"
+			,"Hours (total) - Minutes - Seconds" : "hms"
+		}
+		,"description" : "Format of the countdowns"
+	}
+	,"countdown-divider" : {
+		"type" : "combobox"
+		,"default" : "cp"
+		,"options" : {
+			"none" : "none"
+			,"half space" : "hspace"
+			,"full space" : "fspace"
+			,"decimal point" : "dp"
+			,"colon" : "cp"
+			,"dash" : "dash"
+		}
+		,"description" : "Divider type of the countdowns"
 	}
 	
 	,"digit-style" : {
