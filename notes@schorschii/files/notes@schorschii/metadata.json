@@ -1,7 +1,0 @@
-{
-    "max-instances": "10",
-    "description": "A desklet to display notes including various themes.",
-    "name": "Note",
-    "version": "2.7",
-    "uuid": "notes@schorschii"
-}

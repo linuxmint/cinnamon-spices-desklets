@@ -1,8 +1,0 @@
-{
-    "description": "Displays financial market information such as stock quotes and commodity prices from Yahoo Finance",
-    "name": "Yahoo Finance Quotes",
-    "prevent-decorations": true,
-    "max-instances": "10",
-    "version": "0.18.3",
-    "uuid": "yfquotes@thegli"
-}
