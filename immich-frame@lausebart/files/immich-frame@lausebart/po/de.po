@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: immich-frame@lausebart 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:12+0100\n"
+"POT-Creation-Date: 2026-12-16 21:26+0100\n"
 "PO-Revision-Date: 2026-12-16 21:00+0100\n"
 "Last-Translator: lausebart\n"
 "Language-Team: German\n"
@@ -13,60 +13,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: desklet.js:135
+#: desklet.js:138
 msgid "Next photo"
 msgstr "Nächstes Foto"
 
-#: desklet.js:136
+#: desklet.js:139
 msgid "Open in Immich"
 msgstr "In Immich öffnen"
 
-#: desklet.js:400
+#: desklet.js:442
 msgid "Right-click and choose Configure to connect to Immich."
 msgstr "Rechtsklick → Konfigurieren, um Immich zu verbinden."
 
-#: desklet.js:402
+#: desklet.js:444
 msgid "The Immich server is not reachable."
 msgstr "Der Immich-Server ist nicht erreichbar."
 
-#: desklet.js:404
+#: desklet.js:446
 msgid "Immich rejected the API key."
 msgstr "Immich hat den API-Schlüssel abgelehnt."
 
-#: desklet.js:406
+#: desklet.js:448
 #, javascript-format
 msgid "The API key lacks a permission: %s"
 msgstr "Dem API-Schlüssel fehlt eine Berechtigung: %s"
 
-#: desklet.js:408 desklet.js:484
+#: desklet.js:450 desklet.js:526
 #, javascript-format
 msgid "No album found for: %s"
 msgstr "Kein Album gefunden für: %s"
 
-#: desklet.js:410
+#: desklet.js:452
 msgid "No matching photos found."
 msgstr "Keine passenden Fotos gefunden."
 
-#: desklet.js:412
+#: desklet.js:454
 #, javascript-format
 msgid "Please install the package %s."
 msgstr "Bitte das Paket %s installieren."
 
-#: desklet.js:414
+#: desklet.js:456
 #, javascript-format
 msgid "Error: %s"
 msgstr "Fehler: %s"
 
 #. metadata.json->name
-#: desklet.js:473 desklet.js:478 desklet.js:485
+#: desklet.js:515 desklet.js:520 desklet.js:527
 msgid "Immich Photo Frame"
 msgstr "Immich-Fotorahmen"
 
-#: desklet.js:473
+#: desklet.js:515
 msgid "Please enter the server address and the API key."
 msgstr "Bitte Serveradresse und API-Schlüssel eintragen."
 
-#: desklet.js:482
+#: desklet.js:524
 #, javascript-format
 msgid "Connected to Immich %s at %s."
 msgstr "Verbunden mit Immich %s unter %s."
@@ -237,11 +237,15 @@ msgstr "Rahmenbreite"
 
 #. settings-schema.json->frame_width->tooltip
 msgid ""
-"Makes the ring of the frame thinner or wider. The desklet keeps its size, so"
-" the photo gets larger or smaller."
+"Below 100 % the ring of the frame gets narrower with smaller ornaments, "
+"above 100 % a mat is placed between photo and frame."
 msgstr ""
-"Macht den Ring des Rahmens schmaler oder breiter. Das Desklet behält seine "
-"Größe, das Foto wird also größer oder kleiner."
+"Unter 100 % wird der Ring des Rahmens schmaler, mit kleineren Ornamenten; "
+"über 100 % kommt ein Passepartout zwischen Foto und Rahmen."
+
+#. settings-schema.json->mat_color->description
+msgid "Mat color"
+msgstr "Farbe des Passepartouts"
 
 #. settings-schema.json->size->units
 msgid "px"

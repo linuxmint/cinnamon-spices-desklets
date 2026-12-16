@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:12+0100\n"
+"POT-Creation-Date: 2026-12-16 21:26+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,60 +17,60 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: desklet.js:135
+#: desklet.js:138
 msgid "Next photo"
 msgstr ""
 
-#: desklet.js:136
+#: desklet.js:139
 msgid "Open in Immich"
 msgstr ""
 
-#: desklet.js:400
+#: desklet.js:442
 msgid "Right-click and choose Configure to connect to Immich."
 msgstr ""
 
-#: desklet.js:402
+#: desklet.js:444
 msgid "The Immich server is not reachable."
 msgstr ""
 
-#: desklet.js:404
+#: desklet.js:446
 msgid "Immich rejected the API key."
 msgstr ""
 
-#: desklet.js:406
+#: desklet.js:448
 #, javascript-format
 msgid "The API key lacks a permission: %s"
 msgstr ""
 
-#: desklet.js:408 desklet.js:484
+#: desklet.js:450 desklet.js:526
 #, javascript-format
 msgid "No album found for: %s"
 msgstr ""
 
-#: desklet.js:410
+#: desklet.js:452
 msgid "No matching photos found."
 msgstr ""
 
-#: desklet.js:412
+#: desklet.js:454
 #, javascript-format
 msgid "Please install the package %s."
 msgstr ""
 
-#: desklet.js:414
+#: desklet.js:456
 #, javascript-format
 msgid "Error: %s"
 msgstr ""
 
 #. metadata.json->name
-#: desklet.js:473 desklet.js:478 desklet.js:485
+#: desklet.js:515 desklet.js:520 desklet.js:527
 msgid "Immich Photo Frame"
 msgstr ""
 
-#: desklet.js:473
+#: desklet.js:515
 msgid "Please enter the server address and the API key."
 msgstr ""
 
-#: desklet.js:482
+#: desklet.js:524
 #, javascript-format
 msgid "Connected to Immich %s at %s."
 msgstr ""
@@ -225,8 +225,12 @@ msgstr ""
 
 #. settings-schema.json->frame_width->tooltip
 msgid ""
-"Makes the ring of the frame thinner or wider. The desklet keeps its size, so"
-" the photo gets larger or smaller."
+"Below 100 % the ring of the frame gets narrower with smaller ornaments, "
+"above 100 % a mat is placed between photo and frame."
+msgstr ""
+
+#. settings-schema.json->mat_color->description
+msgid "Mat color"
 msgstr ""
 
 #. settings-schema.json->size->units

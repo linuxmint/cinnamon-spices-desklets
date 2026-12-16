@@ -49,6 +49,7 @@
             "keys": [
                 "frame",
                 "frame_width",
+                "mat_color",
                 "size",
                 "fade",
                 "show_info"
@@ -142,12 +143,18 @@
     "frame_width": {
         "type": "spinbutton",
         "default": 100,
-        "min": 50,
+        "min": 30,
         "max": 200,
         "step": 10,
         "units": "%",
         "description": "Frame width",
-        "tooltip": "Makes the ring of the frame thinner or wider. The desklet keeps its size, so the photo gets larger or smaller."
+        "tooltip": "Below 100 % the ring of the frame gets narrower with smaller ornaments, above 100 % a mat is placed between photo and frame."
+    },
+    "mat_color": {
+        "type": "colorchooser",
+        "default": "rgb(24,24,26)",
+        "description": "Mat color",
+        "dependency": "frame_width>100"
     },
     "size": {
         "type": "spinbutton",

@@ -7,7 +7,7 @@ key never shows up in the process list) and an output directory:
     python3 immich-frame.py --out DIR            fetch one photo into DIR
     python3 immich-frame.py --check              test the connection only
     python3 immich-frame.py --frame BASE --width W --frame-out OUT
-                                                 frame with a thinner/wider ring
+                                                 the frame with a narrower ring
 
 Output in DIR (each file replaced atomically):
     photo.jpg        square crop (faces > saliency > centre)
@@ -398,45 +398,53 @@ def bilinear(img, xs, ys):
     return out
 
 
-def resize_frame(base, width, out):
-    """Make the ring of a frame thinner (width < 1) or wider (> 1) while the
-    opening keeps its size: radii beyond the opening are stretched. The
-    picture grows or shrinks so the stretched ring fits; the JSON is adapted."""
+def narrow_frame(base, width, out):
+    """Frame with a narrower ring (width < 1) whose ornaments keep their shape.
+
+    Squeezing the ring only radially would flatten the ornaments. Instead the
+    ring is shrunk in both directions and wrapped around the opening n times
+    (n ~ 1 / width): smaller ornaments, more of them. As the ring is closed in
+    itself, the copies join without seams. The opening keeps its size; the
+    picture shrinks so that the desklet keeps its size and the photo grows."""
     if np is None:
         raise Failure("deps", "python3-numpy")
     info = json.loads(Path(base + ".json").read_text())
     src = Image.open(base + ".png").convert("RGBA")
     size = src.width
     rgba = np.asarray(src).astype(np.float32)
-    # premultiplied alpha, so transparent pixels do not bleed colour
-    rgba[..., :3] *= rgba[..., 3:] / 255.0
+    rgba[..., :3] *= rgba[..., 3:] / 255.0  # premultiplied: no colour bleeding at edges
 
-    h = info["hole_radius"]
+    h, outer = info["hole_radius"], info.get("outer_radius", info["hole_radius"] * 1.4)
     cx, cy = info["hole_center"]
-    half = h + (0.5 - h) * width   # half the output size, in source units
-
-    def out_radius(r):
-        return r if r <= h else h + (r - h) * width
-
-    def src_radius(r):
-        return np.where(r <= h, r, h + (r - h) / width)
+    mid = (h + outer) / 2
+    # repetitions that keep the ornaments' proportions in the middle of the ring
+    n = max(1, round((h + width * (mid - h)) / (width * mid)))
+    half = h + (0.5 - h) * width  # half the new picture, in units of the old one
 
     grid = ((np.arange(size) + 0.5) / size - 0.5) * 2 * half
     ox, oy = np.meshgrid(grid, grid)
-    r_out = np.hypot(ox, oy)
-    k = src_radius(r_out) / np.maximum(r_out, 1e-9)
-    res = bilinear(rgba, (cx + ox * k) * size - 0.5, (cy + oy * k) * size - 0.5)
+    r_new = np.hypot(ox, oy)
+    theta = np.arctan2(ox, -oy)  # 0 = top
+    ring = r_new > h
+    r_old = np.where(ring, h + (r_new - h) / width, r_new)
+    t_old = np.where(ring, theta * n, theta)
+    res = bilinear(rgba, (cx + np.sin(t_old) * r_old) * size - 0.5,
+                   (cy - np.cos(t_old) * r_old) * size - 0.5)
     alpha = res[..., 3:]
     res[..., :3] = np.where(alpha > 0, res[..., :3] * 255.0 / np.maximum(alpha, 1e-6), 0)
     img = Image.fromarray(res.clip(0, 255).round().astype(np.uint8), "RGBA")
 
-    scale = 1 / (2 * half)
-    new = dict(info, hole_radius=round(h * scale, 4), hole_center=[0.5, 0.5])
+    def new_radius(r):
+        return r if r <= h else h + (r - h) * width
+
+    k = 1 / (2 * half)
+    new = dict(info, hole_radius=round(h * k, 4), hole_center=[0.5, 0.5],
+               outer_radius=round(new_radius(outer) * k, 4))
     if "info_y" in info:
-        new["info_y"] = round(0.5 + out_radius(info["info_y"] - cy) * scale, 4)
+        new["info_y"] = round(0.5 + new_radius(info["info_y"] - cy) * k, 4)
     buf = io.BytesIO()
     img.save(buf, "PNG")
-    # not with_suffix(): "wood-0.6" has no suffix to replace
+    # Path(out + ...): "wood-60" plus suffix, with_suffix() would cut at dots
     atomic_write(Path(out + ".png"), buf.getvalue())
     atomic_write(Path(out + ".json"), json.dumps(new).encode())
 
@@ -497,8 +505,8 @@ def main():
     ap.add_argument("--test", metavar="IMAGE", help="crop a local image, no server")
     ap.add_argument("--faces", nargs="*", default=[], metavar="x1,y1,x2,y2",
                     help="(--test only) face boxes in image pixels")
-    ap.add_argument("--frame", metavar="BASE", help="frame to resize (path without .png)")
-    ap.add_argument("--width", type=float, default=1.0, help="(--frame) ring width factor")
+    ap.add_argument("--frame", metavar="BASE", help="frame to narrow (path without .png)")
+    ap.add_argument("--width", type=float, default=1.0, help="(--frame) ring width, 0.3 .. 1")
     ap.add_argument("--frame-out", metavar="BASE", help="(--frame) output path without .png")
     args = ap.parse_args()
 
@@ -509,7 +517,7 @@ def main():
         process(Image.open(args.test), boxes, 0.6, args.out or Path("."),
                 {"id": "test", "date": "2000-01-01", "place": "Test City, Testland"})
     elif args.frame and args.frame_out:
-        resize_frame(args.frame, max(0.2, min(args.width, 3.0)), args.frame_out)
+        narrow_frame(args.frame, max(0.3, min(args.width, 1.0)), args.frame_out)
     elif args.check:
         check(read_config())
     elif args.out:

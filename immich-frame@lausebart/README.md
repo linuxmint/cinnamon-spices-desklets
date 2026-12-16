@@ -10,7 +10,8 @@ round, in a frame of your choice, with a soft cross-fade.
 - **Several frames:** add the desklet more than once – every frame shows a different
   photo. A new frame takes over the server settings of the existing one.
 - Date and place below the photo, *Next photo* and *Open in Immich* in the context menu.
-- Frames: Eclipse, Moon halo, Neon, Wood, Brushed silver, Ice – with adjustable frame width.
+- Frames: Eclipse, Moon halo, Neon, Wood, Brushed silver, Ice – narrower, or wider with a
+  mat in a color of your choice.
 
 ## Setup
 
@@ -25,8 +26,8 @@ network first and the public one second; the first reachable one is used.
 ## Requirements
 
 Python 3 with Pillow – on Debian/Ubuntu/Linux Mint the package `python3-pil`.
-`python3-numpy` is optional; it is needed for the frame width setting and for
-cropping photos without faces on their most interesting part. Tested with Immich 3.1.
+`python3-numpy` is optional; it is needed for narrower frames and for cropping
+photos without faces on their most interesting part. Tested with Immich 3.1.
 
 ## Privacy
 

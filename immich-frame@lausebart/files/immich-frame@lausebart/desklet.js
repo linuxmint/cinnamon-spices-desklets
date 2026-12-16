@@ -13,6 +13,7 @@ const GLib = imports.gi.GLib;
 const Gdk = imports.gi.Gdk;
 const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gettext = imports.gettext;
+const Cairo = imports.cairo;
 
 const UUID = "immich-frame@lausebart";
 const CACHE_ROOT = GLib.build_filenamev([GLib.get_user_cache_dir(), UUID]);
@@ -107,6 +108,7 @@ class ImmichFrameDesklet extends Desklet.Desklet {
         this._proc = null;
         this._loadSerial = 0;
         this._frameSerial = 0;
+        this._matColor = new Gdk.RGBA();
         this._version = metadata.version || "0";
         this._timerId = 0;
         this._fadeId = 0;
@@ -119,6 +121,7 @@ class ImmichFrameDesklet extends Desklet.Desklet {
         this.settings.bind("size", "size", () => this._relayout());
         this.settings.bind("frame", "frame", () => this._loadFrame());
         this.settings.bind("frame_width", "frameWidth", () => this._loadFrame());
+        this.settings.bind("mat_color", "matColor", () => this._relayout());
         this.settings.bind("fade", "fade");
         this.settings.bind("fit_whole", "fitWhole", () => this._loadPhoto(false));
         this.settings.bind("show_info", "showInfo", () => this._updateInfo());
@@ -161,20 +164,20 @@ class ImmichFrameDesklet extends Desklet.Desklet {
     }
 
     // ------------------------------------------------------------ frame
-    // Path (without .png/.json) of the frame in the chosen width. Other
-    // widths are made once by immich-frame.py and kept in the cache, per
-    // desklet version so that updated frames are picked up.
+    // Path (without .png/.json) of the frame to draw. Below 100 % frame width
+    // immich-frame.py makes a copy with a narrower ring once and keeps it in
+    // the cache, per desklet version so that updated frames are picked up.
     async _frameBase() {
         const name = this.frame || "eclipse";
         const orig = GLib.build_filenamev([this._dir, "frames", name]);
         const pct = Math.round(this.frameWidth || 100);
-        if (pct === 100)
+        if (pct >= 100)
             return orig;
         const base = GLib.build_filenamev([FRAME_CACHE, this._version, `${name}-${pct}`]);
         if (await existsAsync(Gio.File.new_for_path(base + ".json"), this._cancellable))
             return base;
         const [ok, , err] = await this._runScript(
-            ["--frame", orig, "--width", String(pct / 100), "--frame-out", base], null);
+            ["--frame", orig, "--width", String(pct / 100), "--frame-out", base], "");
         if (ok)
             return base;
         global.logWarning(`${UUID}: frame width: ${err.trim()}`);
@@ -202,7 +205,7 @@ class ImmichFrameDesklet extends Desklet.Desklet {
             global.logError(`${UUID}: frame ${base}: ${e}`);
         }
         if (serial !== this._frameSerial)
-            return;
+            return;  // the setting changed again meanwhile
         this._frameSrc = src;
         this._frameInfo = info;
         this._relayout();
@@ -212,11 +215,26 @@ class ImmichFrameDesklet extends Desklet.Desklet {
         return Math.round(this.size * global.ui_scale);
     }
 
+    // Radius of the photo as a fraction of the desklet size. Up to 100 % the
+    // photo fills the opening (a narrower frame is a narrower frame image);
+    // above 100 % a mat between photo and frame makes the frame look wider.
+    _photoRadius() {
+        const fi = this._frameInfo;
+        const h = fi.hole_radius;
+        const w = (this.frameWidth || 100) / 100;
+        if (w <= 1)
+            return h;
+        const ring = Math.max(0, (fi.outer_radius ?? h * 1.4) - h);
+        return Math.max(0.1, h - ring * (w - 1));
+    }
+
     _photoDiameter() {
-        return Math.max(1, Math.round(2 * this._frameInfo.hole_radius * this._px()));
+        return Math.max(1, Math.round(2 * this._photoRadius() * this._px()));
     }
 
     _relayout() {
+        if (!this._matColor.parse(this.matColor || ""))
+            this._matColor.parse("rgb(24,24,26)");
         const s = this._px();
         this._area.set_size(s, s);
         this._frame = this._frameSrc
@@ -234,32 +252,56 @@ class ImmichFrameDesklet extends Desklet.Desklet {
     _paint(area) {
         const cr = area.get_context();
         const [w, h] = area.get_surface_size();
+        const size = Math.min(w, h);
         const fi = this._frameInfo;
         const cx = fi.hole_center[0] * w, cy = fi.hole_center[1] * h;
-        const r = fi.hole_radius * Math.min(w, h);
+        const hole = fi.hole_radius * size;
+        const r = this._photoRadius() * size;
+        const width = (this.frameWidth || 100) / 100;
 
+        const disc = (radius) => cr.arc(cx, cy, radius, 0, 2 * Math.PI);
         const drawPhoto = (pb, alpha) => {
             if (!pb || alpha <= 0)
                 return;
             cr.save();
-            cr.arc(cx, cy, r, 0, 2 * Math.PI);
+            disc(r);
             cr.clip();
             Gdk.cairo_set_source_pixbuf(cr, pb, cx - pb.get_width() / 2, cy - pb.get_height() / 2);
             cr.paintWithAlpha(alpha);
             cr.restore();
         };
+        const drawFrame = () => {
+            if (!this._frame)
+                return;
+            Gdk.cairo_set_source_pixbuf(cr, this._frame, 0, 0);
+            cr.paint();
+        };
+        // soft shadow of the mat on the photo
+        const drawShadow = () => {
+            const spread = 0.025 * size;
+            const g = new Cairo.RadialGradient(cx, cy, r - 1, cx, cy, r + spread);
+            g.addColorStopRGBA(0, 0, 0, 0, 0.55);
+            g.addColorStopRGBA(1, 0, 0, 0, 0);
+            disc(r + spread);
+            cr.setSource(g);
+            cr.fill();
+        };
 
+        if (width > 1) {            // mat in the opening
+            const m = this._matColor;
+            disc(hole);
+            cr.setSourceRGBA(m.red, m.green, m.blue, m.alpha);
+            cr.fill();
+            drawShadow();
+        }
         if (!this._cur) {           // no photo yet: dark disc
-            cr.arc(cx, cy, r, 0, 2 * Math.PI);
+            disc(r);
             cr.setSourceRGBA(0, 0, 0, 0.85);
             cr.fill();
         }
         drawPhoto(this._old, 1);
         drawPhoto(this._cur, this._alpha);
-        if (this._frame) {
-            Gdk.cairo_set_source_pixbuf(cr, this._frame, 0, 0);
-            cr.paint();
-        }
+        drawFrame();
         cr.$dispose();
     }
 
@@ -362,8 +404,8 @@ class ImmichFrameDesklet extends Desklet.Desklet {
     }
 
     // Runs immich-frame.py with the settings on stdin (keeps the API key out
-    // of the process list; stdin null = no settings needed).
-    // Resolves to [success, stdout, stderr].
+    // of the process list; tasks that need no settings pass ""). Resolves to
+    // [success, stdout, stderr].
     _runScript(args, stdin = this._config()) {
         return new Promise((resolve) => {
             let proc;
@@ -375,9 +417,9 @@ class ImmichFrameDesklet extends Desklet.Desklet {
                 resolve([false, "", "ERROR deps python3"]);
                 return;
             }
-            if (stdin !== null)
-                this._proc = proc;
-            proc.communicate_utf8_async(stdin ?? "", this._cancellable, (p, res) => {
+            if (stdin)
+                this._proc = proc;  // only Immich requests block _fetch()
+            proc.communicate_utf8_async(stdin, this._cancellable, (p, res) => {
                 let out = "", err = "";
                 try {
                     [, out, err] = p.communicate_utf8_finish(res);
