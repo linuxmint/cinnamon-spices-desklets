@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: AlbumArt3.0@claudiux 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-04-03 09:04+0200\n"
+"POT-Creation-Date: 2026-12-16 14:06+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
@@ -18,21 +18,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. desklet.js:128
-msgid "Album Art"
-msgstr "Album Art"
-
-#. desklet.js:434
+#. desklet.js:83
 msgid "Display Album Art at full size"
 msgstr "Näytä kansikuva täydessä koossa"
 
-#. desklet.js:441
+#. desklet.js:84
 msgid "Do not display this image"
 msgstr "Älä näytä tätä kuvaa"
 
-#. desklet.js:451
+#. desklet.js:85
 msgid "Do not display any new image"
 msgstr "Älä näytä uusia kuvia"
+
+#. desklet.js:155
+msgid "Album Art"
+msgstr "Album Art"
 
 #. metadata.json->name
 msgid "Album Art for Radio3.0 and Enhanced Sound applets"
