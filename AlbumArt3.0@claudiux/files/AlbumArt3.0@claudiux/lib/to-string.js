@@ -1,7 +1,7 @@
 const ByteArray = imports.byteArray;
 const Extension = imports.ui.extension;
 
-const to_string = function(data) {
+var to_string = function(data) {
   if (ByteArray.hasOwnProperty("toString")) {
     return ""+ByteArray.toString(data);
   } else {
