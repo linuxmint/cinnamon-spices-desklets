@@ -264,6 +264,23 @@ class DatabaseManager {
                 }
             }
 
+            // Schema migration: article_cache gained last_accessed in 2.1.0 but
+            // CREATE TABLE never listed it; databases created since then lack the
+            // column and every INSERT/SELECT touching it fails (#1977 root cause).
+            if (dbType === 'articleCache') {
+                try {
+                    const info = db.exec(`PRAGMA table_info(article_cache)`);
+                    const cols = (info && info[0] ? info[0].values : []).map(r => r[1]);
+                    if (cols.length > 0 && !cols.includes('last_accessed')) {
+                        db.run(`ALTER TABLE article_cache ADD COLUMN last_accessed INTEGER`);
+                        Logger.info(`Migrated article_cache: added last_accessed column`);
+                        this.modifiedDatabases.add(dbType);
+                    }
+                } catch (migError) {
+                    Logger.error(`article_cache migration failed:`, migError);
+                }
+            }
+
             // Store database in cache
             this.dbCache.set(dbType, db);
             Logger.debug(`Database ${dbType} cached in memory (cache size now: ${this.dbCache.size})`);
@@ -344,6 +361,7 @@ class DatabaseManager {
                     labelColor TEXT,
                     pubDate TEXT,
                     timestamp INTEGER,
+                    last_accessed INTEGER,
                     ai_response TEXT,
                     provider TEXT,
                     model TEXT

@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-17
+- Fix article_cache schema: CREATE TABLE lacked last_accessed since v2.1.0 while INSERT/SELECT referenced it — every cache write failed on fresh databases (#1977 root cause); existing DBs migrate via ALTER TABLE on open
+
 ## [2.1.2] - 2026-12-17
 - Rate-limit identical errors in Logger to prevent session-log flooding (#1977)
 - Format Error objects as "Name: message" instead of empty "{}"
