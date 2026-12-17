@@ -305,7 +305,20 @@ class UIUpdateManager {
         this._firstPendingAt = 0;
     }
 
-    scheduleUpdate() {
+    scheduleUpdate(options) {
+        const immediate = options === true || (options && options.immediate);
+        if (immediate) {
+            // Interactive trigger (click/keystroke/settings): cancel any pending
+            // debounce and rebuild NOW — users must not feel the coalescing window.
+            if (this.scheduledTimerId !== null && this.scheduledTimerId !== undefined) {
+                try { GLib.source_remove(this.scheduledTimerId); } catch (_e) { /* best effort */ }
+                this.scheduledTimerId = null;
+            }
+            this._firstPendingAt = 0;
+            this.pendingUpdate = false;
+            this._performBatchedUpdate();
+            return;
+        }
         // Trailing-edge debounce with a max-wait cap: a burst of N item events
         // produces ONE displayItems() rebuild instead of one per 16ms window.
         // The cap guarantees progress when events never stop arriving.

@@ -1059,14 +1059,14 @@ class YarrDesklet extends Desklet.Desklet {
     }
 
     // Safe display update method for use by other modules
-    safeDisplayUpdate(reason = 'unknown') {
+    safeDisplayUpdate(reason = 'unknown', immediate = false) {
         try {
             Logger.debug(`safeDisplayUpdate called with reason: ${reason}`);
             Logger.debug(`uiDisplay available: ${!!this.uiDisplay}`);
             Logger.debug(`uiDisplay.displayItems available: ${!!(this.uiDisplay && typeof this.uiDisplay.displayItems === 'function')}`);
 
             // PERFORMANCE FIX: Simplified to prevent system lag
-            this._performDisplayUpdate();
+            this._performDisplayUpdate(immediate);
 
             Logger.debug(`safeDisplayUpdate completed for reason: ${reason}`);
         } catch (e) {
@@ -1075,11 +1075,11 @@ class YarrDesklet extends Desklet.Desklet {
     }
 
     // Internal method to perform the actual display update
-    _performDisplayUpdate() {
+    _performDisplayUpdate(immediate = false) {
         try {
             // Use UI update manager for batching if available
             if (this.uiUpdateManager && typeof this.uiUpdateManager.scheduleUpdate === 'function') {
-                this.uiUpdateManager.scheduleUpdate();
+                this.uiUpdateManager.scheduleUpdate(immediate ? { immediate: true } : undefined);
             } else {
                 // Fallback: direct update with error handling
                 if (this.uiDisplay && typeof this.uiDisplay.displayItems === 'function') {
@@ -1215,7 +1215,7 @@ class YarrDesklet extends Desklet.Desklet {
 
             // Refresh display to ensure it reflects current state
             if (this.displayItems) {
-                this.safeDisplayUpdate('settings refresh');
+                this.safeDisplayUpdate('settings refresh', true); // interactive: bypass debounce
             }
 
             // Reload feed button states

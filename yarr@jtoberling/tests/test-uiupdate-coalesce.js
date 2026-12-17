@@ -64,6 +64,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(120);
     assert.strictEqual(calls, 0, 'cleanup must cancel pending rebuild');
 
+    // --- Case 5: immediate flush bypasses a pending debounce window ---
+    mgr = new UIUpdateManager();
+    mgr.DEBOUNCE_MS = 200;
+    calls = 0;
+    mgr.setUpdateCallback(() => calls++);
+    mgr.scheduleUpdate();                      // arms a pending window
+    mgr.scheduleUpdate({ immediate: true });   // interactive trigger
+    assert.strictEqual(calls, 1, 'immediate fires synchronously');
+    await sleep(mgr.DEBOUNCE_MS + 60);
+    assert.strictEqual(calls, 1, 'cancelled debounce must not fire afterwards');
+
     console.log(`test-uiupdate-coalesce (P3): PASS`);
     process.exit(0); // stub timers may keep the loop alive otherwise
 })().catch(e => { console.error('test-uiupdate-coalesce: FAIL -', e.message); process.exit(1); });

@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [2.2.0] - 2026-12-17
+- Interactive display updates (settings changes) flush instantly via scheduleUpdate({immediate:true}); bulk item events keep coalescing — no perceptible lag on clicks, debounced rebuilds in the background
 - Coalesce display updates: trailing debounce (250ms) with a 1s max-wait cap replaces the 16ms-window scheduler, so a feed burst yields a few UI rebuilds instead of one per window
 - Search uses a precomputed per-item haystack (tag-stripped, lowercased, capped at 8K) instead of re-lowercasing raw HTML descriptions on every display rebuild; markup no longer produces false matches
 - Implement cleanupOldRecords (was a no-op stub): prune cached articles and read status older than the new "Cache retention period" setting (default 180 days, 7-730), with VACUUM; stops unbounded database growth
