@@ -297,19 +297,34 @@ class UIUpdateManager {
     constructor() {
         this.pendingUpdate = false;
         this.updateScheduled = false;
-        this.BATCH_SIZE = 10; // Items per frame
-        this.RAF_INTERVAL = 16; // ~60fps
+        this.BATCH_SIZE = 10; // Items per frame (row-level diffing: future work)
+        this.RAF_INTERVAL = 16; // legacy frame hint
+        this.DEBOUNCE_MS = 250; // trailing window collapsing bursts into one rebuild
+        this.MAX_WAIT_MS = 1000; // starvation cap under a continuous event stream
         this.scheduledTimerId = null; // Track scheduled timer
+        this._firstPendingAt = 0;
     }
 
     scheduleUpdate() {
-        if (this.updateScheduled) return;
+        // Trailing-edge debounce with a max-wait cap: a burst of N item events
+        // produces ONE displayItems() rebuild instead of one per 16ms window.
+        // The cap guarantees progress when events never stop arriving.
+        this.pendingUpdate = true;
+        const now = Date.now();
+        if (!this._firstPendingAt) this._firstPendingAt = now;
 
-        this.updateScheduled = true;
-        this.scheduledTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this.RAF_INTERVAL, () => {
-            this.updateScheduled = false;
+        if (this.scheduledTimerId !== null && this.scheduledTimerId !== undefined) {
+            try { GLib.source_remove(this.scheduledTimerId); } catch (_e) { /* best effort */ }
+        }
+        const waited = now - this._firstPendingAt;
+        const delay = Math.max(0, Math.min(this.DEBOUNCE_MS, this.MAX_WAIT_MS - waited));
+        this.scheduledTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
             this.scheduledTimerId = null;
-            this._performBatchedUpdate();
+            this._firstPendingAt = 0;
+            if (this.pendingUpdate) {
+                this.pendingUpdate = false;
+                this._performBatchedUpdate();
+            }
             return false;
         });
     }

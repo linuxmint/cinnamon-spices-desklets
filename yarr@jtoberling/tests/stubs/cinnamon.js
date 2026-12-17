@@ -20,6 +20,11 @@ function installStubs() {
                 get_home_dir: () => os_homedir(),
                 file_test: (p, f) => (f === 1 /* FileTest.EXISTS */ ? fs.existsSync(p) : false),
                 FileTest: { EXISTS: 1 },
+                PRIORITY_DEFAULT: 0,
+                PRIORITY_LOW: 100,
+                timeout_add: (_prio, ms, cb) => setTimeout(() => { cb(); }, ms),
+                timeout_add_seconds: (_prio, s, cb) => setTimeout(() => { cb(); }, s * 1000),
+                source_remove: (id) => clearTimeout(id),
                 file_get_contents: (p) => [true, new Uint8Array(fs.readFileSync(p))],
                 // Real OS write: throws on read-only dirs / full disks, like GLib
                 file_set_contents: (p, data) => {
