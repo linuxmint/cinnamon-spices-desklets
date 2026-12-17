@@ -6,9 +6,6 @@ const { installStubs } = require('./stubs/cinnamon');
 const DESKLET_DIR = path.join(__dirname, '..', 'files', 'yarr@jtoberling');
 installStubs();
 
-// NOTE: database-managers.js is deliberately NOT listed: it is dead code no
-// module requires, and it throws at load time (extends AsyncDatabaseManager,
-// which async-managers.js never exports). Tracked separately.
 const MODULES = [
     'logger', 'utilities', 'feed-processors', 'async-managers',
     'favorites-managers', 'fromXML', 'article-management', 'ai-managers',

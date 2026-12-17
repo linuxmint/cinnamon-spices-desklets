@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [2.1.2] - 2026-12-17
 - Rate-limit identical errors in Logger to prevent session-log flooding (#1977)
 - Format Error objects as "Name: message" instead of empty "{}"
+- Remove dead database-managers.js (unused parallel implementation, broken at load time)
+- Add headless test suite under tests/
 
 ## [2.1.1] - 2025-09-06
 - High CPU% fixup and remove xsession-errors pollution
