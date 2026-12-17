@@ -425,6 +425,8 @@ class FeedCollection {
                     })
                     .finally(() => {
                         this.desklet._updateInProgress = false;
+                        // End of feed pass: persist batched cache writes once
+                        try { this.desklet.databaseManager?.flushAllPending?.(); } catch (_e) { /* best effort */ }
                         Logger.debug('Feed collection completed, scheduling next update', false, 'basic');
                         // Schedule next update
                         if (this.desklet.refreshEnabled) {
@@ -442,6 +444,7 @@ class FeedCollection {
                     })
                     .finally(() => {
                         this.desklet._updateInProgress = false;
+                        try { this.desklet.databaseManager?.flushAllPending?.(); } catch (_e) { /* best effort */ }
                         if (this.desklet.refreshEnabled) {
                             this.setUpdateTimer(this.desklet.delay);
                         }

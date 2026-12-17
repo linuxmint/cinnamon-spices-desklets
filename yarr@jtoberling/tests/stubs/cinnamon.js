@@ -12,6 +12,7 @@ const path = require('path');
 
 function installStubs() {
     const logs = [];
+    const stats = { writes: 0 };
 
     global.imports = {
         gi: {
@@ -22,6 +23,7 @@ function installStubs() {
                 file_get_contents: (p) => [true, new Uint8Array(fs.readFileSync(p))],
                 // Real OS write: throws on read-only dirs / full disks, like GLib
                 file_set_contents: (p, data) => {
+                    stats.writes++;
                     fs.writeFileSync(p, Buffer.from(data));
                     return true;
                 },
@@ -49,6 +51,7 @@ function installStubs() {
 
     return {
         logs,
+        stats,
         errorLines: () => logs.filter(l => l.startsWith('[Yarr Error]')),
         reset: () => { logs.length = 0; },
     };

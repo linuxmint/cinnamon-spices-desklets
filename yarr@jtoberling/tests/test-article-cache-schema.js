@@ -53,7 +53,8 @@ const DESKLET_DIR = path.join(__dirname, '..', 'files', 'yarr@jtoberling');
         labelColor: '#fff', pubDate: '', timestamp: Date.now(),
     });
     assert.strictEqual(ok2, true, 'migrated legacy db must accept cache writes');
-    // Migration must persist: reopen from disk in a fresh manager-less read
+    // Migration must persist: flush pending (batched writes), then reopen from disk
+    dm2.flushAllPending();
     const bytes = fs.readFileSync(path.join(dir2, 'yarr_article_cache.db'));
     const verify = new SQL.Database(bytes);
     const cols = verify.exec("PRAGMA table_info(article_cache)")[0].values.map(r => r[1]);

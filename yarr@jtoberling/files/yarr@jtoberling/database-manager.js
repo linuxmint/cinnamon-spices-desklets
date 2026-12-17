@@ -52,6 +52,8 @@ async function initializeSQL() {
 }
 
 class DatabaseManager {
+    static FLUSH_DEBOUNCE_MS = 5000;
+
     constructor(databasePath = null) {
         // Singleton pattern - prevent multiple instances
         if (DatabaseManager.instance) {
@@ -96,6 +98,10 @@ class DatabaseManager {
 
         // Database cache - keep databases in memory
         this.dbCache = new Map();
+        // Debounced persistence: INSERTs mark the db modified and schedule a
+        // flush instead of exporting+writing the whole file per article (the
+        // per-article _saveDatabase was O(db size) I/O inside feed loops).
+        this._pendingFlush = {};
 
         // Track which databases have been modified and need saving
         this.modifiedDatabases = new Set();
@@ -275,6 +281,7 @@ class DatabaseManager {
                         db.run(`ALTER TABLE article_cache ADD COLUMN last_accessed INTEGER`);
                         Logger.info(`Migrated article_cache: added last_accessed column`);
                         this.modifiedDatabases.add(dbType);
+                        this._scheduleFlush(dbType); // persist migration even without further writes
                     }
                 } catch (migError) {
                     Logger.error(`article_cache migration failed:`, migError);
@@ -373,6 +380,31 @@ class DatabaseManager {
             Logger.error(`Failed to create tables for ${dbType}:`, error);
             Logger.error(`Table creation error details:`, error.message, error.stack);
             throw error; // Re-throw so calling code knows it failed
+        }
+    }
+
+    // Debounced persistence helpers (batched cache writes)
+    _scheduleFlush(dbType) {
+        if (this._pendingFlush[dbType]) return;
+        this._pendingFlush[dbType] = setTimeout(() => {
+            delete this._pendingFlush[dbType];
+            this.flushDatabase(dbType);
+        }, DatabaseManager.FLUSH_DEBOUNCE_MS);
+    }
+
+    flushDatabase(dbType) {
+        const db = this.dbCache.get(dbType);
+        if (!db || !this.modifiedDatabases.has(dbType)) return false;
+        return this._saveDatabase(db, dbType);
+    }
+
+    flushAllPending() {
+        for (const dbType of Object.keys(this._pendingFlush)) {
+            clearTimeout(this._pendingFlush[dbType]);
+            delete this._pendingFlush[dbType];
+        }
+        for (const dbType of Array.from(this.modifiedDatabases)) {
+            this.flushDatabase(dbType);
         }
     }
 
@@ -836,6 +868,12 @@ class DatabaseManager {
     // Cleanup method to close all cached databases
     cleanup() {
         try {
+            // Persist anything still pending before closing (destroy path)
+            this.flushAllPending();
+        } catch (e) {
+            Logger.error(`Flush during cleanup failed:`, e);
+        }
+        try {
             Logger.debug(`Cleaning up DatabaseManager, closing ${this.dbCache.size} cached databases`);
 
             // Close all cached databases
@@ -1084,8 +1122,13 @@ class DatabaseManager {
             db.run(`INSERT OR REPLACE INTO article_cache (article_hash, article_link, title, description, category, channel, labelColor, pubDate, timestamp, last_accessed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                 [articleId, url, data.title || '', data.description || '', data.category || '', data.channel || '', data.labelColor || '#ffffff', data.pubDate || '', data.timestamp || Date.now(), Math.floor(Date.now() / 1000)]);
 
-            const success = this._saveDatabase(db, 'articleCache');
-            return success;
+            // Batched persistence: mark modified and let the debounced flush
+            // (or an explicit flushAllPending at end of feed pass / shutdown)
+            // write the file once. Worst case on crash: lose the pending cache
+            // window — cache is best-effort, a miss just re-fetches.
+            this.modifiedDatabases.add('articleCache');
+            this._scheduleFlush('articleCache');
+            return true;
         } catch (error) {
             Logger.error(`Failed to cache article data:`, error);
             return false;
