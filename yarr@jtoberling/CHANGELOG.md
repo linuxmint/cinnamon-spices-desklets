@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [2.2.0] - 2026-12-17
+- AI layer rewritten protocol-first (new ai-providers.js): correct request/response formats for Anthropic (messages API), Google Gemini (generateContent), Azure OpenAI (api-key header) and keyless local/self-hosted OpenAI-compatible endpoints (vLLM/Ollama/LM Studio); previously only OpenAI-shaped payloads worked and any missing API key blocked local use. Model presets refreshed to the 2026-12 generation; retired IDs migrate automatically at point of use (verified replacement table), custom/free-text model names are never touched. fetchModelsTarget/parseModelIds prepare "query the API for model names". Settings: provider combobox gained Google/Azure/Local; endpoint URL tooltip documents local + Azure examples.
 - Interactive display updates (settings changes) flush instantly via scheduleUpdate({immediate:true}); bulk item events keep coalescing — no perceptible lag on clicks, debounced rebuilds in the background
 - Coalesce display updates: trailing debounce (250ms) with a 1s max-wait cap replaces the 16ms-window scheduler, so a feed burst yields a few UI rebuilds instead of one per window
 - Search uses a precomputed per-item haystack (tag-stripped, lowercased, capped at 8K) instead of re-lowercasing raw HTML descriptions on every display rebuild; markup no longer produces false matches

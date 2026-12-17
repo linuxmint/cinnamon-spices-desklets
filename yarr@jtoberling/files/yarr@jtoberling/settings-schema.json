@@ -1,32 +1,41 @@
 {
   "layout1": {
     "type": "layout",
-    "pages": ["page1", "page2", "page3", "page4"],
-
+    "pages": [
+      "page1",
+      "page2",
+      "page3",
+      "page4"
+    ],
     "page1": {
       "type": "page",
       "title": "Feed settings",
-      "sections": ["section0"]
+      "sections": [
+        "section0"
+      ]
     },
-
     "page2": {
       "type": "page",
       "title": "Display settings",
-      "sections": ["section1", "section1ai"]
+      "sections": [
+        "section1",
+        "section1ai"
+      ]
     },
-
     "page3": {
       "type": "page",
       "title": "AI settings",
-      "sections": ["section2"]
+      "sections": [
+        "section2"
+      ]
     },
-
     "page4": {
       "type": "page",
       "title": "Debug settings",
-      "sections": ["section3"]
+      "sections": [
+        "section3"
+      ]
     },
-
     "section0": {
       "type": "section",
       "title": "Feed settings",
@@ -41,7 +50,6 @@
         "listfilter"
       ]
     },
-
     "section1": {
       "type": "section",
       "title": "Display settings",
@@ -67,13 +75,15 @@
         "enableHeaderFeedButtons"
       ]
     },
-
     "section1ai": {
       "type": "section",
       "title": "Display settings for AI feature",
-      "keys": ["refreshsettingsbutton", "ai_font", "ai_text-color"]
+      "keys": [
+        "refreshsettingsbutton",
+        "ai_font",
+        "ai_text-color"
+      ]
     },
-
     "section2": {
       "type": "section",
       "title": "AI settings",
@@ -99,7 +109,6 @@
         "temperature"
       ]
     },
-
     "section3": {
       "type": "section",
       "title": "Debug settings",
@@ -114,15 +123,27 @@
       ]
     }
   },
-
   "feeds": {
     "type": "list",
     "description": "Feed settings (supports RSS and Atom)",
     "columns": [
-      { "id": "name", "title": "Name", "type": "string" },
-      { "id": "active", "title": "Active", "type": "boolean", "default": true },
-      { "id": "url", "title": "Feed URL", "type": "string", "default": "" },
-
+      {
+        "id": "name",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "id": "active",
+        "title": "Active",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "url",
+        "title": "Feed URL",
+        "type": "string",
+        "default": ""
+      },
       {
         "id": "labelcolor",
         "title": "Label Color (#rrggbb)",
@@ -258,18 +279,25 @@
     "description": "Cache retention period in days",
     "tooltip": "Cached articles and read status older than this are pruned by the hourly cleanup. Keeps the databases small."
   },
-
   "filterlabel": {
     "type": "label",
     "description": "Exclude filters for articles"
   },
-
   "listfilter": {
     "type": "list",
     "description": "Message RegExp filters",
     "columns": [
-      { "id": "name", "title": "Name", "type": "string" },
-      { "id": "active", "title": "Active", "type": "boolean", "default": true },
+      {
+        "id": "name",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "id": "active",
+        "title": "Active",
+        "type": "boolean",
+        "default": true
+      },
       {
         "id": "unmatch",
         "title": "Unmatch",
@@ -305,53 +333,49 @@
     ],
     "default": []
   },
-
   "ai_label-info": {
     "type": "label",
     "description": "AI-powered article summarization using various language models. Configure your preferred AI service and summarization behavior."
   },
-
   "ai_enablesummary": {
     "description": "Enable AI article summarization",
     "type": "switch",
     "default": false
   },
-
   "ai_add_description_to_summary": {
     "description": "Include article description",
     "type": "switch",
     "default": true
   },
-
   "ai_provider": {
     "type": "combobox",
     "default": "openai",
     "description": "AI Service Provider",
     "options": {
       "OpenAI (GPT models)": "openai",
-      "DeepSeek (coding focus)": "deepseek",
       "Anthropic (Claude models)": "anthropic",
+      "Google (Gemini models)": "google",
+      "Azure OpenAI": "azure",
+      "DeepSeek (coding focus)": "deepseek",
+      "Local / self-hosted (OpenAI-compatible)": "local",
       "Custom API": "custom"
     },
-    "tooltip": "Select your AI service provider. Each provider has different model capabilities and pricing."
+    "tooltip": "Select the API PROTOCOL/provider first; the model list below is only a curated shortcut (as of 2026-12). Any other model name works via Custom mode."
   },
-
   "ai_use_custom_url": {
     "description": "Override default API endpoint",
     "type": "switch",
     "default": false,
     "tooltip": "Enable to use a custom API endpoint instead of the provider's default"
   },
-
   "ai_url": {
     "description": "Custom API endpoint",
     "type": "entry",
     "default": "https://api.openai.com/v1/chat/completions",
     "indent": false,
     "dependency": "ai_use_custom_url=true",
-    "tooltip": "Enter the API endpoint URL to override the default provider endpoint (useful for local models, custom deployments, etc.)"
+    "tooltip": "API endpoint URL. Local examples: http://localhost:11434/v1/chat/completions (Ollama), http://localhost:8000/v1/chat/completions (vLLM), http://localhost:1234/v1/chat/completions (LM Studio). Azure example: https://RESOURCE.openai.azure.com/openai/deployments/NAME/chat/completions?api-version=2024-10-21"
   },
-
   "ai_dumptool": {
     "type": "combobox",
     "default": "w3m",
@@ -363,7 +387,6 @@
     },
     "tooltip": "Tool to extract article content from web pages. Install: apt install w3m (or lynx/links)"
   },
-
   "ai_use_standard_model": {
     "type": "combobox",
     "default": "optionstandard",
@@ -374,32 +397,23 @@
       "Custom model": "optioncustom"
     }
   },
-
   "ai_model": {
     "type": "combobox",
-    "default": "gpt-4o-mini",
+    "default": "gpt-6-luna",
     "description": "Standard model to use",
     "options": {
-      "gpt-5": "gpt-5",
-      "gpt-4o": "gpt-4o",
-      "gpt-4o-mini": "gpt-4o-mini",
-      "gpt-4-turbo": "gpt-4-turbo",
-      "gpt-4": "gpt-4",
-      "gpt-3.5-turbo": "gpt-3.5-turbo",
-      "deepseek-chat": "deepseek-chat",
-      "deepseek-coder": "deepseek-coder",
-      "deepseek-coder-v2:latest": "deepseek-coder-v2:latest",
-      "deepseek-math": "deepseek-math",
-      "claude-3-5-sonnet": "claude-3-5-sonnet",
-      "claude-3-5-haiku": "claude-3-5-haiku",
-      "claude-3-opus": "claude-3-opus",
-      "claude-3-sonnet": "claude-3-sonnet",
-      "claude-3-haiku": "claude-3-haiku",
-      "Custom": "custom"
+      "gpt-6.2-sol": "gpt-6.2-sol",
+      "gpt-6.1-terra": "gpt-6.1-terra",
+      "gpt-6-luna": "gpt-6-luna",
+      "claude-opus-5-5": "claude-opus-5-5",
+      "claude-sonnet-5-5": "claude-sonnet-5-5",
+      "claude-haiku-5-5": "claude-haiku-5-5",
+      "gemini-4-hydrogen": "gemini-4-hydrogen",
+      "gemini-3.8-flash": "gemini-3.8-flash",
+      "deepseek-chat": "deepseek-chat"
     },
-    "tooltip": "GPT-5 is the latest model (requires GPT-5 access).\nGPT-4o models offer best performance/value.\nDeepSeek models are great for coding.\nClaude models via compatible APIs.\nSelect 'Custom' to use your own model name."
+    "tooltip": "Curated 2026-12 presets per protocol family. Retired IDs (gpt-4x/gpt-5/claude-3.x) were removed. For local servers, Azure deployment names or anything else: use Custom model mode and type the exact name."
   },
-
   "ai_custom_model": {
     "description": "Custom model name",
     "type": "entry",
@@ -408,7 +422,6 @@
     "tooltip": "Enter the exact model name from your AI provider",
     "indent": false
   },
-
   "ai_systemprompt": {
     "type": "textview",
     "description": "AI instructions",
@@ -416,13 +429,11 @@
     "tooltip": "Instructions sent to the AI model before processing each article",
     "height": 80
   },
-
   "ai_apikey": {
     "type": "button",
     "description": "Set API key",
     "callback": "onChatGPAPIKeySave"
   },
-
   "ai_example1": {
     "type": "button",
     "description": "Concise (4 sentences)",
@@ -453,34 +464,29 @@
     "description": "Minimal",
     "callback": "onAIPromptExample6"
   },
-
   "refreshsettingsbutton": {
     "type": "button",
     "description": "Refresh settings",
     "callback": "onRefreshSettings",
     "tooltip": "Press this button to reload settings and update display immediately"
   },
-
   "refreshFeedsButton": {
     "type": "button",
     "description": "Refresh RSS Feeds",
     "callback": "onRefreshFeeds",
     "tooltip": "Press this button to immediately refresh all RSS feeds and download new articles"
   },
-
   "searchRssButton": {
     "type": "button",
     "description": "Search for RSS & Atom feeds",
     "callback": "onSearchRssFeeds",
     "tooltip": "Search for RSS and Atom feeds from a website URL. Automatically detects both feed formats."
   },
-
   "enablecopy": {
     "description": "Enable Copy to clipboard button",
     "type": "switch",
     "default": true
   },
-
   "temperature": {
     "type": "scale",
     "default": 0.2,
@@ -490,7 +496,6 @@
     "description": "Temperature for AI responses",
     "tooltip": "Controls the randomness of the AI's responses. Higher values mean more randomness."
   },
-
   "enableFeedButton": {
     "description": "Hide feed button",
     "type": "switch",
@@ -532,7 +537,6 @@
     "default": false,
     "tooltip": "When enabled, detailed debug information will be logged to the system logs. Only enable when troubleshooting issues."
   },
-
   "debugVerbosity": {
     "description": "Debug verbosity level",
     "type": "combobox",
@@ -544,14 +548,12 @@
     },
     "tooltip": "Control how much debug information is logged"
   },
-
   "databasePath": {
     "description": "Database base directory",
     "type": "entry",
     "default": "~/.local/share",
     "tooltip": "Base directory where separate Yarr databases are stored (yarr_favorites.db, yarr_read_status.db, etc.)"
   },
-
   "databaseInfo": {
     "type": "label",
     "description": "Yarr uses separate databases for different data types. Database names are fixed and cannot be changed: yarr_favorites.db, yarr_read_status.db, yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, yarr_readstatus.db"
@@ -579,14 +581,12 @@
     "default": true,
     "tooltip": "Show toggleable feed buttons below the header to control which feeds are displayed in the article list"
   },
-
   "openLookingGlass": {
     "type": "button",
     "description": "Open Looking Glass",
     "callback": "onOpenLookingGlass",
     "tooltip": "Opens Cinnamon's Looking Glass debugger to inspect the desklet's JavaScript context"
   },
-
   "restartDesklet": {
     "type": "button",
     "description": "Restart desklet",

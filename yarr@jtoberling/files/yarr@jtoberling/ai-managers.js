@@ -3,6 +3,7 @@ const Secret = imports.gi.Secret;
 const ByteArray = imports.byteArray;
 
 const Logger = require('./logger');
+const AIProviders = require('./ai-providers');
 
 // Helper function to get GLib
 function getGLib() {
@@ -104,59 +105,9 @@ class AIManagers {
     }
 
     async _performSummarization(dumptool, item, lineBox, sumIcon) {
-        // Get API key using the common schema
-        const apiKey = await Secret.password_lookup_sync(this.API_KEY_SCHEMA, {}, null);
-        if (!apiKey) {
-            throw new Error('No API key found. Please set your API key in settings.');
-        }
-
-        // Determine API endpoint and headers based on provider
-        let apiUrl, apiHeaders;
-
-        // Check if custom URL override is enabled
-        if (this.desklet.ai_provider === 'custom' || (this.desklet.ai_use_custom_url && this.desklet.ai_url)) {
-            // Use custom URL override
-            apiUrl = this.desklet.ai_url;
-        } else {
-            // Use provider default URL
-            switch (this.desklet.ai_provider) {
-                case 'openai':
-                    apiUrl = 'https://api.openai.com/v1/chat/completions';
-                    break;
-                case 'deepseek':
-                    apiUrl = 'https://api.deepseek.com/v1/chat/completions';
-                    break;
-                case 'anthropic':
-                    apiUrl = 'https://api.anthropic.com/v1/messages';
-                    break;
-                default:
-                    apiUrl = 'https://api.openai.com/v1/chat/completions';
-            }
-        }
-
-        // Set headers based on provider (regardless of URL)
-        switch (this.desklet.ai_provider) {
-            case 'openai':
-            case 'deepseek':
-            case 'custom':
-                apiHeaders = [
-                    ['Content-Type', 'application/json'],
-                    ['Authorization', `Bearer ${apiKey}`]
-                ];
-                break;
-            case 'anthropic':
-                apiHeaders = [
-                    ['Content-Type', 'application/json'],
-                    ['x-api-key', apiKey],
-                    ['anthropic-version', '2023-06-01']
-                ];
-                break;
-            default:
-                apiHeaders = [
-                    ['Content-Type', 'application/json'],
-                    ['Authorization', `Bearer ${apiKey}`]
-                ];
-        }
+        // API key via secret service; hosted providers require it, local/custom
+        // endpoints may run keyless — enforced by AIProviders.buildRequest.
+        const apiKey = (await Secret.password_lookup_sync(this.API_KEY_SCHEMA, {}, null)) || '';
 
         // Preserve the current favorite status before making changes
         const wasFavorite = item.isFavorite;
@@ -182,38 +133,48 @@ class AIManagers {
 
         // Determine which model to use
         let modelToUse;
-        if (this.desklet.ai_use_standard_model === 'optionstandard') {
+        const customMode = this.desklet.ai_use_standard_model === 'optioncustom';
+        if (customMode) {
+            // Free-text model name (local servers, Azure deployments, anything)
+            modelToUse = this.desklet.ai_custom_model;
+        } else if (this.desklet.ai_use_standard_model === 'optionstandard') {
             // Use the selected standard model
             modelToUse = this.desklet.ai_model;
-        } else if (this.desklet.ai_use_standard_model === 'optioncustom') {
-            // Use custom model directly
-            modelToUse = this.desklet.ai_custom_model;
         } else {
             // Fallback to standard model
             modelToUse = this.desklet.ai_model;
         }
 
-        const requestBody = {
-            model: modelToUse,
-            messages: [
-                {
-                    role: "system",
-                    content: this.desklet.ai_systemprompt
-                },
-                {
-                    role: "user",
-                    content: finalContent
-                }
-            ],
-            temperature: this.desklet.temperature
-        };
+        // Settings migration at point of use (idempotent): retired presets from
+        // older versions normalize to their verified replacements. Custom
+        // free-text names are NEVER migrated.
+        if (!customMode) {
+            const mig = AIProviders.migrateModelValue(modelToUse);
+            if (mig.changed && mig.value !== modelToUse) {
+                Logger.info(`AI model preset '${modelToUse}' is retired; using '${mig.value}' instead`);
+            }
+            modelToUse = mig.value;
+        }
 
-        Logger.info(`Sending API request to: ${apiUrl}`);
+        const providerId = this.desklet.ai_provider || 'openai';
+        const apiReq = AIProviders.buildRequest({
+            provider: providerId,
+            model: modelToUse,
+            systemPrompt: this.desklet.ai_systemprompt,
+            userContent: finalContent,
+            temperature: this.desklet.temperature,
+            customUrl: this.desklet.ai_url,
+            useCustomUrl: !!this.desklet.ai_use_custom_url ||
+                providerId === 'custom' || providerId === 'local' || providerId === 'azure',
+            apiKey,
+        });
+
+        Logger.info(`Sending API request to: ${apiReq.url} (provider: ${providerId})`);
         const response = await this.desklet.feedCollection.httpRequest(
             'POST',
-            apiUrl,
-            apiHeaders,
-            JSON.stringify(requestBody)
+            apiReq.url,
+            apiReq.headers,
+            JSON.stringify(apiReq.body)
         );
         Logger.info(`API response received, processing...`);
 
@@ -253,38 +214,8 @@ class AIManagers {
             throw new Error(`Failed to parse API response: ${e.message}`);
         }
 
-        // Enhanced JSON structure validation
-        if (!jsonResponse) {
-            throw new Error('API response is null or undefined');
-        }
-
-        if (typeof jsonResponse !== 'object') {
-            throw new Error(`API response is not an object: ${typeof jsonResponse}`);
-        }
-
-        if (!jsonResponse.choices) {
-            throw new Error(`API response missing 'choices' field. Response: ${JSON.stringify(jsonResponse, null, 2)}`);
-        }
-
-        if (!Array.isArray(jsonResponse.choices)) {
-            throw new Error(`API response 'choices' is not an array: ${typeof jsonResponse.choices}`);
-        }
-
-        if (jsonResponse.choices.length === 0) {
-            throw new Error('API response choices array is empty');
-        }
-
-        if (!jsonResponse.choices[0]) {
-            throw new Error('API response first choice is null or undefined');
-        }
-
-        if (!jsonResponse.choices[0].message) {
-            throw new Error(`API response first choice missing 'message' field: ${JSON.stringify(jsonResponse.choices[0], null, 2)}`);
-        }
-
-        if (!jsonResponse.choices[0].message.content) {
-            throw new Error(`API response message missing 'content' field: ${JSON.stringify(jsonResponse.choices[0].message, null, 2)}`);
-        }
+        // Provider-aware reply extraction (openai-compatible / anthropic / gemini shapes)
+        const replyText = AIProviders.extractReplyText(jsonResponse, this.desklet.ai_provider || 'openai');
 
         // Preserve the favorite status while updating aiResponse
         item.aiResponse = "";
@@ -298,7 +229,7 @@ class AIManagers {
             item.aiResponse = '';
         }
 
-        item.aiResponse += jsonResponse.choices[0].message.content;
+        item.aiResponse += replyText;
 
         // Cache the complete article data to save future API costs
         if (item.link && this.desklet.databaseManager) {

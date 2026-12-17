@@ -1,0 +1,254 @@
+// AI provider registry + pure request/response adapters for Yarr.
+// Zero dependencies (no Cinnamon globals) so every rule here is headless-testable.
+// Model landscape verified against vendor docs 2026-12-17; presets rot, custom mode
+// (ai_custom_model) is the escape hatch for anything not listed.
+
+const PROVIDERS = {
+    openai: {
+        kind: 'openai',
+        label: 'OpenAI (GPT models)',
+        defaultUrl: 'https://api.openai.com/v1/chat/completions',
+        requiresKey: true,
+    },
+    deepseek: {
+        kind: 'openai',
+        label: 'DeepSeek',
+        defaultUrl: 'https://api.deepseek.com/v1/chat/completions',
+        requiresKey: true,
+    },
+    anthropic: {
+        kind: 'anthropic',
+        label: 'Anthropic (Claude models)',
+        defaultUrl: 'https://api.anthropic.com/v1/messages',
+        requiresKey: true,
+    },
+    google: {
+        kind: 'google',
+        label: 'Google (Gemini models)',
+        defaultUrl: 'https://generativelanguage.googleapis.com/v1beta',
+        requiresKey: true,
+    },
+    azure: {
+        kind: 'azure',
+        label: 'Azure OpenAI',
+        defaultUrl: '', // resource-specific: paste full deployments URL in settings
+        requiresKey: true,
+    },
+    local: {
+        kind: 'openai',
+        label: 'Local / self-hosted (OpenAI-compatible)',
+        defaultUrl: '', // must come from settings (ai_url), e.g. Ollama/vLLM/LM Studio
+        requiresKey: false,
+    },
+    custom: {
+        kind: 'openai',
+        label: 'Custom API',
+        defaultUrl: '',
+        requiresKey: false,
+    },
+};
+
+const ANTHROPIC_VERSION = '2023-06-01';
+const ANTHROPIC_MAX_TOKENS = 1024;
+
+// --- Settings migration for retired model presets -------------------------
+// Verified replacement table (OpenAI deprecations page + Anthropic docs,
+// checked 2026-12-17). Anything retired but not listed here falls back to
+// DEFAULT_MODEL with changed=true so callers can inform the user once.
+const DEFAULT_MODEL = 'gpt-6-luna';
+const RETIRED_MODEL_MAP = {
+    // OpenAI: gpt-5/o3 family shut down 2026-12-11 (official replacements)
+    'gpt-5': 'gpt-6.2-sol',
+    'gpt-5-mini': 'gpt-6.1-terra',
+    'gpt-5-nano': 'gpt-6-luna',
+    'gpt-5-pro': 'gpt-6.2-sol',
+    'o3': 'gpt-6.2-sol',
+    'o3-pro': 'gpt-6.2-sol',
+    // Anthropic: 3.x generation retired; docs suggest the 5.5 line
+    'claude-3-opus': 'claude-opus-5-5',
+    'claude-3-sonnet': 'claude-sonnet-5-5',
+    'claude-3-haiku': 'claude-haiku-5-5',
+    'claude-3-5-sonnet': 'claude-sonnet-5-5',
+    'claude-3-5-haiku': 'claude-haiku-5-5',
+    // DeepSeek naming drift
+    'deepseek-coder': 'deepseek-chat',
+    'deepseek-coder-v2:latest': 'deepseek-chat',
+    'deepseek-math': 'deepseek-chat',
+};
+
+// Returns {value, changed}: retired/unknown-old ids normalize to their
+// replacement (or DEFAULT_MODEL); current ids pass through untouched.
+function migrateModelValue(value) {
+    if (typeof value !== 'string' || !value) return { value: DEFAULT_MODEL, changed: true };
+    if (currentModelIds().indexOf(value) !== -1) {
+        return { value, changed: false };
+    }
+    if (RETIRED_MODEL_MAP[value]) return { value: RETIRED_MODEL_MAP[value], changed: true };
+    return { value: DEFAULT_MODEL, changed: true };
+}
+
+function currentModelIds() {
+    // Keep in sync with settings-schema.json ai_model options
+    return ['gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna',
+        'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5',
+        'gemini-4-hydrogen', 'gemini-3.8-flash', 'deepseek-chat'];
+}
+
+// Build {url, headers, body} for the given provider. Throws on missing key/url.
+function buildRequest(opts) {
+    const {
+        provider = 'openai', model, systemPrompt = '', userContent = '',
+        temperature = 0.7, customUrl = '', useCustomUrl = false, apiKey = '',
+    } = opts || {};
+
+    const p = PROVIDERS[provider];
+    if (!p) throw new Error(`Unknown AI provider: ${provider}`);
+    if (!model) throw new Error('No model selected');
+
+    const url = (useCustomUrl && customUrl) ? customUrl : p.defaultUrl;
+    if (!url) {
+        throw new Error(`No API URL configured for provider '${provider}'. Set the custom endpoint URL in settings (e.g. http://localhost:11434/v1/chat/completions for Ollama, http://localhost:8000/v1/chat/completions for vLLM).`);
+    }
+    if (p.requiresKey && !apiKey) {
+        throw new Error(`No API key found for provider '${provider}'. Please set your API key in settings.`);
+    }
+
+    const headers = [['Content-Type', 'application/json']];
+
+    if (p.kind === 'anthropic') {
+        headers.push(['x-api-key', apiKey], ['anthropic-version', ANTHROPIC_VERSION]);
+        const body = {
+            model,
+            max_tokens: ANTHROPIC_MAX_TOKENS,
+            system: systemPrompt,          // top-level: messages[] may NOT carry role:system
+            messages: [{ role: 'user', content: userContent }],
+            temperature,
+            stream: false,
+        };
+        return { url, headers, body };
+    }
+
+    if (p.kind === 'google') {
+        headers.push(['x-goog-api-key', apiKey]);
+        const gurl = `${url.replace(/\/+$/, '')}/models/${encodeURIComponent(model)}:generateContent`;
+        const body = {
+            contents: [{ role: 'user', parts: [{ text: userContent }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            generationConfig: { temperature },
+        };
+        return { url: gurl, headers, body };
+    }
+
+    // openai-compatible bodies: openai, deepseek, local, custom, azure
+    const headersExtra = p.kind === 'azure' ? [['api-key', apiKey]] : (apiKey ? [['Authorization', `Bearer ${apiKey}`]] : []);
+    headers.push(...headersExtra);
+    const body = {
+        model,
+        messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userContent },
+        ],
+        temperature,
+    };
+    return { url, headers, body };
+}
+
+// Extract the reply text from a parsed JSON response, per provider kind.
+function extractReplyText(jsonResponse, provider = 'openai') {
+    const p = PROVIDERS[provider];
+    if (!p) throw new Error(`Unknown AI provider: ${provider}`);
+    if (!jsonResponse || typeof jsonResponse !== 'object') {
+        throw new Error(`API response is not an object: ${typeof jsonResponse}`);
+    }
+
+    if (p.kind === 'anthropic') {
+        const blocks = jsonResponse.content;
+        if (!Array.isArray(blocks)) {
+            throw new Error(`Anthropic response missing content array: ${JSON.stringify(jsonResponse).slice(0, 200)}`);
+        }
+        const text = blocks.filter(b => b && b.type === 'text' && typeof b.text === 'string').map(b => b.text).join('');
+        if (!text) throw new Error('Anthropic response contained no text blocks');
+        return text;
+    }
+
+    if (p.kind === 'google') {
+        const cand = jsonResponse.candidates && jsonResponse.candidates[0];
+        const parts = cand && cand.content && cand.content.parts;
+        if (!Array.isArray(parts)) {
+            throw new Error(`Gemini response missing candidates[0].content.parts: ${JSON.stringify(jsonResponse).slice(0, 200)}`);
+        }
+        const text = parts.filter(b => b && typeof b.text === 'string').map(b => b.text).join('');
+        if (!text) throw new Error('Gemini response contained no text parts');
+        return text;
+    }
+
+    // openai-compatible
+    if (!Array.isArray(jsonResponse.choices) || jsonResponse.choices.length === 0) {
+        throw new Error(`API response missing 'choices': ${JSON.stringify(jsonResponse).slice(0, 200)}`);
+    }
+    const msg = jsonResponse.choices[0].message;
+    if (!msg || typeof msg.content !== 'string' || !msg.content) {
+        throw new Error(`API response choice missing message.content: ${JSON.stringify(jsonResponse.choices[0]).slice(0, 200)}`);
+    }
+    return msg.content;
+}
+
+// Model-list endpoints per provider kind ("query the API for model names").
+// Returns {url, headers} for a GET; parse the result with parseModelIds().
+function fetchModelsTarget(opts) {
+    const {
+        provider = 'openai', customUrl = '', useCustomUrl = false, apiKey = '',
+    } = opts || {};
+    const p = PROVIDERS[provider];
+    if (!p) throw new Error(`Unknown AI provider: ${provider}`);
+
+    const url = (useCustomUrl && customUrl) ? customUrl : p.defaultUrl;
+    if (!url) throw new Error(`No API URL configured for provider '${provider}'.`);
+    if (p.requiresKey && !apiKey) throw new Error(`No API key found for provider '${provider}'.`);
+
+    const headers = [];
+    let murl;
+
+    if (p.kind === 'anthropic') {
+        murl = url.replace(/\/messages$/, '') + '/models';
+        headers.push(['x-api-key', apiKey], ['anthropic-version', ANTHROPIC_VERSION]);
+    } else if (p.kind === 'google') {
+        murl = url.replace(/\/+$/, '') + '/models';
+        headers.push(['x-goog-api-key', apiKey]);
+    } else if (p.kind === 'azure') {
+        // resource root + models listing; keep the caller's api-version if present
+        const m = url.match(/^(.*?)\/openai\/deployments\//);
+        const root = m ? m[1] : url.replace(/\/+$/, '');
+        const q = url.match(/api-version=([^&]+)/);
+        murl = `${root}/openai/models${q ? '?api-version=' + q[1] : '?api-version=2024-10-21'}`;
+        headers.push(['api-key', apiKey]);
+    } else {
+        murl = url.replace(/\/chat\/completions.*$/, '').replace(/\/+$/, '') + '/models';
+        if (apiKey) headers.push(['Authorization', `Bearer ${apiKey}`]);
+    }
+    return { url: murl, headers };
+}
+
+// Lenient model-id extraction across response shapes:
+// openai/anthropic: {data:[{id}]}; google: {models:[{name:"models/x"}]};
+// azure: array-ish under data/models/value with id/name entries.
+function parseModelIds(json) {
+    if (!json || typeof json !== 'object') return [];
+    const out = [];
+    const push = (v) => {
+        if (typeof v === 'string' && v && out.indexOf(v) === -1) out.push(v);
+        else if (v && typeof v === 'object') {
+            const id = v.id || v.name;
+            if (typeof id === 'string' && id) {
+                const clean = id.replace(/^models\//, '');
+                if (out.indexOf(clean) === -1) out.push(clean);
+            }
+        }
+    };
+    for (const key of ['data', 'models', 'value']) {
+        if (Array.isArray(json[key])) json[key].forEach(push);
+    }
+    return out;
+}
+
+module.exports = { PROVIDERS, buildRequest, extractReplyText, fetchModelsTarget, parseModelIds, migrateModelValue, DEFAULT_MODEL, ANTHROPIC_VERSION };
