@@ -19,16 +19,11 @@ msgstr ""
 "X-Generator: Poedit 3.0.1\n"
 
 #. metadata.json->description
-#, fuzzy
 msgid ""
 "Cryptocurrency Ticker (Desklet) for Cinnamon Desktop that displays the "
 "current price for thousands of cryptocurrencies, and their daily percent "
 "changes."
-msgstr ""
-"Kryptowährungsticker (Desklet) für Cinnamon Desktop, der den aktuellen Preis "
-"für Tausende von Kryptowährungen und ihre täglichen prozentualen Änderungen "
-"anzeigt. Die offizielle Website für Neuigkeiten und Updates zu diesem "
-"Kryptowährungsticker: https://cryptocurrencyticker.xyz"
+msgstr "Kryptowährungsticker (Desklet) für Cinnamon Desktop, der den aktuellen Preis für Tausende von Kryptowährungen und ihre täglichen prozentualen Änderungen anzeigt."
 
 #. metadata.json->name
 msgid "Cryptocurrency Ticker"
@@ -541,55 +536,55 @@ msgstr ""
 
 #. settings-schema.json->head3->description
 msgid "Price Change % Options"
-msgstr ""
+msgstr "Optionen für die prozentuale Preisänderung"
 
 #. settings-schema.json->percent-change-1h->description
 msgid "Change 1h"
-msgstr ""
+msgstr "Änderung 1 Stunde"
 
 #. settings-schema.json->percent-change-1h->tooltip
 msgid "Disable to not see the 1h change in the ticker."
-msgstr ""
+msgstr "Deaktivieren, um die Änderung der letzten Stunde nicht im Ticker anzuzeigen."
 
 #. settings-schema.json->percent-change-24h->description
 msgid "Change 24h"
-msgstr ""
+msgstr "Änderung 24 Stunden"
 
 #. settings-schema.json->percent-change-24h->tooltip
 msgid "Disable to not see the 24h change in the ticker."
-msgstr ""
+msgstr "Deaktivieren, um die Änderung der letzten 24 Stunden nicht im Ticker anzuzeigen."
 
 #. settings-schema.json->percent-change-7d->description
 msgid "Change 7d"
-msgstr ""
+msgstr "Änderung 7 Tage"
 
 #. settings-schema.json->percent-change-7d->tooltip
 msgid "Disable to not see the 7d change in the ticker."
-msgstr ""
+msgstr "Deaktivieren, um die Änderung der letzten 7 Tage nicht im Ticker anzuzeigen."
 
 #. settings-schema.json->percent-change-30d->description
 msgid "Change 30d"
-msgstr ""
+msgstr "Änderung 30 Tage"
 
 #. settings-schema.json->percent-change-30d->tooltip
 msgid "Disable to not see the 30d change in the ticker."
-msgstr ""
+msgstr "Deaktivieren, um die Änderung der letzten 30 Tage nicht im Ticker anzuzeigen."
 
 #. settings-schema.json->percent-change-60d->description
 msgid "Change 60d"
-msgstr ""
+msgstr "Änderung 60 Tage"
 
 #. settings-schema.json->percent-change-60d->tooltip
 msgid "Disable to not see the 60d change in the ticker."
-msgstr ""
+msgstr "Deaktivieren, um die Änderung der letzten 60 Tage nicht im Ticker anzuzeigen."
 
 #. settings-schema.json->percent-change-90d->description
 msgid "Change 90d"
-msgstr ""
+msgstr "Änderung 90 Tage"
 
 #. settings-schema.json->percent-change-90d->tooltip
 msgid "Disable to not see the 90d change in the ticker."
-msgstr ""
+msgstr "Deaktivieren, um die Änderung der letzten 90 Tage nicht im Ticker anzuzeigen."
 
 #. settings-schema.json->head4->description
 msgid "Desklet UI"
@@ -617,9 +612,6 @@ msgstr ""
 "Hintergrundrahmenradius in px, 0 auswählen, um keinen Rahmenradius zu setzen."
 
 #. settings-schema.json->head5->description
-#, fuzzy
 msgid ""
 "This is an OPEN SOURCE project, if you like it please consider donating!"
-msgstr ""
-"Dies ist ein OPEN-SOURCE-Projekt. Wenn es Ihnen gefällt, denken Sie bitte "
-"über eine Spende nach! https://cryptocurrencyticker.xyz"
+msgstr "Dies ist ein OPEN-SOURCE-Projekt. Wenn es Ihnen gefällt, denken Sie bitte über eine Spende nach!"
