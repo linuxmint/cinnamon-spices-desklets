@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [2.2.0] - 2026-12-17
+- Implement cleanupOldRecords (was a no-op stub): prune cached articles and read status older than the new "Cache retention period" setting (default 180 days, 7-730), with VACUUM; stops unbounded database growth
 - Batch article-cache persistence: INSERTs are queued and flushed once per feed pass / debounce window / shutdown instead of a full DB export+write per article (removes quadratic I/O during refresh)
 - Fix article_cache schema: CREATE TABLE lacked last_accessed since v2.1.0 while INSERT/SELECT referenced it — every cache write failed on fresh databases (#1977 root cause); existing DBs migrate via ALTER TABLE on open
 

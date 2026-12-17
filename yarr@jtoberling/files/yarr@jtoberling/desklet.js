@@ -179,6 +179,7 @@ class YarrDesklet extends Desklet.Desklet {
     showReadStatusCheckbox = false;
     fontstyle = '';
     itemlimit = 50;
+    cacheRetentionDays = 180;
     refreshIcon = null;
     refreshButton = null;
     addArticleButton = null;
@@ -309,6 +310,7 @@ class YarrDesklet extends Desklet.Desklet {
             this.settings.bind("font", "font");
             this.settings.bind("text-color", "color");
             this.settings.bind("numberofitems", "itemlimit");
+            this.settings.bind("cacheRetentionDays", "cacheRetentionDays");
             this.settings.bind("listfilter", "listfilter");
             this.settings.bind('enablecopy', 'enablecopy');
 
@@ -644,9 +646,13 @@ class YarrDesklet extends Desklet.Desklet {
             // Load read status for last 3 months
             const threeMonthsAgo = Date.now() - (90 * 24 * 60 * 60 * 1000);
             this.readArticleIds = new Set(); // Will be loaded in _initializeData
-            // Periodically clean up old records
+            // Periodically clean up old records (retention from settings, default 180 days)
             GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 3600, () => {
-                this.databaseManager.cleanupOldRecords();
+                try {
+                    this.databaseManager.cleanupOldRecords(this.cacheRetentionDays);
+                } catch (e) {
+                    Logger.debug(`Periodic cleanup skipped: ${e.message}`);
+                }
                 return GLib.SOURCE_REMOVE;
             });
 

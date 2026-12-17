@@ -861,8 +861,61 @@ class DatabaseManager {
         return true;
     }
 
-    async cleanupOldRecords() {
-        // Not implemented - databases are managed per operation
+    async cleanupOldRecords(retentionDays = 180) {
+        // Prune stale cache/read-status rows so the databases (and therefore
+        // every export+write) stop growing forever. Was a no-op stub while the
+        // hourly timer kept calling it. Never throws: missing/corrupt dbs are
+        // skipped silently.
+        const days = (Number.isFinite(Number(retentionDays)) && Number(retentionDays) > 0)
+            ? Math.floor(Number(retentionDays)) : 180;
+        const cutoffMs = Date.now() - days * 86400000;
+        const cutoffSec = Math.floor(cutoffMs / 1000);
+        let pruned = 0;
+
+        try {
+            const db = await this._openDatabase('articleCache');
+            if (db) {
+                // timestamp = epoch ms written by cacheArticleData; last_accessed
+                // is mixed-type (epoch sec on insert, datetime text on update) so
+                // only numeric values take part in the comparison.
+                const pred = `(timestamp IS NOT NULL AND timestamp < ${cutoffMs}) OR (typeof(last_accessed) = 'integer' AND last_accessed < ${cutoffSec})`;
+                const before = db.exec(`SELECT COUNT(*) FROM article_cache WHERE ${pred}`)[0]?.values[0][0] || 0;
+                if (before > 0) {
+                    db.run(`DELETE FROM article_cache WHERE ${pred}`);
+                    if (typeof db.getRowsModified === 'function') db.getRowsModified();
+                    this.modifiedDatabases.add('articleCache');
+                    this._saveDatabase(db, 'articleCache');
+                    db.run(`VACUUM`);
+                    this._saveDatabase(db, 'articleCache');
+                    pruned += before;
+                    Logger.info(`cleanupOldRecords: pruned ${before} cached articles older than ${days} days`);
+                }
+            }
+        } catch (error) {
+            Logger.debug(`cleanupOldRecords articleCache skipped: ${error.message}`);
+        }
+
+        try {
+            const rd = await this._openDatabase('readStatus');
+            if (rd) {
+                const b1 = rd.exec(`SELECT COUNT(*) FROM read_articles WHERE timestamp IS NOT NULL AND timestamp < ${cutoffMs}`)[0]?.values[0][0] || 0;
+                if (b1 > 0) {
+                    rd.run(`DELETE FROM read_articles WHERE timestamp IS NOT NULL AND timestamp < ${cutoffMs}`);
+                    this.modifiedDatabases.add('readStatus');
+                    this._saveDatabase(rd, 'readStatus');
+                    pruned += b1;
+                }
+                const b2 = rd.exec(`SELECT COUNT(*) FROM read_status WHERE typeof(read_at) = 'text' AND read_at < datetime('now', '${days} days')`)[0]?.values[0][0] || 0;
+                if (b2 > 0) {
+                    rd.run(`DELETE FROM read_status WHERE typeof(read_at) = 'text' AND read_at < datetime('now', '${days} days')`);
+                    pruned += b2;
+                }
+            }
+        } catch (error) {
+            Logger.debug(`cleanupOldRecords readStatus skipped: ${error.message}`);
+        }
+
+        return pruned;
     }
 
     // Cleanup method to close all cached databases

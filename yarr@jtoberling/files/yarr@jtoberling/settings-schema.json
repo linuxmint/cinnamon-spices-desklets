@@ -36,6 +36,7 @@
         "feeds",
         "refreshInterval-spinner",
         "numberofitems",
+        "cacheRetentionDays",
         "filterlabel",
         "listfilter"
       ]
@@ -246,6 +247,16 @@
     "step": 1,
     "description": "Number of displayed articles",
     "tooltip": "Number of displayed articles in the list window."
+  },
+  "cacheRetentionDays": {
+    "type": "spinbutton",
+    "default": 180,
+    "min": 7,
+    "max": 730,
+    "step": 30,
+    "units": "days",
+    "description": "Cache retention period in days",
+    "tooltip": "Cached articles and read status older than this are pruned by the hourly cleanup. Keeps the databases small."
   },
 
   "filterlabel": {
