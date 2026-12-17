@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: AlbumArt3.0@claudiux 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-04-03 09:04+0200\n"
+"POT-Creation-Date: 2026-12-16 14:06+0100\n"
 "PO-Revision-Date: 2025-05-16 16:35+0200\n"
 "Last-Translator: qadzek\n"
 "Language-Team: \n"
@@ -16,21 +16,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. desklet.js:128
-msgid "Album Art"
-msgstr "Albumillustratie"
-
-#. desklet.js:434
+#. desklet.js:83
 msgid "Display Album Art at full size"
 msgstr "Toon albumillustratie op volledige grootte"
 
-#. desklet.js:441
+#. desklet.js:84
 msgid "Do not display this image"
 msgstr "Deze afbeelding niet weergeven"
 
-#. desklet.js:451
+#. desklet.js:85
 msgid "Do not display any new image"
 msgstr "Geen nieuwe afbeeldingen weergeven"
+
+#. desklet.js:155
+msgid "Album Art"
+msgstr "Albumillustratie"
 
 #. metadata.json->name
 msgid "Album Art for Radio3.0 and Enhanced Sound applets"
