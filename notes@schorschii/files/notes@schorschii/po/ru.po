@@ -20,7 +20,7 @@ msgstr ""
 
 #. desklet.js:148
 msgid "Refresh"
-msgstr ""
+msgstr "Обновить"
 
 #. desklet.js:161
 msgid ""
@@ -63,7 +63,7 @@ msgstr "Настройка названия десклета (только пр�
 
 #. settings-schema.json->note-taking-method->description
 msgid "Note Taking Method"
-msgstr ""
+msgstr "Способ хранения заметки"
 
 #. settings-schema.json->note-taking-method->options
 msgid "Text File"
@@ -91,7 +91,7 @@ msgstr "%f заменится на путь к текстовому файлу."
 
 #. settings-schema.json->note-text->description
 msgid "Write Your Note"
-msgstr ""
+msgstr "Напишите заметку"
 
 #. settings-schema.json->style->description
 msgid "Notes style"
@@ -263,25 +263,23 @@ msgstr "Выберите желаемый фон."
 
 #. settings-schema.json->text-shadow->description
 msgid "Text shadow"
-msgstr ""
+msgstr "Тень текста"
 
 #. settings-schema.json->text-shadow-color->description
-#, fuzzy
 msgid "Text shadow color"
-msgstr "Цвет текста"
+msgstr "Цвет тени текста"
 
 #. settings-schema.json->bg-color->description
 msgid "Background color"
-msgstr ""
+msgstr "Цвет фона"
 
 #. settings-schema.json->bg-color->tooltip
-#, fuzzy
 msgid "Set the background color of this desklet."
-msgstr "Настройка цвета текста дисклета."
+msgstr "Настройка цвета фона дисклета."
 
 #. settings-schema.json->enable-word-wrap->description
 msgid "Enable word wrap"
-msgstr ""
+msgstr "Включить перенос слов"
 
 #. settings-schema.json->hide-decorations->description
 msgid "Hide decorations"
@@ -302,10 +300,8 @@ msgid "Font size"
 msgstr "Размер шрифта"
 
 #. settings-schema.json->size-font->tooltip
-#, fuzzy
 msgid "Increase or decrease the note font size."
-msgstr ""
-"Коэффициент масштабирования - увеличение или уменьшение размера дисклета."
+msgstr "Увеличение или уменьшение размера шрифта заметки."
 
 #. settings-schema.json->font-bold->description
 msgid "Bold"
@@ -338,15 +334,15 @@ msgstr ""
 
 #. settings-schema.json->stretch-note-size->description
 msgid "Stretch note to increase size"
-msgstr ""
+msgstr "Растягивать заметку для увеличения размера"
 
 #. settings-schema.json->note-height->description
 msgid "Note height"
-msgstr ""
+msgstr "Высота заметки"
 
 #. settings-schema.json->note-width->description
 msgid "Note width"
-msgstr ""
+msgstr "Ширина заметки"
 
 #. settings-schema.json->use-custom-label->description
 msgid "Use a custom desklet label"
