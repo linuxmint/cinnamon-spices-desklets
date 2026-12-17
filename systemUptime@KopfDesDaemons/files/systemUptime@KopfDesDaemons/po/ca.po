@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: systemUptime@KopfDesDaemons 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-07-31 22:57+0200\n"
+"POT-Creation-Date: 2026-04-03 18:54+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Dan <d3vf4n-linux (at) tutanota (dot) com>\n"
 "Language-Team: \n"
@@ -16,43 +16,43 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.6\n"
 
 #. metadata.json->name
-#. desklet.js:61
+#. desklet.js:39
 msgid "System Uptime"
 msgstr "Temps d'ús del sistema"
 
-#. desklet.js:69
+#. desklet.js:102
 msgid "Uptime:"
 msgstr "Temps d'ús:"
 
-#. desklet.js:70 desklet.js:79
-msgid "Loading..."
-msgstr "S'està carregant..."
-
-#. desklet.js:76
+#. desklet.js:110
 msgid "Start time:"
 msgstr "Hora d'inici:"
 
-#. desklet.js:139
+#. desklet.js:169
 msgid "days"
 msgstr "dies"
 
-#. desklet.js:139
+#. desklet.js:169
 msgid "hrs"
+msgstr "hrs"
+
+#. desklet.js:169
+msgid "min"
+msgstr "min"
+
+#. desklet.js:175
+msgid "hours"
 msgstr "hores"
 
-#. desklet.js:139
-msgid "min"
+#. desklet.js:175
+msgid "minutes"
 msgstr "minuts"
 
-#. desklet.js:146
-msgid "hours"
-msgstr ""
-
-#. desklet.js:146
-msgid "minutes"
+#. desklet.js:179 desklet.js:212
+msgid "Error"
 msgstr ""
 
 #. metadata.json->description
@@ -63,19 +63,30 @@ msgstr "Mostra el temps de funcionament del sistema."
 msgid "Style"
 msgstr "Estil"
 
-#. settings-schema.json->fontSize->description
-msgid "Font size"
-msgstr "Mida de la lletra"
+#. settings-schema.json->scale-size->description
+msgid "Desklet scale size"
+msgstr ""
 
-#. settings-schema.json->colorLabel->description
+#. settings-schema.json->hide-decorations->description
+msgid "Hide decorations"
+msgstr ""
+
+#. settings-schema.json->label-color->description
 msgid "Label color"
 msgstr "Color de les etiquetes"
 
-#. settings-schema.json->showStartDate->description
-#, fuzzy
-msgid "Show start date"
-msgstr "Hora d'inici:"
-
-#. settings-schema.json->showUptimeInDays->description
-msgid "Show uptime in days"
+#. settings-schema.json->show-icon->description
+msgid "Show icon"
 msgstr ""
+
+#. settings-schema.json->head1->description
+msgid "Value format"
+msgstr ""
+
+#. settings-schema.json->show-start-date->description
+msgid "Show start date"
+msgstr "Mostra l'hora d'inici:"
+
+#. settings-schema.json->show-uptime-in-days->description
+msgid "Show uptime in days"
+msgstr "Mostra el temps engegat en dies"
