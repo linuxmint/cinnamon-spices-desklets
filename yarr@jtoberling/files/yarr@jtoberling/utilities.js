@@ -8,6 +8,40 @@ const Logger = require('./logger');
 class Utilities {
     constructor() { }
 
+    // --- Search haystack (P4) -------------------------------------------------
+    // Precomputed per-item lowercase, tag-stripped text so search filtering
+    // never re-lowercases raw HTML descriptions on every display rebuild.
+    static SEARCH_HAYSTACK_MAX = 8192;
+
+    static stripHtml(text) {
+        if (typeof text !== 'string') return '';
+        return text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    static buildSearchHaystack(item) {
+        const title = (item && typeof item.title === 'string') ? item.title : '';
+        const desc = Utilities.stripHtml(item && item.description);
+        let hay = (title + ' ' + desc).toLowerCase();
+        if (hay.length > Utilities.SEARCH_HAYSTACK_MAX) {
+            hay = hay.slice(0, Utilities.SEARCH_HAYSTACK_MAX);
+        }
+        return hay;
+    }
+
+    static matchesSearch(item, query) {
+        if (!query) return true;
+        const q = String(query).toLowerCase().trim();
+        if (!q) return true;
+        if (!item) return false;
+        // Self-invalidating cache: recompute only when title/description changed
+        const src = `${item.title || ''}\u0000${typeof item.description === 'string' ? item.description : ''}`;
+        if (item._searchSrc !== src) {
+            item._searchSrc = src;
+            item._searchLower = Utilities.buildSearchHaystack(item);
+        }
+        return typeof item._searchLower === 'string' && item._searchLower.indexOf(q) !== -1;
+    }
+
     // Simple synchronous hash function for generating keys
     simpleHash(str) {
         let hash = 0;

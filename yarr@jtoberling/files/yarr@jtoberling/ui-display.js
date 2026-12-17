@@ -459,13 +459,8 @@ class UIDisplay {
                         return false;
                     }
 
-                    if (this.desklet.searchFilter) {
-                        const searchText = this.desklet.searchFilter.toLowerCase();
-                        const matches = (item.title && item.title.toLowerCase().includes(searchText)) ||
-                            (item.description && typeof item.description === 'string' && item.description.toLowerCase().includes(searchText));
-                        if (!matches) {
-                            return false;
-                        }
+                    if (this.desklet.searchFilter && !Utilities.matchesSearch(item, this.desklet.searchFilter)) {
+                        return false;
                     }
 
                     // Check if article should be displayed based on feed runtime display state
