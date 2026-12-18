@@ -37,7 +37,8 @@ const { to_string } = _require("./lib/to-string");
 
 const UUID = "AlbumArt3.0@claudiux";
 const HOME_DIR = GLib.get_home_dir();
-const DESKLET_DIR = HOME_DIR + "/.local/share/cinnamon/desklets/" + UUID;
+const USER_DATA_DIR = GLib.get_user_data_dir();
+const DESKLET_DIR = USER_DATA_DIR + "/cinnamon/desklets/" + UUID;
 const ENABLED_DESKLETS_KEY = 'enabled-desklets';
 const XDG_RUNTIME_DIR = GLib.getenv("XDG_RUNTIME_DIR");
 const TMP_ALBUMART_DIR = XDG_RUNTIME_DIR + "/AlbumArt";
@@ -55,7 +56,7 @@ const INSTALL_TRANSLATIONS_SCRIPT = DESKLET_DIR + "/scripts/install-translations
  * @str: string to try to translate.
  * Try firstly with UUID domain, secondly with "cinnamon" domain, then with general domain.
  */
-Gettext.bindtextdomain(UUID, HOME_DIR + "/.local/share/locale");
+Gettext.bindtextdomain(UUID, USER_DATA_DIR + "/locale");
 Gettext.bindtextdomain("cinnamon", "/usr/share/locale");
 function _(str) {
     let customTrans = Gettext.dgettext(UUID, str);
@@ -79,6 +80,10 @@ var AlbumArtRadio30 = class AlbumArtRadio30 extends Desklet.Desklet {
 
         //~ Util.spawnCommandLine("bash -c '%s'".format(INSTALL_TRANSLATIONS_SCRIPT));
 
+        this.MSG_DISPLAY_AT_FULL_SIZE = _("Display Album Art at full size");
+        this.MSG_DONT_DISPLAY_THIS_IMAGE = _("Do not display this image");
+        this.MSG_NO_ANY_IMAGE = _("Do not display any new image");
+
         this._bin = null;
         this.update_id = null;
         this.old_image_path = null;
@@ -91,11 +96,6 @@ var AlbumArtRadio30 = class AlbumArtRadio30 extends Desklet.Desklet {
         this.realHeight = 720;
         this.oldRealWidth = 1280;
         this.oldRealHeight = 720;
-
-        this.MSG_DISPLAY_AT_FULL_SIZE = _("Display Album Art at full size");
-        this.MSG_DONT_DISPLAY_THIS_IMAGE = _("Do not display this image");
-        this.MSG_NO_ANY_IMAGE = _("Do not display any new image");
-
 
         this.shuffle = false;
         this.delay = 3;

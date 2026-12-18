@@ -11,7 +11,6 @@
     font-size: 1.15em;
     font-weight: bold;
     color: #eeeeee;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-bottom: 1px;
 }
 
@@ -32,7 +31,6 @@
 .calendarium-progress {
     font-size: 0.92em;
     color: #aaddff;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Traditional month name ───────────────────────── */
@@ -40,7 +38,6 @@
     font-size: 0.85em;
     font-style: italic;
     color: #aaaaaa;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-bottom: 4px;
 }
 
@@ -49,7 +46,6 @@
     font-size: 0.85em;
     font-style: italic;
     color: #ccbbaa;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-bottom: 4px;
 }
 
@@ -62,13 +58,11 @@
 .calendarium-moon {
     font-size: 1.08em;
     color: #ccccff;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 .calendarium-moon-age {
     font-size: 0.85em;
     color: #9999cc;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Sun ──────────────────────────────────────────── */
@@ -80,7 +74,6 @@
 .calendarium-sun {
     font-size: 1.00em;
     color: #ffdd88;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Additional cities ────────────────────────────── */
@@ -92,13 +85,11 @@
     font-size: 0.92em;
     color: #ddbb66;
     font-weight: bold;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 .calendarium-city {
     font-size: 0.92em;
     color: #ddbb66;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 .calendarium-city-time {
@@ -110,7 +101,6 @@
 .calendarium-city-tz {
     font-size: 0.77em;
     color: #997744;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Zodiac ───────────────────────────────────────── */
@@ -122,13 +112,11 @@
 .calendarium-zodiac-western {
     font-size: 1.00em;
     color: #88ffcc;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 .calendarium-zodiac-chinese {
     font-size: 1.00em;
     color: #66ddaa;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Name days ────────────────────────────────────── */
@@ -139,34 +127,29 @@
 .calendarium-nameday {
     font-size: 1.00em;
     color: #ffffff;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-top: 4px;
 }
 
 .calendarium-nameday-sub {
     font-size: 0.85em;
     color: #bbbbbb;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── National holidays ────────────────────────────── */
 .calendarium-holiday {
     font-size: 0.85em;
     color: #aaaaaa;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 .calendarium-holiday-public {
     font-size: 0.92em;
     font-weight: bold;
     color: #ffcc44;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 .calendarium-holiday-upcoming {
     font-size: 0.85em;
     color: #aa9966;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Seasonal periods (Lent, Advent, Carnival…) ──── */
@@ -174,7 +157,6 @@
     font-size: 0.85em;
     font-style: italic;
     color: #ccaadd;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-top: 2px;
 }
 
@@ -182,7 +164,6 @@
 .calendarium-period-upcoming {
     font-size: 0.85em;
     color: #bb99cc;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Moon rise / set times ────────────────────────── */
@@ -194,14 +175,12 @@
 .calendarium-moontime {
     font-size: 1.00em;
     color: #ccccff;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Equinox and solstice ─────────────────────────── */
 .calendarium-solstice {
     font-size: 0.92em;
     color: #aaffcc;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-top: 2px;
 }
 
@@ -209,7 +188,6 @@
 .calendarium-altcal {
     font-size: 0.85em;
     color: #aaaacc;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-top: 4px;
 }
 
@@ -217,14 +195,12 @@
 .calendarium-newyear {
     font-size: 0.92em;
     color: #ffaaaa;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 /* ── Wikipedia section ────────────────────────────── */
 .calendarium-wiki-header {
     font-size: 0.77em;
     color: #777777;
-    font-family: "DejaVu Sans", Sans-serif;
     padding-top: 6px;
     text-transform: uppercase;
 }
@@ -232,12 +208,10 @@
 .calendarium-wiki {
     font-size: 0.85em;
     color: #bbbbbb;
-    font-family: "DejaVu Sans", Sans-serif;
 }
 
 .calendarium-wiki-featured {
     font-size: 0.85em;
     color: #dddddd;
     font-style: italic;
-    font-family: "DejaVu Sans", Sans-serif;
 }
