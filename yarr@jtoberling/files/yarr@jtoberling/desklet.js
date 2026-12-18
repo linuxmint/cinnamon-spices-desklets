@@ -636,11 +636,6 @@ class YarrDesklet extends Desklet.Desklet {
             this._showOnlyFavorites = false;
             Logger.debug(`Forced favorites filter reset to OFF on startup: showOnlyFavorites = ${this.showOnlyFavorites}`);
 
-            // Add periodic focus check to prevent background handler interception
-            this._startPeriodicFocusCheck();
-
-
-
             this.settings.bind('showReadStatusCheckbox', 'showReadStatusCheckbox');
 
             // Load read status for last 3 months
@@ -839,7 +834,6 @@ class YarrDesklet extends Desklet.Desklet {
             if (this.actor) {
                 // Minimal focus restoration to avoid system contention
                 this.actor.set_reactive(true);
-                this.actor.set_can_focus(true);
                 this.actor.show();
 
                 // REMOVED: Unnecessary queue_redraw that can cause system instability
@@ -848,7 +842,6 @@ class YarrDesklet extends Desklet.Desklet {
                 // Minimal main container restoration
                 if (this.mainBox) {
                     this.mainBox.set_reactive(true);
-                    this.mainBox.set_can_focus(true);
                     this.mainBox.show();
                 }
 
@@ -873,7 +866,6 @@ class YarrDesklet extends Desklet.Desklet {
                 const scrollView = this.uiDisplay.desklet.dataBox.get_parent();
                 if (scrollView && scrollView.set_reactive) {
                     scrollView.set_reactive(true);
-                    scrollView.set_can_focus(true);
                     Logger.debug("Scroll view reactivity restored");
                 }
             }
@@ -881,120 +873,18 @@ class YarrDesklet extends Desklet.Desklet {
             // Restore main container scroll capability
             if (this.mainBox) {
                 this.mainBox.set_reactive(true);
-                this.mainBox.set_can_focus(true);
                 Logger.debug("Main box scroll capability restored");
             }
 
             // Restore desklet actor scroll capability
             if (this.actor) {
                 this.actor.set_reactive(true);
-                this.actor.set_can_focus(true);
                 Logger.debug("Desklet actor scroll capability restored");
             }
 
             Logger.info("Targeted scroll event handling restored successfully");
         } catch (e) {
             Logger.error('Error restoring scroll event handling: ' + e);
-        }
-    }
-
-    _restoreDeskletFocus() {
-        try {
-            // Prevent duplicate execution within short time
-            const now = Date.now();
-            if (this._lastFocusRestoration && (now - this._lastFocusRestoration < 5000)) {
-                Logger.debug("Focus restoration executed recently, skipping to avoid contention");
-                return;
-            }
-            this._lastFocusRestoration = now;
-
-            Logger.debug("Restoring desklet focus (targeted approach)...");
-
-            if (!this.actor) {
-                Logger.debug("Actor not available for focus restoration");
-                return;
-            }
-
-            // TARGETED APPROACH: Only restore focus for desklet components
-            // Avoid any global stage manipulation that can interfere with system events
-
-            // Ensure actor is visible and reactive
-            this.actor.set_reactive(true);
-            this.actor.set_can_focus(true);
-            this.actor.show();
-
-            // Restore focus on main container
-            if (this.mainBox) {
-                this.mainBox.set_reactive(true);
-                this.mainBox.set_can_focus(true);
-                this.mainBox.show();
-            }
-
-            // Restore focus on scroll container specifically
-            if (this.uiDisplay && this.uiDisplay.desklet && this.uiDisplay.desklet.dataBox) {
-                const scrollView = this.uiDisplay.desklet.dataBox.get_parent();
-                if (scrollView && scrollView.set_reactive) {
-                    scrollView.set_reactive(true);
-                    scrollView.set_can_focus(true);
-                }
-            }
-
-            // Restore header container reactivity
-            if (this.headerContainer) {
-                this.headerContainer.set_reactive(true);
-                this.headerContainer.set_can_focus(true);
-            }
-
-            Logger.info("Targeted focus restoration completed - no global interference");
-
-        } catch (e) {
-            Logger.error('Error in targeted focus restoration: ' + e);
-        }
-    }
-
-    _startPeriodicFocusCheck() {
-        try {
-            Logger.info("Starting periodic focus check to prevent background handler interception");
-
-            // Check focus every 15 minutes (minimal system impact to prevent Cinnamon conflicts)
-            this._focusCheckTimer = this.timerManager.addGLibTimer(900, () => {
-                // Only check if system appears stable and not busy
-                if (this._isSystemStable() && !this._resumeInProgress && !this._isSuspended) {
-                    this._checkAndRestoreFocus();
-                } else {
-                    Logger.debug("System appears busy, skipping focus check");
-                }
-                return GLib.SOURCE_CONTINUE;
-            });
-
-        } catch (e) {
-            Logger.error('Error starting periodic focus check: ' + e);
-        }
-    }
-
-    _isSystemStable() {
-        try {
-            // Comprehensive stability check
-            if (this._isSuspended) {
-                Logger.debug('System suspended, not stable');
-                return false;
-            }
-
-            if (this._resumeInProgress) {
-                Logger.debug('Resume in progress, not stable');
-                return false;
-            }
-
-            // Check if we recently performed focus restoration
-            if (this._lastFocusRestoration && (Date.now() - this._lastFocusRestoration < 3000)) {
-                Logger.debug('Recent focus restoration, system may not be stable');
-                return false;
-            }
-
-            return true;
-        } catch (e) {
-            Logger.debug('Error checking system stability: ' + e);
-            return false; // Default to safe
         }
     }
 
@@ -1093,52 +983,6 @@ class YarrDesklet extends Desklet.Desklet {
             // Clear flag on error to prevent getting stuck
             this._isUpdatingDisplay = false;
             this._displayUpdateStartTime = null;
-        }
-    }
-
-    _checkAndRestoreFocus() {
-        try {
-            if (!this.actor || (typeof this.actor.isDestroyed === 'function' && this.actor.isDestroyed())) {
-                return;
-            }
-
-            // Check if focus restoration is already in progress
-            if (this._lastFocusRestoration && (Date.now() - this._lastFocusRestoration < 5000)) {
-                Logger.debug("Focus restoration recently performed, skipping check");
-                return;
-            }
-
-            let focusRestorationNeeded = false;
-
-            // Check if the actor is still reactive and can focus
-            if (!this.actor.reactive || !this.actor.can_focus) {
-                Logger.debug("Detected actor focus loss");
-                focusRestorationNeeded = true;
-            }
-
-            // Check if mainBox is still reactive
-            if (this.mainBox && (!this.mainBox.reactive || !this.mainBox.can_focus)) {
-                Logger.debug("Detected main box focus loss");
-                focusRestorationNeeded = true;
-            }
-
-            // Check scroll container reactivity
-            if (this.uiDisplay && this.uiDisplay.desklet && this.uiDisplay.desklet.dataBox) {
-                const scrollView = this.uiDisplay.desklet.dataBox.get_parent();
-                if (scrollView && scrollView.set_reactive && (!scrollView.reactive || !scrollView.can_focus)) {
-                    Logger.debug("Detected scroll view focus loss");
-                    focusRestorationNeeded = true;
-                }
-            }
-
-            // Only restore focus if needed - targeted approach only
-            if (focusRestorationNeeded) {
-                Logger.debug("Targeted focus restoration needed, applying fix...");
-                this._restoreDeskletFocus();
-            }
-
-        } catch (e) {
-            Logger.debug('Error in focus check: ' + e);
         }
     }
 
