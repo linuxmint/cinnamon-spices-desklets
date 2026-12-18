@@ -67,4 +67,7 @@ assert(!ud.includes('tooltip_text'), 'no St.tooltip_text ctor property (unsuppor
     assert(ud.includes('_closeSearchPopup'), 'popup close helper still defined');
 }
 
+assert(fs.existsSync(path.join(ROOT, 'yarr-ai-summary.svg')), 'bundled AI sparkle icon shipped');
+assert(ud.includes('yarr-ai-icon'), 'AI trigger uses bundled icon via CSS');
+
 process.exit(failed ? 1 : 0);

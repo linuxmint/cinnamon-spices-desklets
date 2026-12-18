@@ -948,11 +948,12 @@ class UIDisplay {
         // AI summary button
         if (this.desklet.ai_enablesummary && (item.description || item.channel === _('Manual'))) {
             const sumBtn = new St.Button({ style_class: 'yarr-button' });
-            const sumIcon = new St.Icon({ icon_name: 'view-list-symbolic', icon_size: 16 });
+            const sumIcon = new St.Icon({ style_class: 'yarr-ai-icon', icon_size: 16 });
             sumBtn.set_child(sumIcon);
 
             this.desklet._signals.connect(sumBtn, 'clicked', async () => {
                 try {
+                    sumIcon.style_class = '';
                     sumIcon.set_icon_name('process-working-symbolic');
 
                     if (this.desklet.showReadStatusCheckbox) {
@@ -960,9 +961,11 @@ class UIDisplay {
                     }
 
                     await this.desklet.summarizeUri(this.desklet.ai_dumptool, item, lineBox, sumIcon);
+                    sumIcon.style_class = '';
                     sumIcon.set_icon_name('document-edit-symbolic');
                 } catch (e) {
                     Logger.error(`Error in AI summary: ${e}`);
+                    sumIcon.style_class = '';
                     sumIcon.set_icon_name('dialog-error-symbolic');
 
                     // Show user-friendly error message
@@ -974,7 +977,8 @@ class UIDisplay {
                     // Reset icon after a delay to show completion
                     setTimeout(() => {
                         if (sumIcon) {
-                            sumIcon.set_icon_name('document-edit-symbolic');
+                            sumIcon.style_class = '';
+                    sumIcon.set_icon_name('document-edit-symbolic');
                         }
                     }, 3000);
                 }
