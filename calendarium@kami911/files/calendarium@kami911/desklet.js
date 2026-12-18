@@ -1565,13 +1565,34 @@ CalendariumDesklet.prototype = {
         let lon = this.use_manual_location ? this.longitude : sysLoc.lon;
         let mt  = Sun.getMoonTimes(now, lat, lon, this._getPrimaryUtcOffsetHours());
 
-        let riseStr = mt.moonrise || _("No data");
-        let setStr  = mt.moonset  || _("No data");
+        let riseStr = this._moonTimeStr(mt, "moonrise", now);
+        let setStr  = this._moonTimeStr(mt, "moonset",  now);
 
         this._labelMoonrise.set_text("\u263E\u2191 " + riseStr);
         this._labelMoonset.set_text( "\u263E\u2193 " + setStr);
         this._moonriseTooltip.set_text(_("Moonrise") + ": " + riseStr);
         this._moonsetTooltip.set_text( _("Moonset")  + ": " + setStr);
+    },
+
+    /**
+     * Render a moonrise/moonset field. When the event falls on a later
+     * calendar day (rare day-skip near the scan boundary, or the Moon
+     * staying up/down for days near the poles), say so instead of just
+     * printing a bare time that would otherwise look like "today".
+     */
+    _moonTimeStr: function(mt, key, now) {
+        if (mt.moonAlwaysUp)   return _("Moon always up");
+        if (mt.moonAlwaysDown) return _("Moon always down");
+
+        let time = mt[key];
+        if (!time) return _("No data");
+
+        let dayOffset = mt[key + "DayOffset"] || 0;
+        if (dayOffset === 0) return time;
+        if (dayOffset === 1) return time + " (" + _("Tomorrow") + ")";
+
+        let evDate = new Date(now.getTime() + dayOffset * 86400000);
+        return this._glibFromDate(evDate).format("%m.%d.") + " " + time;
     },
 
     _updateSolstice: function(now) {

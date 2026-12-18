@@ -205,11 +205,11 @@ msgstr ""
 msgid "Moon phase"
 msgstr ""
 
-#. desklet.js:698 desklet.js:699 desklet.js:1478
+#. desklet.js:776 desklet.js:777 desklet.js:1573
 msgid "Moonrise"
 msgstr ""
 
-#. desklet.js:706 desklet.js:707 desklet.js:1479
+#. desklet.js:784 desklet.js:785 desklet.js:1574
 msgid "Moonset"
 msgstr ""
 
@@ -295,15 +295,23 @@ msgstr ""
 msgid "Moon age"
 msgstr ""
 
-#. desklet.js:1350
+#. desklet.js:1445
 msgid "Polar day"
 msgstr ""
 
-#. desklet.js:1351
+#. desklet.js:1446
 msgid "Polar night"
 msgstr ""
 
-#. desklet.js:1352 desklet.js:1473 desklet.js:1474
+#. desklet.js:1584
+msgid "Moon always up"
+msgstr ""
+
+#. desklet.js:1585
+msgid "Moon always down"
+msgstr ""
+
+#. desklet.js:1447 desklet.js:1588
 msgid "No data"
 msgstr ""
 
@@ -311,7 +319,7 @@ msgstr ""
 msgid "Name days"
 msgstr ""
 
-#. desklet.js:1402
+#. desklet.js:1402 desklet.js:1592
 msgid "Tomorrow"
 msgstr ""
 
