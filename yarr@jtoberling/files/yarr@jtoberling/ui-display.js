@@ -265,11 +265,12 @@ class UIDisplay {
                 if (!inside) close();
                 return Clutter.EVENT_PROPAGATE;
             });
-            this._searchPopup = { pop, outsideId };
-            // Focus must land after the actor is allocated; synchronous grab during the
-            // click handler can be lost, so retry on idle as well.
-            const _grab = () => { global.stage.set_key_focus(entry); return GLib.SOURCE_REMOVE; };
-            global.stage.set_key_focus(entry);
+            // Cinnamon routes keyboard focus through focus groups (see modalDialog.js):
+            // a bare stage child never receives keys until its group is registered.
+            const fgId = global.focus_manager.add_group(pop);
+            this._searchPopup = { pop, outsideId, fgId };
+            const _grab = () => { entry.grab_key_focus(); return GLib.SOURCE_REMOVE; };
+            entry.grab_key_focus();
             GLib.idle_add(GLib.PRIORITY_DEFAULT, _grab);
         });
 
@@ -1814,6 +1815,7 @@ class UIDisplay {
     _closeSearchPopup() {
         if (!this._searchPopup) return;
         try { global.stage.disconnect(this._searchPopup.outsideId); } catch (e) {}
+        try { global.focus_manager.remove_group(this._searchPopup.fgId); } catch (e) {}
         try { this._searchPopup.pop.destroy(); } catch (e) {}
         this._searchPopup = null;
     }

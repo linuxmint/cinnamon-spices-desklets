@@ -62,7 +62,7 @@ assert(!ud.includes('tooltip_text'), 'no St.tooltip_text ctor property (unsuppor
 
 {
     const sb = ud.slice(ud.indexOf("searchButton, 'clicked'"), ud.indexOf('// Connect clear button'));
-    assert(sb.includes('GLib.idle_add(GLib.PRIORITY_DEFAULT, _grab)'), 'search popup re-grabs focus on idle after open');
+    assert(sb.includes('global.focus_manager.add_group(pop)') && sb.includes('entry.grab_key_focus()'), 'popup registers focus group like modalDialog then grabs entry');
 }
 
 assert(!ud.slice(ud.indexOf("searchButton, 'clicked'"), ud.indexOf("// Connect clear button")).includes('ModalDialog'), 'search uses compact popup, not system modal');
