@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [2.2.0] - 2026-12-17
+- Actor-lifecycle hardening: stale _articleDOMRefs dropped on rebuild and validated with isDestroyed() before async AI-insertion touches them (use-of-destroyed-actor was a Gjs-CRITICAL GC-sweep source per cinnamon-spices-applets#7090/#6933 family).
 - Kill the stage-overlay click thief: single-click no longer spawns a global-stage tooltip (it intercepted mouse events meant for apps stacked above the desklet); hide path now removes the stage child, rebuilds tear tooltips down first, auto-hide shortened 5s to 3s. Hover tooltips untouched.
 - AI settings refactor to one clean surface: single ai_endpoint entry (legacy ai_url/ai_use_custom_url migrate transparently), single free-text ai_model (the standard/custom combobox trio removed), new ai_timeout_seconds spinbutton (default 30, 5-600) driving both the summary race and the content-fetch kill timer (was hardcoded 15/30 s); six prompt-example buttons dropped. resolveAiConfig() is the pure, unit-tested source of truth.
 - Unify article marking into ONE read event: single-click on the title now toggles read state through the same _toggleReadStatus path as the checkbox (was one-way mark-as-read + separate dim styling); double-click still opens the viewer. Added a per-article expand/collapse icon for existing AI summaries (collapsed by default instead of always-on inline block).

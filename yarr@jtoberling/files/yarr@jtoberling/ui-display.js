@@ -419,6 +419,7 @@ class UIDisplay {
     displayItems() {
         try {
             this._hideTooltip();
+            if (this.desklet._articleDOMRefs) this.desklet._articleDOMRefs.clear();
             Logger.debug(`displayItems called - rebuilding display with ${this.desklet.items.size} total items`);
 
             // CRITICAL FIX: Safety check - if no favorites exist, force filter OFF
@@ -1829,6 +1830,12 @@ class UIDisplay {
             // CRITICAL FIX: Use stored DOM references for reliable article identification
             if (this.desklet._articleDOMRefs && this.desklet._articleDOMRefs.has(item.key)) {
                 const domRef = this.desklet._articleDOMRefs.get(item.key);
+                const _deadActor = (a) => !a || (typeof a.isDestroyed === 'function' && a.isDestroyed());
+                if (_deadActor(domRef.subItemBox) || _deadActor(domRef.lineBox)) {
+                    // row was rebuilt/destroyed since the ref was stored — drop stale ref
+                    this.desklet._articleDOMRefs.delete(item.key);
+                    return false;
+                }
                 Logger.debug(`Found DOM reference for article key: ${item.key}`);
 
                 // Check if AI response already exists
