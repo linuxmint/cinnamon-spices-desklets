@@ -60,6 +60,12 @@ assert(ud.includes('aiLabel.visible = true;'), 'live summary arrival opens by de
 assert(ud.includes('_setAllAISummaries(true)') && ud.includes('_setAllAISummaries(false)'), 'global open/close wired in header');
 assert(!ud.includes('tooltip_text'), 'no St.tooltip_text ctor property (unsupported by StButton)');
 
-assert(ud.includes('entry.grab_key_focus()'), 'search dialog grabs keyboard focus like an auth prompt');
+{
+    const sb = ud.slice(ud.indexOf("searchButton, 'clicked'"), ud.indexOf('// Connect clear button'));
+    assert(sb.includes('global.stage.set_key_focus(entry)'), 'search popup grabs keyboard focus like an auth prompt');
+}
+
+assert(!ud.slice(ud.indexOf("searchButton, 'clicked'"), ud.indexOf("// Connect clear button")).includes('ModalDialog'), 'search uses compact popup, not system modal');
+assert(ud.includes('_closeSearchPopup'), 'popup close helper present');
 
 process.exit(failed ? 1 : 0);

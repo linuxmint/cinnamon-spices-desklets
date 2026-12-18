@@ -224,85 +224,49 @@ class UIDisplay {
 
         // Connect search button to show modal dialog
         this.desklet._signals.connect(this.desklet.searchButton, 'clicked', () => {
-            let dialog = new ModalDialog.ModalDialog();
-
-            // Add title
-            let titleBin = new St.Bin({
-                style_class: 'search-title',
-                style: 'margin-bottom: 10px;'
-            });
-
-            let titleLabel = new St.Label({
-                text: _("Search Articles"),
-                style_class: 'search-title-text',
-                style: 'font-size: 16px; font-weight: bold;'
-            });
-
-            titleBin.set_child(titleLabel);
-            dialog.contentLayout.add(titleBin);
-
-            // Add search entry
-            let entry = new St.Entry({
-                name: 'searchEntry',
-                hint_text: _("Type to search..."),
-                track_hover: true,
-                reactive: true,
-                can_focus: true,
-                style: 'width: 420px; min-width: 420px; font-size: 14px;'
-            });
-
-            // Set initial text if there's an existing filter
-            if (this.desklet.searchFilter) {
-                entry.set_text(this.desklet.searchFilter);
-            }
-
-            dialog.contentLayout.add(entry);
-
-            // Handle Enter key
-            this.desklet._signals.connect(entry.clutter_text, 'key-press-event', (actor, event) => {
-                let symbol = event.get_key_symbol();
-                if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter) {
-                    let text = entry.get_text();
-                    if (text) {
-                        this.desklet.searchFilter = text;
-                        this.desklet.searchLabel.text = " " + text;
-                        this.desklet.clearSearchButton.visible = true;
-                        this.desklet.displayItems(this.desklet);
-                    }
-                    dialog.close();
-                    return Clutter.EVENT_STOP;
+            // Compact popup instead of fullscreen system modal: small themed box
+            // anchored near the search button; no dim overlay, stage keeps working.
+            this._closeSearchPopup();
+            const pop = new St.BoxLayout({ style_class: 'menu', vertical: false, reactive: true });
+            pop.style = 'padding: 8px; spacing: 6px; border-radius: 6px;';
+            const entry = new St.Entry({ hint_text: _("Type to search..."), can_focus: true, style: 'width: 320px;' });
+            if (this.desklet.searchFilter) entry.set_text(this.desklet.searchFilter);
+            const applyBtn = new St.Button({ label: _("Search"), style_class: 'modal-button' });
+            const cancelBtn = new St.Button({ label: _("Cancel"), style_class: 'modal-button' });
+            pop.add(entry); pop.add(applyBtn); pop.add(cancelBtn);
+            const close = () => this._closeSearchPopup();
+            const apply = () => {
+                const text = entry.get_text();
+                if (text) {
+                    this.desklet.searchFilter = text;
+                    this.desklet.searchLabel.text = ' ' + text;
+                    this.desklet.clearSearchButton.visible = true;
+                    this.desklet.displayItems(this.desklet);
                 }
+                close();
+            };
+            applyBtn.connect('clicked', apply);
+            cancelBtn.connect('clicked', close);
+            entry.clutter_text.connect('key-press-event', (a, e) => {
+                const s = e.get_key_symbol();
+                if (s === Clutter.KEY_Return || s === Clutter.KEY_KP_Enter) { apply(); return Clutter.EVENT_STOP; }
+                if (s === Clutter.KEY_Escape) { close(); return Clutter.EVENT_STOP; }
                 return Clutter.EVENT_PROPAGATE;
             });
-
-            // Add buttons
-            dialog.setButtons([
-                {
-                    label: _("Cancel"),
-                    action: () => dialog.close(),
-                    key: Clutter.KEY_Escape
-                },
-                {
-                    label: _("Search"),
-                    action: () => {
-                        let text = entry.get_text();
-                        if (text) {
-                            this.desklet.searchFilter = text;
-                            this.desklet.searchLabel.text = " " + text;
-                            this.desklet.clearSearchButton.visible = true;
-                            this.desklet.displayItems(this.desklet);
-                        }
-                        dialog.close();
-                    },
-                    key: Clutter.KEY_Return
-                }
-            ]);
-
-            dialog.open();
-            // password-prompt-grade keyboard modality: direct focus grab + select-all
-            entry.clutter_text.set_selection_bounds(0, 0);
+            global.stage.add_child(pop);
+            const pos = this.desklet.searchButton.get_transformed_position();
+            pop.set_position(
+                Math.max(4, Math.min(pos[0], global.stage.width - 420)),
+                Math.max(4, Math.min(pos[1] + 30, global.stage.height - 60))
+            );
+            const outsideId = global.stage.connect('button-press-event', (a, e) => {
+                const [px, py] = pop.get_position();
+                const inside = e.get_x() >= px && e.get_x() <= px + pop.width && e.get_y() >= py && e.get_y() <= py + pop.height;
+                if (!inside) close();
+                return Clutter.EVENT_PROPAGATE;
+            });
+            this._searchPopup = { pop, outsideId };
             global.stage.set_key_focus(entry);
-            entry.grab_key_focus();
         });
 
         // Connect clear button
@@ -1843,6 +1807,13 @@ class UIDisplay {
     }
 
     // CRITICAL FIX: Direct AI response insertion without list refresh
+    _closeSearchPopup() {
+        if (!this._searchPopup) return;
+        try { global.stage.disconnect(this._searchPopup.outsideId); } catch (e) {}
+        try { this._searchPopup.pop.destroy(); } catch (e) {}
+        this._searchPopup = null;
+    }
+
     // Global open/close for every row that carries an AI summary.
     _setAllAISummaries(open) {
         const refs = this.desklet._articleDOMRefs;

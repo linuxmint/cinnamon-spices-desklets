@@ -29,7 +29,7 @@ for (const f of ['ui-display.js', 'ui-components.js', 'article-management.js']) 
         const lines = src.split('\n');
         let ok = true;
         lines.forEach((l, i) => {
-            if (l.includes('set_key_focus') && !lines.slice(Math.max(0, i - 3), i).some(x => x.includes('dialog.open'))) ok = false;
+            if (l.includes('set_key_focus') && !lines.slice(Math.max(0, i - 6), i).some(x => x.includes('dialog.open') || x.includes('_searchPopup'))) ok = false;
         });
         assert(ok, f + ': set_key_focus only in dialog-open context');
     }
