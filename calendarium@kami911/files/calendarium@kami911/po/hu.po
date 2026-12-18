@@ -204,11 +204,11 @@ msgstr "Havi aktualitás"
 msgid "Moon phase"
 msgstr "Holdfázis"
 
-#. desklet.js:698 desklet.js:699 desklet.js:1478
+#. desklet.js:776 desklet.js:777 desklet.js:1573
 msgid "Moonrise"
 msgstr "Holdkelte"
 
-#. desklet.js:706 desklet.js:707 desklet.js:1479
+#. desklet.js:784 desklet.js:785 desklet.js:1574
 msgid "Moonset"
 msgstr "Holdnyugta"
 
@@ -294,15 +294,23 @@ msgstr "nap van hátra"
 msgid "Moon age"
 msgstr "Hold kora"
 
-#. desklet.js:1350
+#. desklet.js:1445
 msgid "Polar day"
 msgstr "Sarki nap"
 
-#. desklet.js:1351
+#. desklet.js:1446
 msgid "Polar night"
 msgstr "Sarki éj"
 
-#. desklet.js:1352 desklet.js:1473 desklet.js:1474
+#. desklet.js:1584
+msgid "Moon always up"
+msgstr "A Hold folyamatosan fent van"
+
+#. desklet.js:1585
+msgid "Moon always down"
+msgstr "A Hold folyamatosan lent van"
+
+#. desklet.js:1447 desklet.js:1588
 msgid "No data"
 msgstr "Nincs adat"
 
@@ -310,7 +318,7 @@ msgstr "Nincs adat"
 msgid "Name days"
 msgstr "Névnapok"
 
-#. desklet.js:1402
+#. desklet.js:1402 desklet.js:1592
 msgid "Tomorrow"
 msgstr "Holnap"
 
