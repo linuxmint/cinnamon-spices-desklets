@@ -92,19 +92,11 @@
         "ai_label-info",
         "ai_enablesummary",
         "ai_provider",
+        "ai_endpoint",
+        "ai_timeout_seconds",
         "ai_apikey",
-        "ai_use_custom_url",
-        "ai_url",
-        "ai_use_standard_model",
         "ai_model",
-        "ai_custom_model",
         "ai_systemprompt",
-        "ai_example1",
-        "ai_example2",
-        "ai_example3",
-        "ai_example4",
-        "ai_example5",
-        "ai_example6",
         "ai_add_description_to_summary",
         "ai_dumptool",
         "temperature"
@@ -369,20 +361,6 @@
     },
     "tooltip": "Select the API PROTOCOL/provider first; the model list below is only a curated shortcut (as of 2026-12). Any other model name works via Custom mode."
   },
-  "ai_use_custom_url": {
-    "description": "Override default API endpoint",
-    "type": "switch",
-    "default": false,
-    "tooltip": "Enable to use a custom API endpoint instead of the provider's default"
-  },
-  "ai_url": {
-    "description": "Custom API endpoint",
-    "type": "entry",
-    "default": "https://api.openai.com/v1/chat/completions",
-    "indent": false,
-    "dependency": "ai_use_custom_url=true",
-    "tooltip": "API endpoint URL. Local examples: http://localhost:11434/v1/chat/completions (Ollama), http://localhost:8000/v1/chat/completions (vLLM), http://localhost:1234/v1/chat/completions (LM Studio). Azure example: https://RESOURCE.openai.azure.com/openai/deployments/NAME/chat/completions?api-version=2024-10-21"
-  },
   "ai_dumptool": {
     "type": "combobox",
     "default": "w3m",
@@ -394,40 +372,11 @@
     },
     "tooltip": "Tool to extract article content from web pages. Install: apt install w3m (or lynx/links)"
   },
-  "ai_use_standard_model": {
-    "type": "combobox",
-    "default": "optionstandard",
-    "description": "Model selection",
-    "tooltip": "Choose from predefined models or enter a custom model name",
-    "options": {
-      "Predefined models": "optionstandard",
-      "Custom model": "optioncustom"
-    }
-  },
   "ai_model": {
-    "type": "combobox",
-    "default": "gpt-6-luna",
-    "description": "Standard model to use",
-    "options": {
-      "gpt-6.2-sol": "gpt-6.2-sol",
-      "gpt-6.1-terra": "gpt-6.1-terra",
-      "gpt-6-luna": "gpt-6-luna",
-      "claude-opus-5-5": "claude-opus-5-5",
-      "claude-sonnet-5-5": "claude-sonnet-5-5",
-      "claude-haiku-5-5": "claude-haiku-5-5",
-      "gemini-4-hydrogen": "gemini-4-hydrogen",
-      "gemini-3.8-flash": "gemini-3.8-flash",
-      "deepseek-chat": "deepseek-chat"
-    },
-    "tooltip": "Curated 2026-12 presets per protocol family. Retired IDs (gpt-4x/gpt-5/claude-3.x) were removed. For local servers, Azure deployment names or anything else: use Custom model mode and type the exact name."
-  },
-  "ai_custom_model": {
-    "description": "Custom model name",
     "type": "entry",
     "default": "",
-    "dependency": "ai_use_standard_model=optioncustom",
-    "tooltip": "Enter the exact model name from your AI provider",
-    "indent": false
+    "description": "Model name",
+    "tooltip": "Leave empty for the provider default. Examples: gpt-6-luna, claude-sonnet-4-5, gemini-3-flash, qwen4-35b-a3b."
   },
   "ai_systemprompt": {
     "type": "textview",
@@ -440,36 +389,6 @@
     "type": "button",
     "description": "Set API key",
     "callback": "onChatGPAPIKeySave"
-  },
-  "ai_example1": {
-    "type": "button",
-    "description": "Concise (4 sentences)",
-    "callback": "onAIPromptExample1"
-  },
-  "ai_example2": {
-    "type": "button",
-    "description": "Bullet points",
-    "callback": "onAIPromptExample2"
-  },
-  "ai_example3": {
-    "type": "button",
-    "description": "Technical",
-    "callback": "onAIPromptExample3"
-  },
-  "ai_example4": {
-    "type": "button",
-    "description": "Creative",
-    "callback": "onAIPromptExample4"
-  },
-  "ai_example5": {
-    "type": "button",
-    "description": "Professional",
-    "callback": "onAIPromptExample5"
-  },
-  "ai_example6": {
-    "type": "button",
-    "description": "Minimal",
-    "callback": "onAIPromptExample6"
   },
   "refreshsettingsbutton": {
     "type": "button",
@@ -599,5 +518,21 @@
     "description": "Restart desklet",
     "callback": "onRestartDesklet",
     "tooltip": "Restarts the desklet to reload all code and settings"
+  },
+  "ai_endpoint": {
+    "type": "entry",
+    "default": "",
+    "description": "API endpoint URL",
+    "tooltip": "Leave empty for the provider default. Local engines e.g. http://localhost:8000/v1"
+  },
+  "ai_timeout_seconds": {
+    "type": "spinbutton",
+    "default": 30,
+    "min": 5,
+    "max": 600,
+    "step": 5,
+    "units": "sec",
+    "description": "AI request timeout",
+    "tooltip": "Timeout for AI summary and content fetch (seconds). Default 30; slow local models may need more."
   }
 }

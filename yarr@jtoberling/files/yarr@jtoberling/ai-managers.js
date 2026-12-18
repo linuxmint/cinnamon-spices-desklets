@@ -83,9 +83,10 @@ class AIManagers {
             sumIcon.set_icon_name('process-working-symbolic');
         }
 
-        // Add timeout wrapper to prevent hanging
+        // Add timeout wrapper to prevent hanging (user-configurable, default 30s)
+        const _toMs = AiProviders.resolveAiConfig(this.desklet).timeoutMs;
         const timeoutPromise = new Promise((_, reject) => {
-            setTimeout(() => reject(new Error('AI summary request timed out after 30 seconds')), 30000);
+            setTimeout(() => reject(new Error(`AI summary request timed out after ${Math.round(_toMs / 1000)} seconds`)), _toMs);
         });
 
         try {
@@ -132,23 +133,13 @@ class AIManagers {
         }
 
         // Determine which model to use
-        let modelToUse;
-        const customMode = this.desklet.ai_use_standard_model === 'optioncustom';
-        if (customMode) {
-            // Free-text model name (local servers, Azure deployments, anything)
-            modelToUse = this.desklet.ai_custom_model;
-        } else if (this.desklet.ai_use_standard_model === 'optionstandard') {
-            // Use the selected standard model
-            modelToUse = this.desklet.ai_model;
-        } else {
-            // Fallback to standard model
-            modelToUse = this.desklet.ai_model;
-        }
+        const _cfg = AiProviders.resolveAiConfig(this.desklet);
+        let modelToUse = _cfg.model;
 
         // Settings migration at point of use (idempotent): retired presets from
         // older versions normalize to their verified replacements. Custom
         // free-text names are NEVER migrated.
-        if (!customMode) {
+        if (modelToUse) {
             const mig = AIProviders.migrateModelValue(modelToUse);
             if (mig.changed && mig.value !== modelToUse) {
                 Logger.info(`AI model preset '${modelToUse}' is retired; using '${mig.value}' instead`);
@@ -163,8 +154,8 @@ class AIManagers {
             systemPrompt: this.desklet.ai_systemprompt,
             userContent: finalContent,
             temperature: this.desklet.temperature,
-            customUrl: this.desklet.ai_url,
-            useCustomUrl: !!this.desklet.ai_use_custom_url ||
+            customUrl: _cfg.baseUrl,
+            useCustomUrl: !!(this.desklet.ai_endpoint && String(this.desklet.ai_endpoint).trim()) ||
                 providerId === 'custom' || providerId === 'local' || providerId === 'azure',
             apiKey,
         });
@@ -236,7 +227,7 @@ class AIManagers {
             try {
                 const articleHash = this.desklet.utilities.simpleHash(item.link);
                 const provider = this.desklet.ai_provider || 'unknown';
-                const model = this.desklet.ai_model || this.desklet.ai_custom_model || 'unknown';
+                const model = AiProviders.resolveAiConfig(this.desklet).model || 'unknown';
 
                 // Prepare article data for comprehensive caching
                 const articleData = {
@@ -361,14 +352,15 @@ class AIManagers {
                 }
 
                 // Set up async reading with timeout
+                const _fetchToMs = AiProviders.resolveAiConfig(this.desklet).timeoutMs;
                 const timeoutId = setTimeout(() => {
                     try {
                         glib.spawn_close_pid(pid);
                     } catch (e) {
                         Logger.error(`Error killing timed out process: ${e.message}`);
                     }
-                    reject(new Error('Content fetch timed out after 15 seconds'));
-                }, 15000);
+                    reject(new Error(`Content fetch timed out after ${Math.round(_fetchToMs / 1000)} seconds`));
+                }, _fetchToMs);
 
                 this._readProcessOutput(stdout, stderr, pid, (success, stdoutResult, stderrResult) => {
                     clearTimeout(timeoutId);
@@ -534,8 +526,9 @@ class AIManagers {
     // Get the appropriate API endpoint for the current provider
     getProviderApiEndpoint() {
         // Check if custom URL override is enabled
-        if (this.desklet.ai_use_custom_url && this.desklet.ai_url) {
-            return this.desklet.ai_url;
+        const _u = AiProviders.resolveAiConfig(this.desklet).baseUrl;
+        if (_u) {
+            return _u;
         }
 
         // Use provider default URL
@@ -547,7 +540,7 @@ class AIManagers {
             case 'anthropic':
                 return 'https://api.anthropic.com/v1/messages';
             case 'custom':
-                return this.desklet.ai_url || 'https://api.openai.com/v1/chat/completions';
+                return AiProviders.resolveAiConfig(this.desklet).baseUrl || 'https://api.openai.com/v1/chat/completions';
             default:
                 return 'https://api.openai.com/v1/chat/completions';
         }

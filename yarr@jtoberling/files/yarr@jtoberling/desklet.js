@@ -318,13 +318,11 @@ class YarrDesklet extends Desklet.Desklet {
             this.settings.bind('ai_enablesummary', 'ai_enablesummary');
             this.settings.bind('ai_add_description_to_summary', 'ai_add_description_to_summary');
             this.settings.bind('ai_provider', 'ai_provider');
-            this.settings.bind('ai_use_custom_url', 'ai_use_custom_url');
             this.settings.bind('ai_dumptool', 'ai_dumptool');
-            this.settings.bind('ai_url', 'ai_url');
             this.settings.bind('ai_systemprompt', 'ai_systemprompt');
-            this.settings.bind('ai_use_standard_model', 'ai_use_standard_model');
             this.settings.bind('ai_model', 'ai_model');
-            this.settings.bind('ai_custom_model', 'ai_custom_model');
+            this.settings.bind('ai_endpoint', 'ai_endpoint');
+            this.settings.bind('ai_timeout_seconds', 'ai_timeout_seconds');
             this.settings.bind("ai_font", "ai_font");
             this.settings.bind("ai_text-color", "ai_color");
             this.settings.bind("temperature", "temperature");

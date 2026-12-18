@@ -251,4 +251,27 @@ function parseModelIds(json) {
     return out;
 }
 
-module.exports = { PROVIDERS, buildRequest, extractReplyText, fetchModelsTarget, parseModelIds, migrateModelValue, DEFAULT_MODEL, ANTHROPIC_VERSION };
+
+// ---- clean settings resolution (single source of truth for provider config) ----
+function defaultModel(provider) {
+    return DEFAULT_MODEL[provider] || DEFAULT_MODEL.openai || '';
+}
+
+// settings-like object -> normalized {provider, baseUrl, model, timeoutMs};
+// migrates legacy keys (ai_url / ai_use_custom_url / ai_use_standard_model / ai_custom_model)
+function resolveAiConfig(d) {
+    const provider = d.ai_provider || 'openai';
+    let baseUrl = (d.ai_endpoint || '').trim();
+    if (!baseUrl && d.ai_use_custom_url && d.ai_url) baseUrl = String(d.ai_url).trim();
+    if (!baseUrl) baseUrl = (PROVIDERS[provider] || PROVIDERS.openai || {}).defaultUrl || '';
+    let model = (d.ai_model || '').trim();
+    if (!model && d.ai_use_standard_model === 'optioncustom' && d.ai_custom_model) {
+        model = String(d.ai_custom_model).trim();
+    }
+    if (!model) model = defaultModel(provider);
+    let t = Number(d.ai_timeout_seconds);
+    if (!Number.isFinite(t) || t < 5) t = 30;
+    return { provider, baseUrl, model, timeoutMs: Math.min(t, 600) * 1000 };
+}
+
+module.exports = { resolveAiConfig, defaultModel, PROVIDERS, buildRequest, extractReplyText, fetchModelsTarget, parseModelIds, migrateModelValue, DEFAULT_MODEL, ANTHROPIC_VERSION };
