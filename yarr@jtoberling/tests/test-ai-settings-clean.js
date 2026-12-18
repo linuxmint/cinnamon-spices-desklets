@@ -57,4 +57,6 @@ assert(hu.includes('API végpont URL') && hu.includes('Egyéni modell neve'), 'h
 
 assert(ud.includes('aiLabel.visible = true;'), 'live summary arrival opens by default');
 
+assert(ud.includes('_setAllAISummaries(true)') && ud.includes('_setAllAISummaries(false)'), 'global open/close wired in header');
+
 process.exit(failed ? 1 : 0);

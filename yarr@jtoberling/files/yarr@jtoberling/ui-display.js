@@ -351,6 +351,16 @@ class UIDisplay {
         rightBox.add(this.desklet.toggleRefresh);
         rightBox.add(this.desklet.refreshButton);
 
+        // Global AI-summary disclosure controls (open all / close all)
+        const aiExpandAllBtn = new St.Button({ style_class: 'yarr-button', tooltip_text: 'Open all AI summaries' });
+        aiExpandAllBtn.set_child(new St.Icon({ icon_name: 'pan-down-symbolic', icon_size: 16 }));
+        this.desklet._signals.connect(aiExpandAllBtn, 'clicked', () => this._setAllAISummaries(true));
+        const aiCollapseAllBtn = new St.Button({ style_class: 'yarr-button', tooltip_text: 'Close all AI summaries' });
+        aiCollapseAllBtn.set_child(new St.Icon({ icon_name: 'pan-up-symbolic', icon_size: 16 }));
+        this.desklet._signals.connect(aiCollapseAllBtn, 'clicked', () => this._setAllAISummaries(false));
+        rightBox.add(aiExpandAllBtn);
+        rightBox.add(aiCollapseAllBtn);
+
         // Add everything to header with proper spacing
         this.desklet.headBox.add(leftBox);
         this.desklet.headBox.add(new St.Bin({ x_expand: true }));  // Flexible space
@@ -892,6 +902,7 @@ class UIDisplay {
             subItemBox.add(titleLabel);
 
             // AI response if exists — collapsed by default, toggleable via its own icon
+            let aiLabelRef = null, aiToggleIconRef = null;
             if (item.aiResponse) {
                 const aiLabel = new St.Label({
                     text: item.aiResponse,
@@ -905,10 +916,12 @@ class UIDisplay {
                 aiLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
 
                 subItemBox.add(aiLabel);
+                aiLabelRef = aiLabel;
 
                 const sumToggleBtn = new St.Button({ style_class: 'yarr-button', style: 'padding: 2px;' });
                 const sumToggleIcon = new St.Icon({ icon_name: 'pan-down-symbolic', icon_size: 16 });
                 sumToggleBtn.set_child(sumToggleIcon);
+                aiToggleIconRef = sumToggleIcon;
                 this.desklet._signals.connect(sumToggleBtn, 'clicked', () => {
                     item._aiCollapsed = aiLabel.visible;
                     aiLabel.visible = !aiLabel.visible;
@@ -931,7 +944,10 @@ class UIDisplay {
                 this.desklet._articleDOMRefs.set(item.key, {
                     lineBox: lineBox,
                     subItemBox: subItemBox,
-                    titleLabel: titleLabel
+                    titleLabel: titleLabel,
+                    item: item,
+                    aiLabel: aiLabelRef,
+                    sumToggleIcon: aiToggleIconRef
                 });
                 // data-driven: render an already-cached AI summary at row-build time,
                 // so a rebuild during an in-flight request can no longer swallow the result
@@ -1824,6 +1840,25 @@ class UIDisplay {
     }
 
     // CRITICAL FIX: Direct AI response insertion without list refresh
+    // Global open/close for every row that carries an AI summary.
+    _setAllAISummaries(open) {
+        const refs = this.desklet._articleDOMRefs;
+        if (!refs) return 0;
+        let n = 0;
+        refs.forEach((ref) => {
+            if (ref.aiLabel) {
+                if (ref.item) ref.item._aiCollapsed = !open;
+                ref.aiLabel.visible = open;
+                if (ref.sumToggleIcon) {
+                    ref.sumToggleIcon.set_icon_name(open ? 'pan-up-symbolic' : 'pan-down-symbolic');
+                }
+                n++;
+            }
+        });
+        Logger.info(`Global AI summary toggle (${open ? 'open' : 'close'}) touched ${n} rows`);
+        return n;
+    }
+
     _insertAIResponseDirectly(item, aiResponse) {
         try {
             Logger.debug(`_insertAIResponseDirectly called for item: "${item.title}" with AI response length: ${aiResponse ? aiResponse.length : 0}`);
@@ -1882,6 +1917,9 @@ class UIDisplay {
                     item._aiCollapsed = false;
                     aiLabel.visible = true;
                     domRef.subItemBox.add(tog);
+                    domRef.aiLabel = aiLabel;
+                    domRef.sumToggleIcon = tog.get_child();
+                    domRef.item = item;
                     // Insert after the title
                     domRef.subItemBox.add(aiLabel);
                     return true;
