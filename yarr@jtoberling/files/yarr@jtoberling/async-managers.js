@@ -1,4 +1,5 @@
 const Logger = require('./logger');
+const Perf = require('./perf-stats');
 
 // Import GLib and Gio with error handling
 let GLib, Gio;
@@ -316,6 +317,7 @@ class UIUpdateManager {
             }
             this._firstPendingAt = 0;
             this.pendingUpdate = false;
+            Perf.inc('ui_immediate_flushes');
             this._performBatchedUpdate();
             return;
         }
@@ -323,6 +325,7 @@ class UIUpdateManager {
         // produces ONE displayItems() rebuild instead of one per 16ms window.
         // The cap guarantees progress when events never stop arriving.
         this.pendingUpdate = true;
+        Perf.inc('ui_scheduled_events');
         const now = Date.now();
         if (!this._firstPendingAt) this._firstPendingAt = now;
 
@@ -343,9 +346,8 @@ class UIUpdateManager {
     }
 
     _performBatchedUpdate() {
-        // This will be implemented when we refactor displayItems
         if (this.onUpdateCallback) {
-            this.onUpdateCallback();
+            Perf.timed('ui_rebuild', () => this.onUpdateCallback());
         }
     }
 

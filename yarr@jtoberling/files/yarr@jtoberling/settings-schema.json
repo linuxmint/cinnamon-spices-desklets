@@ -46,6 +46,7 @@
         "refreshInterval-spinner",
         "numberofitems",
         "cacheRetentionDays",
+        "enablePerfDebug",
         "filterlabel",
         "listfilter"
       ]
@@ -278,6 +279,12 @@
     "units": "days",
     "description": "Cache retention period in days",
     "tooltip": "Cached articles and read status older than this are pruned by the hourly cleanup. Keeps the databases small."
+  },
+  "enablePerfDebug": {
+    "description": "Performance debug logging",
+    "type": "switch",
+    "default": true,
+    "tooltip": "Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, cleanup prunes). Turn off for normal daily use."
   },
   "filterlabel": {
     "type": "label",

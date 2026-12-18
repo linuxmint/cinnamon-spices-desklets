@@ -19,6 +19,7 @@ const ModalDialog = imports.ui.modalDialog;
 
 // Central logger
 const Logger = require('./logger');
+const Perf = require('./perf-stats');
 
 // Import our new modular components
 const { FeedProcessor } = require('./feed-processors');
@@ -637,6 +638,16 @@ class YarrDesklet extends Desklet.Desklet {
             Logger.debug(`Forced favorites filter reset to OFF on startup: showOnlyFavorites = ${this.showOnlyFavorites}`);
 
             this.settings.bind('showReadStatusCheckbox', 'showReadStatusCheckbox');
+            this.settings.bind('enablePerfDebug', 'enablePerfDebug');
+            // PERF debug dump: one summary line every 5 min while the switch is on
+            if (typeof GLib !== 'undefined') {
+                this._perfDumpTimer = GLib.timeout_add_seconds(GLib.PRIORITY_LOW, 300, () => {
+                    try {
+                        if (this.enablePerfDebug) Logger.info('[Yarr PERF] ' + Perf.formatLine());
+                    } catch (_e) { /* never break the tick */ }
+                    return GLib.SOURCE_CONTINUE;
+                });
+            }
 
             // Load read status for last 3 months
             const threeMonthsAgo = Date.now() - (90 * 24 * 60 * 60 * 1000);

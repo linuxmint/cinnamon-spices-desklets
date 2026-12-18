@@ -6,6 +6,7 @@
  */
 
 const Logger = require('./logger');
+const Perf = require('./perf-stats');
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 
@@ -412,9 +413,12 @@ class DatabaseManager {
         try {
             const dbPath = this._getDbPath(dbType);
             Logger.debug(`Saving database ${dbType} to path: ${dbPath}`);
+            const _perfT0 = Date.now();
             const data = db.export();
             Logger.debug(`Database ${dbType} exported, data size: ${data ? data.length : 0} bytes`);
             GLib.file_set_contents(dbPath, data);
+            Perf.inc('db_saves_' + dbType);
+            Perf.add(dbType + '_save_ms', Date.now() - _perfT0);
             Logger.debug(`Database ${dbType} saved successfully`);
 
             // Mark as no longer modified
@@ -915,6 +919,7 @@ class DatabaseManager {
             Logger.debug(`cleanupOldRecords readStatus skipped: ${error.message}`);
         }
 
+        Perf.inc('cleanup_pruned_rows', pruned);
         return pruned;
     }
 
