@@ -72,11 +72,16 @@ class GrowattDesklet extends Desklet.Desklet {
             global.log('growattMonitor: password stored OK');
         } catch (e) {
             global.logError('growattMonitor: failed to store password: ' + e);
-            this._showNotice(_('PASSWORD_STORE_FAILED: keyring error, see logs.'), true);
+            if (!(this.isDestroyed && this.isDestroyed())) {
+                this._showNotice(_('PASSWORD_STORE_FAILED: keyring error, see logs.'), true);
+            }
         }
     }
 
     _showNotice(text, isError) {
+        if (this.isDestroyed && this.isDestroyed()) {
+            return;
+        }
         this._emptyGridBox(this);
         const label = new St.Label({
             text: text,
