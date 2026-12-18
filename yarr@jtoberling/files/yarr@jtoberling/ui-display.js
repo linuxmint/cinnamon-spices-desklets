@@ -224,17 +224,12 @@ class UIDisplay {
 
         // Connect search button to show modal dialog
         this.desklet._signals.connect(this.desklet.searchButton, 'clicked', () => {
-            // Compact popup instead of fullscreen system modal: small themed box
-            // anchored near the search button; no dim overlay, stage keeps working.
-            this._closeSearchPopup();
-            const pop = new St.BoxLayout({ style_class: 'menu', vertical: false, reactive: true });
-            pop.style = 'padding: 8px; spacing: 6px; border-radius: 6px;';
-            const entry = new St.Entry({ hint_text: _("Type to search..."), can_focus: true, style: 'width: 320px;' });
+            // Small themed modal: real ModalDialog (proven keyboard modality) with a
+            // custom style class so the theme's fullscreen dim/backdrop never applies.
+            let dialog = new ModalDialog.ModalDialog({ styleClass: 'yarr-search-dialog' });
+            let entry = new St.Entry({ name: 'searchEntry', hint_text: _("Type to search..."), can_focus: true, style: 'width: 340px;' });
             if (this.desklet.searchFilter) entry.set_text(this.desklet.searchFilter);
-            const applyBtn = new St.Button({ label: _("Search"), style_class: 'modal-button' });
-            const cancelBtn = new St.Button({ label: _("Cancel"), style_class: 'modal-button' });
-            pop.add(entry); pop.add(applyBtn); pop.add(cancelBtn);
-            const close = () => this._closeSearchPopup();
+            dialog.contentLayout.add(entry);
             const apply = () => {
                 const text = entry.get_text();
                 if (text) {
@@ -243,35 +238,18 @@ class UIDisplay {
                     this.desklet.clearSearchButton.visible = true;
                     this.desklet.displayItems(this.desklet);
                 }
-                close();
+                dialog.close();
             };
-            applyBtn.connect('clicked', apply);
-            cancelBtn.connect('clicked', close);
             entry.clutter_text.connect('key-press-event', (a, e) => {
                 const s = e.get_key_symbol();
                 if (s === Clutter.KEY_Return || s === Clutter.KEY_KP_Enter) { apply(); return Clutter.EVENT_STOP; }
-                if (s === Clutter.KEY_Escape) { close(); return Clutter.EVENT_STOP; }
                 return Clutter.EVENT_PROPAGATE;
             });
-            global.stage.add_child(pop);
-            const pos = this.desklet.searchButton.get_transformed_position();
-            pop.set_position(
-                Math.max(4, Math.min(pos[0], global.stage.width - 420)),
-                Math.max(4, Math.min(pos[1] + 30, global.stage.height - 60))
-            );
-            const outsideId = global.stage.connect('button-press-event', (a, e) => {
-                const [px, py] = pop.get_position();
-                const inside = e.get_x() >= px && e.get_x() <= px + pop.width && e.get_y() >= py && e.get_y() <= py + pop.height;
-                if (!inside) close();
-                return Clutter.EVENT_PROPAGATE;
-            });
-            // Cinnamon routes keyboard focus through focus groups (see modalDialog.js):
-            // a bare stage child never receives keys until its group is registered.
-            const fgId = global.focus_manager.add_group(pop);
-            this._searchPopup = { pop, outsideId, fgId };
-            const _grab = () => { entry.grab_key_focus(); return GLib.SOURCE_REMOVE; };
-            entry.grab_key_focus();
-            GLib.idle_add(GLib.PRIORITY_DEFAULT, _grab);
+            dialog.setButtons([
+                { label: _("Cancel"), action: () => dialog.close(), key: Clutter.KEY_Escape },
+                { label: _("Search"), action: apply, key: Clutter.KEY_Return }
+            ]);
+            dialog.open();
         });
 
         // Connect clear button
