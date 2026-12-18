@@ -898,7 +898,7 @@ class UIDisplay {
                     style: this.desklet.ai_fontstyle,
                     x_expand: true,
                     x_align: St.Align.START,
-                    visible: !item._aiCollapsed
+                    visible: false
                 });
                 aiLabel.clutter_text.set_line_wrap(true);
                 aiLabel.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD);
@@ -907,7 +907,7 @@ class UIDisplay {
                 subItemBox.add(aiLabel);
 
                 const sumToggleBtn = new St.Button({ style_class: 'yarr-button', style: 'padding: 2px;' });
-                const sumToggleIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic', icon_size: 16 });
+                const sumToggleIcon = new St.Icon({ icon_name: 'pan-down-symbolic', icon_size: 16 });
                 sumToggleBtn.set_child(sumToggleIcon);
                 this.desklet._signals.connect(sumToggleBtn, 'clicked', () => {
                     item._aiCollapsed = aiLabel.visible;
@@ -1871,7 +1871,7 @@ class UIDisplay {
 
                     // Collapse/expand affordance with proper symbolic icons:
                     // go-up = click collapses, go-down = click expands.
-                    const togIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic', icon_size: 14 });
+                    const togIcon = new St.Icon({ icon_name: 'pan-up-symbolic', icon_size: 14 });
                     const tog = new St.Button({ child: togIcon, x_align: St.Align.START, style_class: 'yarr-ai-toggle' });
                     tog.connect('button-press-event', () => {
                         item._aiCollapsed = !item._aiCollapsed;
@@ -1879,7 +1879,8 @@ class UIDisplay {
                         tog.get_child().set_icon_name(item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic');
                         return Clutter.EVENT_STOP;
                     });
-                    aiLabel.visible = !item._aiCollapsed;
+                    item._aiCollapsed = false;
+                    aiLabel.visible = true;
                     domRef.subItemBox.add(tog);
                     // Insert after the title
                     domRef.subItemBox.add(aiLabel);

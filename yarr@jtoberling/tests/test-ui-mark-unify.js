@@ -14,7 +14,7 @@ assert(src.includes("this.desklet._toggleReadStatus(item, null, titleLabel);"), 
 // checkbox keeps its own handler on the same function
 assert((src.match(/_toggleReadStatus\(item, readIcon, null\)/g) || []).length >= 1, 'checkbox still uses _toggleReadStatus');
 // AI summary collapse/expand exists and is gated on aiResponse
-assert(src.includes('visible: !item._aiCollapsed') && src.includes('aiLabel.visible = !aiLabel.visible;'), 'summaries expanded by default, collapse persisted');
+assert(src.includes('visible: false') && src.includes('aiLabel.visible = true;'), 'rebuild/restart defaults closed, live arrival opens');
 assert(src.includes("'pan-up-symbolic'") && src.includes("'pan-down-symbolic'"), 'disclosure triangle icons wired both states');
 // the toggle button is only created when a summary exists
 const idxGate = src.indexOf('if (item.aiResponse) {');

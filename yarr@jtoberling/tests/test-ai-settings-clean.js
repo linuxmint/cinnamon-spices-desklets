@@ -55,6 +55,6 @@ assert(ud.includes('pan-up-symbolic') && ud.includes('pan-down-symbolic'), 'disc
 assert(sch.ai_provider.options['Local'] === 'local', 'provider label is plain Local');
 assert(hu.includes('API végpont URL') && hu.includes('Egyéni modell neve'), 'hu.po synced with new strings');
 
-assert(ud.includes('visible: !item._aiCollapsed'), 'summaries expanded by default on rebuild');
+assert(ud.includes('aiLabel.visible = true;'), 'live summary arrival opens by default');
 
 process.exit(failed ? 1 : 0);
