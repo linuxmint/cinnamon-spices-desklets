@@ -1,4 +1,4 @@
-# SOME DESCRIPTIVE TITLE.
+# GROWATT MONITOR
 # This file is put in the public domain.
 # Odyssey <odysseyhyd@gmail.com>, 2024
 #
@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: growattmonitor@jtoberling 0.0.4\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2024-04-29 14:50-0400\n"
+"POT-Creation-Date: 2026-12-18 18:41-0500\n"
 "PO-Revision-Date: 2024-07-27 02:32+0200\n"
 "Last-Translator: Odyssey <odysseyhyd@gmail.com>\n"
 "Language-Team: \n"
@@ -18,7 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: desklet.js:76
+#. desklet.js:76
+msgid "PASSWORD_STORE_FAILED: keyring error, see logs."
+msgstr ""
+
+#. desklet.js:102
 #, javascript-format
 msgid ""
 "'%s' settings..\n"
@@ -28,13 +32,30 @@ msgstr ""
 "Si us plau, introduïu la contrasenya:"
 
 #. metadata.json->name
-#: desklet.js:92
+#. desklet.js:122
 msgid "Growatt Monitor"
 msgstr "Monitor Growatt"
 
-#: desklet.js:306
+#. desklet.js:336
 msgid "LOGIN_ERROR: Check credentials configuration!"
 msgstr "LOGIN_ERROR: Comproveu la configuració de credencials!"
+
+#. desklet.js:362
+msgid ""
+"NO_PASSWORD: Use \"Enter and save password\" in the desklet settings first!"
+msgstr ""
+
+#. desklet.js:624
+msgid "Save"
+msgstr ""
+
+#. desklet.js:638
+msgid "Show/Hide password"
+msgstr ""
+
+#. desklet.js:649
+msgid "Cancel"
+msgstr ""
 
 #. metadata.json->description
 msgid "Growatt Solar Monitor"
@@ -78,8 +99,8 @@ msgid "Growatt Account"
 msgstr "Compte Growatt"
 
 #. settings-schema.json->account->tooltip
-msgid "Username"
-msgstr "Nom d'usuari"
+msgid "Login email address (not the display name)"
+msgstr ""
 
 #. settings-schema.json->savepassword->description
 msgid "Enter and save password ..."
