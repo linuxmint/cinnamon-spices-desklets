@@ -239,7 +239,9 @@ function parseModelIds(json) {
 
 // ---- clean settings resolution (single source of truth for provider config) ----
 function defaultModel(provider) {
-    return DEFAULT_MODEL[provider] || DEFAULT_MODEL.openai || '';
+    if (typeof DEFAULT_MODEL === 'string') return DEFAULT_MODEL;
+    const m = DEFAULT_MODEL[provider] || DEFAULT_MODEL[(PROVIDERS[provider] || {}).kind] || '';
+    return m;
 }
 
 // settings-like object -> normalized {provider, baseUrl, model, timeoutMs};

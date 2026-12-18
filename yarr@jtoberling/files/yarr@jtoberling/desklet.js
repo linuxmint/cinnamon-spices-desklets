@@ -320,7 +320,8 @@ class YarrDesklet extends Desklet.Desklet {
             this.settings.bind('ai_provider', 'ai_provider');
             this.settings.bind('ai_dumptool', 'ai_dumptool');
             this.settings.bind('ai_systemprompt', 'ai_systemprompt');
-            this.settings.bind('ai_model', 'ai_model');
+            this.settings.bind('ai_model_choice', 'ai_model_choice');
+            this.settings.bind('ai_model_custom', 'ai_model_custom');
             this.settings.bind('ai_endpoint', 'ai_endpoint');
             this.settings.bind('ai_timeout_seconds', 'ai_timeout_seconds');
             this.settings.bind("ai_font", "ai_font");
