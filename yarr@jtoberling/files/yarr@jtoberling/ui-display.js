@@ -418,6 +418,7 @@ class UIDisplay {
 
     displayItems() {
         try {
+            this._hideTooltip();
             Logger.debug(`displayItems called - rebuilding display with ${this.desklet.items.size} total items`);
 
             // CRITICAL FIX: Safety check - if no favorites exist, force filter OFF
@@ -1107,17 +1108,8 @@ class UIDisplay {
                     this.desklet._toggleReadStatus(item, null, titleLabel);
                     this.desklet.safeDisplayUpdate('read-toggle');
 
-                    // Show tooltip if description is available
-                    if (item.description && typeof item.description === 'string' && item.description.trim()) {
-                        // Use a shorter delay for more responsive feel
-                        GLib.timeout_add(GLib.PRIORITY_DEFAULT, 50, () => {
-                            Logger.debug('Showing tooltip after delay');
-                            this._showTooltip(panelButton, item);
-                            return GLib.SOURCE_REMOVE;
-                        });
-                    } else {
-                        Logger.debug('No description available for tooltip');
-                    }
+                    // No click-triggered overlay: stage-level tooltips intercepted clicks
+                    // meant for applications above the desklet. Hover tooltips remain.
                 } catch (e) {
                     Logger.error('Error handling single click: ' + e);
                 }
@@ -1260,9 +1252,9 @@ class UIDisplay {
             }
 
             // Auto-hide after 5 seconds (with small initial delay to allow user interaction)
-            GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
+            GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 3, () => {
                 if (this._currentTooltip === tooltip) {
-                    Logger.debug('Auto-hiding tooltip after 5 seconds');
+                    Logger.debug('Auto-hiding tooltip after 3 seconds');
                     tooltip.hide();
                     this._currentTooltip = null;
                 }
@@ -1280,6 +1272,9 @@ class UIDisplay {
         if (this._currentTooltip) {
             Logger.debug('Hiding tooltip');
             this._currentTooltip.hide();
+            if (this._currentTooltip && this._currentTooltip._tooltip && global.stage && global.stage.contains(this._currentTooltip._tooltip)) {
+                try { global.stage.remove_child(this._currentTooltip._tooltip); } catch (e) { /* best effort */ }
+            }
             this._currentTooltip = null;
             Logger.debug('Tooltip hidden and reference cleared');
         } else {
