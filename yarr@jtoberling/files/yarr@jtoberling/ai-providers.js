@@ -84,7 +84,8 @@ function migrateModelValue(value) {
         return { value, changed: false };
     }
     if (RETIRED_MODEL_MAP[value]) return { value: RETIRED_MODEL_MAP[value], changed: true };
-    return { value: DEFAULT_MODEL, changed: true };
+    // unknown ids (local aliases, new models) pass through untouched — the server decides
+    return { value, changed: false };
 }
 
 function currentModelIds() {

@@ -81,7 +81,7 @@ assert.deepStrictEqual(AP.parseModelIds(null), []);
 assert.deepStrictEqual(AP.migrateModelValue('gpt-5'), { value: 'gpt-6.2-sol', changed: true });
 assert.deepStrictEqual(AP.migrateModelValue('claude-3-5-haiku'), { value: 'claude-haiku-5-5', changed: true });
 assert.deepStrictEqual(AP.migrateModelValue('deepseek-coder-v2:latest'), { value: 'deepseek-chat', changed: true });
-assert.deepStrictEqual(AP.migrateModelValue('gpt-4o-mini'), { value: AP.DEFAULT_MODEL, changed: true }, 'unmapped retired id -> default');
+assert.deepStrictEqual(AP.migrateModelValue('gpt-4o-mini'), { value: 'gpt-4o-mini', changed: false }, 'unknown ids pass through untouched');
 assert.deepStrictEqual(AP.migrateModelValue('gpt-6-luna'), { value: 'gpt-6-luna', changed: false }, 'current ids untouched');
 assert.deepStrictEqual(AP.migrateModelValue('gemini-4-hydrogen'), { value: 'gemini-4-hydrogen', changed: false });
 const m1 = AP.migrateModelValue('gpt-3.5-turbo');

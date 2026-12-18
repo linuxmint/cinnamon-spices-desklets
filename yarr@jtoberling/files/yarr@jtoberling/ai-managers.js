@@ -139,7 +139,9 @@ class AIManagers {
         // Settings migration at point of use (idempotent): retired presets from
         // older versions normalize to their verified replacements. Custom
         // free-text names are NEVER migrated.
-        if (modelToUse) {
+        const _providerId0 = this.desklet.ai_provider || 'openai';
+        const _customEntered = !!((this.desklet.ai_model_custom) || '').trim();
+        if (modelToUse && !_customEntered && _providerId0 !== 'local' && _providerId0 !== 'custom') {
             const mig = AIProviders.migrateModelValue(modelToUse);
             if (mig.changed && mig.value !== modelToUse) {
                 Logger.info(`AI model preset '${modelToUse}' is retired; using '${mig.value}' instead`);
@@ -147,7 +149,7 @@ class AIManagers {
             modelToUse = mig.value;
         }
 
-        const providerId = this.desklet.ai_provider || 'openai';
+        const providerId = _providerId0;
         const apiReq = AIProviders.buildRequest({
             provider: providerId,
             model: modelToUse,
