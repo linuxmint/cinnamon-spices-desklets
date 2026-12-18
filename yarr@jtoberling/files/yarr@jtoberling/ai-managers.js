@@ -134,7 +134,7 @@ class AIManagers {
 
         // Determine which model to use
         const _cfg = AIProviders.resolveAiConfig(this.desklet);
-        let modelToUse = AiProviders.pickModel(this.desklet);
+        let modelToUse = AIProviders.pickModel(this.desklet);
 
         // Settings migration at point of use (idempotent): retired presets from
         // older versions normalize to their verified replacements. Custom
