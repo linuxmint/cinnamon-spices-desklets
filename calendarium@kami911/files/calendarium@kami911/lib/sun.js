@@ -246,7 +246,10 @@ var Sun = {
         let moonset   = null;
         let prevAlt   = this._moonAlt(d0, latR, lon) - H0;
 
-        for (let h = 1; h <= 24; h++) {
+        // The lunar day is ~24h50m, so once every ~29.5 days one of the two
+        // events falls outside a plain 24h window; scan into the next day
+        // (formatTime wraps hours > 24 back into HH:MM) so it is still found.
+        for (let h = 1; h <= 48 && (moonrise === null || moonset === null); h++) {
             let currAlt = this._moonAlt(d0 + h / 24.0, latR, lon) - H0;
             if (moonrise === null && prevAlt < 0 && currAlt >= 0) {
                 moonrise = h - 1 + (-prevAlt) / (currAlt - prevAlt);
