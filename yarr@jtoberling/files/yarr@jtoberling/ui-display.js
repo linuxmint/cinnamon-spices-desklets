@@ -932,6 +932,11 @@ class UIDisplay {
                     subItemBox: subItemBox,
                     titleLabel: titleLabel
                 });
+                // data-driven: render an already-cached AI summary at row-build time,
+                // so a rebuild during an in-flight request can no longer swallow the result
+                if (item.aiResponse) {
+                    this._insertAIResponseDirectly(item, item.aiResponse);
+                }
                 Logger.debug(`Stored DOM reference for article key: ${item.key}`);
             }
 

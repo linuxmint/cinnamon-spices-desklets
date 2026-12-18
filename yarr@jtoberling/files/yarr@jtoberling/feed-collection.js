@@ -558,7 +558,7 @@ class FeedCollection {
     }
 
     // HTTP request creator function
-    httpRequest(method, url, headers = null, body = null) {
+    httpRequest(method, url, headers = null, body = null, timeoutMs = 15000) {
         return new Promise((resolve, reject) => {
             try {
                 // Check if httpSession is null and reinitialize if needed
@@ -600,8 +600,8 @@ class FeedCollection {
                 }
 
                 // Add a hard timeout as a safety net - use 15 seconds like backup version
-                let timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 15000, () => {
-                    reject(new Error('HTTP request timed out after 15 seconds'));
+                let timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, timeoutMs, () => {
+                    reject(new Error(`HTTP request timed out after ${Math.round(timeoutMs / 1000)} seconds`));
                     return GLib.SOURCE_REMOVE;
                 });
 
