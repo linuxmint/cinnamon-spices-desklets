@@ -290,6 +290,19 @@ class DatabaseManager {
             }
 
             // Store database in cache
+            // sql.js binds only null/number/string/binary; feed data sometimes carries
+            // Date objects (pubDate) which raise "Wrong API use: unknown type". Coerce at
+            // the single database boundary so every current and future call site is safe.
+            const _coerceParam = (v) => {
+                if (v instanceof Date) return isNaN(v.getTime()) ? String(v) : v.getTime();
+                if (v === null || v === undefined) return null;
+                if (typeof v === 'object') return String(v);
+                return v;
+            };
+            const _origRun = db.run.bind(db);
+            const _origExec = db.exec.bind(db);
+            db.run = (sql, params) => _origRun(sql, Array.isArray(params) ? params.map(_coerceParam) : params);
+            db.exec = (sql, params) => _origExec(sql, Array.isArray(params) ? params.map(_coerceParam) : params);
             this.dbCache.set(dbType, db);
             Logger.debug(`Database ${dbType} cached in memory (cache size now: ${this.dbCache.size})`);
 
