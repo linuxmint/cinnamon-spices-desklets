@@ -106,6 +106,7 @@ class AIManagers {
     }
 
     async _performSummarization(dumptool, item, lineBox, sumIcon) {
+        const _toMs = AIProviders.resolveAiConfig(this.desklet).timeoutMs;
         // API key via secret service; hosted providers require it, local/custom
         // endpoints may run keyless — enforced by AIProviders.buildRequest.
         const apiKey = (await Secret.password_lookup_sync(this.API_KEY_SCHEMA, {}, null)) || '';
