@@ -98,7 +98,7 @@ class GrowattDesklet extends Desklet.Desklet {
             } catch (e) {
                 global.log('growattMonitor: password lookup failed: ' + e);
             }
-            let dialog = new PasswordDialog(
+            let dialog = createPasswordDialog(
                 _("'%s' settings..\nPlease enter password:").format(this._(this._meta.name)),
                 current,
                 (password) => {
@@ -108,7 +108,6 @@ class GrowattDesklet extends Desklet.Desklet {
                 }
             );
             dialog.open();
-            dialog.entry.grab_key_focus();
         } catch (e) {
             global.logError('growattMonitor: onPasswordSave failed: ' + e);
         }
@@ -604,56 +603,65 @@ function main(metadata, deskletId) {
 
 //--------------------------------------------
 
-class PasswordDialog extends ModalDialog.ModalDialog {
+// YARR pattern v2: function-based dialog, NO class subclassing of ModalDialog
+// (Cinnamon 6.x GJS: "Tried to construct an object without a GType" on JS subclasses)
+function createPasswordDialog(label, currentPassword, callback) {
+    const dialog = new ModalDialog.ModalDialog();
 
-    constructor(label, currentPassword, callback) {
-        super();
+    dialog.contentLayout.set_style('width: auto; max-width: 500px;');
+    dialog.contentLayout.add(new St.Label({ text: label }));
 
-        this.contentLayout.add(new St.Label({ text: label }));
-        this.callback = callback;
-        this.entry = new St.Entry({ style: 'background: green; color:yellow;' });
-        this.entry.clutter_text.set_password_char('\u25cf');
-        if (currentPassword) {
-            this.entry.clutter_text.set_text(currentPassword);
-        }
-        this.contentLayout.add(this.entry);
-        this.setInitialKeyFocus( this.entry.clutter_text );
-
-        this.setButtons([
-          {
-              label: _("Save"),
-              action: ()  => {
-                  const pwd = this.entry.get_text().trim();
-                  if (!pwd) {
-                      global.log('growattMonitor: empty password rejected');
-                      return;
-                  }
-                  this.callback( pwd );
-                  this.close();
-              },
-              key: Clutter.KEY_Return, 
-              focused: false
-          },
-          {
-              label: _("Show/Hide password"),
-              action: () => {
-                  if (this.entry.clutter_text.get_password_char()) {
-                      this.entry.clutter_text.set_password_char('');
-                  } else {
-                      this.entry.clutter_text.set_password_char('\u25cf');
-                  }
-              },
-              focused: false
-          },
-          {
-              label: _("Cancel"),
-              action: ()  => {
-                  this.close();
-              },  
-              key: null, 
-              focused: false
-          }
-        ]);
-
+    const entry = new St.Entry({ style: 'background: green; color:yellow;' });
+    entry.clutter_text.set_password_char('\u25cf');
+    if (currentPassword) {
+        entry.clutter_text.set_text(currentPassword);
     }
+    dialog.contentLayout.add(entry);
+    dialog.setInitialKeyFocus(entry.clutter_text);
+
+    dialog.setButtons([
+      {
+          label: _("Save"),
+          action: () => {
+              const pwd = entry.get_text().trim();
+              if (!pwd) {
+                  global.log('growattMonitor: empty password rejected');
+                  return;
+              }
+              callback(pwd);
+              dialog.close();
+          },
+          key: Clutter.KEY_Return,
+          focused: false
+      },
+      {
+          label: _("Show/Hide password"),
+          action: () => {
+              if (entry.clutter_text.get_password_char()) {
+                  entry.clutter_text.set_password_char('');
+              } else {
+                  entry.clutter_text.set_password_char('\u25cf');
+              }
+          },
+          focused: false
+      },
+      {
+          label: _("Cancel"),
+          action: () => {
+              dialog.close();
+          },
+          key: null,
+          focused: false
+      }
+    ]);
+
+    // focus the entry after the dialog opens (YARR pattern)
+    const originalOpen = dialog.open;
+    dialog.open = function () {
+        originalOpen.call(dialog);
+        entry.grab_key_focus();
+    };
+
+    dialog.entry = entry;
+    return dialog;
 }
