@@ -67,22 +67,52 @@ class GrowattDesklet extends Desklet.Desklet {
     }
 
     on_password_stored(source, result) {
-        Secret.password_store_finish(result);
+        try {
+            Secret.password_store_finish(result);
+            global.log('growattMonitor: password stored OK');
+        } catch (e) {
+            global.logError('growattMonitor: failed to store password: ' + e);
+            if (!(this.isDestroyed && this.isDestroyed())) {
+                this._showNotice(_('PASSWORD_STORE_FAILED: keyring error, see logs.'), true);
+            }
+        }
     }
-    
-    onPasswordSave() {
 
-            let dialog = new PasswordDialog (
+    _showNotice(text, isError) {
+        if (this.isDestroyed && this.isDestroyed()) {
+            return;
+        }
+        this._emptyGridBox(this);
+        const label = new St.Label({
+            text: text,
+            style: isError ? 'color: red;' : 'color: lightgreen;'
+        });
+        this.gridBox.add(label);
+    }
+
+    onPasswordSave() {
+        try {
+            let current = null;
+            try {
+                current = Secret.password_lookup_sync(this.STORE_SCHEMA, {}, null);
+            } catch (e) {
+                global.log('growattMonitor: password lookup failed: ' + e);
+            }
+            let dialog = createPasswordDialog(
                 _("'%s' settings..\nPlease enter password:").format(this._(this._meta.name)),
+                current,
                 (password) => {
                     Secret.password_store(this.STORE_SCHEMA, {}, Secret.COLLECTION_DEFAULT,
-                      "GrowattMonitor_Desklet_password", password, null, this.on_password_stored);
+                      "GrowattMonitor_Desklet_password", password, null,
+                      Lang.bind(this, this.on_password_stored));
                 }
             );
             dialog.open();
-            
-    }    
-    
+        } catch (e) {
+            global.logError('growattMonitor: onPasswordSave failed: ' + e);
+        }
+    }
+
     onRefreshClicked() {
         log("clicked");
         this.setUpdateTimer(3);
@@ -318,10 +348,25 @@ class GrowattDesklet extends Desklet.Desklet {
 
         this.lockPerformLogin = true;
 
-        this.password = Secret.password_lookup_sync(this.STORE_SCHEMA, {}, null );
+        let password = null;
+        try {
+            password = Secret.password_lookup_sync(this.STORE_SCHEMA, {}, null);
+        } catch (e) {
+            global.logError('growattMonitor: password lookup failed: ' + e);
+        }
+        if (!password) {
+            this.lockPerformLogin = false;
+            this.login = false;
+            this.cookieStore = null;
+            global.log('growattMonitor: Login: FALSE (no password stored)');
+            this._showNotice(_('NO_PASSWORD: Use "Enter and save password" in the desklet settings first!'), true);
+            return;
+        }
 
         const url = this.server + '/login' ; 
-        const data = 'account=' + this.account + '&password=' + this.password + '&validateCode=&isReadPact=0';
+        const data = 'account=' + encodeURIComponent(this.account) +
+                     '&password=' + encodeURIComponent(password) +
+                     '&validateCode=&isReadPact=0';
 
         this.httpRequest(
             'POST', 
@@ -558,40 +603,65 @@ function main(metadata, deskletId) {
 
 //--------------------------------------------
 
-class PasswordDialog extends ModalDialog.ModalDialog {
+// YARR pattern v2: function-based dialog, NO class subclassing of ModalDialog
+// (Cinnamon 6.x GJS: "Tried to construct an object without a GType" on JS subclasses)
+function createPasswordDialog(label, currentPassword, callback) {
+    const dialog = new ModalDialog.ModalDialog();
 
-    constructor(label, callback){
-        super();
+    dialog.contentLayout.set_style('width: auto; max-width: 500px;');
+    dialog.contentLayout.add(new St.Label({ text: label }));
 
-        this.contentLayout.add(new St.Label({ text: label }));
-        this.callback = callback;
-        this.entry = new St.Entry({ style: 'background: green; color:yellow;' });
-        this.entry.clutter_text.set_password_char('\u25cf');
-        this.contentLayout.add(this.entry);
-        this.setInitialKeyFocus( this.entry.clutter_text );
-
-        this.setButtons([
-          {
-              label: "Save", 
-              action: ()  => {
-                  const pwd = this.entry.get_text();
-                  this.callback( pwd );
-                  this.destroy();
-              }, 
-              key: Clutter.KEY_Return, 
-              focused: false
-          },
-          {
-              label: "Cancel", 
-              action: ()  => {
-                  this.destroy();
-              },  
-              key: null, 
-              focused: false
-          }
-        ]);
-
+    const entry = new St.Entry({ style: 'background: green; color:yellow;' });
+    entry.clutter_text.set_password_char('\u25cf');
+    if (currentPassword) {
+        entry.clutter_text.set_text(currentPassword);
     }
+    dialog.contentLayout.add(entry);
+    dialog.setInitialKeyFocus(entry.clutter_text);
+
+    dialog.setButtons([
+      {
+          label: _("Save"),
+          action: () => {
+              const pwd = entry.get_text().trim();
+              if (!pwd) {
+                  global.log('growattMonitor: empty password rejected');
+                  return;
+              }
+              callback(pwd);
+              dialog.close();
+          },
+          key: Clutter.KEY_Return,
+          focused: false
+      },
+      {
+          label: _("Show/Hide password"),
+          action: () => {
+              if (entry.clutter_text.get_password_char()) {
+                  entry.clutter_text.set_password_char('');
+              } else {
+                  entry.clutter_text.set_password_char('\u25cf');
+              }
+          },
+          focused: false
+      },
+      {
+          label: _("Cancel"),
+          action: () => {
+              dialog.close();
+          },
+          key: null,
+          focused: false
+      }
+    ]);
+
+    // focus the entry after the dialog opens (YARR pattern)
+    const originalOpen = dialog.open;
+    dialog.open = function () {
+        originalOpen.call(dialog);
+        entry.grab_key_focus();
+    };
+
+    dialog.entry = entry;
+    return dialog;
 }
-
-
