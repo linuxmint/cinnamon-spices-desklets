@@ -167,7 +167,8 @@ class AIManagers {
             'POST',
             apiReq.url,
             apiReq.headers,
-            JSON.stringify(apiReq.body)
+            JSON.stringify(apiReq.body),
+            _toMs
         );
         Logger.info(`API response received, processing...`);
 

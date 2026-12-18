@@ -44,6 +44,7 @@ assert(AP.pickModel({ ai_model_choice: 'gpt-6-luna', ai_model_custom: ' my-qwen 
 assert(dj.includes("bind('ai_model_choice'") && dj.includes("bind('ai_model_custom'"), 'new model keys bound');
 assert(am.includes('_customEntered') && am.includes("_providerId0 !== 'local'"), 'no migration for custom/local');
 assert(fc.includes('timeoutMs = 15000') && !fc.includes('timed out after 15 seconds'), 'httpRequest timeout parameterized');
+assert(am.includes('JSON.stringify(apiReq.body),\n            _toMs'), 'ai call passes configured timeout');
 assert(ud.includes('if (item.aiResponse) {'), 'cached summary rendered at row build');
 assert(!ud.includes('Stored DOM reference for article key'), 'DOM-ref debug flood removed');
 assert(!ud.includes("safeDisplayUpdate('read-toggle')"), 'read toggle no rebuild');
