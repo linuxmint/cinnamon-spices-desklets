@@ -266,7 +266,11 @@ class UIDisplay {
                 return Clutter.EVENT_PROPAGATE;
             });
             this._searchPopup = { pop, outsideId };
+            // Focus must land after the actor is allocated; synchronous grab during the
+            // click handler can be lost, so retry on idle as well.
+            const _grab = () => { global.stage.set_key_focus(entry); return GLib.SOURCE_REMOVE; };
             global.stage.set_key_focus(entry);
+            GLib.idle_add(GLib.PRIORITY_DEFAULT, _grab);
         });
 
         // Connect clear button
