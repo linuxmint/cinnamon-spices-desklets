@@ -889,19 +889,29 @@ class UIDisplay {
 
             subItemBox.add(titleLabel);
 
-            // AI response if exists
+            // AI response if exists — collapsed by default, toggleable via its own icon
             if (item.aiResponse) {
                 const aiLabel = new St.Label({
                     text: item.aiResponse,
                     style: this.desklet.ai_fontstyle,
                     x_expand: true,
-                    x_align: St.Align.START
+                    x_align: St.Align.START,
+                    visible: false
                 });
                 aiLabel.clutter_text.set_line_wrap(true);
                 aiLabel.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD);
                 aiLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
 
                 subItemBox.add(aiLabel);
+
+                const sumToggleBtn = new St.Button({ style_class: 'yarr-button', style: 'padding: 2px;' });
+                const sumToggleIcon = new St.Icon({ icon_name: 'view-more-symbolic', icon_size: 16 });
+                sumToggleBtn.set_child(sumToggleIcon);
+                this.desklet._signals.connect(sumToggleBtn, 'clicked', () => {
+                    aiLabel.visible = !aiLabel.visible;
+                    sumToggleIcon.set_icon_name(aiLabel.visible ? 'view-less-symbolic' : 'view-more-symbolic');
+                });
+                buttonBox.add(sumToggleBtn);
             }
 
             panelButton.set_child(subItemBox);
@@ -1093,8 +1103,9 @@ class UIDisplay {
                 // Single click: mark as read and show tooltip
                 Logger.debug('Single click detected - marking as read and showing tooltip');
                 try {
-                    // Mark as read first
-                    this.desklet._markItemAsRead(item, this.desklet.showReadStatusCheckbox ? null : null, titleLabel);
+                    // Single unified read event: same toggle path as the checkbox
+                    this.desklet._toggleReadStatus(item, null, titleLabel);
+                    this.desklet.safeDisplayUpdate('read-toggle');
 
                     // Show tooltip if description is available
                     if (item.description && typeof item.description === 'string' && item.description.trim()) {
