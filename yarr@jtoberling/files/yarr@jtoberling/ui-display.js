@@ -907,12 +907,12 @@ class UIDisplay {
                 subItemBox.add(aiLabel);
 
                 const sumToggleBtn = new St.Button({ style_class: 'yarr-button', style: 'padding: 2px;' });
-                const sumToggleIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'view-more-symbolic' : 'view-less-symbolic', icon_size: 16 });
+                const sumToggleIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic', icon_size: 16 });
                 sumToggleBtn.set_child(sumToggleIcon);
                 this.desklet._signals.connect(sumToggleBtn, 'clicked', () => {
                     item._aiCollapsed = aiLabel.visible;
                     aiLabel.visible = !aiLabel.visible;
-                    sumToggleIcon.set_icon_name(item._aiCollapsed ? 'view-more-symbolic' : 'view-less-symbolic');
+                    sumToggleIcon.set_icon_name(item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic');
                 });
                 buttonBox.add(sumToggleBtn);
             }
@@ -1871,12 +1871,12 @@ class UIDisplay {
 
                     // Collapse/expand affordance with proper symbolic icons:
                     // go-up = click collapses, go-down = click expands.
-                    const togIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'go-down-symbolic' : 'go-up-symbolic', icon_size: 14 });
+                    const togIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic', icon_size: 14 });
                     const tog = new St.Button({ child: togIcon, x_align: St.Align.START, style_class: 'yarr-ai-toggle' });
                     tog.connect('button-press-event', () => {
                         item._aiCollapsed = !item._aiCollapsed;
                         aiLabel.visible = !item._aiCollapsed;
-                        tog.get_child().set_icon_name(item._aiCollapsed ? 'go-down-symbolic' : 'go-up-symbolic');
+                        tog.get_child().set_icon_name(item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic');
                         return Clutter.EVENT_STOP;
                     });
                     aiLabel.visible = !item._aiCollapsed;

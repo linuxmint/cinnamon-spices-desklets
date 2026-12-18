@@ -51,7 +51,7 @@ assert(fc.includes('timeoutMs = 15000') && !fc.includes('timed out after 15 seco
 assert(ud.includes('if (item.aiResponse) {'), 'cached summary rendered at row build');
 assert(!ud.includes('Stored DOM reference for article key'), 'DOM-ref debug flood removed');
 assert(!ud.includes("safeDisplayUpdate('read-toggle')"), 'read toggle no rebuild');
-assert(ud.includes('go-up-symbolic') && ud.includes('go-down-symbolic'), 'collapse/expand icons wired');
+assert(ud.includes('pan-up-symbolic') && ud.includes('pan-down-symbolic'), 'disclosure triangle icons wired');
 assert(sch.ai_provider.options['Local'] === 'local', 'provider label is plain Local');
 assert(hu.includes('API végpont URL') && hu.includes('Egyéni modell neve'), 'hu.po synced with new strings');
 
