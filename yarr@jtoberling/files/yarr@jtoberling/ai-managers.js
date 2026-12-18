@@ -330,7 +330,8 @@ class AIManagers {
 
                 // Properly escape the URL for shell command
                 const escapedUrl = item.link.replace(/'/g, "'\"'\"'");
-                const command = `/usr/bin/timeout -k 15 15 /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
+                        const _toS = Math.max(5, Math.round(AIProviders.resolveAiConfig(this.desklet).timeoutMs / 1000));
+const command = `/usr/bin/timeout -k ${_toS} ${_toS} /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
 
                 Logger.debug(`AI Managers: Full command: ${command}`);
 
@@ -409,7 +410,7 @@ class AIManagers {
             Logger.debug(`AI Managers: Fallback URL validation passed`);
 
             const escapedUrl = item.link.replace(/'/g, "'\"'\"'");
-            const command = `/usr/bin/timeout -k 10 10 /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
+            const command = `/usr/bin/timeout -k ${_toS} ${_toS} /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
             Logger.debug(`AI Managers: Fallback full command: ${command}`);
 
             const [success, stdout, stderr] = GLib.spawn_command_line_sync(command);

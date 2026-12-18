@@ -524,7 +524,7 @@
     "type": "entry",
     "default": "",
     "description": "API endpoint URL",
-    "tooltip": "Leave empty for the provider default. Local engines e.g. http://localhost:8000/v1"
+    "tooltip": "BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/completions etc.) is appended automatically per provider."
   },
   "ai_timeout_seconds": {
     "type": "spinbutton",
@@ -549,14 +549,13 @@
       "Google Gemini 3 Flash": "gemini-3-flash",
       "Local vLLM Qwen4-35B-A3B": "qwen4-35b-a3b"
     },
-    "tooltip": "Pick a recommended end-of-2026 model or choose Custom for any free-text name."
+    "tooltip": "Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model id below."
   },
   "ai_model_custom": {
     "type": "entry",
     "default": "",
-    "dependency": "ai_model_choice=custom",
     "description": "Custom model name",
-    "tooltip": "Exact model id sent to the API (e.g. qwen4-35b-a3b-nvfp4)."
+    "tooltip": "Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used when Model = Custom."
   },
   "ai_example1": {
     "type": "button",
