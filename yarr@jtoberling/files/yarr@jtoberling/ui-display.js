@@ -937,7 +937,6 @@ class UIDisplay {
                 if (item.aiResponse) {
                     this._insertAIResponseDirectly(item, item.aiResponse);
                 }
-                Logger.debug(`Stored DOM reference for article key: ${item.key}`);
             }
 
             this.desklet.dataBox.add(lineBox);
@@ -1111,8 +1110,8 @@ class UIDisplay {
                 Logger.debug('Single click detected - marking as read and showing tooltip');
                 try {
                     // Single unified read event: same toggle path as the checkbox
+                    // in-place styling inside _toggleReadStatus; NO full list rebuild on click
                     this.desklet._toggleReadStatus(item, null, titleLabel);
-                    this.desklet.safeDisplayUpdate('read-toggle');
 
                     // No click-triggered overlay: stage-level tooltips intercepted clicks
                     // meant for applications above the desklet. Hover tooltips remain.
@@ -1843,7 +1842,6 @@ class UIDisplay {
                     this.desklet._articleDOMRefs.delete(item.key);
                     return false;
                 }
-                Logger.debug(`Found DOM reference for article key: ${item.key}`);
 
                 // Check if AI response already exists
                 const subChildren = domRef.subItemBox.get_children();
