@@ -384,7 +384,7 @@
     "description": "AI instructions",
     "default": "Summarize the following text in a clear and concise manner",
     "tooltip": "Instructions sent to the AI model before processing each article",
-    "height": 80
+    "height": 320
   },
   "ai_apikey": {
     "type": "button",
