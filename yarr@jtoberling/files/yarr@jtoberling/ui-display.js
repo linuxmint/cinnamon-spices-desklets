@@ -352,10 +352,10 @@ class UIDisplay {
         rightBox.add(this.desklet.refreshButton);
 
         // Global AI-summary disclosure controls (open all / close all)
-        const aiExpandAllBtn = new St.Button({ style_class: 'yarr-button', tooltip_text: 'Open all AI summaries' });
+        const aiExpandAllBtn = new St.Button({ style_class: 'yarr-button' });
         aiExpandAllBtn.set_child(new St.Icon({ icon_name: 'pan-down-symbolic', icon_size: 16 }));
         this.desklet._signals.connect(aiExpandAllBtn, 'clicked', () => this._setAllAISummaries(true));
-        const aiCollapseAllBtn = new St.Button({ style_class: 'yarr-button', tooltip_text: 'Close all AI summaries' });
+        const aiCollapseAllBtn = new St.Button({ style_class: 'yarr-button' });
         aiCollapseAllBtn.set_child(new St.Icon({ icon_name: 'pan-up-symbolic', icon_size: 16 }));
         this.desklet._signals.connect(aiCollapseAllBtn, 'clicked', () => this._setAllAISummaries(false));
         rightBox.add(aiExpandAllBtn);

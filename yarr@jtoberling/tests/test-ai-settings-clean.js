@@ -58,5 +58,6 @@ assert(hu.includes('API végpont URL') && hu.includes('Egyéni modell neve'), 'h
 assert(ud.includes('aiLabel.visible = true;'), 'live summary arrival opens by default');
 
 assert(ud.includes('_setAllAISummaries(true)') && ud.includes('_setAllAISummaries(false)'), 'global open/close wired in header');
+assert(!ud.includes('tooltip_text'), 'no St.tooltip_text ctor property (unsupported by StButton)');
 
 process.exit(failed ? 1 : 0);
