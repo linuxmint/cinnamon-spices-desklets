@@ -7,19 +7,19 @@ const PROVIDERS = {
     openai: {
         kind: 'openai',
         label: 'OpenAI (GPT models)',
-        defaultUrl: 'https://api.openai.com/v1/chat/completions',
+        defaultUrl: 'https://api.openai.com/v1',
         requiresKey: true,
     },
     deepseek: {
         kind: 'openai',
         label: 'DeepSeek',
-        defaultUrl: 'https://api.deepseek.com/v1/chat/completions',
+        defaultUrl: 'https://api.deepseek.com/v1',
         requiresKey: true,
     },
     anthropic: {
         kind: 'anthropic',
         label: 'Anthropic (Claude models)',
-        defaultUrl: 'https://api.anthropic.com/v1/messages',
+        defaultUrl: 'https://api.anthropic.com',
         requiresKey: true,
     },
     google: {
@@ -105,7 +105,7 @@ function buildRequest(opts) {
     if (!p) throw new Error(`Unknown AI provider: ${provider}`);
     if (!model) throw new Error('No model selected');
 
-    const url = (useCustomUrl && customUrl) ? customUrl : p.defaultUrl;
+    const url = joinEndpoint((useCustomUrl && customUrl) ? customUrl : p.defaultUrl, provider, model);
     if (!url) {
         throw new Error(`No API URL configured for provider '${provider}'. Set the custom endpoint URL in settings (e.g. http://localhost:11434/v1/chat/completions for Ollama, http://localhost:8000/v1/chat/completions for vLLM).`);
     }
@@ -202,31 +202,16 @@ function fetchModelsTarget(opts) {
     const p = PROVIDERS[provider];
     if (!p) throw new Error(`Unknown AI provider: ${provider}`);
 
-    const url = (useCustomUrl && customUrl) ? customUrl : p.defaultUrl;
+    const url = joinEndpoint((useCustomUrl && customUrl) ? customUrl : p.defaultUrl, provider, '', 'models');
     if (!url) throw new Error(`No API URL configured for provider '${provider}'.`);
     if (p.requiresKey && !apiKey) throw new Error(`No API key found for provider '${provider}'.`);
 
     const headers = [];
-    let murl;
-
-    if (p.kind === 'anthropic') {
-        murl = url.replace(/\/messages$/, '') + '/models';
-        headers.push(['x-api-key', apiKey], ['anthropic-version', ANTHROPIC_VERSION]);
-    } else if (p.kind === 'google') {
-        murl = url.replace(/\/+$/, '') + '/models';
-        headers.push(['x-goog-api-key', apiKey]);
-    } else if (p.kind === 'azure') {
-        // resource root + models listing; keep the caller's api-version if present
-        const m = url.match(/^(.*?)\/openai\/deployments\//);
-        const root = m ? m[1] : url.replace(/\/+$/, '');
-        const q = url.match(/api-version=([^&]+)/);
-        murl = `${root}/openai/models${q ? '?api-version=' + q[1] : '?api-version=2024-10-21'}`;
-        headers.push(['api-key', apiKey]);
-    } else {
-        murl = url.replace(/\/chat\/completions.*$/, '').replace(/\/+$/, '') + '/models';
-        if (apiKey) headers.push(['Authorization', `Bearer ${apiKey}`]);
-    }
-    return { url: murl, headers };
+    if (p.kind === 'anthropic') headers.push(['x-api-key', apiKey], ['anthropic-version', ANTHROPIC_VERSION]);
+    else if (p.kind === 'google') headers.push(['x-goog-api-key', apiKey]);
+    else if (p.kind === 'azure') headers.push(['api-key', apiKey]);
+    else if (apiKey) headers.push(['Authorization', `Bearer ${apiKey}`]);
+    return { url, headers };
 }
 
 // Lenient model-id extraction across response shapes:
@@ -274,4 +259,43 @@ function resolveAiConfig(d) {
     return { provider, baseUrl, model, timeoutMs: Math.min(t, 600) * 1000 };
 }
 
-module.exports = { resolveAiConfig, defaultModel, PROVIDERS, buildRequest, extractReplyText, fetchModelsTarget, parseModelIds, migrateModelValue, DEFAULT_MODEL, ANTHROPIC_VERSION };
+
+// Well-known base URL -> protocol path per provider kind (single slash guaranteed).
+function joinEndpoint(baseUrl, provider, model, purpose) {
+    let b2 = ''; const b = String(baseUrl || '').replace(/\/+$/, '');
+    const p = PROVIDERS[provider] || PROVIDERS.openai;
+    if (!b) return '';
+    let suffix;
+    switch (p.kind) {
+        case 'anthropic': suffix = purpose === 'models' ? '/v1/models' : '/v1/messages'; break;
+        case 'google': suffix = purpose === 'models' ? '/models' : `/models/${encodeURIComponent(model || '')}:generateContent`; break;
+        case 'azure': {
+            const m = b.match(/^(.*?)\/openai\/deployments\//);
+            const rootUrl = m ? m[1] : b;
+            if (purpose === 'models') { return rootUrl + '/openai/models?api-version=2024-10-21'; }
+            suffix = b.includes('/deployments/') ? '' : `/openai/deployments/${encodeURIComponent(model || '')}/chat/completions?api-version=2024-10-21`;
+            break;
+        }
+        default: suffix = purpose === 'models' ? '/models' : '/chat/completions';
+    }
+    if (purpose === 'models') {
+        // tolerate pasted full endpoints: strip terminal protocol paths before appending /models
+        b2 = b.replace(/\/chat\/completions.*$/, '').replace(/\/v1\/messages.*$/, '').replace(/\/models\/[^:/]+:generateContent.*$/, '');
+    } else {
+        b2 = b;
+    }
+    if (!suffix) return b2;
+    if (/^https?:\/\//.test(suffix)) return suffix;
+    return b2.endsWith(suffix) ? b2 : b2 + suffix;
+}
+
+// model selection: preset combobox value, or free-text when "custom"
+function pickModel(d) {
+    const choice = d && d.ai_model_choice;
+    if (!choice || choice === 'custom' || choice === 'optioncustom') {
+        return ((d && d.ai_model_custom) || '').trim() || DEFAULT_MODEL[(d && d.ai_provider) || 'openai'] || '';
+    }
+    return choice;
+}
+
+module.exports = { resolveAiConfig, defaultModel, joinEndpoint, pickModel, PROVIDERS, buildRequest, extractReplyText, fetchModelsTarget, parseModelIds, migrateModelValue, DEFAULT_MODEL, ANTHROPIC_VERSION };

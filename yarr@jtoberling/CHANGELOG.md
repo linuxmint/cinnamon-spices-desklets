@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [2.2.0] - 2026-12-17
+- AI settings v2: endpoint is now a well-known BASE url — protocol path (/chat/completions, /v1/messages, :generateContent, /models) appended per provider kind with slash-dedupe; model = recommended end-of-2026 preset list + Custom free-text; temperature range raised to 2.0 and moved up in the AI section; prompt-example buttons restored and system prompt moved to the bottom of the section.
 - Actor-lifecycle hardening: stale _articleDOMRefs dropped on rebuild and validated with isDestroyed() before async AI-insertion touches them (use-of-destroyed-actor was a Gjs-CRITICAL GC-sweep source per cinnamon-spices-applets#7090/#6933 family).
 - Kill the stage-overlay click thief: single-click no longer spawns a global-stage tooltip (it intercepted mouse events meant for apps stacked above the desklet); hide path now removes the stage child, rebuilds tear tooltips down first, auto-hide shortened 5s to 3s. Hover tooltips untouched.
 - AI settings refactor to one clean surface: single ai_endpoint entry (legacy ai_url/ai_use_custom_url migrate transparently), single free-text ai_model (the standard/custom combobox trio removed), new ai_timeout_seconds spinbutton (default 30, 5-600) driving both the summary race and the content-fetch kill timer (was hardcoded 15/30 s); six prompt-example buttons dropped. resolveAiConfig() is the pure, unit-tested source of truth.

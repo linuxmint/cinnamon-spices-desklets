@@ -10,12 +10,14 @@ let failed = 0;
 const assert = (c, m) => { if (!c) { console.error('FAIL:', m); failed++; } else console.log('ok:', m); };
 
 // schema surface is clean
-for (const gone of ['ai_use_custom_url','ai_url','ai_use_standard_model','ai_custom_model','ai_example1','ai_example6']) {
+for (const gone of ['ai_use_custom_url','ai_url','ai_use_standard_model','ai_custom_model']) {
     assert(!(gone in sch), `${gone} removed`);
 }
 assert(sch.ai_timeout_seconds && sch.ai_timeout_seconds.default === 30, 'timeout setting default 30');
 assert(sch.ai_endpoint && sch.ai_endpoint.type === 'entry', 'endpoint entry present');
-assert(sch.ai_model && sch.ai_model.type === 'entry', 'model is free entry');
+assert(sch.ai_model_choice && sch.ai_model_choice.type === 'combobox' && sch.ai_model_custom, 'model preset list + custom entry');
+assert(sch.temperature && sch.temperature.max === 2.0, 'temperature max 2.0');
+assert(sch.ai_example1 && sch.ai_example6, 'prompt examples restored');
 
 // resolveAiConfig behavior
 let c = AP.resolveAiConfig({ ai_provider: 'local' });

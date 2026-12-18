@@ -91,15 +91,22 @@
       "keys": [
         "ai_label-info",
         "ai_enablesummary",
+        "temperature",
         "ai_provider",
         "ai_endpoint",
+        "ai_model_choice",
+        "ai_model_custom",
         "ai_timeout_seconds",
         "ai_apikey",
-        "ai_model",
-        "ai_systemprompt",
         "ai_add_description_to_summary",
         "ai_dumptool",
-        "temperature"
+        "ai_example1",
+        "ai_example2",
+        "ai_example3",
+        "ai_example4",
+        "ai_example5",
+        "ai_example6",
+        "ai_systemprompt"
       ]
     },
     "section3": {
@@ -372,12 +379,6 @@
     },
     "tooltip": "Tool to extract article content from web pages. Install: apt install w3m (or lynx/links)"
   },
-  "ai_model": {
-    "type": "entry",
-    "default": "",
-    "description": "Model name",
-    "tooltip": "Leave empty for the provider default. Examples: gpt-6-luna, claude-sonnet-4-5, gemini-3-flash, qwen4-35b-a3b."
-  },
   "ai_systemprompt": {
     "type": "textview",
     "description": "AI instructions",
@@ -417,7 +418,7 @@
     "type": "scale",
     "default": 0.2,
     "min": 0.0,
-    "max": 1.0,
+    "max": 2.0,
     "step": 0.1,
     "description": "Temperature for AI responses",
     "tooltip": "Controls the randomness of the AI's responses. Higher values mean more randomness."
@@ -534,5 +535,57 @@
     "units": "sec",
     "description": "AI request timeout",
     "tooltip": "Timeout for AI summary and content fetch (seconds). Default 30; slow local models may need more."
+  },
+  "ai_model_choice": {
+    "type": "combobox",
+    "default": "custom",
+    "description": "Model",
+    "options": {
+      "Custom (free text)": "custom",
+      "OpenAI GPT-6.2 Sol": "gpt-6.2-sol",
+      "OpenAI GPT-6.1 Terra": "gpt-6.1-terra",
+      "OpenAI GPT-6 Luna": "gpt-6-luna",
+      "Anthropic Claude Sonnet 4.5": "claude-sonnet-4-5",
+      "Google Gemini 3 Flash": "gemini-3-flash",
+      "Local vLLM Qwen4-35B-A3B": "qwen4-35b-a3b"
+    },
+    "tooltip": "Pick a recommended end-of-2026 model or choose Custom for any free-text name."
+  },
+  "ai_model_custom": {
+    "type": "entry",
+    "default": "",
+    "dependency": "ai_model_choice=custom",
+    "description": "Custom model name",
+    "tooltip": "Exact model id sent to the API (e.g. qwen4-35b-a3b-nvfp4)."
+  },
+  "ai_example1": {
+    "type": "button",
+    "description": "Concise (4 sentences)",
+    "callback": "onAIPromptExample1"
+  },
+  "ai_example2": {
+    "type": "button",
+    "description": "Bullet points",
+    "callback": "onAIPromptExample2"
+  },
+  "ai_example3": {
+    "type": "button",
+    "description": "Technical",
+    "callback": "onAIPromptExample3"
+  },
+  "ai_example4": {
+    "type": "button",
+    "description": "Creative",
+    "callback": "onAIPromptExample4"
+  },
+  "ai_example5": {
+    "type": "button",
+    "description": "Professional",
+    "callback": "onAIPromptExample5"
+  },
+  "ai_example6": {
+    "type": "button",
+    "description": "Minimal",
+    "callback": "onAIPromptExample6"
   }
 }
