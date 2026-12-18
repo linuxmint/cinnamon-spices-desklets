@@ -898,7 +898,7 @@ class UIDisplay {
                     style: this.desklet.ai_fontstyle,
                     x_expand: true,
                     x_align: St.Align.START,
-                    visible: false
+                    visible: !item._aiCollapsed
                 });
                 aiLabel.clutter_text.set_line_wrap(true);
                 aiLabel.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD);
@@ -907,11 +907,12 @@ class UIDisplay {
                 subItemBox.add(aiLabel);
 
                 const sumToggleBtn = new St.Button({ style_class: 'yarr-button', style: 'padding: 2px;' });
-                const sumToggleIcon = new St.Icon({ icon_name: 'view-more-symbolic', icon_size: 16 });
+                const sumToggleIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'view-more-symbolic' : 'view-less-symbolic', icon_size: 16 });
                 sumToggleBtn.set_child(sumToggleIcon);
                 this.desklet._signals.connect(sumToggleBtn, 'clicked', () => {
+                    item._aiCollapsed = aiLabel.visible;
                     aiLabel.visible = !aiLabel.visible;
-                    sumToggleIcon.set_icon_name(aiLabel.visible ? 'view-less-symbolic' : 'view-more-symbolic');
+                    sumToggleIcon.set_icon_name(item._aiCollapsed ? 'view-more-symbolic' : 'view-less-symbolic');
                 });
                 buttonBox.add(sumToggleBtn);
             }

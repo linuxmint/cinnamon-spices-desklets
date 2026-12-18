@@ -55,4 +55,6 @@ assert(ud.includes('go-up-symbolic') && ud.includes('go-down-symbolic'), 'collap
 assert(sch.ai_provider.options['Local'] === 'local', 'provider label is plain Local');
 assert(hu.includes('API végpont URL') && hu.includes('Egyéni modell neve'), 'hu.po synced with new strings');
 
+assert(ud.includes('visible: !item._aiCollapsed'), 'summaries expanded by default on rebuild');
+
 process.exit(failed ? 1 : 0);
