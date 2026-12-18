@@ -60,4 +60,6 @@ assert(ud.includes('aiLabel.visible = true;'), 'live summary arrival opens by de
 assert(ud.includes('_setAllAISummaries(true)') && ud.includes('_setAllAISummaries(false)'), 'global open/close wired in header');
 assert(!ud.includes('tooltip_text'), 'no St.tooltip_text ctor property (unsupported by StButton)');
 
+assert(ud.includes('entry.grab_key_focus()'), 'search dialog grabs keyboard focus like an auth prompt');
+
 process.exit(failed ? 1 : 0);

@@ -248,7 +248,7 @@ class UIDisplay {
                 track_hover: true,
                 reactive: true,
                 can_focus: true,
-                style: 'width: 250px; min-width: 250px;'
+                style: 'width: 420px; min-width: 420px; font-size: 14px;'
             });
 
             // Set initial text if there's an existing filter
@@ -299,7 +299,10 @@ class UIDisplay {
             ]);
 
             dialog.open();
+            // password-prompt-grade keyboard modality: direct focus grab + select-all
+            entry.clutter_text.set_selection_bounds(0, 0);
             global.stage.set_key_focus(entry);
+            entry.grab_key_focus();
         });
 
         // Connect clear button
