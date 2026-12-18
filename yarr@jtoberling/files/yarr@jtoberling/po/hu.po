@@ -615,3 +615,24 @@ msgstr "Asztalkalmazás újraindítása"
 #. settings-schema.json->restartDesklet->tooltip
 msgid "Restarts the desklet to reload all code and settings"
 msgstr "Újraindítja az asztalkalmazást az összes kód és beállítás betöltéséhez"
+
+msgid "API endpoint URL"
+msgstr "API végpont URL"
+
+msgid "BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/completions etc.) is appended automatically per provider."
+msgstr "Csak az alap URL (pl. http://1.2.3.4:8000/v1). A protokoll-útvonalat (/chat/completions stb.) a szolgáltató szerint automatikusan fűzzük rá."
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model id below."
+msgstr "2026 végi ajánlott presetek; válasszd a „Custom (free text)” opciót bármely modell-id gépeléséhez."
+
+msgid "Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used when Model = Custom."
+msgstr "A saját modell-azonosítód, változtatlanul elküldve az API-nak (pl. qwen4-35b-a3b-nvfp4). Akkor használjuk, mikor a Modell = Custom."
+
+msgid "AI request timeout"
+msgstr "AI kérés időkorlátja"
+
+msgid "Timeout for AI summary and content fetch (seconds). Default 30; slow local models may need more."
+msgstr "AI összefoglaló és tartalomletöltés időkorlátja (másodpercben). Alapértelmezés: 30; a lassú lokális modelleknek többre lehet szükségük."

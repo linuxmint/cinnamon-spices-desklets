@@ -358,12 +358,12 @@
     "default": "openai",
     "description": "AI Service Provider",
     "options": {
-      "OpenAI (GPT models)": "openai",
-      "Anthropic (Claude models)": "anthropic",
-      "Google (Gemini models)": "google",
+      "OpenAI": "openai",
+      "Anthropic": "anthropic",
+      "Google": "google",
       "Azure OpenAI": "azure",
-      "DeepSeek (coding focus)": "deepseek",
-      "Local / self-hosted (OpenAI-compatible)": "local",
+      "DeepSeek": "deepseek",
+      "Local": "local",
       "Custom API": "custom"
     },
     "tooltip": "Select the API PROTOCOL/provider first; the model list below is only a curated shortcut (as of 2026-12). Any other model name works via Custom mode."

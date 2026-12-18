@@ -34,4 +34,21 @@ const def = AP.defaultModel(c.provider);
 c = AP.resolveAiConfig({ ai_provider: 'openai' });
 assert(typeof c.model === 'string' && c.model.length >= 0, 'empty model falls back without crash');
 
+// v2.x regression guards
+const ud = fs.readFileSync(path.join(ROOT, 'ui-display.js'), 'utf8');
+const fc = fs.readFileSync(path.join(ROOT, 'feed-collection.js'), 'utf8');
+const am = fs.readFileSync(path.join(ROOT, 'ai-managers.js'), 'utf8');
+const dj = fs.readFileSync(path.join(ROOT, 'desklet.js'), 'utf8');
+const hu = fs.readFileSync(path.join(ROOT, 'po', 'hu.po'), 'utf8');
+assert(AP.pickModel({ ai_model_choice: 'gpt-6-luna', ai_model_custom: ' my-qwen ' }) === 'my-qwen', 'custom overrides preset');
+assert(dj.includes("bind('ai_model_choice'") && dj.includes("bind('ai_model_custom'"), 'new model keys bound');
+assert(am.includes('_customEntered') && am.includes("_providerId0 !== 'local'"), 'no migration for custom/local');
+assert(fc.includes('timeoutMs = 15000') && !fc.includes('timed out after 15 seconds'), 'httpRequest timeout parameterized');
+assert(ud.includes('if (item.aiResponse) {'), 'cached summary rendered at row build');
+assert(!ud.includes('Stored DOM reference for article key'), 'DOM-ref debug flood removed');
+assert(!ud.includes("safeDisplayUpdate('read-toggle')"), 'read toggle no rebuild');
+assert(ud.includes('go-up-symbolic') && ud.includes('go-down-symbolic'), 'collapse/expand icons wired');
+assert(sch.ai_provider.options['Local'] === 'local', 'provider label is plain Local');
+assert(hu.includes('API végpont URL') && hu.includes('Egyéni modell neve'), 'hu.po synced with new strings');
+
 process.exit(failed ? 1 : 0);

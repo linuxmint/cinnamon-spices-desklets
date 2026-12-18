@@ -981,7 +981,7 @@ class UIDisplay {
         // AI summary button
         if (this.desklet.ai_enablesummary && (item.description || item.channel === _('Manual'))) {
             const sumBtn = new St.Button({ style_class: 'yarr-button' });
-            const sumIcon = new St.Icon({ icon_name: 'gtk-zoom-fit', icon_size: 16 });
+            const sumIcon = new St.Icon({ icon_name: 'view-list-symbolic', icon_size: 16 });
             sumBtn.set_child(sumIcon);
 
             this.desklet._signals.connect(sumBtn, 'clicked', async () => {
@@ -1868,9 +1868,20 @@ class UIDisplay {
                     aiLabel.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD);
                     aiLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
 
+                    // Collapse/expand affordance with proper symbolic icons:
+                    // go-up = click collapses, go-down = click expands.
+                    const togIcon = new St.Icon({ icon_name: item._aiCollapsed ? 'go-down-symbolic' : 'go-up-symbolic', icon_size: 14 });
+                    const tog = new St.Button({ child: togIcon, x_align: St.Align.START, style_class: 'yarr-ai-toggle' });
+                    tog.connect('button-press-event', () => {
+                        item._aiCollapsed = !item._aiCollapsed;
+                        aiLabel.visible = !item._aiCollapsed;
+                        tog.get_child().set_icon_name(item._aiCollapsed ? 'go-down-symbolic' : 'go-up-symbolic');
+                        return Clutter.EVENT_STOP;
+                    });
+                    aiLabel.visible = !item._aiCollapsed;
+                    domRef.subItemBox.add(tog);
                     // Insert after the title
                     domRef.subItemBox.add(aiLabel);
-                    Logger.debug(`Inserted new AI response for article: ${item.title}`);
                     return true;
                 }
             } else {

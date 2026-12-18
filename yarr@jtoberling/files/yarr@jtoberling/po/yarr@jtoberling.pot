@@ -565,3 +565,24 @@ msgstr ""
 #. settings-schema.json->restartDesklet->tooltip
 msgid "Restarts the desklet to reload all code and settings"
 msgstr ""
+
+msgid "API endpoint URL"
+msgstr ""
+
+msgid "BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/completions etc.) is appended automatically per provider."
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model id below."
+msgstr ""
+
+msgid "Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used when Model = Custom."
+msgstr ""
+
+msgid "AI request timeout"
+msgstr ""
+
+msgid "Timeout for AI summary and content fetch (seconds). Default 30; slow local models may need more."
+msgstr ""
