@@ -1123,8 +1123,10 @@ class UIDisplay {
 
 
 
-        // Tooltip setup (keep existing setup for hover behavior)
-        if (item.description && typeof item.description === 'string' && item.description.trim()) {
+        // Hover tooltips DISABLED: their lifecycle kept producing stage-level actors
+        // that intercepted pointer events near the desklet. Titles remain readable via
+        // the article viewer (double click).
+        if (false && item.description && typeof item.description === 'string' && item.description.trim()) {
             let tooltip = new Tooltips.Tooltip(panelButton);
             tooltip.set_markup(`<b>${Utilities.escapeMarkup(item.title || 'Untitled')}</b>\n${Utilities.escapeMarkup(item.pubDate)}\n\n${Utilities.escapeMarkup(this.desklet.HTMLPartToTextPart(item.description))}`);
             tooltip._tooltip.style = `
