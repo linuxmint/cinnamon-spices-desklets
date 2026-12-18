@@ -84,7 +84,7 @@ class AIManagers {
         }
 
         // Add timeout wrapper to prevent hanging (user-configurable, default 30s)
-        const _toMs = AiProviders.resolveAiConfig(this.desklet).timeoutMs;
+        const _toMs = AIProviders.resolveAiConfig(this.desklet).timeoutMs;
         const timeoutPromise = new Promise((_, reject) => {
             setTimeout(() => reject(new Error(`AI summary request timed out after ${Math.round(_toMs / 1000)} seconds`)), _toMs);
         });
@@ -133,7 +133,7 @@ class AIManagers {
         }
 
         // Determine which model to use
-        const _cfg = AiProviders.resolveAiConfig(this.desklet);
+        const _cfg = AIProviders.resolveAiConfig(this.desklet);
         let modelToUse = _cfg.model;
 
         // Settings migration at point of use (idempotent): retired presets from
@@ -227,7 +227,7 @@ class AIManagers {
             try {
                 const articleHash = this.desklet.utilities.simpleHash(item.link);
                 const provider = this.desklet.ai_provider || 'unknown';
-                const model = AiProviders.resolveAiConfig(this.desklet).model || 'unknown';
+                const model = AIProviders.resolveAiConfig(this.desklet).model || 'unknown';
 
                 // Prepare article data for comprehensive caching
                 const articleData = {
@@ -352,7 +352,7 @@ class AIManagers {
                 }
 
                 // Set up async reading with timeout
-                const _fetchToMs = AiProviders.resolveAiConfig(this.desklet).timeoutMs;
+                const _fetchToMs = AIProviders.resolveAiConfig(this.desklet).timeoutMs;
                 const timeoutId = setTimeout(() => {
                     try {
                         glib.spawn_close_pid(pid);
@@ -526,7 +526,7 @@ class AIManagers {
     // Get the appropriate API endpoint for the current provider
     getProviderApiEndpoint() {
         // Check if custom URL override is enabled
-        const _u = AiProviders.resolveAiConfig(this.desklet).baseUrl;
+        const _u = AIProviders.resolveAiConfig(this.desklet).baseUrl;
         if (_u) {
             return _u;
         }
@@ -540,7 +540,7 @@ class AIManagers {
             case 'anthropic':
                 return 'https://api.anthropic.com/v1/messages';
             case 'custom':
-                return AiProviders.resolveAiConfig(this.desklet).baseUrl || 'https://api.openai.com/v1/chat/completions';
+                return AIProviders.resolveAiConfig(this.desklet).baseUrl || 'https://api.openai.com/v1/chat/completions';
             default:
                 return 'https://api.openai.com/v1/chat/completions';
         }
