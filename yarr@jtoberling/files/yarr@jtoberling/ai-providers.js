@@ -291,9 +291,12 @@ function joinEndpoint(baseUrl, provider, model, purpose) {
 
 // model selection: preset combobox value, or free-text when "custom"
 function pickModel(d) {
+    // a filled-in custom name ALWAYS overrides the preset selection
+    const custom = ((d && d.ai_model_custom) || '').trim();
+    if (custom) return custom;
     const choice = d && d.ai_model_choice;
     if (!choice || choice === 'custom' || choice === 'optioncustom') {
-        return ((d && d.ai_model_custom) || '').trim() || DEFAULT_MODEL[(d && d.ai_provider) || 'openai'] || '';
+        return DEFAULT_MODEL[(d && d.ai_provider) || 'openai'] || '';
     }
     return choice;
 }
