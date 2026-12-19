@@ -72,4 +72,9 @@ assert(ud.includes('yarr-ai-icon'), 'AI trigger uses bundled icon via CSS');
 assert(AP.pickModel({}) === AP.defaultModel('openai'), 'empty config falls back to provider default');
 assert(AP.pickModel({ ai_provider: 'anthropic', ai_model: 'gpt-4o-mini' }) === 'gpt-4o-mini', 'legacy ai_model honored before default');
 
+{
+    const fcs = fs.readFileSync(path.join(ROOT, 'feed-collection.js'), 'utf8');
+    assert(fcs.includes('MAX_HTTP_BODY_BYTES') && fcs.includes('HTTP body too large'), 'http responses size-capped against abusive feeds');
+}
+
 process.exit(failed ? 1 : 0);

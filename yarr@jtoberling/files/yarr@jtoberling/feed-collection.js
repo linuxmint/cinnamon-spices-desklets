@@ -1,4 +1,5 @@
 const GLib = imports.gi.GLib;
+const MAX_HTTP_BODY_BYTES = 5 * 1024 * 1024; // feeds bigger than this are abuse, not content
 const Mainloop = imports.mainloop;
 const Soup = imports.gi.Soup;
 const ByteArray = imports.byteArray;
@@ -620,7 +621,12 @@ class FeedCollection {
                             reject(new Error(`HTTP ${response.status_code}: ${response.reason_phrase}`));
                             return;
                         }
-                        resolve(message.response_body.data);
+                        const _bodyV2 = message.response_body.data;
+                        if (_bodyV2 && _bodyV2.length > MAX_HTTP_BODY_BYTES) {
+                            reject(new Error(`HTTP body too large (${_bodyV2.length} bytes)`));
+                            return;
+                        }
+                        resolve(_bodyV2);
                     });
                 } else {
                     this.desklet.httpSession.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null,
@@ -632,7 +638,12 @@ class FeedCollection {
                                     reject(new Error('No response data'));
                                     return;
                                 }
-                                const response = ByteArray.toString(bytes.get_data());
+                                const _rawV3 = bytes.get_data();
+                                if (_rawV3 && _rawV3.length > MAX_HTTP_BODY_BYTES) {
+                                    reject(new Error(`HTTP body too large (${_rawV3.length} bytes)`));
+                                    return;
+                                }
+                                const response = ByteArray.toString(_rawV3);
                                 resolve(response);
                             } catch (error) {
                                 clearTimeout();
