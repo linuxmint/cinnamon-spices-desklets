@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: yarr@jtoberling 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-08-21 09:05-0400\n"
+"POT-Creation-Date: 2026-12-19 14:21-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: loccun <huynhloc.contact@gmail.com>\n"
 "Language-Team: \n"
@@ -103,7 +103,8 @@ msgstr "Khoảng thời gian làm mới hiển thị"
 
 #. settings-schema.json->refreshInterval-spinner->tooltip
 msgid "Increase or decrease this spinner value to change the refresh interval"
-msgstr "Tăng hoặc giảm giá trị spinner này để thay đổi khoảng thời gian làm mới"
+msgstr ""
+"Tăng hoặc giảm giá trị spinner này để thay đổi khoảng thời gian làm mới"
 
 #. settings-schema.json->width->description
 msgid "Width"
@@ -187,7 +188,9 @@ msgstr "Khớp trong Mô tả"
 msgid ""
 "AI-powered article summarization using various language models. Configure "
 "your preferred AI service and summarization behavior."
-msgstr "Tóm tắt bài viết bằng AI sử dụng các mô hình ngôn ngữ khác nhau. Cấu hình dịch vụ AI ưa thích và hành vi tóm tắt của bạn."
+msgstr ""
+"Tóm tắt bài viết bằng AI sử dụng các mô hình ngôn ngữ khác nhau. Cấu hình "
+"dịch vụ AI ưa thích và hành vi tóm tắt của bạn."
 
 #. settings-schema.json->ai_enablesummary->description
 msgid "Enable AI article summarization"
@@ -217,7 +220,9 @@ msgstr "Anthropic (mô hình Claude)"
 msgid ""
 "Select your AI service provider. Each provider has different model "
 "capabilities and pricing."
-msgstr "Chọn nhà cung cấp dịch vụ AI của bạn. Mỗi nhà cung cấp có khả năng mô hình và giá cả khác nhau."
+msgstr ""
+"Chọn nhà cung cấp dịch vụ AI của bạn. Mỗi nhà cung cấp có khả năng mô hình "
+"và giá cả khác nhau."
 
 #. settings-schema.json->ai_use_custom_url->description
 msgid "Override default API endpoint"
@@ -225,7 +230,8 @@ msgstr "Ghi đè điểm cuối API mặc định"
 
 #. settings-schema.json->ai_use_custom_url->tooltip
 msgid "Enable to use a custom API endpoint instead of the provider's default"
-msgstr "Bật để sử dụng điểm cuối API tùy chỉnh thay vì mặc định của nhà cung cấp"
+msgstr ""
+"Bật để sử dụng điểm cuối API tùy chỉnh thay vì mặc định của nhà cung cấp"
 
 #. settings-schema.json->ai_url->description
 msgid "Custom API endpoint"
@@ -235,7 +241,9 @@ msgstr "Điểm cuối API tùy chỉnh"
 msgid ""
 "Enter the API endpoint URL to override the default provider endpoint (useful "
 "for local models, custom deployments, etc.)"
-msgstr "Nhập URL điểm cuối API để ghi đè điểm cuối mặc định của nhà cung cấp (hữu ích cho mô hình cục bộ, triển khai tùy chỉnh, v.v.)"
+msgstr ""
+"Nhập URL điểm cuối API để ghi đè điểm cuối mặc định của nhà cung cấp (hữu "
+"ích cho mô hình cục bộ, triển khai tùy chỉnh, v.v.)"
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -257,7 +265,9 @@ msgstr "links"
 msgid ""
 "Tool to extract article content from web pages. Install: apt install w3m (or "
 "lynx/links)"
-msgstr "Công cụ để trích xuất nội dung bài viết từ trang web. Cài đặt: apt install w3m (hoặc lynx/links)"
+msgstr ""
+"Công cụ để trích xuất nội dung bài viết từ trang web. Cài đặt: apt install "
+"w3m (hoặc lynx/links)"
 
 #. settings-schema.json->ai_use_standard_model->description
 msgid "Model selection"
@@ -265,7 +275,8 @@ msgstr "Lựa chọn mô hình"
 
 #. settings-schema.json->ai_use_standard_model->tooltip
 msgid "Choose from predefined models or enter a custom model name"
-msgstr "Chọn từ các mô hình được xác định trước hoặc nhập tên mô hình tùy chỉnh"
+msgstr ""
+"Chọn từ các mô hình được xác định trước hoặc nhập tên mô hình tùy chỉnh"
 
 #. settings-schema.json->ai_use_standard_model->options
 msgid "Predefined models"
@@ -346,7 +357,12 @@ msgid ""
 "DeepSeek models are great for coding.\n"
 "Claude models via compatible APIs.\n"
 "Select 'Custom' to use your own model name."
-msgstr "GPT-5 là mô hình mới nhất (yêu cầu quyền truy cập GPT-5).\nMô hình GPT-4o cung cấp hiệu suất/giá trị tốt nhất.\nMô hình DeepSeek rất tốt cho việc lập trình.\nMô hình Claude thông qua các API tương thích.\nChọn 'Tùy chỉnh' để sử dụng tên mô hình của riêng bạn."
+msgstr ""
+"GPT-5 là mô hình mới nhất (yêu cầu quyền truy cập GPT-5).\n"
+"Mô hình GPT-4o cung cấp hiệu suất/giá trị tốt nhất.\n"
+"Mô hình DeepSeek rất tốt cho việc lập trình.\n"
+"Mô hình Claude thông qua các API tương thích.\n"
+"Chọn 'Tùy chỉnh' để sử dụng tên mô hình của riêng bạn."
 
 #. settings-schema.json->ai_custom_model->description
 msgid "Custom model name"
@@ -408,7 +424,9 @@ msgstr "Làm mới nguồn cấp RSS"
 msgid ""
 "Press this button to immediately refresh all RSS feeds and download new "
 "articles"
-msgstr "Nhấn nút này để ngay lập tức làm mới tất cả nguồn cấp RSS và tải xuống bài viết mới"
+msgstr ""
+"Nhấn nút này để ngay lập tức làm mới tất cả nguồn cấp RSS và tải xuống bài "
+"viết mới"
 
 #. settings-schema.json->searchRssButton->description
 msgid "Search for RSS & Atom feeds"
@@ -418,7 +436,9 @@ msgstr "Tìm kiếm nguồn cấp RSS & Atom"
 msgid ""
 "Search for RSS and Atom feeds from a website URL. Automatically detects both "
 "feed formats."
-msgstr "Tìm kiếm nguồn cấp RSS và Atom từ URL trang web. Tự động phát hiện cả hai định dạng nguồn cấp."
+msgstr ""
+"Tìm kiếm nguồn cấp RSS và Atom từ URL trang web. Tự động phát hiện cả hai "
+"định dạng nguồn cấp."
 
 #. settings-schema.json->enablecopy->description
 msgid "Enable Copy to clipboard button"
@@ -432,7 +452,9 @@ msgstr "Nhiệt độ cho phản hồi AI"
 msgid ""
 "Controls the randomness of the AI's responses. Higher values mean more "
 "randomness."
-msgstr "Điều khiển tính ngẫu nhiên của phản hồi AI. Giá trị cao hơn có nghĩa là ngẫu nhiên hơn."
+msgstr ""
+"Điều khiển tính ngẫu nhiên của phản hồi AI. Giá trị cao hơn có nghĩa là ngẫu "
+"nhiên hơn."
 
 #. settings-schema.json->enableFeedButton->description
 msgid "Hide feed button"
@@ -458,7 +480,9 @@ msgstr "Mật độ khoảng cách bài viết"
 msgid ""
 "Adjust the spacing between articles. Lower values make the list more "
 "compact, higher values add more space between articles."
-msgstr "Điều chỉnh khoảng cách giữa các bài viết. Giá trị thấp hơn làm cho danh sách nhỏ gọn hơn, giá trị cao hơn thêm nhiều khoảng trống giữa các bài viết."
+msgstr ""
+"Điều chỉnh khoảng cách giữa các bài viết. Giá trị thấp hơn làm cho danh sách "
+"nhỏ gọn hơn, giá trị cao hơn thêm nhiều khoảng trống giữa các bài viết."
 
 #. settings-schema.json->showRefreshSeparators->description
 msgid "Show refresh separators between articles"
@@ -468,7 +492,9 @@ msgstr "Hiển thị dấu phân cách làm mới giữa các bài viết"
 msgid ""
 "Shows separator lines with timestamps between articles from different "
 "refresh batches"
-msgstr "Hiển thị các đường phân cách với dấu thời gian giữa các bài viết từ các lô làm mới khác nhau"
+msgstr ""
+"Hiển thị các đường phân cách với dấu thời gian giữa các bài viết từ các lô "
+"làm mới khác nhau"
 
 #. settings-schema.json->enableDebugLogs->description
 msgid "Enable debug logs"
@@ -478,7 +504,9 @@ msgstr "Bật nhật ký gỡ lỗi"
 msgid ""
 "When enabled, detailed debug information will be logged to the system logs. "
 "Only enable when troubleshooting issues."
-msgstr "Khi được bật, thông tin gỡ lỗi chi tiết sẽ được ghi vào nhật ký hệ thống. Chỉ bật khi khắc phục sự cố."
+msgstr ""
+"Khi được bật, thông tin gỡ lỗi chi tiết sẽ được ghi vào nhật ký hệ thống. "
+"Chỉ bật khi khắc phục sự cố."
 
 #. settings-schema.json->debugVerbosity->description
 msgid "Debug verbosity level"
@@ -508,7 +536,9 @@ msgstr "Thư mục cơ sở cơ sở dữ liệu"
 msgid ""
 "Base directory where separate Yarr databases are stored (yarr_favorites.db, "
 "yarr_read_status.db, etc.)"
-msgstr "Thư mục cơ sở nơi các cơ sở dữ liệu Yarr riêng biệt được lưu trữ (yarr_favorites.db, yarr_read_status.db, v.v.)"
+msgstr ""
+"Thư mục cơ sở nơi các cơ sở dữ liệu Yarr riêng biệt được lưu trữ "
+"(yarr_favorites.db, yarr_read_status.db, v.v.)"
 
 #. settings-schema.json->databaseInfo->description
 msgid ""
@@ -516,7 +546,11 @@ msgid ""
 "fixed and cannot be changed: yarr_favorites.db, yarr_read_status.db, "
 "yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, "
 "yarr_readstatus.db"
-msgstr "Yarr sử dụng các cơ sở dữ liệu riêng biệt cho các loại dữ liệu khác nhau. Tên cơ sở dữ liệu được cố định và không thể thay đổi: yarr_favorites.db, yarr_read_status.db, yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, yarr_readstatus.db"
+msgstr ""
+"Yarr sử dụng các cơ sở dữ liệu riêng biệt cho các loại dữ liệu khác nhau. "
+"Tên cơ sở dữ liệu được cố định và không thể thay đổi: yarr_favorites.db, "
+"yarr_read_status.db, yarr_article_cache.db, yarr_feed_button_states.db, "
+"yarr_refresh.db, yarr_readstatus.db"
 
 #. settings-schema.json->showReadStatusCheckbox->description
 msgid "Show read status checkbox"
@@ -529,7 +563,9 @@ msgstr "Làm mờ tiêu đề bài viết đã đọc"
 #. settings-schema.json->dimReadTitles->tooltip
 msgid ""
 "When enabled, read titles are slightly dimmed for better visual distinction"
-msgstr "Khi được bật, các tiêu đề đã đọc được làm mờ nhẹ để phân biệt trực quan tốt hơn"
+msgstr ""
+"Khi được bật, các tiêu đề đã đọc được làm mờ nhẹ để phân biệt trực quan tốt "
+"hơn"
 
 #. settings-schema.json->readTitleColor->description
 msgid "Color for read article titles"
@@ -547,7 +583,9 @@ msgstr "Bật nút nguồn cấp tiêu đề"
 msgid ""
 "Show toggleable feed buttons below the header to control which feeds are "
 "displayed in the article list"
-msgstr "Hiển thị các nút nguồn cấp có thể chuyển đổi bên dưới tiêu đề để kiểm soát nguồn cấp nào được hiển thị trong danh sách bài viết"
+msgstr ""
+"Hiển thị các nút nguồn cấp có thể chuyển đổi bên dưới tiêu đề để kiểm soát "
+"nguồn cấp nào được hiển thị trong danh sách bài viết"
 
 #. settings-schema.json->openLookingGlass->description
 msgid "Open Looking Glass"
@@ -557,7 +595,9 @@ msgstr "Mở Looking Glass"
 msgid ""
 "Opens Cinnamon's Looking Glass debugger to inspect the desklet's JavaScript "
 "context"
-msgstr "Mở trình gỡ lỗi Looking Glass của Cinnamon để kiểm tra ngữ cảnh JavaScript của desklet"
+msgstr ""
+"Mở trình gỡ lỗi Looking Glass của Cinnamon để kiểm tra ngữ cảnh JavaScript "
+"của desklet"
 
 #. settings-schema.json->restartDesklet->description
 msgid "Restart desklet"
