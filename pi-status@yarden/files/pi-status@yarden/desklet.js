@@ -14,6 +14,8 @@ const Util = imports.misc.util;
 const St = imports.gi.St;
 const GLib = imports.gi.GLib;
 const Soup = imports.gi.Soup;
+imports.gi.versions.Secret = "1";
+const Secret = imports.gi.Secret;
 const Clutter = imports.gi.Clutter;
 const Meta = imports.gi.Meta;
 const Tooltips = imports.ui.tooltips;
@@ -120,6 +122,12 @@ function hhmm() {
     return GLib.DateTime.new_now_local().format("%H:%M");
 }
 
+// The Tinyauth password lives in the user's keyring (GNOME Keyring / libsecret),
+// never in the settings file. The settings entry is only a way to type it in.
+const SECRET_SCHEMA = new Secret.Schema("org.cinnamon.desklets.pi-status",
+    Secret.SchemaFlags.NONE, {"uuid": Secret.SchemaAttributeType.STRING,
+                              "user": Secret.SchemaAttributeType.STRING});
+
 class PiStatusDesklet extends Desklet.Desklet {
     constructor(metadata, deskletId) {
         super(metadata, deskletId);
@@ -132,13 +140,15 @@ class PiStatusDesklet extends Desklet.Desklet {
         this._stats = null;
         this._error = null;
         this._updated = null;
+        this._password = "";     // from the keyring, kept in memory only
+        this._removed = false;
 
         this._session = new Soup.Session({timeout: 15});
 
         this.settings = new Settings.DeskletSettings(this, UUID, deskletId);
         this.settings.bind("base_url", "base_url", () => this._refresh());
-        this.settings.bind("auth_user", "auth_user", () => this._refresh());
-        this.settings.bind("auth_password", "auth_password", () => this._refresh());
+        this.settings.bind("auth_user", "auth_user", () => this._loadPassword().then(() => this._refresh()));
+        this.settings.bind("auth_password", "auth_password", () => this._savePassword());
         this.settings.bind("interval_seconds", "interval_seconds", () => this._schedule());
         this.settings.bind("notify", "notify");
         for (let key of VIEW_KEYS)
@@ -149,11 +159,69 @@ class PiStatusDesklet extends Desklet.Desklet {
         this._buildUi();
         this._applyStyle();
         this._render();
-        this._refresh();
         this._schedule();
+        // A password typed in before (or left over from older versions) is moved into the keyring.
+        this._loadPassword().then(() => {
+            if (this._removed) return;
+            if (this.auth_password) this._savePassword();
+            else this._refresh();
+        });
+    }
+
+    // ---- keyring --------------------------------------------------------------------
+
+    _secretAttrs() {
+        return {"uuid": UUID, "user": String(this.auth_user || "").trim()};
+    }
+
+    _loadPassword() {
+        return new Promise(resolve => {
+            Secret.password_lookup(SECRET_SCHEMA, this._secretAttrs(), null, (src, res) => {
+                try {
+                    this._password = Secret.password_lookup_finish(res) || "";
+                } catch (e) {
+                    global.logError(`${UUID}: could not read the keyring: ${e.message}`);
+                    this._password = "";
+                }
+                resolve();
+            });
+        });
+    }
+
+    // Called when a password is typed into Configure…: store it, then empty the entry.
+    _savePassword() {
+        let password = String(this.auth_password || "");
+        if (!password) return;
+        let user = String(this.auth_user || "").trim();
+        Secret.password_store(SECRET_SCHEMA, this._secretAttrs(), Secret.COLLECTION_DEFAULT,
+            `Pi Status desklet: Tinyauth password for ${user || "(no user)"}`, password, null, (src, res) => {
+                try {
+                    Secret.password_store_finish(res);
+                    this._password = password;
+                    this.settings.setValue("auth_password", "");
+                } catch (e) {
+                    // Keep working with the typed password for this session, but say why it wasn't saved.
+                    this._password = password;
+                    this._error = "Couldn't save the password to the keyring";
+                    global.logError(`${UUID}: could not save to the keyring: ${e.message}`);
+                }
+                if (!this._removed) this._refresh();
+            });
+    }
+
+    // "Forget saved password" button in Configure…
+    _forgetPassword() {
+        Secret.password_clear(SECRET_SCHEMA, this._secretAttrs(), null, (src, res) => {
+            try { Secret.password_clear_finish(res); } catch (e) {
+                global.logError(`${UUID}: could not clear the keyring entry: ${e.message}`);
+            }
+            this._password = "";
+            if (!this._removed) this._refresh();
+        });
     }
 
     on_desklet_removed() {
+        this._removed = true;
         if (this._timer) GLib.source_remove(this._timer);
         this._timer = 0;
         this._generation++;
@@ -179,7 +247,7 @@ class PiStatusDesklet extends Desklet.Desklet {
             // Tinyauth accepts HTTP Basic auth on every request (not for TOTP accounts).
             let user = String(this.auth_user || "").trim();
             if (user) {
-                let raw = new TextEncoder().encode(`${user}:${this.auth_password || ""}`);
+                let raw = new TextEncoder().encode(`${user}:${this._password}`);
                 msg.get_request_headers().replace("Authorization", "Basic " + GLib.base64_encode(raw));
             }
             this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, null, (session, res) => {

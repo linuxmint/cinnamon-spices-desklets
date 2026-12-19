@@ -25,6 +25,9 @@ Right-click the desklet → **Configure…** and enter the address you open Home
 for example `http://192.168.1.10:3000`.
 
 If your Homepage sits behind [Tinyauth](https://tinyauth.app), also enter a Tinyauth
-username and password. Use a dedicated account without two-factor authentication.
-The password is stored in plain text in Cinnamon's desklet settings, so don't reuse an
-important password.
+username and password. Use a dedicated account without two-factor authentication, since
+the desklet can't enter a 2FA code.
+
+The password is saved in your keyring (GNOME Keyring, where your Wi-Fi passwords are
+kept), not in the desklet's settings file. The password field empties once it's saved;
+use **Forget saved password** in Configure… to remove it from the keyring.
