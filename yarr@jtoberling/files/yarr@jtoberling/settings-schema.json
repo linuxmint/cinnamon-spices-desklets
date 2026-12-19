@@ -547,7 +547,7 @@
       "OpenAI GPT-6 Luna": "gpt-6-luna",
       "Anthropic Claude Sonnet 4.5": "claude-sonnet-4-5",
       "Google Gemini 3 Flash": "gemini-3-flash",
-      "Local vLLM Qwen4-35B-A3B": "qwen4-35b-a3b"
+      "Local provider": "qwen4-35b-a3b"
     },
     "tooltip": "Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model id below."
   },
