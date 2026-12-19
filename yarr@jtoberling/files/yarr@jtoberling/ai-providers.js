@@ -298,10 +298,11 @@ function pickModel(d) {
     const custom = ((d && d.ai_model_custom) || '').trim();
     if (custom) return custom;
     const choice = d && d.ai_model_choice;
-    if (!choice || choice === 'custom' || choice === 'optioncustom') {
-        return DEFAULT_MODEL[(d && d.ai_provider) || 'openai'] || '';
-    }
-    return choice;
+    if (choice && choice !== 'custom' && choice !== 'optioncustom') return choice;
+    // legacy 2.1.x stored the picked model in ai_model — honor it before defaults
+    const legacy = ((d && d.ai_model) || '').trim();
+    if (legacy) return legacy;
+    return defaultModel((d && d.ai_provider) || 'openai');
 }
 
 module.exports = { resolveAiConfig, defaultModel, joinEndpoint, pickModel, PROVIDERS, buildRequest, extractReplyText, fetchModelsTarget, parseModelIds, migrateModelValue, DEFAULT_MODEL, ANTHROPIC_VERSION };

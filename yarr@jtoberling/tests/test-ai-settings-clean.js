@@ -70,4 +70,7 @@ assert(!ud.includes('tooltip_text'), 'no St.tooltip_text ctor property (unsuppor
 assert(fs.existsSync(path.join(ROOT, 'yarr-ai-summary.svg')), 'bundled AI sparkle icon shipped');
 assert(ud.includes('yarr-ai-icon'), 'AI trigger uses bundled icon via CSS');
 
+assert(AP.pickModel({}) === AP.defaultModel('openai'), 'empty config falls back to provider default');
+assert(AP.pickModel({ ai_provider: 'anthropic', ai_model: 'gpt-4o-mini' }) === 'gpt-4o-mini', 'legacy ai_model honored before default');
+
 process.exit(failed ? 1 : 0);
