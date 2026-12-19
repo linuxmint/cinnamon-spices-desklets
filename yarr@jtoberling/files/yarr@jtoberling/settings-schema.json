@@ -1,32 +1,41 @@
 {
   "layout1": {
     "type": "layout",
-    "pages": ["page1", "page2", "page3", "page4"],
-
+    "pages": [
+      "page1",
+      "page2",
+      "page3",
+      "page4"
+    ],
     "page1": {
       "type": "page",
       "title": "Feed settings",
-      "sections": ["section0"]
+      "sections": [
+        "section0"
+      ]
     },
-
     "page2": {
       "type": "page",
       "title": "Display settings",
-      "sections": ["section1", "section1ai"]
+      "sections": [
+        "section1",
+        "section1ai"
+      ]
     },
-
     "page3": {
       "type": "page",
       "title": "AI settings",
-      "sections": ["section2"]
+      "sections": [
+        "section2"
+      ]
     },
-
     "page4": {
       "type": "page",
       "title": "Debug settings",
-      "sections": ["section3"]
+      "sections": [
+        "section3"
+      ]
     },
-
     "section0": {
       "type": "section",
       "title": "Feed settings",
@@ -36,11 +45,12 @@
         "feeds",
         "refreshInterval-spinner",
         "numberofitems",
+        "cacheRetentionDays",
+        "enablePerfDebug",
         "filterlabel",
         "listfilter"
       ]
     },
-
     "section1": {
       "type": "section",
       "title": "Display settings",
@@ -66,39 +76,40 @@
         "enableHeaderFeedButtons"
       ]
     },
-
     "section1ai": {
       "type": "section",
       "title": "Display settings for AI feature",
-      "keys": ["refreshsettingsbutton", "ai_font", "ai_text-color"]
+      "keys": [
+        "refreshsettingsbutton",
+        "ai_font",
+        "ai_text-color"
+      ]
     },
-
     "section2": {
       "type": "section",
       "title": "AI settings",
       "keys": [
         "ai_label-info",
         "ai_enablesummary",
+        "temperature",
         "ai_provider",
+        "ai_endpoint",
+        "ai_model_choice",
+        "ai_model_custom",
+        "ai_timeout_seconds",
+        "ai_max_content_chars",
         "ai_apikey",
-        "ai_use_custom_url",
-        "ai_url",
-        "ai_use_standard_model",
-        "ai_model",
-        "ai_custom_model",
-        "ai_systemprompt",
+        "ai_add_description_to_summary",
+        "ai_dumptool",
         "ai_example1",
         "ai_example2",
         "ai_example3",
         "ai_example4",
         "ai_example5",
         "ai_example6",
-        "ai_add_description_to_summary",
-        "ai_dumptool",
-        "temperature"
+        "ai_systemprompt"
       ]
     },
-
     "section3": {
       "type": "section",
       "title": "Debug settings",
@@ -113,15 +124,27 @@
       ]
     }
   },
-
   "feeds": {
     "type": "list",
     "description": "Feed settings (supports RSS and Atom)",
     "columns": [
-      { "id": "name", "title": "Name", "type": "string" },
-      { "id": "active", "title": "Active", "type": "boolean", "default": true },
-      { "id": "url", "title": "Feed URL", "type": "string", "default": "" },
-
+      {
+        "id": "name",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "id": "active",
+        "title": "Active",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "url",
+        "title": "Feed URL",
+        "type": "string",
+        "default": ""
+      },
       {
         "id": "labelcolor",
         "title": "Label Color (#rrggbb)",
@@ -247,18 +270,41 @@
     "description": "Number of displayed articles",
     "tooltip": "Number of displayed articles in the list window."
   },
-
+  "cacheRetentionDays": {
+    "type": "spinbutton",
+    "default": 180,
+    "min": 7,
+    "max": 730,
+    "step": 30,
+    "units": "days",
+    "description": "Cache retention period in days",
+    "tooltip": "Cached articles and read status older than this are pruned by the hourly cleanup. Keeps the databases small."
+  },
+  "enablePerfDebug": {
+    "description": "Performance debug logging",
+    "type": "switch",
+    "default": true,
+    "tooltip": "Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, cleanup prunes). Turn off for normal daily use."
+  },
   "filterlabel": {
     "type": "label",
     "description": "Exclude filters for articles"
   },
-
   "listfilter": {
     "type": "list",
     "description": "Message RegExp filters",
     "columns": [
-      { "id": "name", "title": "Name", "type": "string" },
-      { "id": "active", "title": "Active", "type": "boolean", "default": true },
+      {
+        "id": "name",
+        "title": "Name",
+        "type": "string"
+      },
+      {
+        "id": "active",
+        "title": "Active",
+        "type": "boolean",
+        "default": true
+      },
       {
         "id": "unmatch",
         "title": "Unmatch",
@@ -294,53 +340,35 @@
     ],
     "default": []
   },
-
   "ai_label-info": {
     "type": "label",
     "description": "AI-powered article summarization using various language models. Configure your preferred AI service and summarization behavior."
   },
-
   "ai_enablesummary": {
     "description": "Enable AI article summarization",
     "type": "switch",
     "default": false
   },
-
   "ai_add_description_to_summary": {
     "description": "Include article description",
     "type": "switch",
     "default": true
   },
-
   "ai_provider": {
     "type": "combobox",
     "default": "openai",
     "description": "AI Service Provider",
     "options": {
-      "OpenAI (GPT models)": "openai",
-      "DeepSeek (coding focus)": "deepseek",
-      "Anthropic (Claude models)": "anthropic",
+      "OpenAI": "openai",
+      "Anthropic": "anthropic",
+      "Google": "google",
+      "Azure OpenAI": "azure",
+      "DeepSeek": "deepseek",
+      "Local": "local",
       "Custom API": "custom"
     },
-    "tooltip": "Select your AI service provider. Each provider has different model capabilities and pricing."
+    "tooltip": "Select the API PROTOCOL/provider first; the model list below is only a curated shortcut (as of 2026-12). Any other model name works via Custom mode."
   },
-
-  "ai_use_custom_url": {
-    "description": "Override default API endpoint",
-    "type": "switch",
-    "default": false,
-    "tooltip": "Enable to use a custom API endpoint instead of the provider's default"
-  },
-
-  "ai_url": {
-    "description": "Custom API endpoint",
-    "type": "entry",
-    "default": "https://api.openai.com/v1/chat/completions",
-    "indent": false,
-    "dependency": "ai_use_custom_url=true",
-    "tooltip": "Enter the API endpoint URL to override the default provider endpoint (useful for local models, custom deployments, etc.)"
-  },
-
   "ai_dumptool": {
     "type": "combobox",
     "default": "w3m",
@@ -352,134 +380,50 @@
     },
     "tooltip": "Tool to extract article content from web pages. Install: apt install w3m (or lynx/links)"
   },
-
-  "ai_use_standard_model": {
-    "type": "combobox",
-    "default": "optionstandard",
-    "description": "Model selection",
-    "tooltip": "Choose from predefined models or enter a custom model name",
-    "options": {
-      "Predefined models": "optionstandard",
-      "Custom model": "optioncustom"
-    }
-  },
-
-  "ai_model": {
-    "type": "combobox",
-    "default": "gpt-4o-mini",
-    "description": "Standard model to use",
-    "options": {
-      "gpt-5": "gpt-5",
-      "gpt-4o": "gpt-4o",
-      "gpt-4o-mini": "gpt-4o-mini",
-      "gpt-4-turbo": "gpt-4-turbo",
-      "gpt-4": "gpt-4",
-      "gpt-3.5-turbo": "gpt-3.5-turbo",
-      "deepseek-chat": "deepseek-chat",
-      "deepseek-coder": "deepseek-coder",
-      "deepseek-coder-v2:latest": "deepseek-coder-v2:latest",
-      "deepseek-math": "deepseek-math",
-      "claude-3-5-sonnet": "claude-3-5-sonnet",
-      "claude-3-5-haiku": "claude-3-5-haiku",
-      "claude-3-opus": "claude-3-opus",
-      "claude-3-sonnet": "claude-3-sonnet",
-      "claude-3-haiku": "claude-3-haiku",
-      "Custom": "custom"
-    },
-    "tooltip": "GPT-5 is the latest model (requires GPT-5 access).\nGPT-4o models offer best performance/value.\nDeepSeek models are great for coding.\nClaude models via compatible APIs.\nSelect 'Custom' to use your own model name."
-  },
-
-  "ai_custom_model": {
-    "description": "Custom model name",
-    "type": "entry",
-    "default": "",
-    "dependency": "ai_use_standard_model=optioncustom",
-    "tooltip": "Enter the exact model name from your AI provider",
-    "indent": false
-  },
-
   "ai_systemprompt": {
     "type": "textview",
     "description": "AI instructions",
     "default": "Summarize the following text in a clear and concise manner",
     "tooltip": "Instructions sent to the AI model before processing each article",
-    "height": 80
+    "height": 320
   },
-
   "ai_apikey": {
     "type": "button",
     "description": "Set API key",
     "callback": "onChatGPAPIKeySave"
   },
-
-  "ai_example1": {
-    "type": "button",
-    "description": "Concise (4 sentences)",
-    "callback": "onAIPromptExample1"
-  },
-  "ai_example2": {
-    "type": "button",
-    "description": "Bullet points",
-    "callback": "onAIPromptExample2"
-  },
-  "ai_example3": {
-    "type": "button",
-    "description": "Technical",
-    "callback": "onAIPromptExample3"
-  },
-  "ai_example4": {
-    "type": "button",
-    "description": "Creative",
-    "callback": "onAIPromptExample4"
-  },
-  "ai_example5": {
-    "type": "button",
-    "description": "Professional",
-    "callback": "onAIPromptExample5"
-  },
-  "ai_example6": {
-    "type": "button",
-    "description": "Minimal",
-    "callback": "onAIPromptExample6"
-  },
-
   "refreshsettingsbutton": {
     "type": "button",
     "description": "Refresh settings",
     "callback": "onRefreshSettings",
     "tooltip": "Press this button to reload settings and update display immediately"
   },
-
   "refreshFeedsButton": {
     "type": "button",
     "description": "Refresh RSS Feeds",
     "callback": "onRefreshFeeds",
     "tooltip": "Press this button to immediately refresh all RSS feeds and download new articles"
   },
-
   "searchRssButton": {
     "type": "button",
     "description": "Search for RSS & Atom feeds",
     "callback": "onSearchRssFeeds",
     "tooltip": "Search for RSS and Atom feeds from a website URL. Automatically detects both feed formats."
   },
-
   "enablecopy": {
     "description": "Enable Copy to clipboard button",
     "type": "switch",
     "default": true
   },
-
   "temperature": {
     "type": "scale",
     "default": 0.2,
     "min": 0.0,
-    "max": 1.0,
+    "max": 2.0,
     "step": 0.1,
     "description": "Temperature for AI responses",
     "tooltip": "Controls the randomness of the AI's responses. Higher values mean more randomness."
   },
-
   "enableFeedButton": {
     "description": "Hide feed button",
     "type": "switch",
@@ -521,7 +465,6 @@
     "default": false,
     "tooltip": "When enabled, detailed debug information will be logged to the system logs. Only enable when troubleshooting issues."
   },
-
   "debugVerbosity": {
     "description": "Debug verbosity level",
     "type": "combobox",
@@ -533,14 +476,12 @@
     },
     "tooltip": "Control how much debug information is logged"
   },
-
   "databasePath": {
     "description": "Database base directory",
     "type": "entry",
     "default": "~/.local/share",
     "tooltip": "Base directory where separate Yarr databases are stored (yarr_favorites.db, yarr_read_status.db, etc.)"
   },
-
   "databaseInfo": {
     "type": "label",
     "description": "Yarr uses separate databases for different data types. Database names are fixed and cannot be changed: yarr_favorites.db, yarr_read_status.db, yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, yarr_readstatus.db"
@@ -568,18 +509,93 @@
     "default": true,
     "tooltip": "Show toggleable feed buttons below the header to control which feeds are displayed in the article list"
   },
-
   "openLookingGlass": {
     "type": "button",
     "description": "Open Looking Glass",
     "callback": "onOpenLookingGlass",
     "tooltip": "Opens Cinnamon's Looking Glass debugger to inspect the desklet's JavaScript context"
   },
-
   "restartDesklet": {
     "type": "button",
     "description": "Restart desklet",
     "callback": "onRestartDesklet",
     "tooltip": "Restarts the desklet to reload all code and settings"
+  },
+  "ai_endpoint": {
+    "type": "entry",
+    "default": "",
+    "description": "API endpoint URL",
+    "tooltip": "BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/completions etc.) is appended automatically per provider."
+  },
+  "ai_timeout_seconds": {
+    "type": "spinbutton",
+    "default": 30,
+    "min": 5,
+    "max": 600,
+    "step": 5,
+    "units": "sec",
+    "description": "AI request timeout",
+    "tooltip": "Timeout for AI summary and content fetch (seconds). Default 30; slow local models may need more."
+  },
+  "ai_model_choice": {
+    "type": "combobox",
+    "default": "custom",
+    "description": "Model",
+    "options": {
+      "Custom (free text)": "custom",
+      "OpenAI GPT-6.2 Sol": "gpt-6.2-sol",
+      "OpenAI GPT-6.1 Terra": "gpt-6.1-terra",
+      "OpenAI GPT-6 Luna": "gpt-6-luna",
+      "Anthropic Claude Sonnet 4.5": "claude-sonnet-4-5",
+      "Google Gemini 3 Flash": "gemini-3-flash",
+      "Local provider": "qwen4-35b-a3b"
+    },
+    "tooltip": "Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model id below."
+  },
+  "ai_model_custom": {
+    "type": "entry",
+    "default": "",
+    "description": "Custom model name",
+    "tooltip": "Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used when Model = Custom."
+  },
+  "ai_example1": {
+    "type": "button",
+    "description": "Concise (4 sentences)",
+    "callback": "onAIPromptExample1"
+  },
+  "ai_example2": {
+    "type": "button",
+    "description": "Bullet points",
+    "callback": "onAIPromptExample2"
+  },
+  "ai_example3": {
+    "type": "button",
+    "description": "Technical",
+    "callback": "onAIPromptExample3"
+  },
+  "ai_example4": {
+    "type": "button",
+    "description": "Creative",
+    "callback": "onAIPromptExample4"
+  },
+  "ai_example5": {
+    "type": "button",
+    "description": "Professional",
+    "callback": "onAIPromptExample5"
+  },
+  "ai_example6": {
+    "type": "button",
+    "description": "Minimal",
+    "callback": "onAIPromptExample6"
+  },
+  "ai_max_content_chars": {
+    "type": "spinbutton",
+    "default": 32768,
+    "min": 4096,
+    "max": 2097152,
+    "step": 4096,
+    "units": "chars",
+    "description": "Max content per LLM call",
+    "tooltip": "Maximum article characters sent to the provider in one summary request (cinnamon schemas have no log-scale widget, so step 4k acts like a coarse log dial; extremes via direct typing)."
   }
 }

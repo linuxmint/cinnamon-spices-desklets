@@ -189,3 +189,16 @@
   track-hover: true;
 }
 
+
+.yarr-search-dialog {
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 8px;
+}
+
+.yarr-ai-icon {
+    background-image: url('yarr-ai-summary.svg');
+    background-size: 16px 16px;
+    background-repeat: no-repeat;
+    min-width: 16px;
+    min-height: 16px;
+}

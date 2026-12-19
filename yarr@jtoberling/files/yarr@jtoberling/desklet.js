@@ -19,6 +19,7 @@ const ModalDialog = imports.ui.modalDialog;
 
 // Central logger
 const Logger = require('./logger');
+const Perf = require('./perf-stats');
 
 // Import our new modular components
 const { FeedProcessor } = require('./feed-processors');
@@ -179,6 +180,7 @@ class YarrDesklet extends Desklet.Desklet {
     showReadStatusCheckbox = false;
     fontstyle = '';
     itemlimit = 50;
+    cacheRetentionDays = 180;
     refreshIcon = null;
     refreshButton = null;
     addArticleButton = null;
@@ -309,19 +311,20 @@ class YarrDesklet extends Desklet.Desklet {
             this.settings.bind("font", "font");
             this.settings.bind("text-color", "color");
             this.settings.bind("numberofitems", "itemlimit");
+            this.settings.bind("cacheRetentionDays", "cacheRetentionDays");
             this.settings.bind("listfilter", "listfilter");
             this.settings.bind('enablecopy', 'enablecopy');
 
             this.settings.bind('ai_enablesummary', 'ai_enablesummary');
             this.settings.bind('ai_add_description_to_summary', 'ai_add_description_to_summary');
             this.settings.bind('ai_provider', 'ai_provider');
-            this.settings.bind('ai_use_custom_url', 'ai_use_custom_url');
             this.settings.bind('ai_dumptool', 'ai_dumptool');
-            this.settings.bind('ai_url', 'ai_url');
             this.settings.bind('ai_systemprompt', 'ai_systemprompt');
-            this.settings.bind('ai_use_standard_model', 'ai_use_standard_model');
-            this.settings.bind('ai_model', 'ai_model');
-            this.settings.bind('ai_custom_model', 'ai_custom_model');
+            this.settings.bind('ai_model_choice', 'ai_model_choice');
+            this.settings.bind('ai_model_custom', 'ai_model_custom');
+            this.settings.bind('ai_endpoint', 'ai_endpoint');
+            this.settings.bind('ai_timeout_seconds', 'ai_timeout_seconds');
+            this.settings.bind('ai_max_content_chars', 'ai_max_content_chars');
             this.settings.bind("ai_font", "ai_font");
             this.settings.bind("ai_text-color", "ai_color");
             this.settings.bind("temperature", "temperature");
@@ -634,19 +637,28 @@ class YarrDesklet extends Desklet.Desklet {
             this._showOnlyFavorites = false;
             Logger.debug(`Forced favorites filter reset to OFF on startup: showOnlyFavorites = ${this.showOnlyFavorites}`);
 
-            // Add periodic focus check to prevent background handler interception
-            this._startPeriodicFocusCheck();
-
-
-
             this.settings.bind('showReadStatusCheckbox', 'showReadStatusCheckbox');
+            this.settings.bind('enablePerfDebug', 'enablePerfDebug');
+            // PERF debug dump: one summary line every 5 min while the switch is on
+            if (typeof GLib !== 'undefined') {
+                this._perfDumpTimer = GLib.timeout_add_seconds(GLib.PRIORITY_LOW, 300, () => {
+                    try {
+                        if (this.enablePerfDebug) Logger.info('[Yarr PERF] ' + Perf.formatLine());
+                    } catch (_e) { /* never break the tick */ }
+                    return GLib.SOURCE_CONTINUE;
+                });
+            }
 
             // Load read status for last 3 months
             const threeMonthsAgo = Date.now() - (90 * 24 * 60 * 60 * 1000);
             this.readArticleIds = new Set(); // Will be loaded in _initializeData
-            // Periodically clean up old records
+            // Periodically clean up old records (retention from settings, default 180 days)
             GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 3600, () => {
-                this.databaseManager.cleanupOldRecords();
+                try {
+                    this.databaseManager.cleanupOldRecords(this.cacheRetentionDays);
+                } catch (e) {
+                    Logger.debug(`Periodic cleanup skipped: ${e.message}`);
+                }
                 return GLib.SOURCE_REMOVE;
             });
 
@@ -833,7 +845,6 @@ class YarrDesklet extends Desklet.Desklet {
             if (this.actor) {
                 // Minimal focus restoration to avoid system contention
                 this.actor.set_reactive(true);
-                this.actor.set_can_focus(true);
                 this.actor.show();
 
                 // REMOVED: Unnecessary queue_redraw that can cause system instability
@@ -842,7 +853,6 @@ class YarrDesklet extends Desklet.Desklet {
                 // Minimal main container restoration
                 if (this.mainBox) {
                     this.mainBox.set_reactive(true);
-                    this.mainBox.set_can_focus(true);
                     this.mainBox.show();
                 }
 
@@ -867,7 +877,6 @@ class YarrDesklet extends Desklet.Desklet {
                 const scrollView = this.uiDisplay.desklet.dataBox.get_parent();
                 if (scrollView && scrollView.set_reactive) {
                     scrollView.set_reactive(true);
-                    scrollView.set_can_focus(true);
                     Logger.debug("Scroll view reactivity restored");
                 }
             }
@@ -875,120 +884,18 @@ class YarrDesklet extends Desklet.Desklet {
             // Restore main container scroll capability
             if (this.mainBox) {
                 this.mainBox.set_reactive(true);
-                this.mainBox.set_can_focus(true);
                 Logger.debug("Main box scroll capability restored");
             }
 
             // Restore desklet actor scroll capability
             if (this.actor) {
                 this.actor.set_reactive(true);
-                this.actor.set_can_focus(true);
                 Logger.debug("Desklet actor scroll capability restored");
             }
 
             Logger.info("Targeted scroll event handling restored successfully");
         } catch (e) {
             Logger.error('Error restoring scroll event handling: ' + e);
-        }
-    }
-
-    _restoreDeskletFocus() {
-        try {
-            // Prevent duplicate execution within short time
-            const now = Date.now();
-            if (this._lastFocusRestoration && (now - this._lastFocusRestoration < 5000)) {
-                Logger.debug("Focus restoration executed recently, skipping to avoid contention");
-                return;
-            }
-            this._lastFocusRestoration = now;
-
-            Logger.debug("Restoring desklet focus (targeted approach)...");
-
-            if (!this.actor) {
-                Logger.debug("Actor not available for focus restoration");
-                return;
-            }
-
-            // TARGETED APPROACH: Only restore focus for desklet components
-            // Avoid any global stage manipulation that can interfere with system events
-
-            // Ensure actor is visible and reactive
-            this.actor.set_reactive(true);
-            this.actor.set_can_focus(true);
-            this.actor.show();
-
-            // Restore focus on main container
-            if (this.mainBox) {
-                this.mainBox.set_reactive(true);
-                this.mainBox.set_can_focus(true);
-                this.mainBox.show();
-            }
-
-            // Restore focus on scroll container specifically
-            if (this.uiDisplay && this.uiDisplay.desklet && this.uiDisplay.desklet.dataBox) {
-                const scrollView = this.uiDisplay.desklet.dataBox.get_parent();
-                if (scrollView && scrollView.set_reactive) {
-                    scrollView.set_reactive(true);
-                    scrollView.set_can_focus(true);
-                }
-            }
-
-            // Restore header container reactivity
-            if (this.headerContainer) {
-                this.headerContainer.set_reactive(true);
-                this.headerContainer.set_can_focus(true);
-            }
-
-            Logger.info("Targeted focus restoration completed - no global interference");
-
-        } catch (e) {
-            Logger.error('Error in targeted focus restoration: ' + e);
-        }
-    }
-
-    _startPeriodicFocusCheck() {
-        try {
-            Logger.info("Starting periodic focus check to prevent background handler interception");
-
-            // Check focus every 15 minutes (minimal system impact to prevent Cinnamon conflicts)
-            this._focusCheckTimer = this.timerManager.addGLibTimer(900, () => {
-                // Only check if system appears stable and not busy
-                if (this._isSystemStable() && !this._resumeInProgress && !this._isSuspended) {
-                    this._checkAndRestoreFocus();
-                } else {
-                    Logger.debug("System appears busy, skipping focus check");
-                }
-                return GLib.SOURCE_CONTINUE;
-            });
-
-        } catch (e) {
-            Logger.error('Error starting periodic focus check: ' + e);
-        }
-    }
-
-    _isSystemStable() {
-        try {
-            // Comprehensive stability check
-            if (this._isSuspended) {
-                Logger.debug('System suspended, not stable');
-                return false;
-            }
-
-            if (this._resumeInProgress) {
-                Logger.debug('Resume in progress, not stable');
-                return false;
-            }
-
-            // Check if we recently performed focus restoration
-            if (this._lastFocusRestoration && (Date.now() - this._lastFocusRestoration < 3000)) {
-                Logger.debug('Recent focus restoration, system may not be stable');
-                return false;
-            }
-
-            return true;
-        } catch (e) {
-            Logger.debug('Error checking system stability: ' + e);
-            return false; // Default to safe
         }
     }
 
@@ -1053,14 +960,14 @@ class YarrDesklet extends Desklet.Desklet {
     }
 
     // Safe display update method for use by other modules
-    safeDisplayUpdate(reason = 'unknown') {
+    safeDisplayUpdate(reason = 'unknown', immediate = false) {
         try {
             Logger.debug(`safeDisplayUpdate called with reason: ${reason}`);
             Logger.debug(`uiDisplay available: ${!!this.uiDisplay}`);
             Logger.debug(`uiDisplay.displayItems available: ${!!(this.uiDisplay && typeof this.uiDisplay.displayItems === 'function')}`);
 
             // PERFORMANCE FIX: Simplified to prevent system lag
-            this._performDisplayUpdate();
+            this._performDisplayUpdate(immediate);
 
             Logger.debug(`safeDisplayUpdate completed for reason: ${reason}`);
         } catch (e) {
@@ -1069,11 +976,11 @@ class YarrDesklet extends Desklet.Desklet {
     }
 
     // Internal method to perform the actual display update
-    _performDisplayUpdate() {
+    _performDisplayUpdate(immediate = false) {
         try {
             // Use UI update manager for batching if available
             if (this.uiUpdateManager && typeof this.uiUpdateManager.scheduleUpdate === 'function') {
-                this.uiUpdateManager.scheduleUpdate();
+                this.uiUpdateManager.scheduleUpdate(immediate ? { immediate: true } : undefined);
             } else {
                 // Fallback: direct update with error handling
                 if (this.uiDisplay && typeof this.uiDisplay.displayItems === 'function') {
@@ -1087,52 +994,6 @@ class YarrDesklet extends Desklet.Desklet {
             // Clear flag on error to prevent getting stuck
             this._isUpdatingDisplay = false;
             this._displayUpdateStartTime = null;
-        }
-    }
-
-    _checkAndRestoreFocus() {
-        try {
-            if (!this.actor || (typeof this.actor.isDestroyed === 'function' && this.actor.isDestroyed())) {
-                return;
-            }
-
-            // Check if focus restoration is already in progress
-            if (this._lastFocusRestoration && (Date.now() - this._lastFocusRestoration < 5000)) {
-                Logger.debug("Focus restoration recently performed, skipping check");
-                return;
-            }
-
-            let focusRestorationNeeded = false;
-
-            // Check if the actor is still reactive and can focus
-            if (!this.actor.reactive || !this.actor.can_focus) {
-                Logger.debug("Detected actor focus loss");
-                focusRestorationNeeded = true;
-            }
-
-            // Check if mainBox is still reactive
-            if (this.mainBox && (!this.mainBox.reactive || !this.mainBox.can_focus)) {
-                Logger.debug("Detected main box focus loss");
-                focusRestorationNeeded = true;
-            }
-
-            // Check scroll container reactivity
-            if (this.uiDisplay && this.uiDisplay.desklet && this.uiDisplay.desklet.dataBox) {
-                const scrollView = this.uiDisplay.desklet.dataBox.get_parent();
-                if (scrollView && scrollView.set_reactive && (!scrollView.reactive || !scrollView.can_focus)) {
-                    Logger.debug("Detected scroll view focus loss");
-                    focusRestorationNeeded = true;
-                }
-            }
-
-            // Only restore focus if needed - targeted approach only
-            if (focusRestorationNeeded) {
-                Logger.debug("Targeted focus restoration needed, applying fix...");
-                this._restoreDeskletFocus();
-            }
-
-        } catch (e) {
-            Logger.debug('Error in focus check: ' + e);
         }
     }
 
@@ -1209,7 +1070,7 @@ class YarrDesklet extends Desklet.Desklet {
 
             // Refresh display to ensure it reflects current state
             if (this.displayItems) {
-                this.safeDisplayUpdate('settings refresh');
+                this.safeDisplayUpdate('settings refresh', true); // interactive: bypass debounce
             }
 
             // Reload feed button states
@@ -1902,6 +1763,15 @@ class YarrDesklet extends Desklet.Desklet {
     _showAddArticleDialog() {
         return this.articleManagement._showAddArticleDialog();
     }
+
+    // Settings-button callbacks must live on the desklet instance (cinnamon resolves them there).
+    onAIPromptExample1() { return this.aiManagers.onAIPromptExample1(); }
+    onAIPromptExample2() { return this.aiManagers.onAIPromptExample2(); }
+    onAIPromptExample3() { return this.aiManagers.onAIPromptExample3(); }
+    onAIPromptExample4() { return this.aiManagers.onAIPromptExample4(); }
+    onAIPromptExample5() { return this.aiManagers.onAIPromptExample5(); }
+    onAIPromptExample6() { return this.aiManagers.onAIPromptExample6(); }
+    onRefreshFeeds() { return this.onRefreshClicked(); }
 
     onRefreshClicked() {
         return this.feedCollection.onRefreshClicked();

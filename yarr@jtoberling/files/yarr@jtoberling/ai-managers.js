@@ -3,6 +3,8 @@ const Secret = imports.gi.Secret;
 const ByteArray = imports.byteArray;
 
 const Logger = require('./logger');
+const AIProviders = require('./ai-providers');
+const { buildDumpCommand } = require('./dump-command.js');
 
 // Helper function to get GLib
 function getGLib() {
@@ -82,9 +84,10 @@ class AIManagers {
             sumIcon.set_icon_name('process-working-symbolic');
         }
 
-        // Add timeout wrapper to prevent hanging
+        // Add timeout wrapper to prevent hanging (user-configurable, default 30s)
+        const _toMs = AIProviders.resolveAiConfig(this.desklet).timeoutMs;
         const timeoutPromise = new Promise((_, reject) => {
-            setTimeout(() => reject(new Error('AI summary request timed out after 30 seconds')), 30000);
+            setTimeout(() => reject(new Error(`AI summary request timed out after ${Math.round(_toMs / 1000)} seconds`)), _toMs);
         });
 
         try {
@@ -104,59 +107,10 @@ class AIManagers {
     }
 
     async _performSummarization(dumptool, item, lineBox, sumIcon) {
-        // Get API key using the common schema
-        const apiKey = await Secret.password_lookup_sync(this.API_KEY_SCHEMA, {}, null);
-        if (!apiKey) {
-            throw new Error('No API key found. Please set your API key in settings.');
-        }
-
-        // Determine API endpoint and headers based on provider
-        let apiUrl, apiHeaders;
-
-        // Check if custom URL override is enabled
-        if (this.desklet.ai_provider === 'custom' || (this.desklet.ai_use_custom_url && this.desklet.ai_url)) {
-            // Use custom URL override
-            apiUrl = this.desklet.ai_url;
-        } else {
-            // Use provider default URL
-            switch (this.desklet.ai_provider) {
-                case 'openai':
-                    apiUrl = 'https://api.openai.com/v1/chat/completions';
-                    break;
-                case 'deepseek':
-                    apiUrl = 'https://api.deepseek.com/v1/chat/completions';
-                    break;
-                case 'anthropic':
-                    apiUrl = 'https://api.anthropic.com/v1/messages';
-                    break;
-                default:
-                    apiUrl = 'https://api.openai.com/v1/chat/completions';
-            }
-        }
-
-        // Set headers based on provider (regardless of URL)
-        switch (this.desklet.ai_provider) {
-            case 'openai':
-            case 'deepseek':
-            case 'custom':
-                apiHeaders = [
-                    ['Content-Type', 'application/json'],
-                    ['Authorization', `Bearer ${apiKey}`]
-                ];
-                break;
-            case 'anthropic':
-                apiHeaders = [
-                    ['Content-Type', 'application/json'],
-                    ['x-api-key', apiKey],
-                    ['anthropic-version', '2023-06-01']
-                ];
-                break;
-            default:
-                apiHeaders = [
-                    ['Content-Type', 'application/json'],
-                    ['Authorization', `Bearer ${apiKey}`]
-                ];
-        }
+        const _toMs = AIProviders.resolveAiConfig(this.desklet).timeoutMs;
+        // API key via secret service; hosted providers require it, local/custom
+        // endpoints may run keyless — enforced by AIProviders.buildRequest.
+        const apiKey = (await Secret.password_lookup_sync(this.API_KEY_SCHEMA, {}, null)) || '';
 
         // Preserve the current favorite status before making changes
         const wasFavorite = item.isFavorite;
@@ -176,44 +130,49 @@ class AIManagers {
 
         // Limit content length to prevent API issues
         let finalContent = articleContent;
-        if (finalContent.length > 16384) {
-            finalContent = finalContent.substring(0, 16384);
+        const _maxChars = Math.min(2097152, Math.max(4096, Number(this.desklet.ai_max_content_chars) || 32768));
+        if (finalContent.length > _maxChars) {
+            finalContent = finalContent.substring(0, _maxChars);
+            Logger.info(`Article content truncated to configured cap (${_maxChars} chars)`);
         }
 
         // Determine which model to use
-        let modelToUse;
-        if (this.desklet.ai_use_standard_model === 'optionstandard') {
-            // Use the selected standard model
-            modelToUse = this.desklet.ai_model;
-        } else if (this.desklet.ai_use_standard_model === 'optioncustom') {
-            // Use custom model directly
-            modelToUse = this.desklet.ai_custom_model;
-        } else {
-            // Fallback to standard model
-            modelToUse = this.desklet.ai_model;
+        const _cfg = AIProviders.resolveAiConfig(this.desklet);
+        let modelToUse = AIProviders.pickModel(this.desklet);
+
+        // Settings migration at point of use (idempotent): retired presets from
+        // older versions normalize to their verified replacements. Custom
+        // free-text names are NEVER migrated.
+        const _providerId0 = this.desklet.ai_provider || 'openai';
+        const _customEntered = !!((this.desklet.ai_model_custom) || '').trim();
+        if (modelToUse && !_customEntered && _providerId0 !== 'local' && _providerId0 !== 'custom') {
+            const mig = AIProviders.migrateModelValue(modelToUse);
+            if (mig.changed && mig.value !== modelToUse) {
+                Logger.info(`AI model preset '${modelToUse}' is retired; using '${mig.value}' instead`);
+            }
+            modelToUse = mig.value;
         }
 
-        const requestBody = {
+        const providerId = _providerId0;
+        const apiReq = AIProviders.buildRequest({
+            provider: providerId,
             model: modelToUse,
-            messages: [
-                {
-                    role: "system",
-                    content: this.desklet.ai_systemprompt
-                },
-                {
-                    role: "user",
-                    content: finalContent
-                }
-            ],
-            temperature: this.desklet.temperature
-        };
+            systemPrompt: this.desklet.ai_systemprompt,
+            userContent: finalContent,
+            temperature: this.desklet.temperature,
+            customUrl: _cfg.baseUrl,
+            useCustomUrl: !!(this.desklet.ai_endpoint && String(this.desklet.ai_endpoint).trim()) ||
+                providerId === 'custom' || providerId === 'local' || providerId === 'azure',
+            apiKey,
+        });
 
-        Logger.info(`Sending API request to: ${apiUrl}`);
+        Logger.info(`Sending API request to: ${apiReq.url} (provider: ${providerId})`);
         const response = await this.desklet.feedCollection.httpRequest(
             'POST',
-            apiUrl,
-            apiHeaders,
-            JSON.stringify(requestBody)
+            apiReq.url,
+            apiReq.headers,
+            JSON.stringify(apiReq.body),
+            _toMs
         );
         Logger.info(`API response received, processing...`);
 
@@ -253,38 +212,8 @@ class AIManagers {
             throw new Error(`Failed to parse API response: ${e.message}`);
         }
 
-        // Enhanced JSON structure validation
-        if (!jsonResponse) {
-            throw new Error('API response is null or undefined');
-        }
-
-        if (typeof jsonResponse !== 'object') {
-            throw new Error(`API response is not an object: ${typeof jsonResponse}`);
-        }
-
-        if (!jsonResponse.choices) {
-            throw new Error(`API response missing 'choices' field. Response: ${JSON.stringify(jsonResponse, null, 2)}`);
-        }
-
-        if (!Array.isArray(jsonResponse.choices)) {
-            throw new Error(`API response 'choices' is not an array: ${typeof jsonResponse.choices}`);
-        }
-
-        if (jsonResponse.choices.length === 0) {
-            throw new Error('API response choices array is empty');
-        }
-
-        if (!jsonResponse.choices[0]) {
-            throw new Error('API response first choice is null or undefined');
-        }
-
-        if (!jsonResponse.choices[0].message) {
-            throw new Error(`API response first choice missing 'message' field: ${JSON.stringify(jsonResponse.choices[0], null, 2)}`);
-        }
-
-        if (!jsonResponse.choices[0].message.content) {
-            throw new Error(`API response message missing 'content' field: ${JSON.stringify(jsonResponse.choices[0].message, null, 2)}`);
-        }
+        // Provider-aware reply extraction (openai-compatible / anthropic / gemini shapes)
+        const replyText = AIProviders.extractReplyText(jsonResponse, this.desklet.ai_provider || 'openai');
 
         // Preserve the favorite status while updating aiResponse
         item.aiResponse = "";
@@ -298,14 +227,14 @@ class AIManagers {
             item.aiResponse = '';
         }
 
-        item.aiResponse += jsonResponse.choices[0].message.content;
+        item.aiResponse += replyText;
 
         // Cache the complete article data to save future API costs
         if (item.link && this.desklet.databaseManager) {
             try {
                 const articleHash = this.desklet.utilities.simpleHash(item.link);
                 const provider = this.desklet.ai_provider || 'unknown';
-                const model = this.desklet.ai_model || this.desklet.ai_custom_model || 'unknown';
+                const model = AIProviders.resolveAiConfig(this.desklet).model || 'unknown';
 
                 // Prepare article data for comprehensive caching
                 const articleData = {
@@ -406,9 +335,8 @@ class AIManagers {
                 // Use a simpler approach with GLib.spawn_async_with_pipes
                 const glib = getGLib();
 
-                // Properly escape the URL for shell command
-                const escapedUrl = item.link.replace(/'/g, "'\"'\"'");
-                const command = `/usr/bin/timeout -k 15 15 /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
+                const _toS = Math.max(5, Math.round(AIProviders.resolveAiConfig(this.desklet).timeoutMs / 1000));
+                const command = buildDumpCommand(item.link, dumptool, _toS * 1000);
 
                 Logger.debug(`AI Managers: Full command: ${command}`);
 
@@ -430,14 +358,15 @@ class AIManagers {
                 }
 
                 // Set up async reading with timeout
+                const _fetchToMs = AIProviders.resolveAiConfig(this.desklet).timeoutMs;
                 const timeoutId = setTimeout(() => {
                     try {
                         glib.spawn_close_pid(pid);
                     } catch (e) {
                         Logger.error(`Error killing timed out process: ${e.message}`);
                     }
-                    reject(new Error('Content fetch timed out after 15 seconds'));
-                }, 15000);
+                    reject(new Error(`Content fetch timed out after ${Math.round(_fetchToMs / 1000)} seconds`));
+                }, _fetchToMs);
 
                 this._readProcessOutput(stdout, stderr, pid, (success, stdoutResult, stderrResult) => {
                     clearTimeout(timeoutId);
@@ -486,7 +415,7 @@ class AIManagers {
             Logger.debug(`AI Managers: Fallback URL validation passed`);
 
             const escapedUrl = item.link.replace(/'/g, "'\"'\"'");
-            const command = `/usr/bin/timeout -k 10 10 /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
+            const command = buildDumpCommand(item.link, dumptool, _toMs);
             Logger.debug(`AI Managers: Fallback full command: ${command}`);
 
             const [success, stdout, stderr] = GLib.spawn_command_line_sync(command);
@@ -603,8 +532,9 @@ class AIManagers {
     // Get the appropriate API endpoint for the current provider
     getProviderApiEndpoint() {
         // Check if custom URL override is enabled
-        if (this.desklet.ai_use_custom_url && this.desklet.ai_url) {
-            return this.desklet.ai_url;
+        const _u = AIProviders.resolveAiConfig(this.desklet).baseUrl;
+        if (_u) {
+            return _u;
         }
 
         // Use provider default URL
@@ -616,7 +546,7 @@ class AIManagers {
             case 'anthropic':
                 return 'https://api.anthropic.com/v1/messages';
             case 'custom':
-                return this.desklet.ai_url || 'https://api.openai.com/v1/chat/completions';
+                return AIProviders.resolveAiConfig(this.desklet).baseUrl || 'https://api.openai.com/v1/chat/completions';
             default:
                 return 'https://api.openai.com/v1/chat/completions';
         }

@@ -290,7 +290,17 @@ class ArticleManagement {
 
     // Helper function to check if text matches filter
     _checkMatch(filter, title, category, description) {
-        const regexp = new RegExp(filter.filter, 'i');
+        // User-supplied filter strings become patterns: cap length and never let a
+        // malformed/evil regex throw out of the filter pass (ReDoS bounded by size).
+        let regexp;
+        try {
+            const src = String(filter.filter || '').slice(0, 200);
+            if (!src) return false;
+            regexp = new RegExp(src, 'i');
+        } catch (e) {
+            const lit = String(filter.filter || '');
+            regexp = new RegExp(lit.replace(/[.*+?^${}()|[\]\\]/g, '\$&'), 'i');
+        }
 
         return (filter.inTitle && title && regexp.test(title)) ||
             (filter.inCategory && category && regexp.test(category)) ||
