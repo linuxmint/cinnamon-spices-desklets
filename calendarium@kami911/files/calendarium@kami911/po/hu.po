@@ -6,8 +6,8 @@ msgstr ""
 "Project-Id-Version: calendarium@kami911 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2026-07-23 16:36+0200\n"
-"PO-Revision-Date: 2026-03-26 08:14+0100\n"
+"POT-Creation-Date: 2026-12-01 09:50+0100\n"
+"PO-Revision-Date: 2026-04-03 14:09+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
 "Language: hu\n"
@@ -16,253 +16,253 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. desklet.js:61
+#. desklet.js:62
 msgid "New Moon"
 msgstr "Újhold"
 
-#. desklet.js:61
+#. desklet.js:62
 msgid "Waxing Crescent"
 msgstr "Növekvő holdsarló"
 
-#. desklet.js:61
+#. desklet.js:62
 msgid "First Quarter"
 msgstr "Első negyed"
 
-#. desklet.js:61
-msgid "Waxing Gibbous"
-msgstr "Növekvő telihold előtt"
-
 #. desklet.js:62
+msgid "Waxing Gibbous"
+msgstr "Növekvő domború Hold"
+
+#. desklet.js:63
 msgid "Full Moon"
 msgstr "Telihold"
 
-#. desklet.js:62
+#. desklet.js:63
 msgid "Waning Gibbous"
-msgstr "Fogyó telihold után"
+msgstr "Fogyó domború Hold"
 
-#. desklet.js:62
+#. desklet.js:63
 msgid "Last Quarter"
 msgstr "Utolsó negyed"
 
-#. desklet.js:62
+#. desklet.js:63
 msgid "Waning Crescent"
 msgstr "Fogyó holdsarló"
 
-#. desklet.js:64
+#. desklet.js:65
 msgid "Aquarius"
 msgstr "Vízöntő"
 
-#. desklet.js:64
+#. desklet.js:65
 msgid "Pisces"
 msgstr "Halak"
 
-#. desklet.js:64
+#. desklet.js:65
 msgid "Aries"
 msgstr "Kos"
 
-#. desklet.js:64
+#. desklet.js:65
 msgid "Taurus"
 msgstr "Bika"
 
-#. desklet.js:64
+#. desklet.js:65
 msgid "Gemini"
 msgstr "Ikrek"
 
-#. desklet.js:64
+#. desklet.js:65
 msgid "Cancer"
 msgstr "Rák"
 
-#. desklet.js:65
+#. desklet.js:66
 msgid "Leo"
 msgstr "Oroszlán"
 
-#. desklet.js:65
+#. desklet.js:66
 msgid "Virgo"
 msgstr "Szűz"
 
-#. desklet.js:65
+#. desklet.js:66
 msgid "Libra"
 msgstr "Mérleg"
 
-#. desklet.js:65
+#. desklet.js:66
 msgid "Scorpio"
 msgstr "Skorpió"
 
-#. desklet.js:65
+#. desklet.js:66
 msgid "Sagittarius"
 msgstr "Nyilas"
 
-#. desklet.js:65
+#. desklet.js:66
 msgid "Capricorn"
 msgstr "Bak"
 
-#. desklet.js:67
+#. desklet.js:68
 msgid "Rat"
 msgstr "Patkány"
 
-#. desklet.js:67
+#. desklet.js:68
 msgid "Ox"
 msgstr "Ökör"
 
-#. desklet.js:67
+#. desklet.js:68
 msgid "Tiger"
 msgstr "Tigris"
 
-#. desklet.js:67
+#. desklet.js:68
 msgid "Rabbit"
 msgstr "Nyúl"
 
-#. desklet.js:67
+#. desklet.js:68
 msgid "Dragon"
 msgstr "Sárkány"
 
-#. desklet.js:67
+#. desklet.js:68
 msgid "Snake"
 msgstr "Kígyó"
 
-#. desklet.js:68
+#. desklet.js:69
 msgid "Horse"
 msgstr "Ló"
 
-#. desklet.js:68
+#. desklet.js:69
 msgid "Goat"
 msgstr "Kecske"
 
-#. desklet.js:68
+#. desklet.js:69
 msgid "Monkey"
 msgstr "Majom"
 
-#. desklet.js:68
+#. desklet.js:69
 msgid "Rooster"
 msgstr "Kakas"
 
-#. desklet.js:68
+#. desklet.js:69
 msgid "Dog"
 msgstr "Kutya"
 
-#. desklet.js:68
+#. desklet.js:69
 msgid "Pig"
 msgstr "Disznó"
 
-#. desklet.js:70
+#. desklet.js:71
 msgid "Wood"
 msgstr "Fa"
 
-#. desklet.js:70
+#. desklet.js:71
 msgid "Fire"
 msgstr "Tűz"
 
-#. desklet.js:70
+#. desklet.js:71
 msgid "Earth"
 msgstr "Föld"
 
-#. desklet.js:70
+#. desklet.js:71
 msgid "Metal"
 msgstr "Fém"
 
-#. desklet.js:70
+#. desklet.js:71
 msgid "Water"
 msgstr "Víz"
 
-#. desklet.js:72
+#. desklet.js:73
 msgid "Spring equinox"
 msgstr "Tavaszi napéjegyenlőség"
 
-#. desklet.js:72
+#. desklet.js:73
 msgid "Summer solstice"
 msgstr "Nyári napforduló"
 
-#. desklet.js:72
+#. desklet.js:73
 msgid "Autumn equinox"
 msgstr "Őszi napéjegyenlőség"
 
-#. desklet.js:72
+#. desklet.js:73
 msgid "Winter solstice"
 msgstr "Téli napforduló"
 
-#. desklet.js:359
+#. desklet.js:551
 msgid "Current date"
 msgstr "Mai dátum"
 
-#. desklet.js:367
+#. desklet.js:559
 msgid "Current time"
 msgstr "Jelenlegi idő"
 
-#. desklet.js:383 desklet.js:895
+#. desklet.js:575 desklet.js:1117
 msgid "Day of year"
 msgstr "Év napja"
 
-#. desklet.js:409 desklet.js:906
+#. desklet.js:601 desklet.js:1128
 msgid "Week number"
 msgstr "Hét száma"
 
-#. desklet.js:418 desklet.js:922
+#. desklet.js:610 desklet.js:1144
 msgid "Month highlights"
 msgstr "Havi aktualitás"
 
-#. desklet.js:475 desklet.js:1062
+#. desklet.js:667 desklet.js:1284
 msgid "Moon phase"
 msgstr "Holdfázis"
 
-#. desklet.js:506 desklet.js:507 desklet.js:1254
+#. desklet.js:698 desklet.js:699 desklet.js:1478
 msgid "Moonrise"
 msgstr "Holdkelte"
 
-#. desklet.js:514 desklet.js:515 desklet.js:1255
+#. desklet.js:706 desklet.js:707 desklet.js:1479
 msgid "Moonset"
 msgstr "Holdnyugta"
 
-#. desklet.js:532 desklet.js:533 desklet.js:561 desklet.js:1109
+#. desklet.js:724 desklet.js:725 desklet.js:753 desklet.js:1332
 msgid "Sunrise"
 msgstr "Napkelte"
 
-#. desklet.js:540 desklet.js:541 desklet.js:562 desklet.js:1110
+#. desklet.js:732 desklet.js:733 desklet.js:754 desklet.js:1333
 msgid "Sunset"
 msgstr "Napnyugta"
 
-#. desklet.js:563
+#. desklet.js:755
 msgid "Local time"
 msgstr "Helyi idő"
 
-#. desklet.js:583 desklet.js:1152
+#. desklet.js:775 desklet.js:1375
 msgid "Western zodiac"
 msgstr "Nyugati horoszkóp"
 
-#. desklet.js:600 desklet.js:1166
+#. desklet.js:792 desklet.js:1389
 msgid "Chinese zodiac"
 msgstr "Kínai horoszkóp"
 
-#. desklet.js:622
+#. desklet.js:814
 msgid "Equinox and Solstice"
 msgstr "Napéjegyenlőség és napforduló"
 
-#. desklet.js:680 desklet.js:681 desklet.js:1396
+#. desklet.js:872 desklet.js:873 desklet.js:1621
 msgid "Events on this day"
 msgstr "Ezen a napon történt"
 
-#. desklet.js:682 desklet.js:683 desklet.js:1376
+#. desklet.js:874 desklet.js:875 desklet.js:1601
 msgid "Births on this day"
 msgstr "Ezen a napon születtek"
 
-#. desklet.js:684 desklet.js:685 desklet.js:1386
+#. desklet.js:876 desklet.js:877 desklet.js:1611
 msgid "Deaths on this day"
 msgstr "Ezen a napon haltak meg"
 
-#. desklet.js:686 desklet.js:687 desklet.js:1439
+#. desklet.js:878 desklet.js:879 desklet.js:1664
 msgid "Article of the day"
 msgstr "A nap cikke"
 
 #. settings-schema.json->section-altcal->title
-#. desklet.js:703
+#. desklet.js:895
 msgid "Alternate Calendars"
 msgstr "Alternatív naptárak"
 
-#. desklet.js:891
+#. desklet.js:1113
 #, javascript-format
 msgid "Day %d of %d"
 msgstr "Az év %d. napja (összesen: %d)"
 
-#. desklet.js:903
+#. desklet.js:1125
 #, javascript-format
 msgid "Week %d"
 msgstr "%d. hét"
@@ -270,65 +270,69 @@ msgstr "%d. hét"
 #. settings-schema.json->holiday-lookahead->units
 #. settings-schema.json->period-upcoming-lookahead->units
 #. settings-schema.json->nameday-lookahead->units
-#. desklet.js:919 desklet.js:1045 desklet.js:1071 desklet.js:1270
+#. desklet.js:1141 desklet.js:1267 desklet.js:1293 desklet.js:1494
 msgid "days"
 msgstr "nap"
 
-#. desklet.js:933
+#. desklet.js:1155
 msgid "days until New Year"
 msgstr "nap az újévig"
 
-#. desklet.js:986
+#. desklet.js:1208
 msgid "public holiday"
 msgstr "munkaszüneti nap"
 
-#. desklet.js:988
+#. desklet.js:1210
 msgid "weekend"
 msgstr "hétvége"
 
-#. desklet.js:1029
+#. desklet.js:1251
 msgid "days left"
 msgstr "nap van hátra"
 
-#. desklet.js:1073
+#. desklet.js:1295
 msgid "Moon age"
 msgstr "Hold kora"
 
-#. desklet.js:1127
+#. desklet.js:1350
 msgid "Polar day"
 msgstr "Sarki nap"
 
-#. desklet.js:1128
+#. desklet.js:1351
 msgid "Polar night"
 msgstr "Sarki éj"
 
-#. desklet.js:1129 desklet.js:1249 desklet.js:1250
+#. desklet.js:1352 desklet.js:1473 desklet.js:1474
 msgid "No data"
 msgstr "Nincs adat"
 
-#. desklet.js:1177
+#. desklet.js:1400
 msgid "Name days"
 msgstr "Névnapok"
 
-#. desklet.js:1179
+#. desklet.js:1402
 msgid "Tomorrow"
 msgstr "Holnap"
 
-#. desklet.js:1285
+#. desklet.js:1509
 msgid "Julian date"
 msgstr "Julián dátum"
 
-#. desklet.js:1286
+#. desklet.js:1510
 msgid "Hebrew date"
 msgstr "Héber dátum"
 
-#. desklet.js:1287
+#. desklet.js:1511
 msgid "Islamic date"
 msgstr "Iszlám dátum"
 
-#. desklet.js:1288
+#. desklet.js:1512
 msgid "Persian date"
 msgstr "Perzsa dátum"
+
+#. desklet.js:1513
+msgid "French Republican date"
+msgstr "Francia köztársasági dátum"
 
 #. metadata.json->name
 msgid "Calendarium"
@@ -352,6 +356,11 @@ msgstr "Általános"
 #. settings-schema.json->section-location->title
 msgid "Location"
 msgstr "Helyszín"
+
+#. settings-schema.json->page-appearance->title
+#. settings-schema.json->section-appearance->title
+msgid "Appearance"
+msgstr "Megjelenés"
 
 #. settings-schema.json->page-wikipedia->title
 msgid "Wikipedia"
@@ -396,10 +405,6 @@ msgstr "Névnapok"
 #. settings-schema.json->section-wikipedia->title
 msgid "Wikipedia (Internet Required)"
 msgstr "Wikipédia (Internet szükséges)"
-
-#. settings-schema.json->section-appearance->title
-msgid "Appearance"
-msgstr "Megjelenés"
 
 #. settings-schema.json->show-date->description
 msgid "Show date"
@@ -663,8 +668,17 @@ msgid "Show equinox and solstice"
 msgstr "Napéjegyenlőség és napforduló megjelenítése"
 
 #. settings-schema.json->use-manual-location->description
-msgid "Use manual location (default: Budapest, Hungary)"
-msgstr "Manuális helyszín megadása (alap: Budapest, Magyarország)"
+msgid "Use manual location"
+msgstr "Manuális helyszín megadása"
+
+#. settings-schema.json->use-manual-location->tooltip
+msgid ""
+"When off, the location is detected automatically from the computer's system "
+"timezone (falling back to Budapest, Hungary if it cannot be determined)."
+msgstr ""
+"Kikapcsolva a helyszín automatikusan a számítógép rendszeridőzónája alapján "
+"kerül meghatározásra (ha ez nem sikerül, Budapest, Magyarország az "
+"alapértelmezés)."
 
 #. settings-schema.json->location-search->description
 msgid "Search city to auto-fill coordinates"
@@ -695,6 +709,34 @@ msgstr "Szélességi fok (pozitív = Észak)"
 #. settings-schema.json->longitude->description
 msgid "Longitude (positive = East)"
 msgstr "Hosszúsági fok (pozitív = Kelet)"
+
+#. settings-schema.json->primary-tz->description
+msgid "Primary location timezone (IANA, e.g. Europe/Budapest)"
+msgstr "Elsődleges helyszín időzónája (IANA, pl. Europe/Budapest)"
+
+#. settings-schema.json->primary-tz->tooltip
+msgid ""
+"Timezone used for the primary location's sunrise/sunset and moonrise/moonset "
+"times. Filled automatically when using city search. Leave empty to use the "
+"computer's system timezone."
+msgstr ""
+"Az elsődleges helyszín nap- és holdkelte/-nyugta időpontjaihoz használt "
+"időzóna. A városkereső használatakor automatikusan kitöltődik. Üresen hagyva "
+"a számítógép rendszeridőzónája lesz érvényes."
+
+#. settings-schema.json->use-primary-tz-for-clock->description
+msgid "Show the clock and date in the primary location's timezone"
+msgstr "Az óra és a dátum az elsődleges helyszín időzónája szerint"
+
+#. settings-schema.json->use-primary-tz-for-clock->tooltip
+msgid ""
+"When off, the clock, date and calendar follow the computer's own time. When "
+"on, they use the primary location's timezone (from the field above, or the "
+"auto-detected system timezone)."
+msgstr ""
+"Kikapcsolva az óra, a dátum és a naptár a számítógép saját idejét követi. "
+"Bekapcsolva az elsődleges helyszín időzónáját használják (a fenti mezőből, "
+"vagy az automatikusan felismert rendszeridőzónából)."
 
 #. settings-schema.json->city1-name->description
 msgid "City 1 name (leave empty to disable)"
@@ -862,8 +904,8 @@ msgid ""
 "How many births, deaths, and events to display at a time. The list rotates "
 "periodically, cycling through all available entries from the cache."
 msgstr ""
-"Hány születést, halálozást és eseményt mutasson egyszerre. A lista "
-"időközönként rotál, végigpörög az összes gyorsítótárban lévő bejegyzésen."
+"Egyszerre hány születés, halálozás és esemény jelenjen meg. A lista időnként "
+"lapoz, végigpörög az összes gyorsítótárazott bejegyzésen."
 
 #. settings-schema.json->wikipedia-rotate-minutes->units
 msgid "minutes"
@@ -878,7 +920,8 @@ msgid ""
 "How often to advance to the next set of items. Set to 1 to rotate every "
 "minute."
 msgstr ""
-"Milyen gyakran lépjen a következő elemekre. 1-re állítva percenként rotál."
+"Milyen gyakran lépjen a következő elemcsoportra. Az 1-es érték percenkénti "
+"váltást jelent."
 
 #. settings-schema.json->wikipedia-cache-hours->units
 msgid "hours"
@@ -893,11 +936,26 @@ msgid ""
 "How long to keep Wikipedia data in the local cache before fetching fresh "
 "data. Lower values fetch more often; higher values reduce network usage."
 msgstr ""
-"Mennyi ideig tárolja a Wikipédia adatokat a helyi gyorsítótárban, mielőtt "
-"újat tölt le. Alacsonyabb értéknél sűrűbben frissít; magasabb értéknél "
-"csökkenti a hálózathasználatot.Mennyi ideig tárolja a Wikipédia adatokat a "
-"helyi gyorsítótárban, mielőtt újat tölt le. Alacsonyabb értéknél sűrűbben "
-"frissít; magasabb értéknél csökkenti a hálózathasználatot."
+"Mennyi ideig tárolja a Wikipédia adatait a helyi gyorsítótárban. Kisebb "
+"érték gyakoribb letöltést jelent, nagyobb érték csökkenti a hálózati "
+"forgalmat."
+
+#. settings-schema.json->font->description
+msgid "Font"
+msgstr "Betűtípus"
+
+#. settings-schema.json->font->tooltip
+msgid ""
+"Pick any font installed on your system. The size shown in the picker is "
+"ignored — use \"Text scale factor\" below to resize text."
+msgstr ""
+"Válasszon bármilyen, a rendszerén telepített betűtípust. A választóban "
+"látható méret figyelmen kívül marad — a szöveg méretezéséhez az alábbi "
+"„Szöveg nagyítási aránya” beállítást használja."
+
+#. settings-schema.json->font-reset->description
+msgid "Reset font to default"
+msgstr "Betűtípus visszaállítása alapértelmezettre"
 
 #. settings-schema.json->icon-size->description
 msgid "Icon and symbol size"
@@ -940,6 +998,47 @@ msgid ""
 "0 = fully transparent (wallpaper shows through), 1 = solid black background"
 msgstr "0 = teljesen átlátszó (áttűnik a háttérkép), 1 = tömör fekete háttér"
 
+#. settings-schema.json->show-border->description
+msgid "Draw a border around the desklet"
+msgstr "Keret rajzolása a desklet köré"
+
+#. settings-schema.json->border-width->units
+#. settings-schema.json->border-radius->units
+msgid "pixels"
+msgstr ""
+
+#. settings-schema.json->border-width->description
+msgid "Border width"
+msgstr "Keret vastagsága"
+
+#. settings-schema.json->border-color->description
+msgid "Border color"
+msgstr "Keret színe"
+
+#. settings-schema.json->border-radius->description
+msgid "Corner radius"
+msgstr "Sarkok lekerekítése"
+
+#. settings-schema.json->border-radius->tooltip
+msgid "0 = square corners"
+msgstr "0 = szögletes sarkok"
+
+#. settings-schema.json->monochrome-mode->description
+msgid "Monochrome mode"
+msgstr "Monokróm mód"
+
+#. settings-schema.json->monochrome-mode->tooltip
+msgid "Show all text in shades of a single colour instead of the multicoloured default. Emoji symbols turn grey."
+msgstr "Minden szöveg egyetlen szín árnyalataiban jelenik meg a színes alapértelmezett helyett. Az emoji szimbólumok szürkék lesznek."
+
+#. settings-schema.json->monochrome-color->description
+msgid "Monochrome base colour"
+msgstr "Monokróm alapszín"
+
+#. settings-schema.json->monochrome-color->tooltip
+msgid "Most important lines use this colour at full strength; less important lines are progressively dimmer."
+msgstr "A legfontosabb sorok ezzel a színnel jelennek meg teljes erővel, a kevésbé fontosak fokozatosan halványabbak."
+
 #. settings-schema.json->show-julian->description
 msgid "Show Julian calendar date"
 msgstr "Julián naptár dátumának megjelenítése"
@@ -955,3 +1054,17 @@ msgstr "Iszlám naptár dátumának megjelenítése"
 #. settings-schema.json->show-persian->description
 msgid "Show Persian calendar date"
 msgstr "Perzsa naptár dátumának megjelenítése"
+
+#. settings-schema.json->show-french-republican->description
+msgid "Show French Republican calendar date"
+msgstr "Francia köztársasági naptár dátumának megjelenítése"
+
+#. settings-schema.json->show-french-republican->tooltip
+msgid ""
+"Equinox-based (the historically accurate rule): each Republican year begins "
+"at the true autumnal equinox, so 5 or 6 intercalary days fall out naturally "
+"rather than from a fixed leap-year formula."
+msgstr ""
+"Napéjegyenlőség-alapú (a történelmileg pontos szabály): minden köztársasági "
+"év a valódi őszi napéjegyenlőséggel kezdődik, így az 5 vagy 6 pótnap "
+"természetesen adódik, nem egy rögzített szökőév-képletből."

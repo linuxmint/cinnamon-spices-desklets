@@ -49,7 +49,7 @@
         "default": "",
         "description": "Growatt Account", 
         "indent": true,
-        "tooltip": "Username"
+        "tooltip": "Login email address (not the display name)"
     },
     
     "savepassword": {

@@ -1,3 +1,6 @@
+### v2.4.2~20261216
+  * Improves compatibility with Cinnamon 6.8.
+
 ### v2.4.1~20260610
   * Ready for Linux Mint 23.
 

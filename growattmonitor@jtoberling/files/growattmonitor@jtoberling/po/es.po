@@ -1,23 +1,27 @@
-# SOME DESCRIPTIVE TITLE.
+# GROWATT MONITOR
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# jtoberling, 2022
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: growattmonitor@jtoberling 0.0.4\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2024-04-29 14:50-0400\n"
-"PO-Revision-Date: 2024-04-29 19:44-0400\n"
+"POT-Creation-Date: 2026-12-18 18:41-0500\n"
+"PO-Revision-Date: 2026-12-18 21:23-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.10\n"
 
-#: desklet.js:76
+#. desklet.js:76
+msgid "PASSWORD_STORE_FAILED: keyring error, see logs."
+msgstr "PASSWORD_STORE_FAILED: Error en el llavero; consulta los registros."
+
+#. desklet.js:102
 #, javascript-format
 msgid ""
 "'%s' settings..\n"
@@ -27,13 +31,32 @@ msgstr ""
 "Por favor, introduzca la contraseña:"
 
 #. metadata.json->name
-#: desklet.js:92
+#. desklet.js:122
 msgid "Growatt Monitor"
 msgstr "Monitor Growatt"
 
-#: desklet.js:306
+#. desklet.js:336
 msgid "LOGIN_ERROR: Check credentials configuration!"
 msgstr "LOGIN_ERROR: ¡Comprobar configuración de credenciales!"
+
+#. desklet.js:362
+msgid ""
+"NO_PASSWORD: Use \"Enter and save password\" in the desklet settings first!"
+msgstr ""
+"NO_PASSWORD: ¡Utiliza primero la opción \"Introducir y guardar contraseña\" "
+"en la configuración del desklet!"
+
+#. desklet.js:624
+msgid "Save"
+msgstr "Guardar"
+
+#. desklet.js:638
+msgid "Show/Hide password"
+msgstr "Mostrar/Ocultar contraseña"
+
+#. desklet.js:649
+msgid "Cancel"
+msgstr "Cancelar"
 
 #. metadata.json->description
 msgid "Growatt Solar Monitor"
@@ -77,8 +100,10 @@ msgid "Growatt Account"
 msgstr "Cuenta Growatt"
 
 #. settings-schema.json->account->tooltip
-msgid "Username"
-msgstr "Nombre de usuario"
+msgid "Login email address (not the display name)"
+msgstr ""
+"Dirección de correo electrónico de inicio de sesión (no el nombre que "
+"aparece)"
 
 #. settings-schema.json->savepassword->description
 msgid "Enter and save password ..."
