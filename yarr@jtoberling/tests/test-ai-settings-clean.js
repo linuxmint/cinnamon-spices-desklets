@@ -85,4 +85,11 @@ assert(AP.pickModel({ ai_provider: 'anthropic', ai_model: 'gpt-4o-mini' }) === '
     assert(djs.includes("bind('ai_max_content_chars'"), 'content cap bound in desklet');
 }
 
+{
+    const ams2 = fs.readFileSync(path.join(ROOT, 'ai-managers.js'), 'utf8');
+    assert(!ams2.includes('/usr/bin/${dumptool}'), 'no inline dumptool command builds remain');
+    const djs2 = fs.readFileSync(path.join(ROOT, 'desklet.js'), 'utf8');
+    assert(djs2.includes('onAIPromptExample1()') && djs2.includes('onRefreshFeeds()'), 'settings callbacks present on desklet instance');
+}
+
 process.exit(failed ? 1 : 0);

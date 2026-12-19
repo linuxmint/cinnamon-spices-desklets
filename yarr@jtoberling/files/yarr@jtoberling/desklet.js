@@ -1764,6 +1764,15 @@ class YarrDesklet extends Desklet.Desklet {
         return this.articleManagement._showAddArticleDialog();
     }
 
+    // Settings-button callbacks must live on the desklet instance (cinnamon resolves them there).
+    onAIPromptExample1() { return this.aiManagers.onAIPromptExample1(); }
+    onAIPromptExample2() { return this.aiManagers.onAIPromptExample2(); }
+    onAIPromptExample3() { return this.aiManagers.onAIPromptExample3(); }
+    onAIPromptExample4() { return this.aiManagers.onAIPromptExample4(); }
+    onAIPromptExample5() { return this.aiManagers.onAIPromptExample5(); }
+    onAIPromptExample6() { return this.aiManagers.onAIPromptExample6(); }
+    onRefreshFeeds() { return this.onRefreshClicked(); }
+
     onRefreshClicked() {
         return this.feedCollection.onRefreshClicked();
     }

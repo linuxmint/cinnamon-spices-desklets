@@ -335,10 +335,8 @@ class AIManagers {
                 // Use a simpler approach with GLib.spawn_async_with_pipes
                 const glib = getGLib();
 
-                // Properly escape the URL for shell command
-                const escapedUrl = item.link.replace(/'/g, "'\"'\"'");
-                        const _toS = Math.max(5, Math.round(AIProviders.resolveAiConfig(this.desklet).timeoutMs / 1000));
-const command = `/usr/bin/timeout -k ${_toS} ${_toS} /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
+                const _toS = Math.max(5, Math.round(AIProviders.resolveAiConfig(this.desklet).timeoutMs / 1000));
+                const command = buildDumpCommand(item.link, dumptool, _toS * 1000);
 
                 Logger.debug(`AI Managers: Full command: ${command}`);
 
