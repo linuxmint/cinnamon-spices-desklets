@@ -1,0 +1,8 @@
+{
+    "uuid": "liquid-music@draecal",
+    "name": "Liquid Music Player",
+    "description": "A macOS-inspired translucent media player widget using MPRIS",
+    "version": "1.0",
+    "prevent-decorations": true,
+    "max-instances": 1
+}
