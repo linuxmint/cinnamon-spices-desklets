@@ -1,0 +1,54 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["tripsPage", "lookPage"],
+        "tripsPage": {"type": "page", "title": "Trips", "sections": ["tripSection", "travellersSection", "checkSection"]},
+        "lookPage": {"type": "page", "title": "Look", "sections": ["backgroundSection", "textSection", "shadowSection", "sizeSection"]},
+        "tripSection": {"type": "section", "title": "Trip", "keys": ["home", "destinations"]},
+        "travellersSection": {"type": "section", "title": "Travellers (prices shown are the total for everyone)", "keys": ["adults", "children", "currency"]},
+        "checkSection": {"type": "section", "title": "Checking", "keys": ["interval_hours"]},
+        "backgroundSection": {"type": "section", "title": "Background and border", "keys": ["bg_color", "bg_opacity", "corner_radius", "border_width", "border_color"]},
+        "textSection": {"type": "section", "title": "Text colours", "keys": ["text_color", "price_color", "dates_color", "note_color"]},
+        "shadowSection": {"type": "section", "title": "Shadow", "keys": ["shadow", "shadow_color", "shadow_blur", "shadow_offset"]},
+        "sizeSection": {"type": "section", "title": "Size", "keys": ["font_scale", "min_width"]}
+    },
+    "home": {
+        "type": "entry",
+        "default": "",
+        "description": "Home city",
+        "tooltip": "City name in English, e.g. Tel Aviv"
+    },
+    "destinations": {
+        "type": "list",
+        "description": "Destinations",
+        "columns": [
+            {"id": "city", "title": "City", "type": "string"},
+            {"id": "nights", "title": "Nights", "type": "integer", "min": 1, "max": 300, "default": 4}
+        ],
+        "default": [],
+        "show-buttons": true
+    },
+    "adults": {"type": "spinbutton", "default": 1, "min": 1, "max": 9, "step": 1, "units": "", "description": "Adults"},
+    "children": {"type": "spinbutton", "default": 0, "min": 0, "max": 8, "step": 1, "units": "", "description": "Children (2–11)"},
+    "currency": {"type": "entry", "default": "USD", "description": "Currency code", "tooltip": "e.g. ILS, USD, EUR"},
+    "interval_hours": {"type": "spinbutton", "default": 6, "min": 1, "max": 48, "step": 1, "units": "hours", "description": "Check every"},
+
+    "bg_color": {"type": "colorchooser", "default": "rgb(20,22,28)", "description": "Background colour"},
+    "bg_opacity": {"type": "scale", "default": 0.78, "min": 0.0, "max": 1.0, "step": 0.05, "description": "Background opacity", "tooltip": "0 = fully see-through, 1 = solid"},
+    "corner_radius": {"type": "spinbutton", "default": 10, "min": 0, "max": 40, "step": 1, "units": "pixels", "description": "Corner roundness"},
+    "border_width": {"type": "spinbutton", "default": 0, "min": 0, "max": 10, "step": 1, "units": "pixels", "description": "Border width", "tooltip": "0 = no border"},
+    "border_color": {"type": "colorchooser", "default": "rgba(255,255,255,0.25)", "description": "Border colour"},
+
+    "text_color": {"type": "colorchooser", "default": "rgb(232,232,234)", "description": "Text"},
+    "price_color": {"type": "colorchooser", "default": "rgb(142,230,160)", "description": "Prices"},
+    "dates_color": {"type": "colorchooser", "default": "rgb(232,232,234)", "description": "Dates"},
+    "note_color": {"type": "colorchooser", "default": "rgb(224,165,106)", "description": "Warnings (fetch failed, city not found…)"},
+
+    "shadow": {"type": "switch", "default": false, "description": "Drop shadow"},
+    "shadow_color": {"type": "colorchooser", "default": "rgba(0,0,0,0.6)", "description": "Shadow colour", "dependency": "shadow"},
+    "shadow_blur": {"type": "spinbutton", "default": 14, "min": 0, "max": 40, "step": 1, "units": "pixels", "description": "Shadow softness", "dependency": "shadow"},
+    "shadow_offset": {"type": "spinbutton", "default": 4, "min": 0, "max": 20, "step": 1, "units": "pixels", "description": "Shadow distance", "dependency": "shadow"},
+
+    "font_scale": {"type": "scale", "default": 1.0, "min": 0.7, "max": 2.0, "step": 0.05, "description": "Text size"},
+    "min_width": {"type": "spinbutton", "default": 300, "min": 200, "max": 900, "step": 10, "units": "pixels", "description": "Minimum width"}
+}

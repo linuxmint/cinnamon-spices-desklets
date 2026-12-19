@@ -1,0 +1,8 @@
+{
+    "uuid": "flight-desklet@yarden",
+    "name": "Cheap Flights",
+    "description": "Cheapest round trip of N nights to each destination city, from Travelpayouts (Aviasales) fare data",
+    "version": "1.0",
+    "max-instances": "1",
+    "prevent-decorations": true
+}
