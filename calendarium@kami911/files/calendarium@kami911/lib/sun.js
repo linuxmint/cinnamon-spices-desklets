@@ -230,7 +230,13 @@ var Sun = {
      * @param {number}      lat             Latitude (decimal degrees, North positive)
      * @param {number}      lon             Longitude (decimal degrees, East positive)
      * @param {number|null} utcOffsetHours  Explicit UTC offset; null = system tz
-     * @returns {{ moonrise: string|null, moonset: string|null }}
+     * @returns {{ moonrise: string|null, moonset: string|null,
+     *             moonriseDayOffset: number|null, moonsetDayOffset: number|null,
+     *             moonAlwaysUp: boolean, moonAlwaysDown: boolean }}
+     *   dayOffset counts calendar days past `date` the event falls on
+     *   (0 = same day, 1 = tomorrow, ...). moonAlwaysUp/Down are set when the
+     *   Moon stays continuously above/below the horizon near the poles (the
+     *   lunar analogue of polar day/night), so neither event occurs at all.
      */
     getMoonTimes: function(date, lat, lon, utcOffsetHours) {
         // J2000.0 epoch in ms
@@ -244,9 +250,17 @@ var Sun = {
 
         let moonrise  = null;
         let moonset   = null;
-        let prevAlt   = this._moonAlt(d0, latR, lon) - H0;
+        let initialAlt = this._moonAlt(d0, latR, lon) - H0;
+        let prevAlt   = initialAlt;
 
-        for (let h = 1; h <= 24; h++) {
+        // The lunar day is ~24h50m, so once every ~29.5 days one of the two
+        // events falls outside a plain 24h window; scan further ahead
+        // (formatTime wraps hours > 24 back into HH:MM) so it is still found.
+        // Near the poles the Moon can stay up/down for up to about a draconic
+        // month (~27.2 days), so the window needs to be wide enough to cover
+        // that rather than treat it as missing data.
+        let MAX_HOURS = 24 * 35;
+        for (let h = 1; h <= MAX_HOURS && (moonrise === null || moonset === null); h++) {
             let currAlt = this._moonAlt(d0 + h / 24.0, latR, lon) - H0;
             if (moonrise === null && prevAlt < 0 && currAlt >= 0) {
                 moonrise = h - 1 + (-prevAlt) / (currAlt - prevAlt);
@@ -256,9 +270,15 @@ var Sun = {
             prevAlt = currAlt;
         }
 
+        let circumpolar = (moonrise === null && moonset === null);
+
         return {
-            moonrise: moonrise !== null ? this.formatTime(moonrise, date, utcOffsetHours) : null,
-            moonset:  moonset  !== null ? this.formatTime(moonset,  date, utcOffsetHours) : null
+            moonrise:          moonrise !== null ? this.formatTime(moonrise, date, utcOffsetHours) : null,
+            moonset:           moonset  !== null ? this.formatTime(moonset,  date, utcOffsetHours) : null,
+            moonriseDayOffset: moonrise !== null ? Math.floor(moonrise / 24) : null,
+            moonsetDayOffset:  moonset  !== null ? Math.floor(moonset  / 24) : null,
+            moonAlwaysUp:      circumpolar && initialAlt >= 0,
+            moonAlwaysDown:    circumpolar && initialAlt < 0
         };
     }
 };

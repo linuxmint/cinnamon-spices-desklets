@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: calendarium@kami911 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2026-07-23 16:36+0200\n"
+"POT-Creation-Date: 2026-12-19 14:13-0500\n"
 "PO-Revision-Date: 2026-03-14 00:00+0100\n"
 "Last-Translator: Kalman „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: French <fr@li.org>\n"
@@ -15,253 +15,253 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. desklet.js:61
+#. desklet.js:81
 msgid "New Moon"
 msgstr "Nouvelle lune"
 
-#. desklet.js:61
+#. desklet.js:81
 msgid "Waxing Crescent"
 msgstr "Premier croissant"
 
-#. desklet.js:61
+#. desklet.js:81
 msgid "First Quarter"
 msgstr "Premier quartier"
 
-#. desklet.js:61
+#. desklet.js:81
 msgid "Waxing Gibbous"
 msgstr "Gibbeuse croissante"
 
-#. desklet.js:62
+#. desklet.js:82
 msgid "Full Moon"
 msgstr "Pleine lune"
 
-#. desklet.js:62
+#. desklet.js:82
 msgid "Waning Gibbous"
 msgstr "Gibbeuse décroissante"
 
-#. desklet.js:62
+#. desklet.js:82
 msgid "Last Quarter"
 msgstr "Dernier quartier"
 
-#. desklet.js:62
+#. desklet.js:82
 msgid "Waning Crescent"
 msgstr "Dernier croissant"
 
-#. desklet.js:64
+#. desklet.js:84
 msgid "Aquarius"
 msgstr "Verseau"
 
-#. desklet.js:64
+#. desklet.js:84
 msgid "Pisces"
 msgstr "Poissons"
 
-#. desklet.js:64
+#. desklet.js:84
 msgid "Aries"
 msgstr "Bélier"
 
-#. desklet.js:64
+#. desklet.js:84
 msgid "Taurus"
 msgstr "Taureau"
 
-#. desklet.js:64
+#. desklet.js:84
 msgid "Gemini"
 msgstr "Gémeaux"
 
-#. desklet.js:64
+#. desklet.js:84
 msgid "Cancer"
 msgstr "Cancer"
 
-#. desklet.js:65
+#. desklet.js:85
 msgid "Leo"
 msgstr "Lion"
 
-#. desklet.js:65
+#. desklet.js:85
 msgid "Virgo"
 msgstr "Vierge"
 
-#. desklet.js:65
+#. desklet.js:85
 msgid "Libra"
 msgstr "Balance"
 
-#. desklet.js:65
+#. desklet.js:85
 msgid "Scorpio"
 msgstr "Scorpion"
 
-#. desklet.js:65
+#. desklet.js:85
 msgid "Sagittarius"
 msgstr "Sagittaire"
 
-#. desklet.js:65
+#. desklet.js:85
 msgid "Capricorn"
 msgstr "Capricorne"
 
-#. desklet.js:67
+#. desklet.js:87
 msgid "Rat"
 msgstr "Rat"
 
-#. desklet.js:67
+#. desklet.js:87
 msgid "Ox"
 msgstr "Bœuf"
 
-#. desklet.js:67
+#. desklet.js:87
 msgid "Tiger"
 msgstr "Tigre"
 
-#. desklet.js:67
+#. desklet.js:87
 msgid "Rabbit"
 msgstr "Lapin"
 
-#. desklet.js:67
+#. desklet.js:87
 msgid "Dragon"
 msgstr "Dragon"
 
-#. desklet.js:67
+#. desklet.js:87
 msgid "Snake"
 msgstr "Serpent"
 
-#. desklet.js:68
+#. desklet.js:88
 msgid "Horse"
 msgstr "Cheval"
 
-#. desklet.js:68
+#. desklet.js:88
 msgid "Goat"
 msgstr "Chèvre"
 
-#. desklet.js:68
+#. desklet.js:88
 msgid "Monkey"
 msgstr "Singe"
 
-#. desklet.js:68
+#. desklet.js:88
 msgid "Rooster"
 msgstr "Coq"
 
-#. desklet.js:68
+#. desklet.js:88
 msgid "Dog"
 msgstr "Chien"
 
-#. desklet.js:68
+#. desklet.js:88
 msgid "Pig"
 msgstr "Cochon"
 
-#. desklet.js:70
+#. desklet.js:90
 msgid "Wood"
 msgstr "Bois"
 
-#. desklet.js:70
+#. desklet.js:90
 msgid "Fire"
 msgstr "Feu"
 
-#. desklet.js:70
+#. desklet.js:90
 msgid "Earth"
 msgstr "Terre"
 
-#. desklet.js:70
+#. desklet.js:90
 msgid "Metal"
 msgstr "Métal"
 
-#. desklet.js:70
+#. desklet.js:90
 msgid "Water"
 msgstr "Eau"
 
-#. desklet.js:72
+#. desklet.js:92
 msgid "Spring equinox"
 msgstr "Équinoxe de printemps"
 
-#. desklet.js:72
+#. desklet.js:92
 msgid "Summer solstice"
 msgstr "Solstice d'été"
 
-#. desklet.js:72
+#. desklet.js:92
 msgid "Autumn equinox"
 msgstr "Équinoxe d'automne"
 
-#. desklet.js:72
+#. desklet.js:92
 msgid "Winter solstice"
 msgstr "Solstice d'hiver"
 
-#. desklet.js:359
+#. desklet.js:577
 msgid "Current date"
 msgstr "Date actuelle"
 
-#. desklet.js:367
+#. desklet.js:585
 msgid "Current time"
 msgstr "Heure actuelle"
 
-#. desklet.js:383 desklet.js:895
-msgid "Day of year"
-msgstr "Jour de l'année"
-
-#. desklet.js:409 desklet.js:906
-msgid "Week number"
-msgstr "Numéro de semaine"
-
-#. desklet.js:418 desklet.js:922
-msgid "Month highlights"
-msgstr "Actualité du mois"
-
-#. desklet.js:475 desklet.js:1062
-msgid "Moon phase"
-msgstr "Phase lunaire"
-
-#. desklet.js:506 desklet.js:507 desklet.js:1254
-msgid "Moonrise"
-msgstr "Lever de lune"
-
-#. desklet.js:514 desklet.js:515 desklet.js:1255
-msgid "Moonset"
-msgstr "Coucher de lune"
-
-#. desklet.js:532 desklet.js:533 desklet.js:561 desklet.js:1109
+#. desklet.js:599 desklet.js:600 desklet.js:628 desklet.js:1427
 msgid "Sunrise"
 msgstr "Lever du soleil"
 
-#. desklet.js:540 desklet.js:541 desklet.js:562 desklet.js:1110
+#. desklet.js:607 desklet.js:608 desklet.js:629 desklet.js:1428
 msgid "Sunset"
 msgstr "Coucher du soleil"
 
-#. desklet.js:563
+#. desklet.js:630
 msgid "Local time"
 msgstr "Heure locale"
 
-#. desklet.js:583 desklet.js:1152
+#. desklet.js:653 desklet.js:1212
+msgid "Day of year"
+msgstr "Jour de l'année"
+
+#. desklet.js:679 desklet.js:1223
+msgid "Week number"
+msgstr "Numéro de semaine"
+
+#. desklet.js:688 desklet.js:1239
+msgid "Month highlights"
+msgstr "Actualité du mois"
+
+#. desklet.js:745 desklet.js:1379
+msgid "Moon phase"
+msgstr "Phase lunaire"
+
+#. desklet.js:776 desklet.js:777 desklet.js:1573
+msgid "Moonrise"
+msgstr "Lever de lune"
+
+#. desklet.js:784 desklet.js:785 desklet.js:1574
+msgid "Moonset"
+msgstr "Coucher de lune"
+
+#. desklet.js:801 desklet.js:1470
 msgid "Western zodiac"
 msgstr "Zodiaque occidental"
 
-#. desklet.js:600 desklet.js:1166
+#. desklet.js:818 desklet.js:1484
 msgid "Chinese zodiac"
 msgstr "Zodiaque chinois"
 
-#. desklet.js:622
+#. desklet.js:840
 msgid "Equinox and Solstice"
 msgstr "Équinoxe et solstice"
 
-#. desklet.js:680 desklet.js:681 desklet.js:1396
+#. desklet.js:898 desklet.js:899 desklet.js:1737
 msgid "Events on this day"
 msgstr "Événements de ce jour"
 
-#. desklet.js:682 desklet.js:683 desklet.js:1376
+#. desklet.js:900 desklet.js:901 desklet.js:1717
 msgid "Births on this day"
 msgstr "Naissances de ce jour"
 
-#. desklet.js:684 desklet.js:685 desklet.js:1386
+#. desklet.js:902 desklet.js:903 desklet.js:1727
 msgid "Deaths on this day"
 msgstr "Décès de ce jour"
 
-#. desklet.js:686 desklet.js:687 desklet.js:1439
+#. desklet.js:904 desklet.js:905 desklet.js:1780
 msgid "Article of the day"
 msgstr "Article du jour"
 
 #. settings-schema.json->section-altcal->title
-#. desklet.js:703
+#. desklet.js:921
 msgid "Alternate Calendars"
 msgstr "Calendriers alternatifs"
 
-#. desklet.js:891
+#. desklet.js:1208
 #, javascript-format
 msgid "Day %d of %d"
 msgstr "Jour %d sur %d"
 
-#. desklet.js:903
+#. desklet.js:1220
 #, javascript-format
 msgid "Week %d"
 msgstr "Semaine %d"
@@ -269,67 +269,75 @@ msgstr "Semaine %d"
 #. settings-schema.json->holiday-lookahead->units
 #. settings-schema.json->period-upcoming-lookahead->units
 #. settings-schema.json->nameday-lookahead->units
-#. desklet.js:919 desklet.js:1045 desklet.js:1071 desklet.js:1270
+#. desklet.js:1236 desklet.js:1362 desklet.js:1388 desklet.js:1610
 msgid "days"
 msgstr "jours"
 
-#. desklet.js:933
+#. desklet.js:1250
 msgid "days until New Year"
 msgstr "jours jusqu'au Nouvel An"
 
-#. desklet.js:986
+#. desklet.js:1303
 msgid "public holiday"
 msgstr "jour férié"
 
-#. desklet.js:988
+#. desklet.js:1305
 msgid "weekend"
 msgstr "week-end"
 
-#. desklet.js:1029
+#. desklet.js:1346
 msgid "days left"
 msgstr "jours restants"
 
-#. desklet.js:1073
+#. desklet.js:1390
 msgid "Moon age"
 msgstr "Âge de la lune"
 
-#. desklet.js:1127
+#. desklet.js:1445
 msgid "Polar day"
 msgstr "Jour polaire"
 
-#. desklet.js:1128
+#. desklet.js:1446
 msgid "Polar night"
 msgstr "Nuit polaire"
 
-#. desklet.js:1129 desklet.js:1249 desklet.js:1250
+#. desklet.js:1447 desklet.js:1588
 msgid "No data"
 msgstr "Pas de données"
 
-#. desklet.js:1177
+#. desklet.js:1495
 msgid "Name days"
 msgstr "Fêtes"
 
-#. desklet.js:1179
+#. desklet.js:1497 desklet.js:1592
 msgid "Tomorrow"
 msgstr "Demain"
 
-#. desklet.js:1285
+#. desklet.js:1584
+msgid "Moon always up"
+msgstr ""
+
+#. desklet.js:1585
+msgid "Moon always down"
+msgstr ""
+
+#. desklet.js:1625
 msgid "Julian date"
 msgstr "Date julienne"
 
-#. desklet.js:1286
+#. desklet.js:1626
 msgid "Hebrew date"
 msgstr "Date hébraïque"
 
-#. desklet.js:1287
+#. desklet.js:1627
 msgid "Islamic date"
 msgstr "Date islamique"
 
-#. desklet.js:1288
+#. desklet.js:1628
 msgid "Persian date"
 msgstr "Date persane"
 
-#. desklet.js:1295
+#. desklet.js:1629
 msgid "French Republican date"
 msgstr "Date du calendrier républicain"
 
@@ -341,7 +349,10 @@ msgstr "Calendarium"
 msgid ""
 "A rich calendar desklet with moon phase, sunrise/sunset, zodiac, name days, "
 "traditional month names, and optional Wikipedia features."
-msgstr "Un desklet de calendrier complet avec phase lunaire, lever/coucher du soleil, zodiaque, fêtes, noms traditionnels des mois et fonctions Wikipedia optionnelles."
+msgstr ""
+"Un desklet de calendrier complet avec phase lunaire, lever/coucher du "
+"soleil, zodiaque, fêtes, noms traditionnels des mois et fonctions Wikipedia "
+"optionnelles."
 
 #. settings-schema.json->page-general->title
 msgid "General"
@@ -351,6 +362,11 @@ msgstr "Général"
 #. settings-schema.json->section-location->title
 msgid "Location"
 msgstr "Emplacement"
+
+#. settings-schema.json->page-appearance->title
+#. settings-schema.json->section-appearance->title
+msgid "Appearance"
+msgstr "Apparence"
 
 #. settings-schema.json->page-wikipedia->title
 msgid "Wikipedia"
@@ -395,10 +411,6 @@ msgstr "Fêtes"
 #. settings-schema.json->section-wikipedia->title
 msgid "Wikipedia (Internet Required)"
 msgstr "Wikipédia (Internet requis)"
-
-#. settings-schema.json->section-appearance->title
-msgid "Appearance"
-msgstr "Apparence"
 
 #. settings-schema.json->show-date->description
 msgid "Show date"
@@ -492,7 +504,11 @@ msgid ""
 "%b=short month  %Y=4-digit year  %y=2-digit year  %m=month number  %j=day of "
 "year  %H=hour(24h)  %I=hour(12h)  %M=minute  %p=AM/PM.  Example: %Y. %B %d., "
 "%A"
-msgstr "Codes strftime : %A=jour de la semaine complet  %a=jour de la semaine court  %d=jour  %B=mois complet  %b=mois court  %Y=année sur 4 chiffres  %y=année sur 2 chiffres  %m=numéro du mois  %j=jour de l'année  %H=heure(24h)  %I=heure(12h)  %M=minute  %p=AM/PM.  Exemple : %Y. %B %d., %A"
+msgstr ""
+"Codes strftime : %A=jour de la semaine complet  %a=jour de la semaine court  "
+"%d=jour  %B=mois complet  %b=mois court  %Y=année sur 4 chiffres  %y=année "
+"sur 2 chiffres  %m=numéro du mois  %j=jour de l'année  %H=heure(24h)  "
+"%I=heure(12h)  %M=minute  %p=AM/PM.  Exemple : %Y. %B %d., %A"
 
 #. settings-schema.json->show-time->description
 msgid "Show time"
@@ -595,6 +611,13 @@ msgstr "Anglais"
 #. settings-schema.json->holiday-locale->options
 #. settings-schema.json->nameday-locale->options
 #. settings-schema.json->wikipedia-lang->options
+msgid "Finnish"
+msgstr ""
+
+#. settings-schema.json->folkday-locale->options
+#. settings-schema.json->holiday-locale->options
+#. settings-schema.json->nameday-locale->options
+#. settings-schema.json->wikipedia-lang->options
 msgid "French"
 msgstr "Français"
 
@@ -657,8 +680,14 @@ msgid "Show equinox and solstice"
 msgstr "Afficher les équinoxes et solstices"
 
 #. settings-schema.json->use-manual-location->description
-msgid "Use manual location (default: Budapest, Hungary)"
-msgstr "Utiliser un emplacement manuel (par défaut : Budapest, Hongrie)"
+msgid "Use manual location"
+msgstr ""
+
+#. settings-schema.json->use-manual-location->tooltip
+msgid ""
+"When off, the location is detected automatically from the computer's system "
+"timezone (falling back to Budapest, Hungary if it cannot be determined)."
+msgstr ""
 
 #. settings-schema.json->location-search->description
 msgid "Search city to auto-fill coordinates"
@@ -689,6 +718,29 @@ msgstr "Latitude (positif = Nord)"
 #. settings-schema.json->longitude->description
 msgid "Longitude (positive = East)"
 msgstr "Longitude (positif = Est)"
+
+#. settings-schema.json->primary-tz->description
+#, fuzzy
+msgid "Primary location timezone (IANA, e.g. Europe/Budapest)"
+msgstr "Fuseau horaire de la ville 1 (IANA, ex. Europe/Vienna)"
+
+#. settings-schema.json->primary-tz->tooltip
+msgid ""
+"Timezone used for the primary location's sunrise/sunset and moonrise/moonset "
+"times. Filled automatically when using city search. Leave empty to use the "
+"computer's system timezone."
+msgstr ""
+
+#. settings-schema.json->use-primary-tz-for-clock->description
+msgid "Show the clock and date in the primary location's timezone"
+msgstr ""
+
+#. settings-schema.json->use-primary-tz-for-clock->tooltip
+msgid ""
+"When off, the clock, date and calendar follow the computer's own time. When "
+"on, they use the primary location's timezone (from the field above, or the "
+"auto-detected system timezone)."
+msgstr ""
 
 #. settings-schema.json->city1-name->description
 msgid "City 1 name (leave empty to disable)"
@@ -773,9 +825,11 @@ msgstr "Affichage du zodiaque occidental"
 
 #. settings-schema.json->zodiac-western-display->tooltip
 msgid "Choose what to show for the western zodiac sign."
-msgstr "Choisissez ce qu'il faut afficher pour le signe du zodiaque occidental."
-"Choisissez ce qui s'affiche pour le signe du zodiaque occidental.Choisissez "
-"ce qu'il faut afficher pour le signe du zodiaque occidental."
+msgstr ""
+"Choisissez ce qu'il faut afficher pour le signe du zodiaque "
+"occidental.Choisissez ce qui s'affiche pour le signe du zodiaque "
+"occidental.Choisissez ce qu'il faut afficher pour le signe du zodiaque "
+"occidental."
 
 #. settings-schema.json->zodiac-western-display->options
 #. settings-schema.json->zodiac-chinese-display->options
@@ -803,10 +857,11 @@ msgstr "Affichage du zodiaque chinois"
 
 #. settings-schema.json->zodiac-chinese-display->tooltip
 msgid "Choose what to show for the Chinese zodiac year (animal and element)."
-msgstr "Choisissez ce qu'il faut afficher pour l'année du zodiaque chinois (animal et élément)."
-"Choisissez ce qui s'affiche pour l'année du zodiaque chinois (animal et "
-"élément).Choisissez ce qu'il faut afficher pour l'année du zodiaque chinois "
-"(animal et élément)."
+msgstr ""
+"Choisissez ce qu'il faut afficher pour l'année du zodiaque chinois (animal "
+"et élément).Choisissez ce qui s'affiche pour l'année du zodiaque chinois "
+"(animal et élément).Choisissez ce qu'il faut afficher pour l'année du "
+"zodiaque chinois (animal et élément)."
 
 #. settings-schema.json->show-namedays->description
 msgid "Show name days"
@@ -901,13 +956,28 @@ msgstr ""
 "obtenir de nouvelles. Des valeurs faibles actualisent plus souvent ; des "
 "valeurs élevées réduisent l'utilisation du réseau."
 
+#. settings-schema.json->font->description
+msgid "Font"
+msgstr ""
+
+#. settings-schema.json->font->tooltip
+msgid ""
+"Pick any font installed on your system. The size shown in the picker is "
+"ignored — use \"Text scale factor\" below to resize text."
+msgstr ""
+
+#. settings-schema.json->font-reset->description
+msgid "Reset font to default"
+msgstr ""
+
 #. settings-schema.json->icon-size->description
 msgid "Icon and symbol size"
 msgstr "Taille des icônes et symboles"
 
 #. settings-schema.json->icon-size->tooltip
 msgid "Controls the display size of moon phase and zodiac symbols."
-msgstr "Contrôle la taille d'affichage des symboles de phase lunaire et du zodiaque."
+msgstr ""
+"Contrôle la taille d'affichage des symboles de phase lunaire et du zodiaque."
 
 #. settings-schema.json->icon-size->options
 msgid "Small"
@@ -944,21 +1014,54 @@ msgstr ""
 "0 = entièrement transparent (le fond d'écran est visible), 1 = fond noir "
 "opaque"
 
+#. settings-schema.json->show-border->description
+msgid "Draw a border around the desklet"
+msgstr ""
+
+#. settings-schema.json->border-width->units
+#. settings-schema.json->border-radius->units
+msgid "pixels"
+msgstr ""
+
+#. settings-schema.json->border-width->description
+msgid "Border width"
+msgstr ""
+
+#. settings-schema.json->border-color->description
+msgid "Border color"
+msgstr ""
+
+#. settings-schema.json->border-radius->description
+msgid "Corner radius"
+msgstr ""
+
+#. settings-schema.json->border-radius->tooltip
+msgid "0 = square corners"
+msgstr ""
+
 #. settings-schema.json->monochrome-mode->description
 msgid "Monochrome mode"
 msgstr "Mode monochrome"
 
 #. settings-schema.json->monochrome-mode->tooltip
-msgid "Show all text in shades of a single colour instead of the multicoloured default. Emoji symbols turn grey."
-msgstr "Affiche tout le texte dans des nuances d'une seule couleur au lieu du multicolore par défaut. Les emojis deviennent gris."
+msgid ""
+"Show all text in shades of a single colour instead of the multicoloured "
+"default. Emoji symbols turn grey."
+msgstr ""
+"Affiche tout le texte dans des nuances d'une seule couleur au lieu du "
+"multicolore par défaut. Les emojis deviennent gris."
 
 #. settings-schema.json->monochrome-color->description
 msgid "Monochrome base colour"
 msgstr "Couleur de base monochrome"
 
 #. settings-schema.json->monochrome-color->tooltip
-msgid "Most important lines use this colour at full strength; less important lines are progressively dimmer."
-msgstr "Les lignes les plus importantes utilisent cette couleur à pleine intensité ; les moins importantes sont progressivement atténuées."
+msgid ""
+"Most important lines use this colour at full strength; less important lines "
+"are progressively dimmer."
+msgstr ""
+"Les lignes les plus importantes utilisent cette couleur à pleine intensité ; "
+"les moins importantes sont progressivement atténuées."
 
 #. settings-schema.json->show-julian->description
 msgid "Show Julian calendar date"
@@ -981,5 +1084,12 @@ msgid "Show French Republican calendar date"
 msgstr "Afficher la date du calendrier républicain français"
 
 #. settings-schema.json->show-french-republican->tooltip
-msgid "Equinox-based (the historically accurate rule): each Republican year begins at the true autumnal equinox, so 5 or 6 intercalary days fall out naturally rather than from a fixed leap-year formula."
-msgstr "Basé sur l'équinoxe (la règle historiquement exacte) : chaque année républicaine commence au véritable équinoxe d'automne, de sorte que les 5 ou 6 jours complémentaires en découlent naturellement, plutôt que d'une formule fixe d'année bissextile."
+msgid ""
+"Equinox-based (the historically accurate rule): each Republican year begins "
+"at the true autumnal equinox, so 5 or 6 intercalary days fall out naturally "
+"rather than from a fixed leap-year formula."
+msgstr ""
+"Basé sur l'équinoxe (la règle historiquement exacte) : chaque année "
+"républicaine commence au véritable équinoxe d'automne, de sorte que les 5 ou "
+"6 jours complémentaires en découlent naturellement, plutôt que d'une formule "
+"fixe d'année bissextile."

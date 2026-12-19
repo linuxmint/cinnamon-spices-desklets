@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: calendarium@kami911 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-01 09:50+0100\n"
+"POT-Creation-Date: 2026-12-19 14:13-0500\n"
 "PO-Revision-Date: 2026-04-03 14:09+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -16,253 +16,253 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. desklet.js:62
+#. desklet.js:81
 msgid "New Moon"
 msgstr "Újhold"
 
-#. desklet.js:62
+#. desklet.js:81
 msgid "Waxing Crescent"
 msgstr "Növekvő holdsarló"
 
-#. desklet.js:62
+#. desklet.js:81
 msgid "First Quarter"
 msgstr "Első negyed"
 
-#. desklet.js:62
+#. desklet.js:81
 msgid "Waxing Gibbous"
 msgstr "Növekvő domború Hold"
 
-#. desklet.js:63
+#. desklet.js:82
 msgid "Full Moon"
 msgstr "Telihold"
 
-#. desklet.js:63
+#. desklet.js:82
 msgid "Waning Gibbous"
 msgstr "Fogyó domború Hold"
 
-#. desklet.js:63
+#. desklet.js:82
 msgid "Last Quarter"
 msgstr "Utolsó negyed"
 
-#. desklet.js:63
+#. desklet.js:82
 msgid "Waning Crescent"
 msgstr "Fogyó holdsarló"
 
-#. desklet.js:65
+#. desklet.js:84
 msgid "Aquarius"
 msgstr "Vízöntő"
 
-#. desklet.js:65
+#. desklet.js:84
 msgid "Pisces"
 msgstr "Halak"
 
-#. desklet.js:65
+#. desklet.js:84
 msgid "Aries"
 msgstr "Kos"
 
-#. desklet.js:65
+#. desklet.js:84
 msgid "Taurus"
 msgstr "Bika"
 
-#. desklet.js:65
+#. desklet.js:84
 msgid "Gemini"
 msgstr "Ikrek"
 
-#. desklet.js:65
+#. desklet.js:84
 msgid "Cancer"
 msgstr "Rák"
 
-#. desklet.js:66
+#. desklet.js:85
 msgid "Leo"
 msgstr "Oroszlán"
 
-#. desklet.js:66
+#. desklet.js:85
 msgid "Virgo"
 msgstr "Szűz"
 
-#. desklet.js:66
+#. desklet.js:85
 msgid "Libra"
 msgstr "Mérleg"
 
-#. desklet.js:66
+#. desklet.js:85
 msgid "Scorpio"
 msgstr "Skorpió"
 
-#. desklet.js:66
+#. desklet.js:85
 msgid "Sagittarius"
 msgstr "Nyilas"
 
-#. desklet.js:66
+#. desklet.js:85
 msgid "Capricorn"
 msgstr "Bak"
 
-#. desklet.js:68
+#. desklet.js:87
 msgid "Rat"
 msgstr "Patkány"
 
-#. desklet.js:68
+#. desklet.js:87
 msgid "Ox"
 msgstr "Ökör"
 
-#. desklet.js:68
+#. desklet.js:87
 msgid "Tiger"
 msgstr "Tigris"
 
-#. desklet.js:68
+#. desklet.js:87
 msgid "Rabbit"
 msgstr "Nyúl"
 
-#. desklet.js:68
+#. desklet.js:87
 msgid "Dragon"
 msgstr "Sárkány"
 
-#. desklet.js:68
+#. desklet.js:87
 msgid "Snake"
 msgstr "Kígyó"
 
-#. desklet.js:69
+#. desklet.js:88
 msgid "Horse"
 msgstr "Ló"
 
-#. desklet.js:69
+#. desklet.js:88
 msgid "Goat"
 msgstr "Kecske"
 
-#. desklet.js:69
+#. desklet.js:88
 msgid "Monkey"
 msgstr "Majom"
 
-#. desklet.js:69
+#. desklet.js:88
 msgid "Rooster"
 msgstr "Kakas"
 
-#. desklet.js:69
+#. desklet.js:88
 msgid "Dog"
 msgstr "Kutya"
 
-#. desklet.js:69
+#. desklet.js:88
 msgid "Pig"
 msgstr "Disznó"
 
-#. desklet.js:71
+#. desklet.js:90
 msgid "Wood"
 msgstr "Fa"
 
-#. desklet.js:71
+#. desklet.js:90
 msgid "Fire"
 msgstr "Tűz"
 
-#. desklet.js:71
+#. desklet.js:90
 msgid "Earth"
 msgstr "Föld"
 
-#. desklet.js:71
+#. desklet.js:90
 msgid "Metal"
 msgstr "Fém"
 
-#. desklet.js:71
+#. desklet.js:90
 msgid "Water"
 msgstr "Víz"
 
-#. desklet.js:73
+#. desklet.js:92
 msgid "Spring equinox"
 msgstr "Tavaszi napéjegyenlőség"
 
-#. desklet.js:73
+#. desklet.js:92
 msgid "Summer solstice"
 msgstr "Nyári napforduló"
 
-#. desklet.js:73
+#. desklet.js:92
 msgid "Autumn equinox"
 msgstr "Őszi napéjegyenlőség"
 
-#. desklet.js:73
+#. desklet.js:92
 msgid "Winter solstice"
 msgstr "Téli napforduló"
 
-#. desklet.js:551
+#. desklet.js:577
 msgid "Current date"
 msgstr "Mai dátum"
 
-#. desklet.js:559
+#. desklet.js:585
 msgid "Current time"
 msgstr "Jelenlegi idő"
 
-#. desklet.js:575 desklet.js:1117
-msgid "Day of year"
-msgstr "Év napja"
-
-#. desklet.js:601 desklet.js:1128
-msgid "Week number"
-msgstr "Hét száma"
-
-#. desklet.js:610 desklet.js:1144
-msgid "Month highlights"
-msgstr "Havi aktualitás"
-
-#. desklet.js:667 desklet.js:1284
-msgid "Moon phase"
-msgstr "Holdfázis"
-
-#. desklet.js:698 desklet.js:699 desklet.js:1478
-msgid "Moonrise"
-msgstr "Holdkelte"
-
-#. desklet.js:706 desklet.js:707 desklet.js:1479
-msgid "Moonset"
-msgstr "Holdnyugta"
-
-#. desklet.js:724 desklet.js:725 desklet.js:753 desklet.js:1332
+#. desklet.js:599 desklet.js:600 desklet.js:628 desklet.js:1427
 msgid "Sunrise"
 msgstr "Napkelte"
 
-#. desklet.js:732 desklet.js:733 desklet.js:754 desklet.js:1333
+#. desklet.js:607 desklet.js:608 desklet.js:629 desklet.js:1428
 msgid "Sunset"
 msgstr "Napnyugta"
 
-#. desklet.js:755
+#. desklet.js:630
 msgid "Local time"
 msgstr "Helyi idő"
 
-#. desklet.js:775 desklet.js:1375
+#. desklet.js:653 desklet.js:1212
+msgid "Day of year"
+msgstr "Év napja"
+
+#. desklet.js:679 desklet.js:1223
+msgid "Week number"
+msgstr "Hét száma"
+
+#. desklet.js:688 desklet.js:1239
+msgid "Month highlights"
+msgstr "Havi aktualitás"
+
+#. desklet.js:745 desklet.js:1379
+msgid "Moon phase"
+msgstr "Holdfázis"
+
+#. desklet.js:776 desklet.js:777 desklet.js:1573
+msgid "Moonrise"
+msgstr "Holdkelte"
+
+#. desklet.js:784 desklet.js:785 desklet.js:1574
+msgid "Moonset"
+msgstr "Holdnyugta"
+
+#. desklet.js:801 desklet.js:1470
 msgid "Western zodiac"
 msgstr "Nyugati horoszkóp"
 
-#. desklet.js:792 desklet.js:1389
+#. desklet.js:818 desklet.js:1484
 msgid "Chinese zodiac"
 msgstr "Kínai horoszkóp"
 
-#. desklet.js:814
+#. desklet.js:840
 msgid "Equinox and Solstice"
 msgstr "Napéjegyenlőség és napforduló"
 
-#. desklet.js:872 desklet.js:873 desklet.js:1621
+#. desklet.js:898 desklet.js:899 desklet.js:1737
 msgid "Events on this day"
 msgstr "Ezen a napon történt"
 
-#. desklet.js:874 desklet.js:875 desklet.js:1601
+#. desklet.js:900 desklet.js:901 desklet.js:1717
 msgid "Births on this day"
 msgstr "Ezen a napon születtek"
 
-#. desklet.js:876 desklet.js:877 desklet.js:1611
+#. desklet.js:902 desklet.js:903 desklet.js:1727
 msgid "Deaths on this day"
 msgstr "Ezen a napon haltak meg"
 
-#. desklet.js:878 desklet.js:879 desklet.js:1664
+#. desklet.js:904 desklet.js:905 desklet.js:1780
 msgid "Article of the day"
 msgstr "A nap cikke"
 
 #. settings-schema.json->section-altcal->title
-#. desklet.js:895
+#. desklet.js:921
 msgid "Alternate Calendars"
 msgstr "Alternatív naptárak"
 
-#. desklet.js:1113
+#. desklet.js:1208
 #, javascript-format
 msgid "Day %d of %d"
 msgstr "Az év %d. napja (összesen: %d)"
 
-#. desklet.js:1125
+#. desklet.js:1220
 #, javascript-format
 msgid "Week %d"
 msgstr "%d. hét"
@@ -270,67 +270,75 @@ msgstr "%d. hét"
 #. settings-schema.json->holiday-lookahead->units
 #. settings-schema.json->period-upcoming-lookahead->units
 #. settings-schema.json->nameday-lookahead->units
-#. desklet.js:1141 desklet.js:1267 desklet.js:1293 desklet.js:1494
+#. desklet.js:1236 desklet.js:1362 desklet.js:1388 desklet.js:1610
 msgid "days"
 msgstr "nap"
 
-#. desklet.js:1155
+#. desklet.js:1250
 msgid "days until New Year"
 msgstr "nap az újévig"
 
-#. desklet.js:1208
+#. desklet.js:1303
 msgid "public holiday"
 msgstr "munkaszüneti nap"
 
-#. desklet.js:1210
+#. desklet.js:1305
 msgid "weekend"
 msgstr "hétvége"
 
-#. desklet.js:1251
+#. desklet.js:1346
 msgid "days left"
 msgstr "nap van hátra"
 
-#. desklet.js:1295
+#. desklet.js:1390
 msgid "Moon age"
 msgstr "Hold kora"
 
-#. desklet.js:1350
+#. desklet.js:1445
 msgid "Polar day"
 msgstr "Sarki nap"
 
-#. desklet.js:1351
+#. desklet.js:1446
 msgid "Polar night"
 msgstr "Sarki éj"
 
-#. desklet.js:1352 desklet.js:1473 desklet.js:1474
+#. desklet.js:1447 desklet.js:1588
 msgid "No data"
 msgstr "Nincs adat"
 
-#. desklet.js:1400
+#. desklet.js:1495
 msgid "Name days"
 msgstr "Névnapok"
 
-#. desklet.js:1402
+#. desklet.js:1497 desklet.js:1592
 msgid "Tomorrow"
 msgstr "Holnap"
 
-#. desklet.js:1509
+#. desklet.js:1584
+msgid "Moon always up"
+msgstr "A Hold folyamatosan fent van"
+
+#. desklet.js:1585
+msgid "Moon always down"
+msgstr "A Hold folyamatosan lent van"
+
+#. desklet.js:1625
 msgid "Julian date"
 msgstr "Julián dátum"
 
-#. desklet.js:1510
+#. desklet.js:1626
 msgid "Hebrew date"
 msgstr "Héber dátum"
 
-#. desklet.js:1511
+#. desklet.js:1627
 msgid "Islamic date"
 msgstr "Iszlám dátum"
 
-#. desklet.js:1512
+#. desklet.js:1628
 msgid "Persian date"
 msgstr "Perzsa dátum"
 
-#. desklet.js:1513
+#. desklet.js:1629
 msgid "French Republican date"
 msgstr "Francia köztársasági dátum"
 
@@ -601,6 +609,13 @@ msgstr "Német"
 #. settings-schema.json->wikipedia-lang->options
 msgid "English"
 msgstr "Angol"
+
+#. settings-schema.json->folkday-locale->options
+#. settings-schema.json->holiday-locale->options
+#. settings-schema.json->nameday-locale->options
+#. settings-schema.json->wikipedia-lang->options
+msgid "Finnish"
+msgstr ""
 
 #. settings-schema.json->folkday-locale->options
 #. settings-schema.json->holiday-locale->options
@@ -1028,16 +1043,24 @@ msgid "Monochrome mode"
 msgstr "Monokróm mód"
 
 #. settings-schema.json->monochrome-mode->tooltip
-msgid "Show all text in shades of a single colour instead of the multicoloured default. Emoji symbols turn grey."
-msgstr "Minden szöveg egyetlen szín árnyalataiban jelenik meg a színes alapértelmezett helyett. Az emoji szimbólumok szürkék lesznek."
+msgid ""
+"Show all text in shades of a single colour instead of the multicoloured "
+"default. Emoji symbols turn grey."
+msgstr ""
+"Minden szöveg egyetlen szín árnyalataiban jelenik meg a színes "
+"alapértelmezett helyett. Az emoji szimbólumok szürkék lesznek."
 
 #. settings-schema.json->monochrome-color->description
 msgid "Monochrome base colour"
 msgstr "Monokróm alapszín"
 
 #. settings-schema.json->monochrome-color->tooltip
-msgid "Most important lines use this colour at full strength; less important lines are progressively dimmer."
-msgstr "A legfontosabb sorok ezzel a színnel jelennek meg teljes erővel, a kevésbé fontosak fokozatosan halványabbak."
+msgid ""
+"Most important lines use this colour at full strength; less important lines "
+"are progressively dimmer."
+msgstr ""
+"A legfontosabb sorok ezzel a színnel jelennek meg teljes erővel, a kevésbé "
+"fontosak fokozatosan halványabbak."
 
 #. settings-schema.json->show-julian->description
 msgid "Show Julian calendar date"
