@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: bri3fing@ar3ac 1.1.0\n"
+"Project-Id-Version: bri3fing@ar3ac 1.1.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-25 07:37+0100\n"
 "PO-Revision-Date: 2026-10-25 07:26+0100\n"
@@ -632,3 +632,25 @@ msgstr "pt"
 
 msgid "px"
 msgstr "px"
+
+#: desklet.js
+msgid "Some calendars unavailable"
+msgstr "Alcuni calendari non disponibili"
+
+#: desklet.js
+#, c-format
+msgid "Could not load: %s"
+msgstr "Impossibile caricare: %s"
+
+#: desklet.js
+#, c-format
+msgid "Do you want to permanently delete \"%s\"?"
+msgstr "Vuoi eliminare definitivamente \"%s\"?"
+
+#: desklet.js
+msgid "Multi-day event: its length in days is kept when you change the start date."
+msgstr "Evento di più giorni: la durata in giorni resta invariata se cambi la data di inizio."
+
+#: desklet.js
+msgid "The date of an entire series cannot be changed here. Choose \"This Occurrence\" or use your calendar app."
+msgstr "Qui non si può cambiare la data di un'intera serie. Scegli \"Questa Occorrenza\" o usa la tua app calendario."

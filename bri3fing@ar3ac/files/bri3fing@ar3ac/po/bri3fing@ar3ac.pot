@@ -631,3 +631,25 @@ msgstr ""
 
 msgid "px"
 msgstr ""
+
+#: desklet.js
+msgid "Some calendars unavailable"
+msgstr ""
+
+#: desklet.js
+#, c-format
+msgid "Could not load: %s"
+msgstr ""
+
+#: desklet.js
+#, c-format
+msgid "Do you want to permanently delete \"%s\"?"
+msgstr ""
+
+#: desklet.js
+msgid "Multi-day event: its length in days is kept when you change the start date."
+msgstr ""
+
+#: desklet.js
+msgid "The date of an entire series cannot be changed here. Choose \"This Occurrence\" or use your calendar app."
+msgstr ""

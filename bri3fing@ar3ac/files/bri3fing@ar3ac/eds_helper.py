@@ -334,7 +334,8 @@ def get_events(days_ahead=7, include_past_today=False, target_calendar_uids=None
             "color": color,
             "enabled": enabled,
             "writable": is_client_writable(source=source),
-            "is_online": is_online
+            "is_online": is_online,
+            "unavailable": False
         }
         calendars_info.append(cal_entry)
 
@@ -350,6 +351,7 @@ def get_events(days_ahead=7, include_past_today=False, target_calendar_uids=None
                 client.set_default_timezone(local_zone)
             cal_entry["writable"] = is_client_writable(client=client, source=source)
         except Exception:
+            cal_entry["unavailable"] = True
             continue
 
         def on_instance(comp, start_time, end_time, *args):
@@ -490,7 +492,7 @@ def get_events(days_ahead=7, include_past_today=False, target_calendar_uids=None
         try:
             client.generate_instances_sync(range_start_ts, range_end_ts, None, on_instance, None)
         except Exception:
-            pass
+            cal_entry["unavailable"] = True
 
     # Sort chronologically by start timestamp, then all_day first, then summary
     events.sort(key=lambda x: (x["start_ts"], not x["all_day"], x["summary"]))
@@ -531,8 +533,40 @@ def _remove_all_properties(ical_comp, prop_kind):
         prop = ical_comp.get_first_property(prop_kind)
 
 
-def _apply_event_times_and_dates(ical_comp, date_str=None, start_time_str=None, end_time_str=None, all_day=False, preserve_zone=None):
-    """Configures DTSTART and DTEND on an iCal component for all-day or timed events."""
+def _get_extra_days(ical_comp, local_zone=None, client=None):
+    """
+    Returns how many extra days an event spans beyond a same-day event.
+    A timed event that merely crosses midnight (e.g. 23:00-01:00) counts as 0,
+    because that rollover is derived from its start and end times.
+    """
+    start = ical_comp.get_dtstart()
+    end = ical_comp.get_dtend()
+    if not start or start.is_null_time() or not end or end.is_null_time():
+        return 0
+
+    if start.is_date():
+        start_date = datetime.date(start.get_year(), start.get_month(), start.get_day())
+        end_date = datetime.date(end.get_year(), end.get_month(), end.get_day())
+        return max(0, (end_date - start_date).days - 1)
+
+    s_tzid = _get_property_tzid(ical_comp, ICalGLib.PropertyKind.DTSTART_PROPERTY)
+    e_tzid = _get_property_tzid(ical_comp, ICalGLib.PropertyKind.DTEND_PROPERTY) or s_tzid
+    start_dt = datetime.datetime.fromtimestamp(
+        ical_time_to_timestamp(start, local_zone, fallback_tzid=s_tzid, client=client)
+    )
+    end_dt = datetime.datetime.fromtimestamp(
+        ical_time_to_timestamp(end, local_zone, fallback_tzid=e_tzid, client=client)
+    )
+    # Compare at minute precision, as start and end times are edited as HH:MM
+    crosses_midnight = (end_dt.hour, end_dt.minute) < (start_dt.hour, start_dt.minute)
+    return max(0, (end_dt.date() - start_dt.date()).days - int(crosses_midnight))
+
+
+def _apply_event_times_and_dates(ical_comp, date_str=None, start_time_str=None, end_time_str=None, all_day=False, preserve_zone=None, extra_days=0):
+    """
+    Configures DTSTART and DTEND on an iCal component for all-day or timed events.
+    extra_days extends the event beyond its first day (see _get_extra_days).
+    """
     if not date_str or not date_str.strip():
         target_date = datetime.date.today()
     else:
@@ -541,12 +575,15 @@ def _apply_event_times_and_dates(ical_comp, date_str=None, start_time_str=None, 
         except ValueError:
             raise ValueError(f"Invalid date '{date_str}' (expected YYYY-MM-DD)")
 
+    # DTEND and DURATION are mutually exclusive (RFC 5545)
+    _remove_all_properties(ical_comp, ICalGLib.PropertyKind.DURATION_PROPERTY)
+
     if all_day:
         t_start = ICalGLib.Time.new_null_time()
         t_start.set_date(target_date.year, target_date.month, target_date.day)
         t_start.set_is_date(True)
 
-        next_date = target_date + datetime.timedelta(days=1)
+        next_date = target_date + datetime.timedelta(days=1 + extra_days)
         t_end = ICalGLib.Time.new_null_time()
         t_end.set_date(next_date.year, next_date.month, next_date.day)
         t_end.set_is_date(True)
@@ -571,6 +608,7 @@ def _apply_event_times_and_dates(ical_comp, date_str=None, start_time_str=None, 
                 end_date = target_date + datetime.timedelta(days=1)
             else:
                 end_date = target_date
+        end_date += datetime.timedelta(days=extra_days)
 
         start_dt = datetime.datetime(target_date.year, target_date.month, target_date.day, start_hour, start_minute)
         end_dt = datetime.datetime(end_date.year, end_date.month, end_date.day, end_hour, end_minute)
@@ -718,21 +756,38 @@ def edit_event(calendar_uid, event_uid, new_calendar_uid=None, summary=None, dat
     except Exception as e:
         return {"status": "error", "message": f"Failed to retrieve event: {str(e)}"}
 
+    # Leave DTSTART/DTEND (and their time zone) untouched when no timing field is given
+    timing_changed = any(v is not None for v in (date_str, start_time_str, end_time_str, all_day))
+    if new_calendar_uid and new_calendar_uid != calendar_uid:
+        # The target calendar may not know a custom VTIMEZONE, so rewrite the times when moving
+        timing_changed = True
+    extra_days = _get_extra_days(ical_comp, local_zone, client=client)
+
     # Capture existing timing defaults when CLI omits date/time flags
     existing_start = ical_comp.get_dtstart()
     existing_end = ical_comp.get_dtend()
     existing_all_day = bool(existing_start and existing_start.is_date())
     effective_all_day = existing_all_day if all_day is None else bool(all_day)
+    requested_date = date_str
+    existing_start_date = None
+    if existing_start and not existing_start.is_null_time():
+        if existing_all_day:
+            existing_start_date = f"{existing_start.get_year():04d}-{existing_start.get_month():02d}-{existing_start.get_day():02d}"
+        else:
+            s_tzid = _get_property_tzid(ical_comp, ICalGLib.PropertyKind.DTSTART_PROPERTY)
+            existing_start_date = datetime.datetime.fromtimestamp(
+                ical_time_to_timestamp(existing_start, local_zone, fallback_tzid=s_tzid, client=client)
+            ).date().isoformat()
+    if date_str is None:
+        date_str = existing_start_date
 
-    if not effective_all_day and (date_str is None or start_time_str is None or end_time_str is None):
+    if not effective_all_day and (start_time_str is None or end_time_str is None):
         if existing_start and not existing_start.is_null_time() and not existing_start.is_date():
             s_tzid = _get_property_tzid(ical_comp, ICalGLib.PropertyKind.DTSTART_PROPERTY)
             e_tzid = _get_property_tzid(ical_comp, ICalGLib.PropertyKind.DTEND_PROPERTY) or s_tzid
             cur_s_dt = datetime.datetime.fromtimestamp(
                 ical_time_to_timestamp(existing_start, local_zone, fallback_tzid=s_tzid, client=client)
             )
-            if date_str is None:
-                date_str = cur_s_dt.date().isoformat()
             if start_time_str is None:
                 start_time_str = cur_s_dt.strftime("%H:%M")
             if end_time_str is None and existing_end and not existing_end.is_null_time() and not existing_end.is_date():
@@ -740,13 +795,16 @@ def edit_event(calendar_uid, event_uid, new_calendar_uid=None, summary=None, dat
                     ical_time_to_timestamp(existing_end, local_zone, fallback_tzid=e_tzid, client=client)
                 )
                 end_time_str = cur_e_dt.strftime("%H:%M")
-    elif effective_all_day and date_str is None and existing_start and not existing_start.is_null_time():
-        date_str = f"{existing_start.get_year():04d}-{existing_start.get_month():02d}-{existing_start.get_day():02d}"
 
     is_recurring_series = (
         ical_comp.get_first_property(ICalGLib.PropertyKind.RRULE_PROPERTY) is not None
         or ical_comp.get_first_property(ICalGLib.PropertyKind.RDATE_PROPERTY) is not None
     )
+
+    # DTSTART anchors the whole series: moving it would drop every earlier occurrence
+    if is_recurring_series and not use_this_occurrence and requested_date is not None:
+        if requested_date.strip() != existing_start_date:
+            return {"status": "error", "message": "The date of an entire recurring series cannot be changed"}
 
     if summary is not None:
         ical_comp.set_summary(summary.strip() or "Untitled Event")
@@ -767,9 +825,11 @@ def edit_event(calendar_uid, event_uid, new_calendar_uid=None, summary=None, dat
     preserve_zone = local_zone if (is_recurring_series and not use_this_occurrence) else None
 
     try:
-        _apply_event_times_and_dates(
-            ical_comp, date_str, start_time_str, end_time_str, effective_all_day, preserve_zone=preserve_zone
-        )
+        if timing_changed:
+            _apply_event_times_and_dates(
+                ical_comp, date_str, start_time_str, end_time_str, effective_all_day,
+                preserve_zone=preserve_zone, extra_days=extra_days
+            )
     except ValueError as e:
         return {"status": "error", "message": str(e)}
 

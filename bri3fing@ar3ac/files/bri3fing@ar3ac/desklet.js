@@ -42,6 +42,8 @@ Bri3fingDesklet.prototype = {
         this._activeDialog = null;
         this._isLoading = false;
         this._pendingRefresh = false;
+        this._isRemoved = false;
+        this._cancellable = new Gio.Cancellable();
         this._calendars = [];
         this._events = [];
         this._notifiedEventIds = new Map();
@@ -651,7 +653,9 @@ Bri3fingDesklet.prototype = {
                 flags: Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
             });
             proc.init(null);
-            proc.communicate_utf8_async(null, null, (p, res) => {
+            proc.communicate_utf8_async(null, this._cancellable, (p, res) => {
+                // The UI is already destroyed once the desklet has been removed
+                if (this._isRemoved) return;
                 try {
                     let [ok, stdout, stderr] = p.communicate_utf8_finish(res);
                     if (p.get_successful()) {
@@ -816,6 +820,13 @@ Bri3fingDesklet.prototype = {
         return `${String(outH).padStart(2, "0")}:${String(outM).padStart(2, "0")}`;
     },
 
+    _getUnavailableCalendarNames: function() {
+        return this._calendars
+            .filter(c => c.unavailable === true && !this._hiddenCalendarUids.has(c.uid))
+            .map(c => c.name)
+            .join(", ");
+    },
+
     _updateHeaderSubtitle: function() {
         if (!this.subtitleLabel) return;
         let updatedText = this._lastUpdatedTimeStr
@@ -838,6 +849,9 @@ Bri3fingDesklet.prototype = {
             : null;
 
         let suffix = !this._hasOnlineAccounts ? _("Local mode") : updatedText;
+        if (this._getUnavailableCalendarNames()) {
+            suffix = `⚠ ${_("Some calendars unavailable")}`;
+        }
 
         if (ongoingEv) {
             let shortTitle = this._truncateText(ongoingEv.summary || _("Event"), 24);
@@ -1313,7 +1327,7 @@ Bri3fingDesklet.prototype = {
                         if (ev.is_recurring && ev.recurrence_id) {
                             this._showDeleteRecurringDialog(ev);
                         } else {
-                            this._deleteEvent(ev, "all");
+                            this._showDeleteConfirmDialog(ev);
                         }
                     }
                 }
@@ -1327,6 +1341,36 @@ Bri3fingDesklet.prototype = {
         });
 
         dlg.setButtons(buttons);
+        dlg.open();
+    },
+
+    _showDeleteConfirmDialog: function(ev) {
+        let dlg = new ModalDialog.ModalDialog();
+        this._activeDialog = dlg;
+
+        let content = new Dialog.MessageDialogContent({
+            title: _("Delete Event"),
+            description: _("Do you want to permanently delete \"%s\"?")
+                .replace("%s", () => ev.summary || _("(Untitled event)"))
+        });
+        dlg.contentLayout.add_child(content);
+
+        dlg.setButtons([
+            {
+                label: _("Cancel"),
+                action: () => dlg.close(),
+                default: true,
+                key: Clutter.KEY_Escape
+            },
+            {
+                label: _("Delete Event"),
+                action: () => {
+                    dlg.close();
+                    this._deleteEvent(ev, "all");
+                }
+            }
+        ]);
+
         dlg.open();
     },
 
@@ -1470,10 +1514,14 @@ Bri3fingDesklet.prototype = {
         card.add_actor(title);
 
         let days = this.daysAhead || 14;
+        let unavailable = this._getUnavailableCalendarNames();
         let desc = new St.Label({
-            text: _("Your schedule is clear for the next %d days.").replace("%d", String(days)),
+            text: unavailable
+                ? _("Could not load: %s").replace("%s", () => unavailable)
+                : _("Your schedule is clear for the next %d days.").replace("%d", String(days)),
             style_class: "bri3fing-card-desc"
         });
+        desc.clutter_text.set_line_wrap(true);
         card.add_actor(desc);
 
         let addBtn = new St.Button({
@@ -1578,7 +1626,9 @@ Bri3fingDesklet.prototype = {
         let content = new Dialog.MessageDialogContent({
             title: isEdit ? _("Edit Calendar Event") : _("New Calendar Event"),
             description: isEdit
-                ? _("Modify event details and sync changes with your calendar.")
+                ? (event.multi_day
+                    ? _("Multi-day event: its length in days is kept when you change the start date.")
+                    : _("Modify event details and sync changes with your calendar."))
                 : _("Create an event synced automatically with your calendar account.")
         });
         dlg.contentLayout.add_child(content);
@@ -1970,6 +2020,14 @@ Bri3fingDesklet.prototype = {
                 return;
             }
 
+            let isSeriesEdit = isEdit && event.is_recurring === true && editModType === "all";
+            if (isSeriesEdit && dateVal !== initialDate) {
+                validationLabel.set_text(_("The date of an entire series cannot be changed here. Choose \"This Occurrence\" or use your calendar app."));
+                validationLabel.visible = true;
+                dateEntry.clutter_text.grab_key_focus();
+                return;
+            }
+
             validationLabel.visible = false;
             let locVal = locEntry.get_text().trim();
             let descVal = descEntry.get_text().trim();
@@ -1985,7 +2043,6 @@ Bri3fingDesklet.prototype = {
                     `--calendar=${event.calendar_uid}`,
                     `--uid=${event.uid}`,
                     `--summary=${summary}`,
-                    `--date=${dateVal}`,
                     `--location=${locVal}`,
                     `--description=${descVal}`
                 ];
@@ -1995,10 +2052,19 @@ Bri3fingDesklet.prototype = {
                 if (selectedCalendarUid && selectedCalendarUid !== event.calendar_uid) {
                     args.push(`--new-calendar=${selectedCalendarUid}`);
                 }
-                if (isAllDay) {
-                    args.push("--all-day");
-                } else {
-                    args.push("--timed", `--start=${startVal}`, `--end=${endVal}`);
+                // Send timing only when it was edited, so other changes never alter it.
+                // A single occurrence always needs it: the helper may only have the series' own start.
+                let timingChanged = isAllDay !== (event.all_day === true) ||
+                    dateVal !== initialDate ||
+                    (!isAllDay && (startVal !== initialStart || endVal !== initialEnd));
+                if (timingChanged || editModType === "this") {
+                    // The date shown for a series is the clicked occurrence, not the series start
+                    if (!isSeriesEdit) args.push(`--date=${dateVal}`);
+                    if (isAllDay) {
+                        args.push("--all-day");
+                    } else {
+                        args.push("--timed", `--start=${startVal}`, `--end=${endVal}`);
+                    }
                 }
 
                 this._executeHelper(args, (success, stdout, stderr) => {
@@ -2095,6 +2161,8 @@ Bri3fingDesklet.prototype = {
     },
 
     on_desklet_removed: function() {
+        this._isRemoved = true;
+        this._cancellable.cancel();
         if (this._timeoutId) {
             Mainloop.source_remove(this._timeoutId);
             this._timeoutId = null;
