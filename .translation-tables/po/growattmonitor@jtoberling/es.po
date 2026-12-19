@@ -1,0 +1,110 @@
+# GROWATT MONITOR
+# This file is put in the public domain.
+# jtoberling, 2022
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: growattmonitor@jtoberling 0.0.4\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-18 18:41-0500\n"
+"PO-Revision-Date: 2026-12-18 21:23-0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
+
+#. desklet.js:76
+msgid "PASSWORD_STORE_FAILED: keyring error, see logs."
+msgstr "PASSWORD_STORE_FAILED: Error en el llavero; consulta los registros."
+
+#. desklet.js:102
+#, javascript-format
+msgid ""
+"'%s' settings..\n"
+"Please enter password:"
+msgstr ""
+"'%s' ajustes..\n"
+"Por favor, introduzca la contraseña:"
+
+#. metadata.json->name
+#. desklet.js:122
+msgid "Growatt Monitor"
+msgstr "Monitor Growatt"
+
+#. desklet.js:336
+msgid "LOGIN_ERROR: Check credentials configuration!"
+msgstr "LOGIN_ERROR: ¡Comprobar configuración de credenciales!"
+
+#. desklet.js:362
+msgid ""
+"NO_PASSWORD: Use \"Enter and save password\" in the desklet settings first!"
+msgstr ""
+"NO_PASSWORD: ¡Utiliza primero la opción \"Introducir y guardar contraseña\" "
+"en la configuración del desklet!"
+
+#. desklet.js:624
+msgid "Save"
+msgstr "Guardar"
+
+#. desklet.js:638
+msgid "Show/Hide password"
+msgstr "Mostrar/Ocultar contraseña"
+
+#. desklet.js:649
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. metadata.json->description
+msgid "Growatt Solar Monitor"
+msgstr "Monitor solar Growatt"
+
+#. settings-schema.json->starttime->description
+msgid "Start time of power display"
+msgstr "Hora de inicio de la visualización de energía"
+
+#. settings-schema.json->starttime->units
+#. settings-schema.json->endtime->units
+msgid "Hours"
+msgstr "Horas"
+
+#. settings-schema.json->endtime->description
+msgid "End time of power display"
+msgstr "Hora de finalización de la visualización de energía"
+
+#. settings-schema.json->delay->description
+msgid "Referesh interva"
+msgstr "Intervalo de actualización"
+
+#. settings-schema.json->delay->units
+msgid "seconds"
+msgstr "segundos"
+
+#. settings-schema.json->server->description
+msgid "Growatt server"
+msgstr "Servidor Growatt"
+
+#. settings-schema.json->server->tooltip
+msgid "https://server.growatt.com"
+msgstr "https://server.growatt.com"
+
+#. settings-schema.json->plantId->description
+msgid "Plant Id (empty for default)"
+msgstr "Id de Planta (vacío por defecto)"
+
+#. settings-schema.json->account->description
+msgid "Growatt Account"
+msgstr "Cuenta Growatt"
+
+#. settings-schema.json->account->tooltip
+msgid "Login email address (not the display name)"
+msgstr ""
+"Dirección de correo electrónico de inicio de sesión (no el nombre que "
+"aparece)"
+
+#. settings-schema.json->savepassword->description
+msgid "Enter and save password ..."
+msgstr "Introducir y guardar contraseña ..."

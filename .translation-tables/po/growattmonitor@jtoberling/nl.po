@@ -1,0 +1,105 @@
+# GROWATT MONITOR
+# This file is put in the public domain.
+# jtoberling, 2022
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: growattmonitor@jtoberling 0.0.4\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-18 18:41-0500\n"
+"PO-Revision-Date: 2024-07-23 22:45+0200\n"
+"Last-Translator: qadzek\n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. desklet.js:76
+msgid "PASSWORD_STORE_FAILED: keyring error, see logs."
+msgstr ""
+
+#. desklet.js:102
+#, javascript-format
+msgid ""
+"'%s' settings..\n"
+"Please enter password:"
+msgstr ""
+"'%s' instellingen..\n"
+"Voer alstublieft het wachtwoord in:"
+
+#. metadata.json->name
+#. desklet.js:122
+msgid "Growatt Monitor"
+msgstr "Growatt Monitor"
+
+#. desklet.js:336
+msgid "LOGIN_ERROR: Check credentials configuration!"
+msgstr "LOGIN_ERROR: Controleer de configuratie van de inloggegevens!"
+
+#. desklet.js:362
+msgid ""
+"NO_PASSWORD: Use \"Enter and save password\" in the desklet settings first!"
+msgstr ""
+
+#. desklet.js:624
+msgid "Save"
+msgstr ""
+
+#. desklet.js:638
+msgid "Show/Hide password"
+msgstr ""
+
+#. desklet.js:649
+msgid "Cancel"
+msgstr ""
+
+#. metadata.json->description
+msgid "Growatt Solar Monitor"
+msgstr "Growatt Zonnemonitor"
+
+#. settings-schema.json->starttime->description
+msgid "Start time of power display"
+msgstr "Starttijd van vermogensweergave"
+
+#. settings-schema.json->starttime->units
+#. settings-schema.json->endtime->units
+msgid "Hours"
+msgstr "Uren"
+
+#. settings-schema.json->endtime->description
+msgid "End time of power display"
+msgstr "Eindtijd van vermogensweergave"
+
+#. settings-schema.json->delay->description
+msgid "Referesh interva"
+msgstr "Vernieuwingsinterval"
+
+#. settings-schema.json->delay->units
+msgid "seconds"
+msgstr "seconden"
+
+#. settings-schema.json->server->description
+msgid "Growatt server"
+msgstr "Growatt server"
+
+#. settings-schema.json->server->tooltip
+msgid "https://server.growatt.com"
+msgstr "https://server.growatt.com"
+
+#. settings-schema.json->plantId->description
+msgid "Plant Id (empty for default)"
+msgstr "Fabrieks-ID (leeg voor standaard)"
+
+#. settings-schema.json->account->description
+msgid "Growatt Account"
+msgstr "Growatt Account"
+
+#. settings-schema.json->account->tooltip
+msgid "Login email address (not the display name)"
+msgstr ""
+
+#. settings-schema.json->savepassword->description
+msgid "Enter and save password ..."
+msgstr "Voer het wachtwoord in en sla op..."
