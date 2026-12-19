@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: yarr@jtoberling 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-08-21 09:05-0400\n"
+"POT-Creation-Date: 2026-12-19 14:25-0500\n"
 "PO-Revision-Date: 2025-09-29 05:16+0200\n"
 "Last-Translator: Daniel <d3vf4n (at) tutanota (dot) com>\n"
 "Language-Team: \n"
@@ -158,6 +158,30 @@ msgstr "Nombre d'articles visibles"
 msgid "Number of displayed articles in the list window."
 msgstr "La quantitat d'articles que es mostran a la llista."
 
+#. settings-schema.json->cacheRetentionDays->units
+msgid "days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->description
+msgid "Cache retention period in days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->tooltip
+msgid ""
+"Cached articles and read status older than this are pruned by the hourly "
+"cleanup. Keeps the databases small."
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->description
+msgid "Performance debug logging"
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->tooltip
+msgid ""
+"Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
+"cleanup prunes). Turn off for normal daily use."
+msgstr ""
+
 #. settings-schema.json->filterlabel->description
 msgid "Exclude filters for articles"
 msgstr "Filtres d'exclusió d'articles"
@@ -208,46 +232,34 @@ msgid "AI Service Provider"
 msgstr "Proveïdor de servei d'IA"
 
 #. settings-schema.json->ai_provider->options
-msgid "OpenAI (GPT models)"
-msgstr "OpenAI (models GPT)"
+msgid "OpenAI"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "DeepSeek (coding focus)"
-msgstr "DeepSeek (centrat en programació)"
+msgid "Anthropic"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "Anthropic (Claude models)"
-msgstr "Antròpic (models Claude)"
+msgid "Google"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Azure OpenAI"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "DeepSeek"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Local"
+msgstr ""
 
 #. settings-schema.json->ai_provider->tooltip
 msgid ""
-"Select your AI service provider. Each provider has different model "
-"capabilities and pricing."
+"Select the API PROTOCOL/provider first; the model list below is only a "
+"curated shortcut (as of 2026-12). Any other model name works via Custom mode."
 msgstr ""
-"Seleccioneu el vostre servei proveïdor d'IA. Cada proveïdor té diferents "
-"capacitats i preus."
-
-#. settings-schema.json->ai_use_custom_url->description
-msgid "Override default API endpoint"
-msgstr "Sobreescriu el punt de sortida de l'API per defecte"
-
-#. settings-schema.json->ai_use_custom_url->tooltip
-msgid "Enable to use a custom API endpoint instead of the provider's default"
-msgstr ""
-"Activeu-ho per a usar un punt de sortida d'API personalitzat en lloc del "
-"proveït per defecte"
-
-#. settings-schema.json->ai_url->description
-msgid "Custom API endpoint"
-msgstr "Punt de sortida d'API personalitzat"
-
-#. settings-schema.json->ai_url->tooltip
-msgid ""
-"Enter the API endpoint URL to override the default provider endpoint (useful "
-"for local models, custom deployments, etc.)"
-msgstr ""
-"Introduïu la URL del punt de sortida personalitzat per a sobreescriure el "
-"proveït per defecte (útil per a models locals)"
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -273,109 +285,6 @@ msgstr ""
 "Eina per a extreure contingut d'articles de llocs web. Per a instal·lar: apt "
 "install w3m (o lynx/links)"
 
-#. settings-schema.json->ai_use_standard_model->description
-msgid "Model selection"
-msgstr "Selecció de model"
-
-#. settings-schema.json->ai_use_standard_model->tooltip
-msgid "Choose from predefined models or enter a custom model name"
-msgstr ""
-"Trieu entre els models predefinits o introduïu un nom de model personalitzat"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Predefined models"
-msgstr "Models predefinits"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Custom model"
-msgstr "Model personalitzat"
-
-#. settings-schema.json->ai_model->description
-msgid "Standard model to use"
-msgstr "Model estàndard a utilitzar"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-5"
-msgstr "gpt-5"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o"
-msgstr "gpt-4o"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o-mini"
-msgstr "gpt-4o-mini"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4-turbo"
-msgstr "gpt-4-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4"
-msgstr "gpt-4"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-3.5-turbo"
-msgstr "gpt-3.5-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-chat"
-msgstr "deepseek-chat"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder"
-msgstr "deepseek-coder"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder-v2:latest"
-msgstr "deepseek-coder-v2:latest"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-math"
-msgstr "deepseek-math"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-sonnet"
-msgstr "claude-3-5-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-haiku"
-msgstr "claude-3-5-haiku"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-opus"
-msgstr "claude-3-opus"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-sonnet"
-msgstr "claude-3-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-haiku"
-msgstr "claude-3-haiku"
-
-#. settings-schema.json->ai_model->tooltip
-msgid ""
-"GPT-5 is the latest model (requires GPT-5 access).\n"
-"GPT-4o models offer best performance/value.\n"
-"DeepSeek models are great for coding.\n"
-"Claude models via compatible APIs.\n"
-"Select 'Custom' to use your own model name."
-msgstr ""
-"GPT-5 és el model més recent (necessita accés a GPT-5).\n"
-"Els models GPT-4o ofereixen el millor valor rendiment/preu.\n"
-"Els models DeepSeek son bons per a programar.\n"
-"Els models Claude via APIs compatibles.\n"
-"Seleccioneu 'Personalitzat' per a utilitzar el nom del vostre model propi."
-
-#. settings-schema.json->ai_custom_model->description
-msgid "Custom model name"
-msgstr "Nom del model personalitzat"
-
-#. settings-schema.json->ai_custom_model->tooltip
-msgid "Enter the exact model name from your AI provider"
-msgstr "Introduïu el nom exacte del model del vostre proveïdor d'IA"
-
 #. settings-schema.json->ai_systemprompt->description
 msgid "AI instructions"
 msgstr "Instruccions de la IA"
@@ -387,30 +296,6 @@ msgstr "Instruccions enviades al model d'IA abans de processar cada article"
 #. settings-schema.json->ai_apikey->description
 msgid "Set API key"
 msgstr "Assigneu la clau de l'API"
-
-#. settings-schema.json->ai_example1->description
-msgid "Concise (4 sentences)"
-msgstr "Concís (4 frases)"
-
-#. settings-schema.json->ai_example2->description
-msgid "Bullet points"
-msgstr "Punts clau"
-
-#. settings-schema.json->ai_example3->description
-msgid "Technical"
-msgstr "Tècnic"
-
-#. settings-schema.json->ai_example4->description
-msgid "Creative"
-msgstr "Creatiu"
-
-#. settings-schema.json->ai_example5->description
-msgid "Professional"
-msgstr "Professional"
-
-#. settings-schema.json->ai_example6->description
-msgid "Minimal"
-msgstr "Minimalista"
 
 #. settings-schema.json->refreshsettingsbutton->description
 msgid "Refresh settings"
@@ -614,3 +499,116 @@ msgid "Restarts the desklet to reload all code and settings"
 msgstr ""
 "Reinicia la miniaplicació d'escriptori per a recarregar-ne totes les opcions "
 "i el codi"
+
+#. settings-schema.json->ai_endpoint->description
+#, fuzzy
+msgid "API endpoint URL"
+msgstr "Punt de sortida d'API personalitzat"
+
+#. settings-schema.json->ai_endpoint->tooltip
+msgid ""
+"BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
+"completions etc.) is appended automatically per provider."
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->units
+#, fuzzy
+msgid "sec"
+msgstr "segons"
+
+#. settings-schema.json->ai_timeout_seconds->description
+msgid "AI request timeout"
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->tooltip
+msgid ""
+"Timeout for AI summary and content fetch (seconds). Default 30; slow local "
+"models may need more."
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->description
+msgid "Model"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.2 Sol"
+msgstr "OpenAI (models GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.1 Terra"
+msgstr "OpenAI (models GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6 Luna"
+msgstr "OpenAI (models GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "Anthropic Claude Sonnet 4.5"
+msgstr "Antròpic (models Claude)"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Google Gemini 3 Flash"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Local provider"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->tooltip
+msgid ""
+"Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
+"id below."
+msgstr ""
+
+#. settings-schema.json->ai_model_custom->description
+msgid "Custom model name"
+msgstr "Nom del model personalitzat"
+
+#. settings-schema.json->ai_model_custom->tooltip
+msgid ""
+"Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
+"when Model = Custom."
+msgstr ""
+
+#. settings-schema.json->ai_example1->description
+msgid "Concise (4 sentences)"
+msgstr "Concís (4 frases)"
+
+#. settings-schema.json->ai_example2->description
+msgid "Bullet points"
+msgstr "Punts clau"
+
+#. settings-schema.json->ai_example3->description
+msgid "Technical"
+msgstr "Tècnic"
+
+#. settings-schema.json->ai_example4->description
+msgid "Creative"
+msgstr "Creatiu"
+
+#. settings-schema.json->ai_example5->description
+msgid "Professional"
+msgstr "Professional"
+
+#. settings-schema.json->ai_example6->description
+msgid "Minimal"
+msgstr "Minimalista"
+
+#. settings-schema.json->ai_max_content_chars->units
+msgid "chars"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->description
+msgid "Max content per LLM call"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->tooltip
+msgid ""
+"Maximum article characters sent to the provider in one summary request "
+"(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
+"log dial; extremes via direct typing)."
+msgstr ""

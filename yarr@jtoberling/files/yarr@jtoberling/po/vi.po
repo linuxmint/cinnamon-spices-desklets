@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: yarr@jtoberling 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 14:21-0500\n"
+"POT-Creation-Date: 2026-12-19 14:25-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: loccun <huynhloc.contact@gmail.com>\n"
 "Language-Team: \n"
@@ -156,6 +156,30 @@ msgstr "Số lượng bài viết hiển thị"
 msgid "Number of displayed articles in the list window."
 msgstr "Số lượng bài viết hiển thị trong cửa sổ danh sách."
 
+#. settings-schema.json->cacheRetentionDays->units
+msgid "days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->description
+msgid "Cache retention period in days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->tooltip
+msgid ""
+"Cached articles and read status older than this are pruned by the hourly "
+"cleanup. Keeps the databases small."
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->description
+msgid "Performance debug logging"
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->tooltip
+msgid ""
+"Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
+"cleanup prunes). Turn off for normal daily use."
+msgstr ""
+
 #. settings-schema.json->filterlabel->description
 msgid "Exclude filters for articles"
 msgstr "Bộ lọc loại trừ cho bài viết"
@@ -205,45 +229,34 @@ msgid "AI Service Provider"
 msgstr "Nhà cung cấp dịch vụ AI"
 
 #. settings-schema.json->ai_provider->options
-msgid "OpenAI (GPT models)"
-msgstr "OpenAI (mô hình GPT)"
+msgid "OpenAI"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "DeepSeek (coding focus)"
-msgstr "DeepSeek (tập trung mã hóa)"
+msgid "Anthropic"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "Anthropic (Claude models)"
-msgstr "Anthropic (mô hình Claude)"
+msgid "Google"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Azure OpenAI"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "DeepSeek"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Local"
+msgstr ""
 
 #. settings-schema.json->ai_provider->tooltip
 msgid ""
-"Select your AI service provider. Each provider has different model "
-"capabilities and pricing."
+"Select the API PROTOCOL/provider first; the model list below is only a "
+"curated shortcut (as of 2026-12). Any other model name works via Custom mode."
 msgstr ""
-"Chọn nhà cung cấp dịch vụ AI của bạn. Mỗi nhà cung cấp có khả năng mô hình "
-"và giá cả khác nhau."
-
-#. settings-schema.json->ai_use_custom_url->description
-msgid "Override default API endpoint"
-msgstr "Ghi đè điểm cuối API mặc định"
-
-#. settings-schema.json->ai_use_custom_url->tooltip
-msgid "Enable to use a custom API endpoint instead of the provider's default"
-msgstr ""
-"Bật để sử dụng điểm cuối API tùy chỉnh thay vì mặc định của nhà cung cấp"
-
-#. settings-schema.json->ai_url->description
-msgid "Custom API endpoint"
-msgstr "Điểm cuối API tùy chỉnh"
-
-#. settings-schema.json->ai_url->tooltip
-msgid ""
-"Enter the API endpoint URL to override the default provider endpoint (useful "
-"for local models, custom deployments, etc.)"
-msgstr ""
-"Nhập URL điểm cuối API để ghi đè điểm cuối mặc định của nhà cung cấp (hữu "
-"ích cho mô hình cục bộ, triển khai tùy chỉnh, v.v.)"
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -269,109 +282,6 @@ msgstr ""
 "Công cụ để trích xuất nội dung bài viết từ trang web. Cài đặt: apt install "
 "w3m (hoặc lynx/links)"
 
-#. settings-schema.json->ai_use_standard_model->description
-msgid "Model selection"
-msgstr "Lựa chọn mô hình"
-
-#. settings-schema.json->ai_use_standard_model->tooltip
-msgid "Choose from predefined models or enter a custom model name"
-msgstr ""
-"Chọn từ các mô hình được xác định trước hoặc nhập tên mô hình tùy chỉnh"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Predefined models"
-msgstr "Mô hình xác định trước"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Custom model"
-msgstr "Mô hình tùy chỉnh"
-
-#. settings-schema.json->ai_model->description
-msgid "Standard model to use"
-msgstr "Mô hình chuẩn để sử dụng"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-5"
-msgstr "gpt-5"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o"
-msgstr "gpt-4o"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o-mini"
-msgstr "gpt-4o-mini"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4-turbo"
-msgstr "gpt-4-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4"
-msgstr "gpt-4"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-3.5-turbo"
-msgstr "gpt-3.5-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-chat"
-msgstr "deepseek-chat"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder"
-msgstr "deepseek-coder"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder-v2:latest"
-msgstr "deepseek-coder-v2:latest"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-math"
-msgstr "deepseek-math"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-sonnet"
-msgstr "claude-3-5-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-haiku"
-msgstr "claude-3-5-haiku"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-opus"
-msgstr "claude-3-opus"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-sonnet"
-msgstr "claude-3-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-haiku"
-msgstr "claude-3-haiku"
-
-#. settings-schema.json->ai_model->tooltip
-msgid ""
-"GPT-5 is the latest model (requires GPT-5 access).\n"
-"GPT-4o models offer best performance/value.\n"
-"DeepSeek models are great for coding.\n"
-"Claude models via compatible APIs.\n"
-"Select 'Custom' to use your own model name."
-msgstr ""
-"GPT-5 là mô hình mới nhất (yêu cầu quyền truy cập GPT-5).\n"
-"Mô hình GPT-4o cung cấp hiệu suất/giá trị tốt nhất.\n"
-"Mô hình DeepSeek rất tốt cho việc lập trình.\n"
-"Mô hình Claude thông qua các API tương thích.\n"
-"Chọn 'Tùy chỉnh' để sử dụng tên mô hình của riêng bạn."
-
-#. settings-schema.json->ai_custom_model->description
-msgid "Custom model name"
-msgstr "Tên mô hình tùy chỉnh"
-
-#. settings-schema.json->ai_custom_model->tooltip
-msgid "Enter the exact model name from your AI provider"
-msgstr "Nhập chính xác tên mô hình từ nhà cung cấp AI của bạn"
-
 #. settings-schema.json->ai_systemprompt->description
 msgid "AI instructions"
 msgstr "Hướng dẫn AI"
@@ -383,30 +293,6 @@ msgstr "Hướng dẫn được gửi đến mô hình AI trước khi xử lý 
 #. settings-schema.json->ai_apikey->description
 msgid "Set API key"
 msgstr "Đặt khóa API"
-
-#. settings-schema.json->ai_example1->description
-msgid "Concise (4 sentences)"
-msgstr "Ngắn gọn (4 câu)"
-
-#. settings-schema.json->ai_example2->description
-msgid "Bullet points"
-msgstr "Điểm gạch đầu dòng"
-
-#. settings-schema.json->ai_example3->description
-msgid "Technical"
-msgstr "Kỹ thuật"
-
-#. settings-schema.json->ai_example4->description
-msgid "Creative"
-msgstr "Sáng tạo"
-
-#. settings-schema.json->ai_example5->description
-msgid "Professional"
-msgstr "Chuyên nghiệp"
-
-#. settings-schema.json->ai_example6->description
-msgid "Minimal"
-msgstr "Tối giản"
 
 #. settings-schema.json->refreshsettingsbutton->description
 msgid "Refresh settings"
@@ -606,3 +492,116 @@ msgstr "Khởi động lại desklet"
 #. settings-schema.json->restartDesklet->tooltip
 msgid "Restarts the desklet to reload all code and settings"
 msgstr "Khởi động lại desklet để tải lại tất cả mã và cài đặt"
+
+#. settings-schema.json->ai_endpoint->description
+#, fuzzy
+msgid "API endpoint URL"
+msgstr "Điểm cuối API tùy chỉnh"
+
+#. settings-schema.json->ai_endpoint->tooltip
+msgid ""
+"BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
+"completions etc.) is appended automatically per provider."
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->units
+#, fuzzy
+msgid "sec"
+msgstr "giây"
+
+#. settings-schema.json->ai_timeout_seconds->description
+msgid "AI request timeout"
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->tooltip
+msgid ""
+"Timeout for AI summary and content fetch (seconds). Default 30; slow local "
+"models may need more."
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->description
+msgid "Model"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.2 Sol"
+msgstr "OpenAI (mô hình GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.1 Terra"
+msgstr "OpenAI (mô hình GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6 Luna"
+msgstr "OpenAI (mô hình GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "Anthropic Claude Sonnet 4.5"
+msgstr "Anthropic (mô hình Claude)"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Google Gemini 3 Flash"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Local provider"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->tooltip
+msgid ""
+"Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
+"id below."
+msgstr ""
+
+#. settings-schema.json->ai_model_custom->description
+msgid "Custom model name"
+msgstr "Tên mô hình tùy chỉnh"
+
+#. settings-schema.json->ai_model_custom->tooltip
+msgid ""
+"Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
+"when Model = Custom."
+msgstr ""
+
+#. settings-schema.json->ai_example1->description
+msgid "Concise (4 sentences)"
+msgstr "Ngắn gọn (4 câu)"
+
+#. settings-schema.json->ai_example2->description
+msgid "Bullet points"
+msgstr "Điểm gạch đầu dòng"
+
+#. settings-schema.json->ai_example3->description
+msgid "Technical"
+msgstr "Kỹ thuật"
+
+#. settings-schema.json->ai_example4->description
+msgid "Creative"
+msgstr "Sáng tạo"
+
+#. settings-schema.json->ai_example5->description
+msgid "Professional"
+msgstr "Chuyên nghiệp"
+
+#. settings-schema.json->ai_example6->description
+msgid "Minimal"
+msgstr "Tối giản"
+
+#. settings-schema.json->ai_max_content_chars->units
+msgid "chars"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->description
+msgid "Max content per LLM call"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->tooltip
+msgid ""
+"Maximum article characters sent to the provider in one summary request "
+"(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
+"log dial; extremes via direct typing)."
+msgstr ""

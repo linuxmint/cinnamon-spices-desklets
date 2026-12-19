@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: yarr@jtoberling 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-08-21 09:05-0400\n"
+"POT-Creation-Date: 2026-12-19 14:25-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: \n"
@@ -157,6 +157,30 @@ msgstr "Antal viste artikler"
 msgid "Number of displayed articles in the list window."
 msgstr "Antallet af viste artikler i vinduet."
 
+#. settings-schema.json->cacheRetentionDays->units
+msgid "days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->description
+msgid "Cache retention period in days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->tooltip
+msgid ""
+"Cached articles and read status older than this are pruned by the hourly "
+"cleanup. Keeps the databases small."
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->description
+msgid "Performance debug logging"
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->tooltip
+msgid ""
+"Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
+"cleanup prunes). Turn off for normal daily use."
+msgstr ""
+
 #. settings-schema.json->filterlabel->description
 msgid "Exclude filters for articles"
 msgstr "Eksklusionsfiltre til artikler"
@@ -206,46 +230,34 @@ msgid "AI Service Provider"
 msgstr "AI-udbyder"
 
 #. settings-schema.json->ai_provider->options
-msgid "OpenAI (GPT models)"
-msgstr "OpenAI (GPT-modeller)"
+msgid "OpenAI"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "DeepSeek (coding focus)"
-msgstr "DeepSeek (fokus på kodning)"
+msgid "Anthropic"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "Anthropic (Claude models)"
-msgstr "Anthropic (Claude-modeller)"
+msgid "Google"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Azure OpenAI"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "DeepSeek"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Local"
+msgstr ""
 
 #. settings-schema.json->ai_provider->tooltip
 msgid ""
-"Select your AI service provider. Each provider has different model "
-"capabilities and pricing."
+"Select the API PROTOCOL/provider first; the model list below is only a "
+"curated shortcut (as of 2026-12). Any other model name works via Custom mode."
 msgstr ""
-"Vælg din AI-udbyder. Hver udbyder har forskellige modelkapaciteter og priser."
-
-#. settings-schema.json->ai_use_custom_url->description
-msgid "Override default API endpoint"
-msgstr "Tilsidesæt standard-API-slutpunkt"
-
-#. settings-schema.json->ai_use_custom_url->tooltip
-msgid "Enable to use a custom API endpoint instead of the provider's default"
-msgstr ""
-"Aktivér for at anvende et brugerdefineret API-slutpunkt i stedet for "
-"udbyderens standard"
-
-#. settings-schema.json->ai_url->description
-msgid "Custom API endpoint"
-msgstr "Brugerdefineret API-slutpunkt"
-
-#. settings-schema.json->ai_url->tooltip
-msgid ""
-"Enter the API endpoint URL to override the default provider endpoint (useful "
-"for local models, custom deployments, etc.)"
-msgstr ""
-"Indtast URL for API-slutpunktet for at tilsidesætte udbyderens "
-"standardslutpunkt (nyttigt til lokale modeller, brugerdefinerede "
-"implementeringer osv.)."
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -271,110 +283,6 @@ msgstr ""
 "Værktøj til at udtrække artikelindhold fra websider. Installation: apt "
 "install w3m (eller lynx/links)."
 
-#. settings-schema.json->ai_use_standard_model->description
-msgid "Model selection"
-msgstr "Modelvalg"
-
-#. settings-schema.json->ai_use_standard_model->tooltip
-msgid "Choose from predefined models or enter a custom model name"
-msgstr ""
-"Vælg mellem foruddefinerede modeller eller indtast et brugerdefineret "
-"modelnavn."
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Predefined models"
-msgstr "Foruddefinerede modeller"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Custom model"
-msgstr "Brugerdefineret model"
-
-#. settings-schema.json->ai_model->description
-msgid "Standard model to use"
-msgstr "Standardmodel der skal bruges"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-5"
-msgstr "gpt-5"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o"
-msgstr "gpt-4o"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o-mini"
-msgstr "gpt-4o-mini"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4-turbo"
-msgstr "gpt-4-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4"
-msgstr "gpt-4"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-3.5-turbo"
-msgstr "gpt-3.5-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-chat"
-msgstr "deepseek-chat"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder"
-msgstr "deepseek-coder"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder-v2:latest"
-msgstr "deepseek-coder-v2:seneste"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-math"
-msgstr "deepseek-math"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-sonnet"
-msgstr "claude-3-5-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-haiku"
-msgstr "claude-3-5-haiku"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-opus"
-msgstr "claude-3-opus"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-sonnet"
-msgstr "claude-3-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-haiku"
-msgstr "claude-3-haiku"
-
-#. settings-schema.json->ai_model->tooltip
-msgid ""
-"GPT-5 is the latest model (requires GPT-5 access).\n"
-"GPT-4o models offer best performance/value.\n"
-"DeepSeek models are great for coding.\n"
-"Claude models via compatible APIs.\n"
-"Select 'Custom' to use your own model name."
-msgstr ""
-"GPT-5 er den nyeste model (kræver adgang til GPT-5).\n"
-"GPT-4o-modeller tilbyder den bedste ydeevne/værdi.\n"
-"DeepSeek-modeller er gode til kodning.\n"
-"Claude-modeller via kompatible API'er.\n"
-"Vælg “Brugerdefineret” for at bruge dit eget modelnavn."
-
-#. settings-schema.json->ai_custom_model->description
-msgid "Custom model name"
-msgstr "Brugerdefineret modelnavn"
-
-#. settings-schema.json->ai_custom_model->tooltip
-msgid "Enter the exact model name from your AI provider"
-msgstr "Indtast det eksakte modelnavn fra din AI-udbyder."
-
 #. settings-schema.json->ai_systemprompt->description
 msgid "AI instructions"
 msgstr "AI-instruktioner"
@@ -386,30 +294,6 @@ msgstr "Instruktioner sendt til AI-modellen før behandling af hver artikel."
 #. settings-schema.json->ai_apikey->description
 msgid "Set API key"
 msgstr "Angiv API-nøgle"
-
-#. settings-schema.json->ai_example1->description
-msgid "Concise (4 sentences)"
-msgstr "Kortfattet (4 sætninger)"
-
-#. settings-schema.json->ai_example2->description
-msgid "Bullet points"
-msgstr "Punktopstilling"
-
-#. settings-schema.json->ai_example3->description
-msgid "Technical"
-msgstr "Teknisk"
-
-#. settings-schema.json->ai_example4->description
-msgid "Creative"
-msgstr "Kreativt"
-
-#. settings-schema.json->ai_example5->description
-msgid "Professional"
-msgstr "Professionelt"
-
-#. settings-schema.json->ai_example6->description
-msgid "Minimal"
-msgstr "Minimalt"
 
 #. settings-schema.json->refreshsettingsbutton->description
 msgid "Refresh settings"
@@ -612,3 +496,116 @@ msgstr "Genstart skrivebordsprogram"
 msgid "Restarts the desklet to reload all code and settings"
 msgstr ""
 "Genstarter skrivebordsprogrammet så al kode og alle indstillinger genindlæses"
+
+#. settings-schema.json->ai_endpoint->description
+#, fuzzy
+msgid "API endpoint URL"
+msgstr "Brugerdefineret API-slutpunkt"
+
+#. settings-schema.json->ai_endpoint->tooltip
+msgid ""
+"BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
+"completions etc.) is appended automatically per provider."
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->units
+#, fuzzy
+msgid "sec"
+msgstr "sekunder"
+
+#. settings-schema.json->ai_timeout_seconds->description
+msgid "AI request timeout"
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->tooltip
+msgid ""
+"Timeout for AI summary and content fetch (seconds). Default 30; slow local "
+"models may need more."
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->description
+msgid "Model"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.2 Sol"
+msgstr "OpenAI (GPT-modeller)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.1 Terra"
+msgstr "OpenAI (GPT-modeller)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6 Luna"
+msgstr "OpenAI (GPT-modeller)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "Anthropic Claude Sonnet 4.5"
+msgstr "Anthropic (Claude-modeller)"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Google Gemini 3 Flash"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Local provider"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->tooltip
+msgid ""
+"Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
+"id below."
+msgstr ""
+
+#. settings-schema.json->ai_model_custom->description
+msgid "Custom model name"
+msgstr "Brugerdefineret modelnavn"
+
+#. settings-schema.json->ai_model_custom->tooltip
+msgid ""
+"Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
+"when Model = Custom."
+msgstr ""
+
+#. settings-schema.json->ai_example1->description
+msgid "Concise (4 sentences)"
+msgstr "Kortfattet (4 sætninger)"
+
+#. settings-schema.json->ai_example2->description
+msgid "Bullet points"
+msgstr "Punktopstilling"
+
+#. settings-schema.json->ai_example3->description
+msgid "Technical"
+msgstr "Teknisk"
+
+#. settings-schema.json->ai_example4->description
+msgid "Creative"
+msgstr "Kreativt"
+
+#. settings-schema.json->ai_example5->description
+msgid "Professional"
+msgstr "Professionelt"
+
+#. settings-schema.json->ai_example6->description
+msgid "Minimal"
+msgstr "Minimalt"
+
+#. settings-schema.json->ai_max_content_chars->units
+msgid "chars"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->description
+msgid "Max content per LLM call"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->tooltip
+msgid ""
+"Maximum article characters sent to the provider in one summary request "
+"(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
+"log dial; extremes via direct typing)."
+msgstr ""
