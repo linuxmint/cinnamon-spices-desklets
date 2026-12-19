@@ -77,4 +77,12 @@ assert(AP.pickModel({ ai_provider: 'anthropic', ai_model: 'gpt-4o-mini' }) === '
     assert(fcs.includes('MAX_HTTP_BODY_BYTES') && fcs.includes('HTTP body too large'), 'http responses size-capped against abusive feeds');
 }
 
+{
+    assert(sch.ai_max_content_chars && sch.ai_max_content_chars.default === 32768 && sch.ai_max_content_chars.max === 2097152, 'content cap setting 32k default / 2M max');
+    const ams = fs.readFileSync(path.join(ROOT, 'ai-managers.js'), 'utf8');
+    assert(!ams.includes('> 16384'), 'hardcoded 16k truncation replaced by setting');
+    const djs = fs.readFileSync(path.join(ROOT, 'desklet.js'), 'utf8');
+    assert(djs.includes("bind('ai_max_content_chars'"), 'content cap bound in desklet');
+}
+
 process.exit(failed ? 1 : 0);

@@ -636,3 +636,9 @@ msgstr "AI kérés időkorlátja"
 
 msgid "Timeout for AI summary and content fetch (seconds). Default 30; slow local models may need more."
 msgstr "AI összefoglaló és tartalomletöltés időkorlátja (másodpercben). Alapértelmezés: 30; a lassú lokális modelleknek többre lehet szükségük."
+
+msgid "Max content per LLM call"
+msgstr "Max tartalom egy LLM-hívásnak"
+
+msgid "Maximum article characters sent to the provider in one summary request (cinnamon schemas have no log-scale widget, so step 4k acts like a coarse log dial; extremes via direct typing)."
+msgstr "A szolgáltatóhoz egy összefoglaló kérésben küldött cikkkarakterek maximuma (a cinnamon schemaiban nincs log-skálás widget, ezért a 4k-s lépés durva log-baluskaként működik; a szélsőségek közvetlen gépeléssel)."

@@ -97,6 +97,7 @@
         "ai_model_choice",
         "ai_model_custom",
         "ai_timeout_seconds",
+        "ai_max_content_chars",
         "ai_apikey",
         "ai_add_description_to_summary",
         "ai_dumptool",
@@ -586,5 +587,15 @@
     "type": "button",
     "description": "Minimal",
     "callback": "onAIPromptExample6"
+  },
+  "ai_max_content_chars": {
+    "type": "spinbutton",
+    "default": 32768,
+    "min": 4096,
+    "max": 2097152,
+    "step": 4096,
+    "units": "chars",
+    "description": "Max content per LLM call",
+    "tooltip": "Maximum article characters sent to the provider in one summary request (cinnamon schemas have no log-scale widget, so step 4k acts like a coarse log dial; extremes via direct typing)."
   }
 }

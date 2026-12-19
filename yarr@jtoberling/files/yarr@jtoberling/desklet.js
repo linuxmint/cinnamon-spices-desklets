@@ -324,6 +324,7 @@ class YarrDesklet extends Desklet.Desklet {
             this.settings.bind('ai_model_custom', 'ai_model_custom');
             this.settings.bind('ai_endpoint', 'ai_endpoint');
             this.settings.bind('ai_timeout_seconds', 'ai_timeout_seconds');
+            this.settings.bind('ai_max_content_chars', 'ai_max_content_chars');
             this.settings.bind("ai_font", "ai_font");
             this.settings.bind("ai_text-color", "ai_color");
             this.settings.bind("temperature", "temperature");

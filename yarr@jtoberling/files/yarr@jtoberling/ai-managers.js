@@ -130,8 +130,10 @@ class AIManagers {
 
         // Limit content length to prevent API issues
         let finalContent = articleContent;
-        if (finalContent.length > 16384) {
-            finalContent = finalContent.substring(0, 16384);
+        const _maxChars = Math.min(2097152, Math.max(4096, Number(this.desklet.ai_max_content_chars) || 32768));
+        if (finalContent.length > _maxChars) {
+            finalContent = finalContent.substring(0, _maxChars);
+            Logger.info(`Article content truncated to configured cap (${_maxChars} chars)`);
         }
 
         // Determine which model to use

@@ -586,3 +586,9 @@ msgstr ""
 
 msgid "Timeout for AI summary and content fetch (seconds). Default 30; slow local models may need more."
 msgstr ""
+
+msgid "Max content per LLM call"
+msgstr ""
+
+msgid "Maximum article characters sent to the provider in one summary request (cinnamon schemas have no log-scale widget, so step 4k acts like a coarse log dial; extremes via direct typing)."
+msgstr ""
