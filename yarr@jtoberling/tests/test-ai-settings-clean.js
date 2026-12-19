@@ -64,7 +64,6 @@ assert(!ud.includes('tooltip_text'), 'no St.tooltip_text ctor property (unsuppor
     const sb = ud.slice(ud.indexOf("searchButton, 'clicked'"), ud.indexOf('// Connect clear button'));
     assert(sb.includes('ModalDialog.ModalDialog') && sb.includes('dialog.open()'), 'search reuses proven ModalDialog keyboard path');
     assert(ud.includes('yarr-search-dialog'), 'search modal uses transparent-backdrop style class');
-    assert(ud.includes('_closeSearchPopup'), 'popup close helper still defined');
 }
 
 assert(fs.existsSync(path.join(ROOT, 'yarr-ai-summary.svg')), 'bundled AI sparkle icon shipped');

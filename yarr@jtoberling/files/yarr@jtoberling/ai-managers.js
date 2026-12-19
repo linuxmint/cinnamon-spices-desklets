@@ -4,6 +4,7 @@ const ByteArray = imports.byteArray;
 
 const Logger = require('./logger');
 const AIProviders = require('./ai-providers');
+const { buildDumpCommand } = require('./dump-command.js');
 
 // Helper function to get GLib
 function getGLib() {
@@ -414,7 +415,7 @@ const command = `/usr/bin/timeout -k ${_toS} ${_toS} /usr/bin/${dumptool} -dump 
             Logger.debug(`AI Managers: Fallback URL validation passed`);
 
             const escapedUrl = item.link.replace(/'/g, "'\"'\"'");
-            const command = `/usr/bin/timeout -k ${_toS} ${_toS} /usr/bin/${dumptool} -dump '${escapedUrl}' || echo 'ERROR: TIMEOUT'`;
+            const command = buildDumpCommand(item.link, dumptool, _toMs);
             Logger.debug(`AI Managers: Fallback full command: ${command}`);
 
             const [success, stdout, stderr] = GLib.spawn_command_line_sync(command);

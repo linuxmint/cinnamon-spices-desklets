@@ -1794,14 +1794,6 @@ class UIDisplay {
     }
 
     // CRITICAL FIX: Direct AI response insertion without list refresh
-    _closeSearchPopup() {
-        if (!this._searchPopup) return;
-        try { global.stage.disconnect(this._searchPopup.outsideId); } catch (e) {}
-        try { global.focus_manager.remove_group(this._searchPopup.fgId); } catch (e) {}
-        try { this._searchPopup.pop.destroy(); } catch (e) {}
-        this._searchPopup = null;
-    }
-
     // Global open/close for every row that carries an AI summary.
     _setAllAISummaries(open) {
         const refs = this.desklet._articleDOMRefs;

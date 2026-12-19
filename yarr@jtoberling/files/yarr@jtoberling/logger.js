@@ -4,10 +4,10 @@
 
 // Add diagnostic logging to see what's happening
 try {
-    global.log("=== LOGGER MODULE LOADING ===");
-    global.log("global object type: " + typeof global);
-    global.log("global.yarrDebugEnabled exists: " + (typeof global.yarrDebugEnabled !== 'undefined'));
-    global.log("global.yarrDebugVerbosity exists: " + (typeof global.yarrDebugVerbosity !== 'undefined'));
+    if (global.yarrDebugEnabled) global.log("=== LOGGER MODULE LOADING ===");
+    if (global.yarrDebugEnabled) global.log("global object type: " + typeof global);
+    if (global.yarrDebugEnabled) global.log("global.yarrDebugEnabled exists: " + (typeof global.yarrDebugEnabled !== 'undefined'));
+    if (global.yarrDebugEnabled) global.log("global.yarrDebugVerbosity exists: " + (typeof global.yarrDebugVerbosity !== 'undefined'));
 } catch (e) {
     // Ignore errors here
 }
@@ -25,7 +25,7 @@ function setDebugEnabled(enabled) {
     global.yarrDebugEnabled = !!enabled;
     // Add diagnostic logging to help debug
     try {
-        global.log(`[Yarr Logger] setDebugEnabled called with: ${enabled}, global.yarrDebugEnabled now: ${global.yarrDebugEnabled}`);
+        if (global.yarrDebugEnabled) global.log(`[Yarr Logger] setDebugEnabled called with: ${enabled}, global.yarrDebugEnabled now: ${global.yarrDebugEnabled}`);
     } catch (_ignored) {
         // Swallow logging errors to avoid cascading failures
     }
@@ -35,7 +35,7 @@ function setDebugVerbosity(verbosity) {
     global.yarrDebugVerbosity = verbosity || 'minimal';
     // Add diagnostic logging to help debug
     try {
-        global.log(`[Yarr Logger] setDebugVerbosity called with: ${verbosity}, global.yarrDebugVerbosity now: ${global.yarrDebugVerbosity}`);
+        if (global.yarrDebugEnabled) global.log(`[Yarr Logger] setDebugVerbosity called with: ${verbosity}, global.yarrDebugVerbosity now: ${global.yarrDebugVerbosity}`);
     } catch (_ignored) {
         // Swallow logging errors to avoid cascading failures
     }

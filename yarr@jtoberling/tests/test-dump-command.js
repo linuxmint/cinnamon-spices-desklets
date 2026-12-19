@@ -1,0 +1,10 @@
+'use strict';
+const { buildDumpCommand } = require('../files/yarr@jtoberling/dump-command.js');
+let failed = 0; const assert = (c, m) => { if (!c) { console.error('FAIL:', m); failed++; } else console.log('ok:', m); };
+const c = buildDumpCommand("https://x.example/a'b", 'lynx', 30000);
+assert(c.includes("-dump 'https://x.example/a'\\''b'"), 'single quotes POSIX-escaped');
+assert(buildDumpCommand('u', 'w3m', 15000).includes('-k 15 15'), 'timeout seconds derived from ms');
+assert(buildDumpCommand('u', 'w3m', 1000).includes('-k 5 5'), 'timeout clamped low');
+assert(buildDumpCommand('u', 'rm -rf;', 999999).includes('-k 600 600'), 'timeout clamped high');
+assert(!buildDumpCommand('u', 'rm -rf /tmp', 30000).includes(';'), 'dumptool name sanitized');
+process.exit(failed ? 1 : 0);
