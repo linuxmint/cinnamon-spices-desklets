@@ -1,0 +1,8 @@
+{
+    "uuid": "pi-status@yarden",
+    "name": "Pi Status",
+    "description": "Up/down status of the Raspberry Pi services listed on Homepage, plus CPU, memory, temperature and disks",
+    "version": "1.0",
+    "max-instances": "1",
+    "prevent-decorations": true
+}
