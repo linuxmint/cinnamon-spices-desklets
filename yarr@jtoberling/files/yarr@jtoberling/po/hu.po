@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: yarr@jtoberling 1.2.2\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-08-21 09:05-0400\n"
+"POT-Creation-Date: 2026-12-19 14:25-0500\n"
 "PO-Revision-Date: 2025-11-11 10:38+0100\n"
 "Last-Translator: Janos Toberling <jtoberling@gmail.com>\n"
 "Language-Team: \n"
@@ -159,6 +159,30 @@ msgstr "Megjelenített cikkek száma"
 msgid "Number of displayed articles in the list window."
 msgstr "A listaablakban megjelenített cikkek száma."
 
+#. settings-schema.json->cacheRetentionDays->units
+msgid "days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->description
+msgid "Cache retention period in days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->tooltip
+msgid ""
+"Cached articles and read status older than this are pruned by the hourly "
+"cleanup. Keeps the databases small."
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->description
+msgid "Performance debug logging"
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->tooltip
+msgid ""
+"Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
+"cleanup prunes). Turn off for normal daily use."
+msgstr ""
+
 #. settings-schema.json->filterlabel->description
 msgid "Exclude filters for articles"
 msgstr "Szűrők kizárása a cikkekhez"
@@ -209,46 +233,34 @@ msgid "AI Service Provider"
 msgstr "MI-szolgáltató"
 
 #. settings-schema.json->ai_provider->options
-msgid "OpenAI (GPT models)"
-msgstr "OpenAI (GPT modellek)"
+msgid "OpenAI"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "DeepSeek (coding focus)"
-msgstr "DeepSeek (kódolásra fókuszálva)"
+msgid "Anthropic"
+msgstr ""
 
 #. settings-schema.json->ai_provider->options
-msgid "Anthropic (Claude models)"
-msgstr "Antropikus (Claude modellek)"
+msgid "Google"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Azure OpenAI"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "DeepSeek"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Local"
+msgstr ""
 
 #. settings-schema.json->ai_provider->tooltip
 msgid ""
-"Select your AI service provider. Each provider has different model "
-"capabilities and pricing."
+"Select the API PROTOCOL/provider first; the model list below is only a "
+"curated shortcut (as of 2026-12). Any other model name works via Custom mode."
 msgstr ""
-"Válassza ki a mesterséges intelligencia szolgáltatóját. Minden "
-"szolgáltatónak eltérő modelljei és árai vannak."
-
-#. settings-schema.json->ai_use_custom_url->description
-msgid "Override default API endpoint"
-msgstr "Alapértelmezett API-végpont felülbírálása"
-
-#. settings-schema.json->ai_use_custom_url->tooltip
-msgid "Enable to use a custom API endpoint instead of the provider's default"
-msgstr ""
-"Egyéni API-végpont használatának engedélyezése a szolgáltató "
-"alapértelmezettje helyett"
-
-#. settings-schema.json->ai_url->description
-msgid "Custom API endpoint"
-msgstr "Egyéni API-végpont"
-
-#. settings-schema.json->ai_url->tooltip
-msgid ""
-"Enter the API endpoint URL to override the default provider endpoint (useful "
-"for local models, custom deployments, etc.)"
-msgstr ""
-"Adja meg az API végpont URL-címét az alapértelmezett szolgáltatói végpont "
-"felülírásához (hasznos helyi modellekhez, egyéni telepítésekhez stb.)"
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -274,110 +286,6 @@ msgstr ""
 "Eszköz cikkek tartalmának weboldalakról való kinyeréséhez. Telepítés: apt "
 "install w3m (vagy lynx/links)"
 
-#. settings-schema.json->ai_use_standard_model->description
-msgid "Model selection"
-msgstr "Modellválasztás"
-
-#. settings-schema.json->ai_use_standard_model->tooltip
-msgid "Choose from predefined models or enter a custom model name"
-msgstr ""
-"Válasszon az előre meghatározott modellek közül, vagy adjon meg egyéni "
-"modellnevet"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Predefined models"
-msgstr "Előre definiált modellek"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Custom model"
-msgstr "Egyedi modell"
-
-#. settings-schema.json->ai_model->description
-msgid "Standard model to use"
-msgstr "Használandó szabványos modell"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-5"
-msgstr "gpt-5"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o"
-msgstr "gpt-4o"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4o-mini"
-msgstr "gpt-4o-mini"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4-turbo"
-msgstr "gpt-4-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-4"
-msgstr "gpt-4"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-3.5-turbo"
-msgstr "gpt-3.5-turbo"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-chat"
-msgstr "deepseek-chat"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder"
-msgstr "deepseek-coder"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-coder-v2:latest"
-msgstr "deepseek-coder-v2:latest"
-
-#. settings-schema.json->ai_model->options
-msgid "deepseek-math"
-msgstr "deepseek-math"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-sonnet"
-msgstr "claude-3-5-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-5-haiku"
-msgstr "claude-3-5-haiku"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-opus"
-msgstr "claude-3-opus"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-sonnet"
-msgstr "claude-3-sonnet"
-
-#. settings-schema.json->ai_model->options
-msgid "claude-3-haiku"
-msgstr "claude-3-haiku"
-
-#. settings-schema.json->ai_model->tooltip
-msgid ""
-"GPT-5 is the latest model (requires GPT-5 access).\n"
-"GPT-4o models offer best performance/value.\n"
-"DeepSeek models are great for coding.\n"
-"Claude models via compatible APIs.\n"
-"Select 'Custom' to use your own model name."
-msgstr ""
-"A GPT-5 a legújabb modell (GPT-5 hozzáférést igényel).\n"
-"A GPT-4o modellek kínálják a legjobb teljesítményt/érték arányt.\n"
-"A DeepSeek modellek nagyszerűek kódoláshoz.\n"
-"A Claude modellek kompatibilis API-kon keresztül használhatók.\n"
-"Válassza az „Egyéni” lehetőséget a saját modellnév használatához."
-
-#. settings-schema.json->ai_custom_model->description
-msgid "Custom model name"
-msgstr "Egyéni modell neve"
-
-#. settings-schema.json->ai_custom_model->tooltip
-msgid "Enter the exact model name from your AI provider"
-msgstr "Add meg a pontos modellnevet az AI-szolgáltatódtól"
-
 #. settings-schema.json->ai_systemprompt->description
 msgid "AI instructions"
 msgstr "MI utasítások"
@@ -390,30 +298,6 @@ msgstr ""
 #. settings-schema.json->ai_apikey->description
 msgid "Set API key"
 msgstr "API-kulcs beállítása"
-
-#. settings-schema.json->ai_example1->description
-msgid "Concise (4 sentences)"
-msgstr "Tömör (4 mondat)"
-
-#. settings-schema.json->ai_example2->description
-msgid "Bullet points"
-msgstr "Felsorolásjelek"
-
-#. settings-schema.json->ai_example3->description
-msgid "Technical"
-msgstr "Műszaki"
-
-#. settings-schema.json->ai_example4->description
-msgid "Creative"
-msgstr "Kretív"
-
-#. settings-schema.json->ai_example5->description
-msgid "Professional"
-msgstr "Professzionális"
-
-#. settings-schema.json->ai_example6->description
-msgid "Minimal"
-msgstr "Minimális"
 
 #. settings-schema.json->refreshsettingsbutton->description
 msgid "Refresh settings"
@@ -615,3 +499,126 @@ msgstr "Asztalkalmazás újraindítása"
 #. settings-schema.json->restartDesklet->tooltip
 msgid "Restarts the desklet to reload all code and settings"
 msgstr "Újraindítja az asztalkalmazást az összes kód és beállítás betöltéséhez"
+
+#. settings-schema.json->ai_endpoint->description
+msgid "API endpoint URL"
+msgstr "API végpont URL"
+
+#. settings-schema.json->ai_endpoint->tooltip
+msgid ""
+"BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
+"completions etc.) is appended automatically per provider."
+msgstr ""
+"Csak az alap URL (pl. http://1.2.3.4:8000/v1). A protokoll-útvonalat (/chat/"
+"completions stb.) a szolgáltató szerint automatikusan fűzzük rá."
+
+#. settings-schema.json->ai_timeout_seconds->units
+#, fuzzy
+msgid "sec"
+msgstr "másodperc"
+
+#. settings-schema.json->ai_timeout_seconds->description
+msgid "AI request timeout"
+msgstr "AI kérés időkorlátja"
+
+#. settings-schema.json->ai_timeout_seconds->tooltip
+msgid ""
+"Timeout for AI summary and content fetch (seconds). Default 30; slow local "
+"models may need more."
+msgstr ""
+"AI összefoglaló és tartalomletöltés időkorlátja (másodpercben). "
+"Alapértelmezés: 30; a lassú lokális modelleknek többre lehet szükségük."
+
+#. settings-schema.json->ai_model_choice->description
+msgid "Model"
+msgstr "Modell"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.2 Sol"
+msgstr "OpenAI (GPT modellek)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.1 Terra"
+msgstr "OpenAI (GPT modellek)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6 Luna"
+msgstr "OpenAI (GPT modellek)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "Anthropic Claude Sonnet 4.5"
+msgstr "Antropikus (Claude modellek)"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Google Gemini 3 Flash"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Local provider"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->tooltip
+msgid ""
+"Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
+"id below."
+msgstr ""
+"2026 végi ajánlott presetek; válasszd a „Custom (free text)” opciót bármely "
+"modell-id gépeléséhez."
+
+#. settings-schema.json->ai_model_custom->description
+msgid "Custom model name"
+msgstr "Egyéni modell neve"
+
+#. settings-schema.json->ai_model_custom->tooltip
+msgid ""
+"Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
+"when Model = Custom."
+msgstr ""
+"A saját modell-azonosítód, változtatlanul elküldve az API-nak (pl. qwen4-35b-"
+"a3b-nvfp4). Akkor használjuk, mikor a Modell = Custom."
+
+#. settings-schema.json->ai_example1->description
+msgid "Concise (4 sentences)"
+msgstr "Tömör (4 mondat)"
+
+#. settings-schema.json->ai_example2->description
+msgid "Bullet points"
+msgstr "Felsorolásjelek"
+
+#. settings-schema.json->ai_example3->description
+msgid "Technical"
+msgstr "Műszaki"
+
+#. settings-schema.json->ai_example4->description
+msgid "Creative"
+msgstr "Kretív"
+
+#. settings-schema.json->ai_example5->description
+msgid "Professional"
+msgstr "Professzionális"
+
+#. settings-schema.json->ai_example6->description
+msgid "Minimal"
+msgstr "Minimális"
+
+#. settings-schema.json->ai_max_content_chars->units
+msgid "chars"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->description
+msgid "Max content per LLM call"
+msgstr "Max tartalom egy LLM-hívásnak"
+
+#. settings-schema.json->ai_max_content_chars->tooltip
+msgid ""
+"Maximum article characters sent to the provider in one summary request "
+"(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
+"log dial; extremes via direct typing)."
+msgstr ""
+"A szolgáltatóhoz egy összefoglaló kérésben küldött cikkkarakterek maximuma "
+"(a cinnamon schemaiban nincs log-skálás widget, ezért a 4k-s lépés durva log-"
+"baluskaként működik; a szélsőségek közvetlen gépeléssel)."

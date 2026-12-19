@@ -4,10 +4,10 @@
 
 // Add diagnostic logging to see what's happening
 try {
-    global.log("=== LOGGER MODULE LOADING ===");
-    global.log("global object type: " + typeof global);
-    global.log("global.yarrDebugEnabled exists: " + (typeof global.yarrDebugEnabled !== 'undefined'));
-    global.log("global.yarrDebugVerbosity exists: " + (typeof global.yarrDebugVerbosity !== 'undefined'));
+    if (global.yarrDebugEnabled) global.log("=== LOGGER MODULE LOADING ===");
+    if (global.yarrDebugEnabled) global.log("global object type: " + typeof global);
+    if (global.yarrDebugEnabled) global.log("global.yarrDebugEnabled exists: " + (typeof global.yarrDebugEnabled !== 'undefined'));
+    if (global.yarrDebugEnabled) global.log("global.yarrDebugVerbosity exists: " + (typeof global.yarrDebugVerbosity !== 'undefined'));
 } catch (e) {
     // Ignore errors here
 }
@@ -25,7 +25,7 @@ function setDebugEnabled(enabled) {
     global.yarrDebugEnabled = !!enabled;
     // Add diagnostic logging to help debug
     try {
-        global.log(`[Yarr Logger] setDebugEnabled called with: ${enabled}, global.yarrDebugEnabled now: ${global.yarrDebugEnabled}`);
+        if (global.yarrDebugEnabled) global.log(`[Yarr Logger] setDebugEnabled called with: ${enabled}, global.yarrDebugEnabled now: ${global.yarrDebugEnabled}`);
     } catch (_ignored) {
         // Swallow logging errors to avoid cascading failures
     }
@@ -35,7 +35,7 @@ function setDebugVerbosity(verbosity) {
     global.yarrDebugVerbosity = verbosity || 'minimal';
     // Add diagnostic logging to help debug
     try {
-        global.log(`[Yarr Logger] setDebugVerbosity called with: ${verbosity}, global.yarrDebugVerbosity now: ${global.yarrDebugVerbosity}`);
+        if (global.yarrDebugEnabled) global.log(`[Yarr Logger] setDebugVerbosity called with: ${verbosity}, global.yarrDebugVerbosity now: ${global.yarrDebugVerbosity}`);
     } catch (_ignored) {
         // Swallow logging errors to avoid cascading failures
     }
@@ -55,6 +55,10 @@ function formatMessage(args) {
         return args.map(arg => {
             if (arg === null) return 'null';
             if (arg === undefined) return 'undefined';
+            // Errors stringify to '{}' via JSON.stringify; show name+message instead
+            if (arg instanceof Error) {
+                return `${arg.name}: ${arg.message}`;
+            }
             if (typeof arg === 'object') {
                 try {
                     return JSON.stringify(arg);
@@ -69,6 +73,14 @@ function formatMessage(args) {
     }
 }
 
+// Error rate limiting (#1977): identical errors are logged once per window;
+// repeats inside the window are counted and reported in one summary line when
+// the window expires. This prevents session-log flooding (e.g. a failing
+// cache write spamming .xsession-errors until the disk is full).
+const ERROR_DEDUPE_WINDOW_MS = 30000;
+const ERROR_DEDUPE_MAX_KEYS = 200;
+const _errorDedupe = new Map(); // message -> { first: timestamp, count: occurrences }
+
 // Simple logging - always shows
 function log(...args) {
     try {
@@ -78,10 +90,33 @@ function log(...args) {
     }
 }
 
-// Error logging - always shows
+// Error logging - always shows, but rate-limited per unique message
 function error(...args) {
     try {
-        global.log(`[Yarr Error] ${formatMessage(args)}`);
+        const msg = `[Yarr Error] ${formatMessage(args)}`;
+        const now = Date.now();
+        const entry = _errorDedupe.get(msg);
+
+        if (entry && now - entry.first < ERROR_DEDUPE_WINDOW_MS) {
+            // Duplicate inside the window: count it, do not emit
+            entry.count++;
+            return;
+        }
+
+        // Window expired (or first occurrence): emit once. If we suppressed
+        // repeats, fold the count into this single line.
+        if (entry && entry.count > 1) {
+            global.log(`${msg} (suppressed ${entry.count - 1} identical errors in the last ${ERROR_DEDUPE_WINDOW_MS / 1000}s)`);
+        } else {
+            global.log(msg);
+        }
+
+        // Keep the map bounded
+        if (!_errorDedupe.has(msg) && _errorDedupe.size >= ERROR_DEDUPE_MAX_KEYS) {
+            const oldest = _errorDedupe.keys().next().value;
+            _errorDedupe.delete(oldest);
+        }
+        _errorDedupe.set(msg, { first: now, count: 1 });
     } catch (_ignored) {
         // Swallow logging errors to avoid cascading failures
     }

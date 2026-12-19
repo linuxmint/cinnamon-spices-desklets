@@ -1,4 +1,5 @@
 const Logger = require('./logger');
+const Perf = require('./perf-stats');
 
 // Import GLib and Gio with error handling
 let GLib, Gio;
@@ -297,27 +298,56 @@ class UIUpdateManager {
     constructor() {
         this.pendingUpdate = false;
         this.updateScheduled = false;
-        this.BATCH_SIZE = 10; // Items per frame
-        this.RAF_INTERVAL = 16; // ~60fps
+        this.BATCH_SIZE = 10; // Items per frame (row-level diffing: future work)
+        this.RAF_INTERVAL = 16; // legacy frame hint
+        this.DEBOUNCE_MS = 250; // trailing window collapsing bursts into one rebuild
+        this.MAX_WAIT_MS = 1000; // starvation cap under a continuous event stream
         this.scheduledTimerId = null; // Track scheduled timer
+        this._firstPendingAt = 0;
     }
 
-    scheduleUpdate() {
-        if (this.updateScheduled) return;
-
-        this.updateScheduled = true;
-        this.scheduledTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this.RAF_INTERVAL, () => {
-            this.updateScheduled = false;
-            this.scheduledTimerId = null;
+    scheduleUpdate(options) {
+        const immediate = options === true || (options && options.immediate);
+        if (immediate) {
+            // Interactive trigger (click/keystroke/settings): cancel any pending
+            // debounce and rebuild NOW — users must not feel the coalescing window.
+            if (this.scheduledTimerId !== null && this.scheduledTimerId !== undefined) {
+                try { GLib.source_remove(this.scheduledTimerId); } catch (_e) { /* best effort */ }
+                this.scheduledTimerId = null;
+            }
+            this._firstPendingAt = 0;
+            this.pendingUpdate = false;
+            Perf.inc('ui_immediate_flushes');
             this._performBatchedUpdate();
+            return;
+        }
+        // Trailing-edge debounce with a max-wait cap: a burst of N item events
+        // produces ONE displayItems() rebuild instead of one per 16ms window.
+        // The cap guarantees progress when events never stop arriving.
+        this.pendingUpdate = true;
+        Perf.inc('ui_scheduled_events');
+        const now = Date.now();
+        if (!this._firstPendingAt) this._firstPendingAt = now;
+
+        if (this.scheduledTimerId !== null && this.scheduledTimerId !== undefined) {
+            try { GLib.source_remove(this.scheduledTimerId); } catch (_e) { /* best effort */ }
+        }
+        const waited = now - this._firstPendingAt;
+        const delay = Math.max(0, Math.min(this.DEBOUNCE_MS, this.MAX_WAIT_MS - waited));
+        this.scheduledTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+            this.scheduledTimerId = null;
+            this._firstPendingAt = 0;
+            if (this.pendingUpdate) {
+                this.pendingUpdate = false;
+                this._performBatchedUpdate();
+            }
             return false;
         });
     }
 
     _performBatchedUpdate() {
-        // This will be implemented when we refactor displayItems
         if (this.onUpdateCallback) {
-            this.onUpdateCallback();
+            Perf.timed('ui_rebuild', () => this.onUpdateCallback());
         }
     }
 

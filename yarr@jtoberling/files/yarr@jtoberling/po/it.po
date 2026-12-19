@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: yarr@jtoberling 2.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/issues\n"
-"POT-Creation-Date: 2025-08-21 09:05-0400\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 14:25-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Dragone2 <dragone2@risposteinformatiche.it>\n"
 "Language-Team: \n"
@@ -82,7 +83,8 @@ msgstr "Trasparenza sfondo"
 
 #. settings-schema.json->transparency->tooltip
 msgid "The higher the value, the more solid the desklet background."
-msgstr "Più alto è il valore, maggiore sarà la solidità dello sfondo del desklet."
+msgstr ""
+"Più alto è il valore, maggiore sarà la solidità dello sfondo del desklet."
 
 #. settings-schema.json->alternateRowTransparency->description
 msgid "Dim of every second rows"
@@ -102,13 +104,15 @@ msgstr "Intervallo di aggiornamento per la visualizzazione"
 
 #. settings-schema.json->refreshInterval-spinner->tooltip
 msgid "Increase or decrease this spinner value to change the refresh interval"
-msgstr "Aumenta o diminuisci questo valore per cambiare l'intervallo di aggiornamento"
+msgstr ""
+"Aumenta o diminuisci questo valore per cambiare l'intervallo di aggiornamento"
 
 #. settings-schema.json->width->description
 msgid "Width"
 msgstr "Larghezza"
 
 #. settings-schema.json->width->units
+#. settings-schema.json->height->units
 msgid "pixels"
 msgstr "pixel"
 
@@ -133,6 +137,7 @@ msgid "Text color"
 msgstr "Colore del testo"
 
 #. settings-schema.json->text-color->tooltip
+#. settings-schema.json->ai_text-color->tooltip
 msgid "Click the button to select a new text color"
 msgstr "Clicca per selezionare un nuovo colore del testo"
 
@@ -151,6 +156,30 @@ msgstr "Numero di articoli mostrati"
 #. settings-schema.json->numberofitems->tooltip
 msgid "Number of displayed articles in the list window."
 msgstr "Numero di articoli mostrati nella lista."
+
+#. settings-schema.json->cacheRetentionDays->units
+msgid "days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->description
+msgid "Cache retention period in days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->tooltip
+msgid ""
+"Cached articles and read status older than this are pruned by the hourly "
+"cleanup. Keeps the databases small."
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->description
+msgid "Performance debug logging"
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->tooltip
+msgid ""
+"Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
+"cleanup prunes). Turn off for normal daily use."
+msgstr ""
 
 #. settings-schema.json->filterlabel->description
 msgid "Exclude filters for articles"
@@ -181,8 +210,12 @@ msgid "Match in Description"
 msgstr "Corrispondenza nella descrizione"
 
 #. settings-schema.json->ai_label-info->description
-msgid "AI-powered article summarization using various language models. Configure your preferred AI service and summarization behavior."
-msgstr "Sintesi articoli alimentata da AI utilizzando vari modelli linguistici. Configura il servizio AI preferito e il comportamento della sintesi."
+msgid ""
+"AI-powered article summarization using various language models. Configure "
+"your preferred AI service and summarization behavior."
+msgstr ""
+"Sintesi articoli alimentata da AI utilizzando vari modelli linguistici. "
+"Configura il servizio AI preferito e il comportamento della sintesi."
 
 #. settings-schema.json->ai_enablesummary->description
 msgid "Enable AI article summarization"
@@ -197,34 +230,34 @@ msgid "AI Service Provider"
 msgstr "Fornitore servizio AI"
 
 #. settings-schema.json->ai_provider->options
-msgid "OpenAI (GPT models)"
-msgstr "OpenAI (modelli GPT)"
+msgid "OpenAI"
+msgstr ""
 
-msgid "DeepSeek (coding focus)"
-msgstr "DeepSeek (focus programmazione)"
+#. settings-schema.json->ai_provider->options
+msgid "Anthropic"
+msgstr ""
 
-msgid "Anthropic (Claude models)"
-msgstr "Anthropic (modelli Claude)"
+#. settings-schema.json->ai_provider->options
+msgid "Google"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Azure OpenAI"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "DeepSeek"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Local"
+msgstr ""
 
 #. settings-schema.json->ai_provider->tooltip
-msgid "Select your AI service provider. Each provider has different model capabilities and pricing."
-msgstr "Seleziona il fornitore del servizio AI. Ogni fornitore ha modelli e tariffe diverse."
-
-#. settings-schema.json->ai_use_custom_url->description
-msgid "Override default API endpoint"
-msgstr "Sovrascrivi endpoint API predefinito"
-
-#. settings-schema.json->ai_use_custom_url->tooltip
-msgid "Enable to use a custom API endpoint instead of the provider's default"
-msgstr "Abilita l’uso di un endpoint API personalizzato invece di quello predefinito del fornitore"
-
-#. settings-schema.json->ai_url->description
-msgid "Custom API endpoint"
-msgstr "Endpoint API personalizzato"
-
-#. settings-schema.json->ai_url->tooltip
-msgid "Enter the API endpoint URL to override the default provider endpoint (useful for local models, custom deployments, etc.)"
-msgstr "Inserisci l’URL dell’endpoint API per sovrascrivere quello predefinito (utile per modelli locali, deployment personalizzati, ecc.)"
+msgid ""
+"Select the API PROTOCOL/provider first; the model list below is only a "
+"curated shortcut (as of 2026-12). Any other model name works via Custom mode."
+msgstr ""
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -234,102 +267,21 @@ msgstr "Estrazione contenuto"
 msgid "w3m"
 msgstr "w3m"
 
+#. settings-schema.json->ai_dumptool->options
 msgid "lynx"
 msgstr "lynx"
 
+#. settings-schema.json->ai_dumptool->options
 msgid "links"
 msgstr "links"
 
 #. settings-schema.json->ai_dumptool->tooltip
-msgid "Tool to extract article content from web pages. Install: apt install w3m (or lynx/links)"
-msgstr "Strumento per estrarre il contenuto degli articoli dalle pagine web. Installa con: apt install w3m (o lynx/links)"
-
-#. settings-schema.json->ai_use_standard_model->description
-msgid "Model selection"
-msgstr "Selezione modello"
-
-#. settings-schema.json->ai_use_standard_model->tooltip
-msgid "Choose from predefined models or enter a custom model name"
-msgstr "Scegli tra modelli predefiniti o inserisci un nome modello personalizzato"
-
-#. settings-schema.json->ai_use_standard_model->options
-msgid "Predefined models"
-msgstr "Modelli predefiniti"
-
-msgid "Custom model"
-msgstr "Modello personalizzato"
-
-#. settings-schema.json->ai_model->description
-msgid "Standard model to use"
-msgstr "Modello standard da utilizzare"
-
-#. settings-schema.json->ai_model->options
-msgid "gpt-5"
-msgstr "gpt-5"
-
-msgid "gpt-4o"
-msgstr "gpt-4o"
-
-msgid "gpt-4o-mini"
-msgstr "gpt-4o-mini"
-
-msgid "gpt-4-turbo"
-msgstr "gpt-4-turbo"
-
-msgid "gpt-4"
-msgstr "gpt-4"
-
-msgid "gpt-3.5-turbo"
-msgstr "gpt-3.5-turbo"
-
-msgid "deepseek-chat"
-msgstr "deepseek-chat"
-
-msgid "deepseek-coder"
-msgstr "deepseek-coder"
-
-msgid "deepseek-coder-v2:latest"
-msgstr "deepseek-coder-v2:latest"
-
-msgid "deepseek-math"
-msgstr "deepseek-math"
-
-msgid "claude-3-5-sonnet"
-msgstr "claude-3-5-sonnet"
-
-msgid "claude-3-5-haiku"
-msgstr "claude-3-5-haiku"
-
-msgid "claude-3-opus"
-msgstr "claude-3-opus"
-
-msgid "claude-3-sonnet"
-msgstr "claude-3-sonnet"
-
-msgid "claude-3-haiku"
-msgstr "claude-3-haiku"
-
-#. settings-schema.json->ai_model->tooltip
 msgid ""
-"GPT-5 is the latest model (requires GPT-5 access).\n"
-"GPT-4o models offer best performance/value.\n"
-"DeepSeek models are great for coding.\n"
-"Claude models via compatible APIs.\n"
-"Select 'Custom' to use your own model name."
+"Tool to extract article content from web pages. Install: apt install w3m (or "
+"lynx/links)"
 msgstr ""
-"GPT-5 è l'ultimo modello (richiede accesso GPT-5).\n"
-"I modelli GPT-4o offrono il miglior rapporto prestazioni/valore.\n"
-"I modelli DeepSeek sono ottimi per la programmazione.\n"
-"I modelli Claude tramite API compatibili.\n"
-"Seleziona 'Personalizzato' per usare un nome modello proprio."
-
-#. settings-schema.json->ai_custom_model->description
-msgid "Custom model name"
-msgstr "Nome modello personalizzato"
-
-#. settings-schema.json->ai_custom_model->tooltip
-msgid "Enter the exact model name from your AI provider"
-msgstr "Inserisci il nome esatto del modello fornito dal tuo provider AI"
+"Strumento per estrarre il contenuto degli articoli dalle pagine web. "
+"Installa con: apt install w3m (o lynx/links)"
 
 #. settings-schema.json->ai_systemprompt->description
 msgid "AI instructions"
@@ -342,6 +294,281 @@ msgstr "Istruzioni inviate al modello AI prima di elaborare ogni articolo"
 #. settings-schema.json->ai_apikey->description
 msgid "Set API key"
 msgstr "Inserisci chiave API"
+
+#. settings-schema.json->refreshsettingsbutton->description
+msgid "Refresh settings"
+msgstr "Aggiorna impostazioni"
+
+#. settings-schema.json->refreshsettingsbutton->tooltip
+msgid "Press this button to reload settings and update display immediately"
+msgstr ""
+"Premi questo pulsante per ricaricare le impostazioni e aggiornare subito la "
+"visualizzazione"
+
+#. settings-schema.json->refreshFeedsButton->description
+msgid "Refresh RSS Feeds"
+msgstr "Aggiorna feed RSS"
+
+#. settings-schema.json->refreshFeedsButton->tooltip
+msgid ""
+"Press this button to immediately refresh all RSS feeds and download new "
+"articles"
+msgstr ""
+"Premi questo pulsante per aggiornare immediatamente tutti i feed RSS e "
+"scaricare nuovi articoli"
+
+#. settings-schema.json->searchRssButton->description
+msgid "Search for RSS & Atom feeds"
+msgstr "Cerca feed RSS e Atom"
+
+#. settings-schema.json->searchRssButton->tooltip
+msgid ""
+"Search for RSS and Atom feeds from a website URL. Automatically detects both "
+"feed formats."
+msgstr ""
+"Cerca feed RSS e Atom da un URL di sito web. Rileva automaticamente entrambi "
+"i formati."
+
+#. settings-schema.json->enablecopy->description
+msgid "Enable Copy to clipboard button"
+msgstr "Abilita pulsante copia negli appunti"
+
+#. settings-schema.json->temperature->description
+msgid "Temperature for AI responses"
+msgstr "Temperatura per risposte AI"
+
+#. settings-schema.json->temperature->tooltip
+msgid ""
+"Controls the randomness of the AI's responses. Higher values mean more "
+"randomness."
+msgstr ""
+"Controlla la casualità delle risposte AI. Valori più alti significano "
+"maggiore casualità."
+
+#. settings-schema.json->enableFeedButton->description
+msgid "Hide feed button"
+msgstr "Nascondi pulsante feed"
+
+#. settings-schema.json->enableTimestamp->description
+msgid "Hide timestamp"
+msgstr "Nascondi timestamp"
+
+#. settings-schema.json->enableFavoriteFeature->description
+msgid "Enable favorite feature"
+msgstr "Abilita funzionalità preferiti"
+
+#. settings-schema.json->loadFavoritesOnStartup->description
+msgid "Load favorites on startup"
+msgstr "Carica preferiti all'avvio"
+
+#. settings-schema.json->articleSpacing->description
+msgid "Article spacing density"
+msgstr "Densità spaziatura articoli"
+
+#. settings-schema.json->articleSpacing->tooltip
+msgid ""
+"Adjust the spacing between articles. Lower values make the list more "
+"compact, higher values add more space between articles."
+msgstr ""
+"Regola la spaziatura tra articoli. Valori più bassi rendono la lista più "
+"compatta, valori più alti aggiungono più spazio."
+
+#. settings-schema.json->showRefreshSeparators->description
+msgid "Show refresh separators between articles"
+msgstr "Mostra separatori di aggiornamento tra articoli"
+
+#. settings-schema.json->showRefreshSeparators->tooltip
+msgid ""
+"Shows separator lines with timestamps between articles from different "
+"refresh batches"
+msgstr ""
+"Mostra linee di separazione con timestamp tra articoli di diversi cicli di "
+"aggiornamento"
+
+#. settings-schema.json->enableDebugLogs->description
+msgid "Enable debug logs"
+msgstr "Abilita log di debug"
+
+#. settings-schema.json->enableDebugLogs->tooltip
+msgid ""
+"When enabled, detailed debug information will be logged to the system logs. "
+"Only enable when troubleshooting issues."
+msgstr ""
+"Se abilitato, informazioni dettagliate di debug saranno registrate nei log "
+"di sistema. Abilita solo per risolvere problemi."
+
+#. settings-schema.json->debugVerbosity->description
+msgid "Debug verbosity level"
+msgstr "Livello di verbosità del debug"
+
+#. settings-schema.json->debugVerbosity->options
+msgid "minimal"
+msgstr "minimale"
+
+#. settings-schema.json->debugVerbosity->options
+msgid "basic"
+msgstr "base"
+
+#. settings-schema.json->debugVerbosity->options
+msgid "verbose"
+msgstr "dettagliato"
+
+#. settings-schema.json->debugVerbosity->tooltip
+msgid "Control how much debug information is logged"
+msgstr "Controlla quante informazioni di debug sono registrate"
+
+#. settings-schema.json->databasePath->description
+msgid "Database base directory"
+msgstr "Directory base del database"
+
+#. settings-schema.json->databasePath->tooltip
+msgid ""
+"Base directory where separate Yarr databases are stored (yarr_favorites.db, "
+"yarr_read_status.db, etc.)"
+msgstr ""
+"Directory base dove sono salvati i database separati di Yarr "
+"(yarr_favorites.db, yarr_read_status.db, ecc.)"
+
+#. settings-schema.json->databaseInfo->description
+msgid ""
+"Yarr uses separate databases for different data types. Database names are "
+"fixed and cannot be changed: yarr_favorites.db, yarr_read_status.db, "
+"yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, "
+"yarr_readstatus.db"
+msgstr ""
+"Yarr usa database separati per diversi tipi di dati. I nomi dei database "
+"sono fissi e non possono essere cambiati: yarr_favorites.db, "
+"yarr_read_status.db, yarr_article_cache.db, yarr_feed_button_states.db, "
+"yarr_refresh.db, yarr_readstatus.db"
+
+#. settings-schema.json->showReadStatusCheckbox->description
+msgid "Show read status checkbox"
+msgstr "Mostra casella stato lettura"
+
+#. settings-schema.json->dimReadTitles->description
+msgid "Dim read article titles"
+msgstr "Scurisci titoli articoli letti"
+
+#. settings-schema.json->dimReadTitles->tooltip
+msgid ""
+"When enabled, read titles are slightly dimmed for better visual distinction"
+msgstr ""
+"Quando abilitato, i titoli degli articoli letti sono leggermente scuriti per "
+"migliore distinzione visiva"
+
+#. settings-schema.json->readTitleColor->description
+msgid "Color for read article titles"
+msgstr "Colore per i titoli degli articoli letti"
+
+#. settings-schema.json->readTitleColor->tooltip
+msgid "Choose a color applied to read titles"
+msgstr "Scegli un colore applicato ai titoli letti"
+
+#. settings-schema.json->enableHeaderFeedButtons->description
+msgid "Enable header feed buttons"
+msgstr "Abilita pulsanti feed nell'intestazione"
+
+#. settings-schema.json->enableHeaderFeedButtons->tooltip
+msgid ""
+"Show toggleable feed buttons below the header to control which feeds are "
+"displayed in the article list"
+msgstr ""
+"Mostra pulsanti feed selezionabili sotto l’intestazione per controllare "
+"quali feed vengono mostrati nella lista articoli"
+
+#. settings-schema.json->openLookingGlass->description
+msgid "Open Looking Glass"
+msgstr "Apri Looking Glass"
+
+#. settings-schema.json->openLookingGlass->tooltip
+msgid ""
+"Opens Cinnamon's Looking Glass debugger to inspect the desklet's JavaScript "
+"context"
+msgstr ""
+"Apre il debugger Looking Glass di Cinnamon per ispezionare il contesto "
+"JavaScript del desklet"
+
+#. settings-schema.json->restartDesklet->description
+msgid "Restart desklet"
+msgstr "Riavvia desklet"
+
+#. settings-schema.json->restartDesklet->tooltip
+msgid "Restarts the desklet to reload all code and settings"
+msgstr "Riavvia il desklet per ricaricare tutto il codice e le impostazioni"
+
+#. settings-schema.json->ai_endpoint->description
+#, fuzzy
+msgid "API endpoint URL"
+msgstr "Endpoint API personalizzato"
+
+#. settings-schema.json->ai_endpoint->tooltip
+msgid ""
+"BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
+"completions etc.) is appended automatically per provider."
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->units
+#, fuzzy
+msgid "sec"
+msgstr "secondi"
+
+#. settings-schema.json->ai_timeout_seconds->description
+msgid "AI request timeout"
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->tooltip
+msgid ""
+"Timeout for AI summary and content fetch (seconds). Default 30; slow local "
+"models may need more."
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->description
+msgid "Model"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.2 Sol"
+msgstr "OpenAI (modelli GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6.1 Terra"
+msgstr "OpenAI (modelli GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "OpenAI GPT-6 Luna"
+msgstr "OpenAI (modelli GPT)"
+
+#. settings-schema.json->ai_model_choice->options
+#, fuzzy
+msgid "Anthropic Claude Sonnet 4.5"
+msgstr "Anthropic (modelli Claude)"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Google Gemini 3 Flash"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Local provider"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->tooltip
+msgid ""
+"Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
+"id below."
+msgstr ""
+
+#. settings-schema.json->ai_model_custom->description
+msgid "Custom model name"
+msgstr "Nome modello personalizzato"
+
+#. settings-schema.json->ai_model_custom->tooltip
+msgid ""
+"Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
+"when Model = Custom."
+msgstr ""
 
 #. settings-schema.json->ai_example1->description
 msgid "Concise (4 sentences)"
@@ -367,156 +594,17 @@ msgstr "Professionale"
 msgid "Minimal"
 msgstr "Minimale"
 
-#. settings-schema.json->refreshsettingsbutton->description
-msgid "Refresh settings"
-msgstr "Aggiorna impostazioni"
-
-#. settings-schema.json->refreshsettingsbutton->tooltip
-msgid "Press this button to reload settings and update display immediately"
-msgstr "Premi questo pulsante per ricaricare le impostazioni e aggiornare subito la visualizzazione"
-
-#. settings-schema.json->refreshFeedsButton->description
-msgid "Refresh RSS Feeds"
-msgstr "Aggiorna feed RSS"
-
-#. settings-schema.json->refreshFeedsButton->tooltip
-msgid "Press this button to immediately refresh all RSS feeds and download new articles"
-msgstr "Premi questo pulsante per aggiornare immediatamente tutti i feed RSS e scaricare nuovi articoli"
-
-#. settings-schema.json->searchRssButton->description
-msgid "Search for RSS & Atom feeds"
-msgstr "Cerca feed RSS e Atom"
-
-#. settings-schema.json->searchRssButton->tooltip
-msgid "Search for RSS and Atom feeds from a website URL. Automatically detects both feed formats."
-msgstr "Cerca feed RSS e Atom da un URL di sito web. Rileva automaticamente entrambi i formati."
-
-#. settings-schema.json->enablecopy->description
-msgid "Enable Copy to clipboard button"
-msgstr "Abilita pulsante copia negli appunti"
-
-#. settings-schema.json->temperature->description
-msgid "Temperature for AI responses"
-msgstr "Temperatura per risposte AI"
-
-#. settings-schema.json->temperature->tooltip
-msgid "Controls the randomness of the AI's responses. Higher values mean more randomness."
-msgstr "Controlla la casualità delle risposte AI. Valori più alti significano maggiore casualità."
-
-#. settings-schema.json->enableFeedButton->description
-msgid "Hide feed button"
-msgstr "Nascondi pulsante feed"
-
-#. settings-schema.json->enableTimestamp->description
-msgid "Hide timestamp"
-msgstr "Nascondi timestamp"
-
-#. settings-schema.json->enableFavoriteFeature->description
-msgid "Enable favorite feature"
-msgstr "Abilita funzionalità preferiti"
-
-#. settings-schema.json->loadFavoritesOnStartup->description
-msgid "Load favorites on startup"
-msgstr "Carica preferiti all'avvio"
-
-#. settings-schema.json->articleSpacing->description
-msgid "Article spacing density"
-msgstr "Densità spaziatura articoli"
-
-#. settings-schema.json->articleSpacing->tooltip
-msgid "Adjust the spacing between articles. Lower values make the list more compact, higher values add more space between articles."
-msgstr "Regola la spaziatura tra articoli. Valori più bassi rendono la lista più compatta, valori più alti aggiungono più spazio."
-
-#. settings-schema.json->showRefreshSeparators->description
-msgid "Show refresh separators between articles"
-msgstr "Mostra separatori di aggiornamento tra articoli"
-
-#. settings-schema.json->showRefreshSeparators->tooltip
-msgid "Shows separator lines with timestamps between articles from different refresh batches"
-msgstr "Mostra linee di separazione con timestamp tra articoli di diversi cicli di aggiornamento"
-
-#. settings-schema.json->enableDebugLogs->description
-msgid "Enable debug logs"
-msgstr "Abilita log di debug"
-
-#. settings-schema.json->enableDebugLogs->tooltip
-msgid "When enabled, detailed debug information will be logged to the system logs. Only enable when troubleshooting issues."
-msgstr "Se abilitato, informazioni dettagliate di debug saranno registrate nei log di sistema. Abilita solo per risolvere problemi."
-
-#. settings-schema.json->debugVerbosity->description
-msgid "Debug verbosity level"
-msgstr "Livello di verbosità del debug"
-
-#. settings-schema.json->debugVerbosity->options
-msgid "minimal"
-msgstr "minimale"
-
-msgid "basic"
-msgstr "base"
-
-msgid "verbose"
-msgstr "dettagliato"
-
-#. settings-schema.json->debugVerbosity->tooltip
-msgid "Control how much debug information is logged"
-msgstr "Controlla quante informazioni di debug sono registrate"
-
-#. settings-schema.json->databasePath->description
-msgid "Database base directory"
-msgstr "Directory base del database"
-
-#. settings-schema.json->databasePath->tooltip
-msgid "Base directory where separate Yarr databases are stored (yarr_favorites.db, yarr_read_status.db, etc.)"
-msgstr "Directory base dove sono salvati i database separati di Yarr (yarr_favorites.db, yarr_read_status.db, ecc.)"
-
-#. settings-schema.json->databaseInfo->description
-msgid ""
-"Yarr uses separate databases for different data types. Database names are fixed and cannot be changed: yarr_favorites.db, yarr_read_status.db, "
-"yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, yarr_readstatus.db"
+#. settings-schema.json->ai_max_content_chars->units
+msgid "chars"
 msgstr ""
-"Yarr usa database separati per diversi tipi di dati. I nomi dei database sono fissi e non possono essere cambiati: yarr_favorites.db, "
-"yarr_read_status.db, yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, yarr_readstatus.db"
 
-#. settings-schema.json->showReadStatusCheckbox->description
-msgid "Show read status checkbox"
-msgstr "Mostra casella stato lettura"
+#. settings-schema.json->ai_max_content_chars->description
+msgid "Max content per LLM call"
+msgstr ""
 
-#. settings-schema.json->dimReadTitles->description
-msgid "Dim read article titles"
-msgstr "Scurisci titoli articoli letti"
-
-#. settings-schema.json->dimReadTitles->tooltip
-msgid "When enabled, read titles are slightly dimmed for better visual distinction"
-msgstr "Quando abilitato, i titoli degli articoli letti sono leggermente scuriti per migliore distinzione visiva"
-
-#. settings-schema.json->readTitleColor->description
-msgid "Color for read article titles"
-msgstr "Colore per i titoli degli articoli letti"
-
-#. settings-schema.json->readTitleColor->tooltip
-msgid "Choose a color applied to read titles"
-msgstr "Scegli un colore applicato ai titoli letti"
-
-#. settings-schema.json->enableHeaderFeedButtons->description
-msgid "Enable header feed buttons"
-msgstr "Abilita pulsanti feed nell'intestazione"
-
-#. settings-schema.json->enableHeaderFeedButtons->tooltip
-msgid "Show toggleable feed buttons below the header to control which feeds are displayed in the article list"
-msgstr "Mostra pulsanti feed selezionabili sotto l’intestazione per controllare quali feed vengono mostrati nella lista articoli"
-
-#. settings-schema.json->openLookingGlass->description
-msgid "Open Looking Glass"
-msgstr "Apri Looking Glass"
-
-#. settings-schema.json->openLookingGlass->tooltip
-msgid "Opens Cinnamon's Looking Glass debugger to inspect the desklet's JavaScript context"
-msgstr "Apre il debugger Looking Glass di Cinnamon per ispezionare il contesto JavaScript del desklet"
-
-#. settings-schema.json->restartDesklet->description
-msgid "Restart desklet"
-msgstr "Riavvia desklet"
-
-#. settings-schema.json->restartDesklet->tooltip
-msgid "Restarts the desklet to reload all code and settings"
-msgstr "Riavvia il desklet per ricaricare tutto il codice e le impostazioni"
+#. settings-schema.json->ai_max_content_chars->tooltip
+msgid ""
+"Maximum article characters sent to the provider in one summary request "
+"(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
+"log dial; extremes via direct typing)."
+msgstr ""

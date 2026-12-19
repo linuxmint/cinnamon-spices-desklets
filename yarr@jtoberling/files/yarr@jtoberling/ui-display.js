@@ -224,82 +224,32 @@ class UIDisplay {
 
         // Connect search button to show modal dialog
         this.desklet._signals.connect(this.desklet.searchButton, 'clicked', () => {
-            let dialog = new ModalDialog.ModalDialog();
-
-            // Add title
-            let titleBin = new St.Bin({
-                style_class: 'search-title',
-                style: 'margin-bottom: 10px;'
-            });
-
-            let titleLabel = new St.Label({
-                text: _("Search Articles"),
-                style_class: 'search-title-text',
-                style: 'font-size: 16px; font-weight: bold;'
-            });
-
-            titleBin.set_child(titleLabel);
-            dialog.contentLayout.add(titleBin);
-
-            // Add search entry
-            let entry = new St.Entry({
-                name: 'searchEntry',
-                hint_text: _("Type to search..."),
-                track_hover: true,
-                reactive: true,
-                can_focus: true,
-                style: 'width: 250px; min-width: 250px;'
-            });
-
-            // Set initial text if there's an existing filter
-            if (this.desklet.searchFilter) {
-                entry.set_text(this.desklet.searchFilter);
-            }
-
+            // Small themed modal: real ModalDialog (proven keyboard modality) with a
+            // custom style class so the theme's fullscreen dim/backdrop never applies.
+            let dialog = new ModalDialog.ModalDialog({ styleClass: 'yarr-search-dialog' });
+            let entry = new St.Entry({ name: 'searchEntry', hint_text: _("Type to search..."), can_focus: true, style: 'width: 340px;' });
+            if (this.desklet.searchFilter) entry.set_text(this.desklet.searchFilter);
             dialog.contentLayout.add(entry);
-
-            // Handle Enter key
-            this.desklet._signals.connect(entry.clutter_text, 'key-press-event', (actor, event) => {
-                let symbol = event.get_key_symbol();
-                if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter) {
-                    let text = entry.get_text();
-                    if (text) {
-                        this.desklet.searchFilter = text;
-                        this.desklet.searchLabel.text = " " + text;
-                        this.desklet.clearSearchButton.visible = true;
-                        this.desklet.displayItems(this.desklet);
-                    }
-                    dialog.close();
-                    return Clutter.EVENT_STOP;
+            const apply = () => {
+                const text = entry.get_text();
+                if (text) {
+                    this.desklet.searchFilter = text;
+                    this.desklet.searchLabel.text = ' ' + text;
+                    this.desklet.clearSearchButton.visible = true;
+                    this.desklet.displayItems(this.desklet);
                 }
+                dialog.close();
+            };
+            entry.clutter_text.connect('key-press-event', (a, e) => {
+                const s = e.get_key_symbol();
+                if (s === Clutter.KEY_Return || s === Clutter.KEY_KP_Enter) { apply(); return Clutter.EVENT_STOP; }
                 return Clutter.EVENT_PROPAGATE;
             });
-
-            // Add buttons
             dialog.setButtons([
-                {
-                    label: _("Cancel"),
-                    action: () => dialog.close(),
-                    key: Clutter.KEY_Escape
-                },
-                {
-                    label: _("Search"),
-                    action: () => {
-                        let text = entry.get_text();
-                        if (text) {
-                            this.desklet.searchFilter = text;
-                            this.desklet.searchLabel.text = " " + text;
-                            this.desklet.clearSearchButton.visible = true;
-                            this.desklet.displayItems(this.desklet);
-                        }
-                        dialog.close();
-                    },
-                    key: Clutter.KEY_Return
-                }
+                { label: _("Cancel"), action: () => dialog.close(), key: Clutter.KEY_Escape },
+                { label: _("Search"), action: apply, key: Clutter.KEY_Return }
             ]);
-
             dialog.open();
-            global.stage.set_key_focus(entry);
         });
 
         // Connect clear button
@@ -350,6 +300,16 @@ class UIDisplay {
 
         rightBox.add(this.desklet.toggleRefresh);
         rightBox.add(this.desklet.refreshButton);
+
+        // Global AI-summary disclosure controls (open all / close all)
+        const aiExpandAllBtn = new St.Button({ style_class: 'yarr-button' });
+        aiExpandAllBtn.set_child(new St.Icon({ icon_name: 'pan-down-symbolic', icon_size: 16 }));
+        this.desklet._signals.connect(aiExpandAllBtn, 'clicked', () => this._setAllAISummaries(true));
+        const aiCollapseAllBtn = new St.Button({ style_class: 'yarr-button' });
+        aiCollapseAllBtn.set_child(new St.Icon({ icon_name: 'pan-up-symbolic', icon_size: 16 }));
+        this.desklet._signals.connect(aiCollapseAllBtn, 'clicked', () => this._setAllAISummaries(false));
+        rightBox.add(aiExpandAllBtn);
+        rightBox.add(aiCollapseAllBtn);
 
         // Add everything to header with proper spacing
         this.desklet.headBox.add(leftBox);
@@ -418,6 +378,8 @@ class UIDisplay {
 
     displayItems() {
         try {
+            this._hideTooltip();
+            if (this.desklet._articleDOMRefs) this.desklet._articleDOMRefs.clear();
             Logger.debug(`displayItems called - rebuilding display with ${this.desklet.items.size} total items`);
 
             // CRITICAL FIX: Safety check - if no favorites exist, force filter OFF
@@ -459,13 +421,8 @@ class UIDisplay {
                         return false;
                     }
 
-                    if (this.desklet.searchFilter) {
-                        const searchText = this.desklet.searchFilter.toLowerCase();
-                        const matches = (item.title && item.title.toLowerCase().includes(searchText)) ||
-                            (item.description && typeof item.description === 'string' && item.description.toLowerCase().includes(searchText));
-                        if (!matches) {
-                            return false;
-                        }
+                    if (this.desklet.searchFilter && !Utilities.matchesSearch(item, this.desklet.searchFilter)) {
+                        return false;
                     }
 
                     // Check if article should be displayed based on feed runtime display state
@@ -894,19 +851,33 @@ class UIDisplay {
 
             subItemBox.add(titleLabel);
 
-            // AI response if exists
+            // AI response if exists — collapsed by default, toggleable via its own icon
+            let aiLabelRef = null, aiToggleIconRef = null;
             if (item.aiResponse) {
                 const aiLabel = new St.Label({
                     text: item.aiResponse,
                     style: this.desklet.ai_fontstyle,
                     x_expand: true,
-                    x_align: St.Align.START
+                    x_align: St.Align.START,
+                    visible: false
                 });
                 aiLabel.clutter_text.set_line_wrap(true);
                 aiLabel.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD);
                 aiLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
 
                 subItemBox.add(aiLabel);
+                aiLabelRef = aiLabel;
+
+                const sumToggleBtn = new St.Button({ style_class: 'yarr-button', style: 'padding: 2px;' });
+                const sumToggleIcon = new St.Icon({ icon_name: 'pan-down-symbolic', icon_size: 16 });
+                sumToggleBtn.set_child(sumToggleIcon);
+                aiToggleIconRef = sumToggleIcon;
+                this.desklet._signals.connect(sumToggleBtn, 'clicked', () => {
+                    item._aiCollapsed = aiLabel.visible;
+                    aiLabel.visible = !aiLabel.visible;
+                    sumToggleIcon.set_icon_name(item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic');
+                });
+                buttonBox.add(sumToggleBtn);
             }
 
             panelButton.set_child(subItemBox);
@@ -923,9 +894,16 @@ class UIDisplay {
                 this.desklet._articleDOMRefs.set(item.key, {
                     lineBox: lineBox,
                     subItemBox: subItemBox,
-                    titleLabel: titleLabel
+                    titleLabel: titleLabel,
+                    item: item,
+                    aiLabel: aiLabelRef,
+                    sumToggleIcon: aiToggleIconRef
                 });
-                Logger.debug(`Stored DOM reference for article key: ${item.key}`);
+                // data-driven: render an already-cached AI summary at row-build time,
+                // so a rebuild during an in-flight request can no longer swallow the result
+                if (item.aiResponse) {
+                    this._insertAIResponseDirectly(item, item.aiResponse);
+                }
             }
 
             this.desklet.dataBox.add(lineBox);
@@ -970,11 +948,12 @@ class UIDisplay {
         // AI summary button
         if (this.desklet.ai_enablesummary && (item.description || item.channel === _('Manual'))) {
             const sumBtn = new St.Button({ style_class: 'yarr-button' });
-            const sumIcon = new St.Icon({ icon_name: 'gtk-zoom-fit', icon_size: 16 });
+            const sumIcon = new St.Icon({ style_class: 'yarr-ai-icon', icon_size: 16 });
             sumBtn.set_child(sumIcon);
 
             this.desklet._signals.connect(sumBtn, 'clicked', async () => {
                 try {
+                    sumIcon.style_class = '';
                     sumIcon.set_icon_name('process-working-symbolic');
 
                     if (this.desklet.showReadStatusCheckbox) {
@@ -982,9 +961,11 @@ class UIDisplay {
                     }
 
                     await this.desklet.summarizeUri(this.desklet.ai_dumptool, item, lineBox, sumIcon);
+                    sumIcon.style_class = '';
                     sumIcon.set_icon_name('document-edit-symbolic');
                 } catch (e) {
                     Logger.error(`Error in AI summary: ${e}`);
+                    sumIcon.style_class = '';
                     sumIcon.set_icon_name('dialog-error-symbolic');
 
                     // Show user-friendly error message
@@ -996,7 +977,8 @@ class UIDisplay {
                     // Reset icon after a delay to show completion
                     setTimeout(() => {
                         if (sumIcon) {
-                            sumIcon.set_icon_name('document-edit-symbolic');
+                            sumIcon.style_class = '';
+                    sumIcon.set_icon_name('document-edit-symbolic');
                         }
                     }, 3000);
                 }
@@ -1098,20 +1080,12 @@ class UIDisplay {
                 // Single click: mark as read and show tooltip
                 Logger.debug('Single click detected - marking as read and showing tooltip');
                 try {
-                    // Mark as read first
-                    this.desklet._markItemAsRead(item, this.desklet.showReadStatusCheckbox ? null : null, titleLabel);
+                    // Single unified read event: same toggle path as the checkbox
+                    // in-place styling inside _toggleReadStatus; NO full list rebuild on click
+                    this.desklet._toggleReadStatus(item, null, titleLabel);
 
-                    // Show tooltip if description is available
-                    if (item.description && typeof item.description === 'string' && item.description.trim()) {
-                        // Use a shorter delay for more responsive feel
-                        GLib.timeout_add(GLib.PRIORITY_DEFAULT, 50, () => {
-                            Logger.debug('Showing tooltip after delay');
-                            this._showTooltip(panelButton, item);
-                            return GLib.SOURCE_REMOVE;
-                        });
-                    } else {
-                        Logger.debug('No description available for tooltip');
-                    }
+                    // No click-triggered overlay: stage-level tooltips intercepted clicks
+                    // meant for applications above the desklet. Hover tooltips remain.
                 } catch (e) {
                     Logger.error('Error handling single click: ' + e);
                 }
@@ -1124,8 +1098,10 @@ class UIDisplay {
 
 
 
-        // Tooltip setup (keep existing setup for hover behavior)
-        if (item.description && typeof item.description === 'string' && item.description.trim()) {
+        // Hover tooltips DISABLED: their lifecycle kept producing stage-level actors
+        // that intercepted pointer events near the desklet. Titles remain readable via
+        // the article viewer (double click).
+        if (false && item.description && typeof item.description === 'string' && item.description.trim()) {
             let tooltip = new Tooltips.Tooltip(panelButton);
             tooltip.set_markup(`<b>${Utilities.escapeMarkup(item.title || 'Untitled')}</b>\n${Utilities.escapeMarkup(item.pubDate)}\n\n${Utilities.escapeMarkup(this.desklet.HTMLPartToTextPart(item.description))}`);
             tooltip._tooltip.style = `
@@ -1254,9 +1230,9 @@ class UIDisplay {
             }
 
             // Auto-hide after 5 seconds (with small initial delay to allow user interaction)
-            GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
+            GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 3, () => {
                 if (this._currentTooltip === tooltip) {
-                    Logger.debug('Auto-hiding tooltip after 5 seconds');
+                    Logger.debug('Auto-hiding tooltip after 3 seconds');
                     tooltip.hide();
                     this._currentTooltip = null;
                 }
@@ -1274,6 +1250,9 @@ class UIDisplay {
         if (this._currentTooltip) {
             Logger.debug('Hiding tooltip');
             this._currentTooltip.hide();
+            if (this._currentTooltip && this._currentTooltip._tooltip && global.stage && global.stage.contains(this._currentTooltip._tooltip)) {
+                try { global.stage.remove_child(this._currentTooltip._tooltip); } catch (e) { /* best effort */ }
+            }
             this._currentTooltip = null;
             Logger.debug('Tooltip hidden and reference cleared');
         } else {
@@ -1815,6 +1794,25 @@ class UIDisplay {
     }
 
     // CRITICAL FIX: Direct AI response insertion without list refresh
+    // Global open/close for every row that carries an AI summary.
+    _setAllAISummaries(open) {
+        const refs = this.desklet._articleDOMRefs;
+        if (!refs) return 0;
+        let n = 0;
+        refs.forEach((ref) => {
+            if (ref.aiLabel) {
+                if (ref.item) ref.item._aiCollapsed = !open;
+                ref.aiLabel.visible = open;
+                if (ref.sumToggleIcon) {
+                    ref.sumToggleIcon.set_icon_name(open ? 'pan-up-symbolic' : 'pan-down-symbolic');
+                }
+                n++;
+            }
+        });
+        Logger.info(`Global AI summary toggle (${open ? 'open' : 'close'}) touched ${n} rows`);
+        return n;
+    }
+
     _insertAIResponseDirectly(item, aiResponse) {
         try {
             Logger.debug(`_insertAIResponseDirectly called for item: "${item.title}" with AI response length: ${aiResponse ? aiResponse.length : 0}`);
@@ -1828,7 +1826,12 @@ class UIDisplay {
             // CRITICAL FIX: Use stored DOM references for reliable article identification
             if (this.desklet._articleDOMRefs && this.desklet._articleDOMRefs.has(item.key)) {
                 const domRef = this.desklet._articleDOMRefs.get(item.key);
-                Logger.debug(`Found DOM reference for article key: ${item.key}`);
+                const _deadActor = (a) => !a || (typeof a.isDestroyed === 'function' && a.isDestroyed());
+                if (_deadActor(domRef.subItemBox) || _deadActor(domRef.lineBox)) {
+                    // row was rebuilt/destroyed since the ref was stored — drop stale ref
+                    this.desklet._articleDOMRefs.delete(item.key);
+                    return false;
+                }
 
                 // Check if AI response already exists
                 const subChildren = domRef.subItemBox.get_children();
@@ -1855,9 +1858,24 @@ class UIDisplay {
                     aiLabel.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD);
                     aiLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
 
+                    // Collapse/expand affordance with proper symbolic icons:
+                    // go-up = click collapses, go-down = click expands.
+                    const togIcon = new St.Icon({ icon_name: 'pan-up-symbolic', icon_size: 14 });
+                    const tog = new St.Button({ child: togIcon, x_align: St.Align.START, style_class: 'yarr-ai-toggle' });
+                    tog.connect('button-press-event', () => {
+                        item._aiCollapsed = !item._aiCollapsed;
+                        aiLabel.visible = !item._aiCollapsed;
+                        tog.get_child().set_icon_name(item._aiCollapsed ? 'pan-down-symbolic' : 'pan-up-symbolic');
+                        return Clutter.EVENT_STOP;
+                    });
+                    item._aiCollapsed = false;
+                    aiLabel.visible = true;
+                    domRef.subItemBox.add(tog);
+                    domRef.aiLabel = aiLabel;
+                    domRef.sumToggleIcon = tog.get_child();
+                    domRef.item = item;
                     // Insert after the title
                     domRef.subItemBox.add(aiLabel);
-                    Logger.debug(`Inserted new AI response for article: ${item.title}`);
                     return true;
                 }
             } else {

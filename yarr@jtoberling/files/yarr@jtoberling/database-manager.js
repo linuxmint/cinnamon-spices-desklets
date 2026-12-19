@@ -6,6 +6,7 @@
  */
 
 const Logger = require('./logger');
+const Perf = require('./perf-stats');
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 
@@ -52,6 +53,8 @@ async function initializeSQL() {
 }
 
 class DatabaseManager {
+    static FLUSH_DEBOUNCE_MS = 5000;
+
     constructor(databasePath = null) {
         // Singleton pattern - prevent multiple instances
         if (DatabaseManager.instance) {
@@ -96,6 +99,10 @@ class DatabaseManager {
 
         // Database cache - keep databases in memory
         this.dbCache = new Map();
+        // Debounced persistence: INSERTs mark the db modified and schedule a
+        // flush instead of exporting+writing the whole file per article (the
+        // per-article _saveDatabase was O(db size) I/O inside feed loops).
+        this._pendingFlush = {};
 
         // Track which databases have been modified and need saving
         this.modifiedDatabases = new Set();
@@ -264,7 +271,38 @@ class DatabaseManager {
                 }
             }
 
+            // Schema migration: article_cache gained last_accessed in 2.1.0 but
+            // CREATE TABLE never listed it; databases created since then lack the
+            // column and every INSERT/SELECT touching it fails (#1977 root cause).
+            if (dbType === 'articleCache') {
+                try {
+                    const info = db.exec(`PRAGMA table_info(article_cache)`);
+                    const cols = (info && info[0] ? info[0].values : []).map(r => r[1]);
+                    if (cols.length > 0 && !cols.includes('last_accessed')) {
+                        db.run(`ALTER TABLE article_cache ADD COLUMN last_accessed INTEGER`);
+                        Logger.info(`Migrated article_cache: added last_accessed column`);
+                        this.modifiedDatabases.add(dbType);
+                        this._scheduleFlush(dbType); // persist migration even without further writes
+                    }
+                } catch (migError) {
+                    Logger.error(`article_cache migration failed:`, migError);
+                }
+            }
+
             // Store database in cache
+            // sql.js binds only null/number/string/binary; feed data sometimes carries
+            // Date objects (pubDate) which raise "Wrong API use: unknown type". Coerce at
+            // the single database boundary so every current and future call site is safe.
+            const _coerceParam = (v) => {
+                if (v instanceof Date) return isNaN(v.getTime()) ? String(v) : v.getTime();
+                if (v === null || v === undefined) return null;
+                if (typeof v === 'object') return String(v);
+                return v;
+            };
+            const _origRun = db.run.bind(db);
+            const _origExec = db.exec.bind(db);
+            db.run = (sql, params) => _origRun(sql, Array.isArray(params) ? params.map(_coerceParam) : params);
+            db.exec = (sql, params) => _origExec(sql, Array.isArray(params) ? params.map(_coerceParam) : params);
             this.dbCache.set(dbType, db);
             Logger.debug(`Database ${dbType} cached in memory (cache size now: ${this.dbCache.size})`);
 
@@ -344,6 +382,7 @@ class DatabaseManager {
                     labelColor TEXT,
                     pubDate TEXT,
                     timestamp INTEGER,
+                    last_accessed INTEGER,
                     ai_response TEXT,
                     provider TEXT,
                     model TEXT
@@ -358,13 +397,41 @@ class DatabaseManager {
         }
     }
 
+    // Debounced persistence helpers (batched cache writes)
+    _scheduleFlush(dbType) {
+        if (this._pendingFlush[dbType]) return;
+        this._pendingFlush[dbType] = setTimeout(() => {
+            delete this._pendingFlush[dbType];
+            this.flushDatabase(dbType);
+        }, DatabaseManager.FLUSH_DEBOUNCE_MS);
+    }
+
+    flushDatabase(dbType) {
+        const db = this.dbCache.get(dbType);
+        if (!db || !this.modifiedDatabases.has(dbType)) return false;
+        return this._saveDatabase(db, dbType);
+    }
+
+    flushAllPending() {
+        for (const dbType of Object.keys(this._pendingFlush)) {
+            clearTimeout(this._pendingFlush[dbType]);
+            delete this._pendingFlush[dbType];
+        }
+        for (const dbType of Array.from(this.modifiedDatabases)) {
+            this.flushDatabase(dbType);
+        }
+    }
+
     _saveDatabase(db, dbType) {
         try {
             const dbPath = this._getDbPath(dbType);
             Logger.debug(`Saving database ${dbType} to path: ${dbPath}`);
+            const _perfT0 = Date.now();
             const data = db.export();
             Logger.debug(`Database ${dbType} exported, data size: ${data ? data.length : 0} bytes`);
             GLib.file_set_contents(dbPath, data);
+            Perf.inc('db_saves_' + dbType);
+            Perf.add(dbType + '_save_ms', Date.now() - _perfT0);
             Logger.debug(`Database ${dbType} saved successfully`);
 
             // Mark as no longer modified
@@ -811,12 +878,72 @@ class DatabaseManager {
         return true;
     }
 
-    async cleanupOldRecords() {
-        // Not implemented - databases are managed per operation
+    async cleanupOldRecords(retentionDays = 180) {
+        // Prune stale cache/read-status rows so the databases (and therefore
+        // every export+write) stop growing forever. Was a no-op stub while the
+        // hourly timer kept calling it. Never throws: missing/corrupt dbs are
+        // skipped silently.
+        const days = (Number.isFinite(Number(retentionDays)) && Number(retentionDays) > 0)
+            ? Math.floor(Number(retentionDays)) : 180;
+        const cutoffMs = Date.now() - days * 86400000;
+        const cutoffSec = Math.floor(cutoffMs / 1000);
+        let pruned = 0;
+
+        try {
+            const db = await this._openDatabase('articleCache');
+            if (db) {
+                // timestamp = epoch ms written by cacheArticleData; last_accessed
+                // is mixed-type (epoch sec on insert, datetime text on update) so
+                // only numeric values take part in the comparison.
+                const pred = `(timestamp IS NOT NULL AND timestamp < ${cutoffMs}) OR (typeof(last_accessed) = 'integer' AND last_accessed < ${cutoffSec})`;
+                const before = db.exec(`SELECT COUNT(*) FROM article_cache WHERE ${pred}`)[0]?.values[0][0] || 0;
+                if (before > 0) {
+                    db.run(`DELETE FROM article_cache WHERE ${pred}`);
+                    if (typeof db.getRowsModified === 'function') db.getRowsModified();
+                    this.modifiedDatabases.add('articleCache');
+                    this._saveDatabase(db, 'articleCache');
+                    db.run(`VACUUM`);
+                    this._saveDatabase(db, 'articleCache');
+                    pruned += before;
+                    Logger.info(`cleanupOldRecords: pruned ${before} cached articles older than ${days} days`);
+                }
+            }
+        } catch (error) {
+            Logger.debug(`cleanupOldRecords articleCache skipped: ${error.message}`);
+        }
+
+        try {
+            const rd = await this._openDatabase('readStatus');
+            if (rd) {
+                const b1 = rd.exec(`SELECT COUNT(*) FROM read_articles WHERE timestamp IS NOT NULL AND timestamp < ${cutoffMs}`)[0]?.values[0][0] || 0;
+                if (b1 > 0) {
+                    rd.run(`DELETE FROM read_articles WHERE timestamp IS NOT NULL AND timestamp < ${cutoffMs}`);
+                    this.modifiedDatabases.add('readStatus');
+                    this._saveDatabase(rd, 'readStatus');
+                    pruned += b1;
+                }
+                const b2 = rd.exec(`SELECT COUNT(*) FROM read_status WHERE typeof(read_at) = 'text' AND read_at < datetime('now', '${days} days')`)[0]?.values[0][0] || 0;
+                if (b2 > 0) {
+                    rd.run(`DELETE FROM read_status WHERE typeof(read_at) = 'text' AND read_at < datetime('now', '${days} days')`);
+                    pruned += b2;
+                }
+            }
+        } catch (error) {
+            Logger.debug(`cleanupOldRecords readStatus skipped: ${error.message}`);
+        }
+
+        Perf.inc('cleanup_pruned_rows', pruned);
+        return pruned;
     }
 
     // Cleanup method to close all cached databases
     cleanup() {
+        try {
+            // Persist anything still pending before closing (destroy path)
+            this.flushAllPending();
+        } catch (e) {
+            Logger.error(`Flush during cleanup failed:`, e);
+        }
         try {
             Logger.debug(`Cleaning up DatabaseManager, closing ${this.dbCache.size} cached databases`);
 
@@ -1066,8 +1193,13 @@ class DatabaseManager {
             db.run(`INSERT OR REPLACE INTO article_cache (article_hash, article_link, title, description, category, channel, labelColor, pubDate, timestamp, last_accessed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                 [articleId, url, data.title || '', data.description || '', data.category || '', data.channel || '', data.labelColor || '#ffffff', data.pubDate || '', data.timestamp || Date.now(), Math.floor(Date.now() / 1000)]);
 
-            const success = this._saveDatabase(db, 'articleCache');
-            return success;
+            // Batched persistence: mark modified and let the debounced flush
+            // (or an explicit flushAllPending at end of feed pass / shutdown)
+            // write the file once. Worst case on crash: lose the pending cache
+            // window — cache is best-effort, a miss just re-fetches.
+            this.modifiedDatabases.add('articleCache');
+            this._scheduleFlush('articleCache');
+            return true;
         } catch (error) {
             Logger.error(`Failed to cache article data:`, error);
             return false;
