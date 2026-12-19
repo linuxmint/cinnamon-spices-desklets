@@ -1,0 +1,24 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["mainPage", "lookPage"],
+        "mainPage": {"type": "page", "title": "Status", "sections": ["sourceSection", "showSection", "alertSection"]},
+        "lookPage": {"type": "page", "title": "Look", "sections": ["lookSection"]},
+        "sourceSection": {"type": "section", "title": "Homepage", "keys": ["base_url", "auth_user", "auth_password", "interval_seconds", "slow_ms"]},
+        "showSection": {"type": "section", "title": "What to show", "keys": ["show_resources", "show_details", "problems_only"]},
+        "alertSection": {"type": "section", "title": "Alerts", "keys": ["notify"]},
+        "lookSection": {"type": "section", "title": "Look", "keys": ["bg_opacity", "font_scale", "min_width"]}
+    },
+    "base_url": {"type": "entry", "default": "http://localhost:3000", "description": "Homepage address", "tooltip": "The address you open Homepage at, e.g. http://192.168.1.10:3000 or https://home.example.com"},
+    "auth_user": {"type": "entry", "default": "", "description": "Tinyauth username", "tooltip": "Leave empty if Homepage needs no login. Use an account WITHOUT 2FA/TOTP: tinyauth can't take a TOTP code from a script."},
+    "auth_password": {"type": "entry", "default": "", "description": "Tinyauth password", "tooltip": "Stored in plain text in ~/.config/cinnamon/spices/pi-status@yarden/, so best use a separate account just for this desklet"},
+    "interval_seconds": {"type": "spinbutton", "default": 60, "min": 15, "max": 3600, "step": 15, "units": "seconds", "description": "Check every"},
+    "slow_ms": {"type": "spinbutton", "default": 1500, "min": 100, "max": 20000, "step": 100, "units": "ms", "description": "Mark a service slow above"},
+    "show_resources": {"type": "switch", "default": true, "description": "Show CPU, memory, temperature, uptime and disks"},
+    "show_details": {"type": "switch", "default": true, "description": "Show live app numbers (Sonarr wanted, Seerr pending, disk health…)", "tooltip": "Read through Homepage's widgets, so no app API keys are needed here"},
+    "problems_only": {"type": "switch", "default": false, "description": "Only list services that are down or slow", "tooltip": "When everything is up you get a single 'all up' line"},
+    "notify": {"type": "switch", "default": false, "description": "Desktop notification when a service goes down or comes back"},
+    "bg_opacity": {"type": "scale", "default": 0.8, "min": 0.0, "max": 1.0, "step": 0.05, "description": "Background opacity"},
+    "font_scale": {"type": "scale", "default": 1.0, "min": 0.6, "max": 2.0, "step": 0.05, "description": "Text size"},
+    "min_width": {"type": "spinbutton", "default": 300, "min": 150, "max": 900, "step": 10, "units": "pixels", "description": "Minimum width"}
+}
