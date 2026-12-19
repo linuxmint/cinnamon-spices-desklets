@@ -5,7 +5,6 @@
 
 const Desklet = imports.ui.desklet;
 const Settings = imports.ui.settings;
-const Util = imports.misc.util;
 const St = imports.gi.St;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
@@ -229,11 +228,24 @@ class FlightDesklet extends Desklet.Desklet {
         if (!config.destinations.length) { this._error = null; this._render(); return; }
         let script = GLib.build_filenamev([this._dir, "fetch_prices.py"]);
         try {
-            this._proc = Util.spawnCommandLineAsyncIO("", (stdout, stderr, code) => {
+            let proc = Gio.Subprocess.new(["python3", "-I", script],
+                Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE |
+                Gio.SubprocessFlags.STDERR_PIPE);
+            let cancellable = new Gio.Cancellable();
+            this._proc = {proc, cancellable};
+            proc.communicate_utf8_async(JSON.stringify(config), cancellable, (p, res) => {
+                let stdout = "", stderr = "", code = -1;
+                try {
+                    [, stdout, stderr] = p.communicate_utf8_finish(res);
+                    code = p.get_exit_status();
+                } catch (e) {
+                    stderr = String(e.message || e);
+                }
                 this._proc = null;
+                if (this._removed) return;
                 this._handle(stdout, stderr, code);
                 if (this._rerun) { this._rerun = false; this._refresh(); }
-            }, {argv: ["python3", "-I", script], input: JSON.stringify(config)});
+            });
         } catch (e) {
             this._proc = null;
             this._error = `could not start fetcher: ${e.message || e}`;
@@ -319,7 +331,10 @@ class FlightDesklet extends Desklet.Desklet {
         if (this._timer) GLib.source_remove(this._timer);
         if (this._debounce) GLib.source_remove(this._debounce);
         this._timer = this._debounce = 0;
-        if (this._proc && this._proc.cancellable) this._proc.cancellable.cancel();
+        if (this._proc) {
+            this._proc.cancellable.cancel();
+            this._proc.proc.force_exit();
+        }
         this._proc = null;
         this.settings.finalize();
     }
