@@ -1,0 +1,98 @@
+{
+   "head0": {
+      "type": "header",
+      "description": "Settings of mail-checker@aubin Desklet"
+   },
+   "accounts": {
+      "type": "list",
+      "description": "Mail accounts",
+      "tooltip": "Configure IMAP mail accounts. Leave IMAP host empty to auto-detect from providers.json or DNS SRV (_imaps._tcp). For Gmail, use a Google App Password.",
+      "columns": [
+         {
+            "id": "enabled",
+            "title": "Enabled",
+            "type": "boolean",
+            "default": true
+         },
+         {
+            "id": "label",
+            "title": "Label",
+            "type": "string",
+            "default": ""
+         },
+         {
+            "id": "email",
+            "title": "Email",
+            "type": "string",
+            "default": ""
+         },
+         {
+            "id": "password",
+            "title": "Password",
+            "type": "string",
+            "default": ""
+         },
+         {
+            "id": "host",
+            "title": "IMAP host",
+            "type": "string",
+            "default": ""
+         },
+         {
+            "id": "port",
+            "title": "Port",
+            "type": "integer",
+            "default": 993,
+            "min": 1,
+            "max": 65535,
+            "step": 1
+         },
+         {
+            "id": "folder",
+            "title": "Folder",
+            "type": "string",
+            "default": "INBOX"
+         }
+      ],
+      "default": []
+   },
+   "credentials-file": {
+      "type": "filechooser",
+      "select-dir": false,
+      "default": "",
+      "description": "Credentials file (.json or .env)",
+      "tooltip": "Optional JSON file listing accounts or .env file supplying passwords by email or MAIL_PASSWORD_<LABEL> (Ctrl+H in dialog to show hidden files)."
+   },
+   "hide-decorations": {
+      "type": "checkbox",
+      "description": "Hide desklet decorations",
+      "default": false
+   },
+   "refresh-interval": {
+      "type": "spinbutton",
+      "default": 5,
+      "step": 1,
+      "min": 1,
+      "max": 60,
+      "units": "minutes",
+      "description": "Refresh interval",
+      "tooltip": "Increase or decrease refresh interval in minutes."
+   },
+   "max-subjects": {
+      "type": "spinbutton",
+      "default": 10,
+      "step": 1,
+      "min": 1,
+      "max": 30,
+      "units": "messages",
+      "description": "Maximum subjects on hover",
+      "tooltip": "Maximum number of unread message subjects displayed when hovering over an account."
+   },
+   "mail-client-command": {
+      "type": "entry",
+      "expand-width": true,
+      "default": "",
+      "description": "Mail client command (optional)",
+      "tooltip": "Leave empty to launch the default mail client (e.g. Thunderbird) on double-click. Otherwise specify a custom command."
+   }
+}

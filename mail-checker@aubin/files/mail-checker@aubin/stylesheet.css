@@ -1,0 +1,82 @@
+.mail-container {
+   padding: 4px 6px;
+}
+
+.mail-icon {
+   background-image: url("icon.svg");
+   background-size: 48px 48px;
+   width: 48px;
+   height: 48px;
+   margin-right: 10px;
+}
+
+.mail-row {
+   margin-bottom: 5px;
+   padding: 2px 4px;
+   border-radius: 6px;
+}
+
+.mail-row:hover {
+   background-color: rgba(255, 255, 255, 0.08);
+}
+
+.mail-account-label {
+   font-family: Ubuntu, sans-serif;
+   font-size: 13px;
+   color: #d6d4ce;
+   width: 150px;
+   margin-right: 10px;
+   text-align: left;
+}
+
+.mail-account-label-unread {
+   font-family: Ubuntu, sans-serif;
+   font-size: 14px;
+   font-weight: bold;
+   color: #fff;
+   width: 150px;
+   margin-right: 10px;
+   text-align: left;
+}
+
+.mail-badge {
+   font-family: Ubuntu, sans-serif;
+   font-size: 13px;
+   font-weight: bold;
+   border-radius: 10px;
+   padding: 2px 10px;
+   width: 48px;
+   text-align: center;
+   border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mail-badge-unread {
+   background-color: #1d5fa7;
+   color: #fff;
+   border-color: rgba(255, 255, 255, 0.25);
+}
+
+.mail-badge-zero {
+   background-color: #3b4046;
+   color: #a6a39b;
+   border-color: #555b63;
+}
+
+.mail-badge-pending {
+   background-color: #4a4f55;
+   color: #e2e0da;
+   border-color: #676d75;
+}
+
+.mail-badge-error {
+   background-color: #6e2b25;
+   color: #ffd7d2;
+   border-color: #a3463d;
+}
+
+.mail-footer {
+   font-family: Ubuntu, sans-serif;
+   font-size: 11px;
+   color: #a6a39b;
+   text-align: right;
+}
