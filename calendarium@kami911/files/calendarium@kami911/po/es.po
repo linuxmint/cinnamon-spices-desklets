@@ -7,7 +7,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-19 14:13-0500\n"
-"PO-Revision-Date: 2026-12-05 22:19-0300\n"
+"PO-Revision-Date: 2026-12-19 21:05-0300\n"
 "Last-Translator: Kalman „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Spanish <es@li.org>\n"
 "Language: es\n"
@@ -316,11 +316,11 @@ msgstr "Mañana"
 
 #. desklet.js:1584
 msgid "Moon always up"
-msgstr ""
+msgstr "La luna siempre está en lo alto"
 
 #. desklet.js:1585
 msgid "Moon always down"
-msgstr ""
+msgstr "La luna siempre está en la parte baja"
 
 #. desklet.js:1625
 msgid "Julian date"
@@ -610,7 +610,7 @@ msgstr "Inglés"
 #. settings-schema.json->nameday-locale->options
 #. settings-schema.json->wikipedia-lang->options
 msgid "Finnish"
-msgstr ""
+msgstr "Finlandés"
 
 #. settings-schema.json->folkday-locale->options
 #. settings-schema.json->holiday-locale->options
