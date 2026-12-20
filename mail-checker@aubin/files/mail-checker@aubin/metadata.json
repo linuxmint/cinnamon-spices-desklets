@@ -1,0 +1,8 @@
+{
+    "uuid": "mail-checker@aubin",
+    "name": "Mail Checker",
+    "author": "Aubin MAHE",
+    "description": "Displays unread mail counts for IMAP accounts with subject preview on hover.",
+    "version": "1.0.0",
+    "max-instances": "1"
+}

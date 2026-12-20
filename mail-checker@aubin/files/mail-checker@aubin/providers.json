@@ -1,0 +1,81 @@
+{
+   "gmail": {
+      "label": "Gmail",
+      "domains": ["gmail.com", "googlemail.com"],
+      "host": "imap.gmail.com",
+      "port": 993,
+      "color": "#c9382b",
+      "stripPasswordSpaces": true
+   },
+   "orange": {
+      "label": "Orange",
+      "domains": ["orange.fr", "wanadoo.fr"],
+      "host": "imap.orange.fr",
+      "port": 993,
+      "color": "#d96b1f"
+   },
+   "free": {
+      "label": "Free",
+      "domains": ["free.fr"],
+      "host": "imap.free.fr",
+      "port": 993,
+      "color": "#b81d46"
+   },
+   "laposte": {
+      "label": "La Poste",
+      "domains": ["laposte.net"],
+      "host": "imap.laposte.net",
+      "port": 993,
+      "color": "#c99a00"
+   },
+   "sfr": {
+      "label": "SFR",
+      "domains": ["sfr.fr", "neuf.fr", "cegetel.net", "club-internet.fr"],
+      "host": "imap.sfr.fr",
+      "port": 993,
+      "color": "#c7253e"
+   },
+   "outlook": {
+      "label": "Outlook",
+      "domains": ["outlook.com", "outlook.fr", "hotmail.com", "hotmail.fr", "live.com", "live.fr"],
+      "host": "outlook.office365.com",
+      "port": 993,
+      "color": "#106ebe"
+   },
+   "yahoo": {
+      "label": "Yahoo",
+      "domains": ["yahoo.com", "yahoo.fr", "ymail.com"],
+      "host": "imap.mail.yahoo.com",
+      "port": 993,
+      "color": "#6001d2",
+      "stripPasswordSpaces": true
+   },
+   "icloud": {
+      "label": "iCloud",
+      "domains": ["icloud.com", "me.com", "mac.com"],
+      "host": "imap.mail.me.com",
+      "port": 993,
+      "color": "#2b7de9"
+   },
+   "gmx": {
+      "label": "GMX",
+      "domains": ["gmx.fr", "gmx.com", "gmx.net", "gmx.de"],
+      "host": "imap.gmx.com",
+      "port": 993,
+      "color": "#1c449b"
+   },
+   "fastmail": {
+      "label": "Fastmail",
+      "domains": ["fastmail.com", "fastmail.fm"],
+      "host": "imap.fastmail.com",
+      "port": 993,
+      "color": "#2c5cc5"
+   },
+   "infomaniak": {
+      "label": "Infomaniak",
+      "domains": ["infomaniak.com", "ik.me", "ikmail.com", "etik.com"],
+      "host": "mail.infomaniak.com",
+      "port": 993,
+      "color": "#0098ff"
+   }
+}
