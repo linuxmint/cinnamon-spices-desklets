@@ -1,0 +1,10 @@
+{
+    "name": "Moon halo",
+    "hole_radius": 0.3185,
+    "hole_center": [
+        0.4997,
+        0.5002
+    ],
+    "outer_radius": 0.3546,
+    "info_y": 0.8714
+}

@@ -1,0 +1,197 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page_photos",
+            "page_look"
+        ],
+        "page_photos": {
+            "type": "page",
+            "title": "Photos",
+            "sections": [
+                "sec_server",
+                "sec_selection"
+            ]
+        },
+        "page_look": {
+            "type": "page",
+            "title": "Appearance",
+            "sections": [
+                "sec_look",
+                "sec_crop"
+            ]
+        },
+        "sec_server": {
+            "type": "section",
+            "title": "Immich server",
+            "keys": [
+                "server_url",
+                "api_key",
+                "key_help",
+                "test_connection"
+            ]
+        },
+        "sec_selection": {
+            "type": "section",
+            "title": "Photo selection",
+            "keys": [
+                "albums",
+                "exclude_albums",
+                "favorites_only",
+                "camera_only",
+                "max_aspect",
+                "interval"
+            ]
+        },
+        "sec_look": {
+            "type": "section",
+            "title": "Frame",
+            "keys": [
+                "frame",
+                "frame_width",
+                "mat_color",
+                "size",
+                "fade",
+                "show_info"
+            ]
+        },
+        "sec_crop": {
+            "type": "section",
+            "title": "Cropping",
+            "keys": [
+                "fit_whole",
+                "face_margin"
+            ]
+        }
+    },
+    "server_url": {
+        "type": "entry",
+        "default": "",
+        "description": "Server address",
+        "tooltip": "For example http://192.168.1.10:2283. Several addresses can be separated by commas (e.g. home network first, then the public address); the first reachable one is used."
+    },
+    "api_key": {
+        "type": "entry",
+        "default": "",
+        "description": "API key",
+        "tooltip": "Immich: Account Settings > API Keys. The key is stored in this desklet's settings file."
+    },
+    "key_help": {
+        "type": "label",
+        "description": "The API key needs the permissions asset.read, asset.view and album.read, and face.read for cropping around faces."
+    },
+    "test_connection": {
+        "type": "button",
+        "description": "Test connection",
+        "callback": "onTestConnection"
+    },
+    "albums": {
+        "type": "entry",
+        "default": "",
+        "description": "Only these albums",
+        "tooltip": "Album names separated by semicolons, * as wildcard, e.g. \"Holidays*; Family\". Empty: the whole library."
+    },
+    "exclude_albums": {
+        "type": "entry",
+        "default": "",
+        "description": "Never from these albums",
+        "tooltip": "Album names separated by semicolons, * as wildcard, e.g. \"Screenshots; WhatsApp\"."
+    },
+    "favorites_only": {
+        "type": "switch",
+        "default": false,
+        "description": "Favorites only"
+    },
+    "camera_only": {
+        "type": "switch",
+        "default": true,
+        "description": "Camera photos only",
+        "tooltip": "Skip pictures without a camera maker in their metadata, such as screenshots and downloaded images."
+    },
+    "max_aspect": {
+        "type": "spinbutton",
+        "default": 2.0,
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "description": "Skip photos wider than",
+        "units": ": 1",
+        "tooltip": "Skips panoramas and other extreme formats. 0 shows all formats."
+    },
+    "interval": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 1440,
+        "step": 1,
+        "units": "minutes",
+        "description": "Change photo every"
+    },
+    "frame": {
+        "type": "combobox",
+        "default": "eclipse",
+        "options": {
+            "Eclipse": "eclipse",
+            "Moon halo": "halo",
+            "Neon": "neon",
+            "Wood": "wood",
+            "Brushed silver": "silver",
+            "Ice": "ice"
+        },
+        "description": "Frame"
+    },
+    "frame_width": {
+        "type": "spinbutton",
+        "default": 100,
+        "min": 30,
+        "max": 200,
+        "step": 10,
+        "units": "%",
+        "description": "Frame width",
+        "tooltip": "Below 100 % the ring of the frame gets narrower with smaller ornaments, above 100 % a mat is placed between photo and frame."
+    },
+    "mat_color": {
+        "type": "colorchooser",
+        "default": "rgb(24,24,26)",
+        "description": "Mat color",
+        "dependency": "frame_width>100"
+    },
+    "size": {
+        "type": "spinbutton",
+        "default": 360,
+        "min": 120,
+        "max": 1200,
+        "step": 10,
+        "units": "px",
+        "description": "Size"
+    },
+    "fade": {
+        "type": "spinbutton",
+        "default": 1500,
+        "min": 0,
+        "max": 5000,
+        "step": 100,
+        "units": "ms",
+        "description": "Cross-fade"
+    },
+    "show_info": {
+        "type": "switch",
+        "default": true,
+        "description": "Show date and place"
+    },
+    "fit_whole": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the whole photo instead of a crop"
+    },
+    "face_margin": {
+        "type": "spinbutton",
+        "default": 0.6,
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1,
+        "description": "Space around faces",
+        "tooltip": "Margin around the group of faces, relative to its size.",
+        "dependency": "!fit_whole"
+    }
+}
