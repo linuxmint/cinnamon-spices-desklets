@@ -1,0 +1,265 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ping-grid@onosenday 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/issues\n"
+"POT-Creation-Date: 2026-12-21 19:06+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: onosenday\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. desklet.js:107
+msgid "Invalid URL"
+msgstr "Ungültige URL"
+
+#. desklet.js:113
+msgid "No host"
+msgstr "Kein Host"
+
+#. desklet.js:115
+msgid "Invalid port"
+msgstr "Ungültiger Port"
+
+#. metadata.json->name
+#. desklet.js:189
+msgid "Ping Grid"
+msgstr "Ping Grid"
+
+#. desklet.js:209
+msgid "Pending"
+msgstr "Ausstehend"
+
+#. desklet.js:285
+msgid "No sites. Right click → Configure."
+msgstr "Keine Seiten. Rechtsklick → Konfigurieren."
+
+#. desklet.js:332
+#, javascript-format
+msgid "TCP port %s"
+msgstr "TCP-Port %s"
+
+#. desklet.js:332
+msgid "ICMP ping"
+msgstr "ICMP-Ping"
+
+#. desklet.js:335
+#, javascript-format
+msgid "Last check: %s"
+msgstr "Letzte Prüfung: %s"
+
+#. desklet.js:375
+#, javascript-format
+msgid "%s is online"
+msgstr "%s ist online"
+
+#. desklet.js:375
+#, javascript-format
+msgid "%s is not responding"
+msgstr "%s antwortet nicht"
+
+#. desklet.js:402
+#, javascript-format
+msgid "Cannot run ping: %s"
+msgstr "Ping kann nicht ausgeführt werden: %s"
+
+#. desklet.js:416
+msgid "Replies to ping"
+msgstr "Antwortet auf Ping"
+
+#. desklet.js:421
+msgid "No reply to ping"
+msgstr "Keine Antwort auf Ping"
+
+#. desklet.js:434
+#, javascript-format
+msgid "Port %s is open"
+msgstr "Port %s ist offen"
+
+#. metadata.json->description
+msgid ""
+"Shows whether a list of sites is online (ICMP ping or TCP port), as a "
+"vertical list, a horizontal row or a grid."
+msgstr ""
+"Zeigt, ob eine Liste von Seiten online ist (ICMP-Ping oder TCP-Port), als "
+"senkrechte Liste, waagerechte Zeile oder Raster."
+
+#. settings-schema.json->page-sites->title
+#. settings-schema.json->sites->description
+msgid "Sites"
+msgstr "Seiten"
+
+#. settings-schema.json->page-view->title
+msgid "Appearance"
+msgstr "Darstellung"
+
+#. settings-schema.json->sec-sites->title
+msgid "Sites to check"
+msgstr "Zu prüfende Seiten"
+
+#. settings-schema.json->sec-check->title
+msgid "Checks"
+msgstr "Prüfungen"
+
+#. settings-schema.json->sec-layout->title
+msgid "Layout"
+msgstr "Anordnung"
+
+#. settings-schema.json->sec-look->title
+msgid "Display"
+msgstr "Anzeige"
+
+#. settings-schema.json->sites->columns->title
+msgid "Enabled"
+msgstr "Aktiv"
+
+#. settings-schema.json->sites->columns->title
+msgid "Name"
+msgstr "Name"
+
+#. settings-schema.json->sites->columns->title
+msgid "IP, host or URL"
+msgstr "IP, Host oder URL"
+
+#. settings-schema.json->sites->columns->title
+msgid "Port (0 = ping)"
+msgstr "Port (0 = Ping)"
+
+#. settings-schema.json->sites-help->description
+msgid ""
+"Without a port, an ICMP ping is sent. With a port, or with an http/https URL,"
+" the desklet checks that the TCP port accepts connections (a URL uses its own"
+" port, or 80/443)."
+msgstr ""
+"Ohne Port wird ein ICMP-Ping gesendet. Mit Port oder bei einer http/https-URL"
+" prüft das Desklet, ob der TCP-Port Verbindungen annimmt (eine URL nutzt "
+"ihren eigenen Port oder 80/443)."
+
+#. settings-schema.json->interval->units
+msgid "minutes"
+msgstr "Minuten"
+
+#. settings-schema.json->interval->description
+msgid "Check every"
+msgstr "Prüfen alle"
+
+#. settings-schema.json->timeout->units
+#. settings-schema.json->startup-delay->units
+msgid "seconds"
+msgstr "Sekunden"
+
+#. settings-schema.json->timeout->description
+msgid "Timeout per site"
+msgstr "Zeitlimit pro Seite"
+
+#. settings-schema.json->startup-delay->description
+msgid "Delay before the first check"
+msgstr "Wartezeit vor der ersten Prüfung"
+
+#. settings-schema.json->startup-delay->tooltip
+msgid "So the checks do not compete with the desktop while it starts."
+msgstr "Damit die Prüfungen den Desktop beim Start nicht ausbremsen."
+
+#. settings-schema.json->notify->description
+msgid "Notify when a site changes state"
+msgstr "Benachrichtigen, wenn sich der Status einer Seite ändert"
+
+#. settings-schema.json->refresh-now->description
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+#. settings-schema.json->orientation->description
+msgid "Orientation"
+msgstr "Ausrichtung"
+
+#. settings-schema.json->orientation->options
+msgid "Vertical"
+msgstr "Senkrecht"
+
+#. settings-schema.json->orientation->options
+msgid "Horizontal"
+msgstr "Waagerecht"
+
+#. settings-schema.json->orientation->options
+msgid "Grid (N columns)"
+msgstr "Raster (N Spalten)"
+
+#. settings-schema.json->columns->units
+msgid "columns"
+msgstr "Spalten"
+
+#. settings-schema.json->columns->description
+msgid "Columns (N)"
+msgstr "Spalten (N)"
+
+#. settings-schema.json->columns->tooltip
+msgid ""
+"The number of rows (M) follows from the number of sites: M = sites / N, "
+"rounded up."
+msgstr ""
+"Die Anzahl der Zeilen (M) ergibt sich aus der Anzahl der Seiten: M = Seiten /"
+" N, aufgerundet."
+
+#. settings-schema.json->title->description
+msgid "Title (empty = no title)"
+msgstr "Titel (leer = kein Titel)"
+
+#. settings-schema.json->show-host->description
+msgid "Show the IP or URL under the name"
+msgstr "IP oder URL unter dem Namen anzeigen"
+
+#. settings-schema.json->show-latency->description
+msgid "Show latency"
+msgstr "Latenz anzeigen"
+
+#. settings-schema.json->scale->units
+msgid "×"
+msgstr ""
+
+#. settings-schema.json->scale->description
+msgid "Size"
+msgstr "Größe"
+
+#. settings-schema.json->language->description
+msgid "Desklet language"
+msgstr "Sprache des Desklets"
+
+#. settings-schema.json->language->tooltip
+msgid ""
+"Language of the texts shown by the desklet. This settings window always "
+"follows the system language."
+msgstr ""
+"Sprache der Texte, die das Desklet anzeigt. Dieses Einstellungsfenster folgt "
+"immer der Systemsprache."
+
+#. settings-schema.json->language->options
+msgid "System language"
+msgstr "Systemsprache"
+
+#. settings-schema.json->language->options
+msgid "English"
+msgstr "Englisch"
+
+#. settings-schema.json->language->options
+msgid "Español"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Français"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Italiano"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Deutsch"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Português"
+msgstr ""

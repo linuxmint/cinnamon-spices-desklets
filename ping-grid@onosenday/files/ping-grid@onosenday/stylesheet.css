@@ -1,0 +1,58 @@
+.ping-grid-main {
+    padding: 0.6em 0.8em;
+    color: #eeeeee;
+    background-color: rgba(20, 20, 20, 0.6);
+    border-radius: 0.6em;
+}
+
+.ping-grid-title {
+    font-weight: bold;
+    font-size: 1.15em;
+    padding-bottom: 0.4em;
+}
+
+.ping-grid-cell {
+    spacing: 0.5em;
+    padding: 0.2em 0.5em;
+    border-radius: 0.4em;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.ping-grid-cell:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ping-grid-cell-down {
+    background-color: rgba(220, 50, 47, 0.18);
+}
+
+.ping-grid-dot {
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 0.4em;
+    background-color: #888888;
+}
+
+.ping-grid-up      { background-color: #4caf50; }
+.ping-grid-down    { background-color: #e53935; }
+.ping-grid-pending { background-color: #9e9e9e; }
+
+.ping-grid-name {
+    font-weight: bold;
+}
+
+.ping-grid-host {
+    font-size: 0.8em;
+    color: #bbbbbb;
+}
+
+.ping-grid-latency {
+    font-size: 0.85em;
+    color: #cccccc;
+    padding-left: 0.4em;
+}
+
+.ping-grid-empty {
+    font-style: italic;
+    color: #bbbbbb;
+}

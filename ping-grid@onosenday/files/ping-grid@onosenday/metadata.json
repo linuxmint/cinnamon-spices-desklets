@@ -1,0 +1,9 @@
+{
+    "uuid": "ping-grid@onosenday",
+    "name": "Ping Grid",
+    "description": "Shows whether a list of sites is online (ICMP ping or TCP port), as a vertical list, a horizontal row or a grid.",
+    "version": "1.0.0",
+    "max-instances": "10",
+    "author": "onosenday",
+    "url": "https://github.com/onosenday/cinnamon-ping-grid"
+}
