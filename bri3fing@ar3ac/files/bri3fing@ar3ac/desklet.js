@@ -499,6 +499,12 @@ Bri3fingDesklet.prototype = {
                 : 290;
             let autoShrink = this.autoShrinkHeight === true;
 
+            // Sizes can only be measured on stage; the first refresh completes the layout
+            if (!this.window.get_stage()) {
+                if (!autoShrink) this.window.set_height(configuredH);
+                return;
+            }
+
             // Measure header height and window vertical padding
             let headerH = 45;
             if (this.header) {
@@ -1193,6 +1199,7 @@ Bri3fingDesklet.prototype = {
                 reactive: true,
                 can_focus: true
             });
+            joinBtn.set_y_align(Clutter.ActorAlign.CENTER);
             let joinBox = new St.BoxLayout({
                 vertical: false,
                 style: "spacing: 3px;"
@@ -1220,13 +1227,15 @@ Bri3fingDesklet.prototype = {
         if (ev.is_ongoing) {
             let nowBadge = new St.Label({
                 text: _("NOW"),
-                style_class: "bri3fing-badge-now"
+                style_class: "bri3fing-badge-now",
+                y_align: Clutter.ActorAlign.CENTER
             });
             row.add_actor(nowBadge);
         } else if (ev.is_imminent) {
             let soonBadge = new St.Label({
                 text: _("SOON"),
-                style_class: "bri3fing-badge-soon"
+                style_class: "bri3fing-badge-soon",
+                y_align: Clutter.ActorAlign.CENTER
             });
             row.add_actor(soonBadge);
         }

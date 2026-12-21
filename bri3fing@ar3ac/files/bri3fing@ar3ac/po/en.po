@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: bri3fing@ar3ac 1.2.0\n"
+"Project-Id-Version: bri3fing@ar3ac 1.2.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-25 07:37+0100\n"
 "PO-Revision-Date: 2026-10-25 07:26+0100\n"

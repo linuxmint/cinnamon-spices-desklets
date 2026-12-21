@@ -247,7 +247,6 @@
     font-weight: bold;
     padding: 0 4px;
     margin-left: 4px;
-    y-align: center;
 }
 
 .bri3fing-badge-soon {
@@ -259,7 +258,6 @@
     font-weight: bold;
     padding: 0 4px;
     margin-left: 4px;
-    y-align: center;
 }
 
 /* Video Call Quick Join Button */
@@ -269,7 +267,6 @@
     border-radius: 4px;
     padding: 1px 6px;
     margin-left: 4px;
-    y-align: center;
     transition-duration: 100ms;
 }
 
