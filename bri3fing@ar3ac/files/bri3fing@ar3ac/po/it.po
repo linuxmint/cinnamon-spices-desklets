@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: bri3fing@ar3ac 1.1.1\n"
+"Project-Id-Version: bri3fing@ar3ac 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-25 07:37+0100\n"
 "PO-Revision-Date: 2026-10-25 07:26+0100\n"
@@ -504,8 +504,8 @@ msgstr "%dh %dm"
 msgid "+1 week"
 msgstr "+1 settimana"
 
-msgid "A Cinnamon desklet for your daily schedule briefing and fast event creation synced with Google Calendar via GNOME Online Accounts / EDS"
-msgstr "Una desklet Cinnamon per il riepilogo giornaliero degli impegni e la creazione rapida di eventi sincronizzati con Google Calendar tramite Account Online GNOME / EDS"
+msgid "A Cinnamon desklet for your daily schedule briefing, synced with Google Calendar and CalDAV via the Linux Mint Calendar app or Evolution / Online Accounts"
+msgstr "Una desklet Cinnamon con l'agenda della giornata, sincronizzata con Google Calendar e CalDAV tramite l'app Calendario di Linux Mint oppure Evolution / Account Online"
 
 msgid "Appearance"
 msgstr "Aspetto"
@@ -654,3 +654,31 @@ msgstr "Evento di più giorni: la durata in giorni resta invariata se cambi la d
 #: desklet.js
 msgid "The date of an entire series cannot be changed here. Choose \"This Occurrence\" or use your calendar app."
 msgstr "Qui non si può cambiare la data di un'intera serie. Scegli \"Questa Occorrenza\" o usa la tua app calendario."
+
+#: desklet.js
+msgid "Open in Calendar"
+msgstr "Apri in Calendario"
+
+#: desklet.js
+msgid "To see your Google or CalDAV events here, add your account in the Calendar app."
+msgstr "Per vedere qui i tuoi eventi Google o CalDAV, aggiungi l'account nell'app Calendario."
+
+#: settings-schema.json
+msgid "Automatic"
+msgstr "Automatica"
+
+#: settings-schema.json
+msgid "Evolution / Online Accounts"
+msgstr "Evolution / Account Online"
+
+#: settings-schema.json
+msgid "Calendar app (Cinnamon 6.8+)"
+msgstr "App Calendario (Cinnamon 6.8+)"
+
+#: settings-schema.json
+msgid "Calendar source"
+msgstr "Origine del calendario"
+
+#: settings-schema.json
+msgid "Automatic uses Online Accounts when connected, otherwise the Calendar app. Creating and editing events in the desklet requires Evolution / Online Accounts."
+msgstr "Automatica usa gli Account Online se collegati, altrimenti l'app Calendario. Per creare e modificare eventi nella desklet servono Evolution / Account Online."

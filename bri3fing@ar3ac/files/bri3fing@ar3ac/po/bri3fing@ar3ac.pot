@@ -503,7 +503,7 @@ msgstr ""
 msgid "+1 week"
 msgstr ""
 
-msgid "A Cinnamon desklet for your daily schedule briefing and fast event creation synced with Google Calendar via GNOME Online Accounts / EDS"
+msgid "A Cinnamon desklet for your daily schedule briefing, synced with Google Calendar and CalDAV via the Linux Mint Calendar app or Evolution / Online Accounts"
 msgstr ""
 
 msgid "Appearance"
@@ -652,4 +652,32 @@ msgstr ""
 
 #: desklet.js
 msgid "The date of an entire series cannot be changed here. Choose \"This Occurrence\" or use your calendar app."
+msgstr ""
+
+#: desklet.js
+msgid "Open in Calendar"
+msgstr ""
+
+#: desklet.js
+msgid "To see your Google or CalDAV events here, add your account in the Calendar app."
+msgstr ""
+
+#: settings-schema.json
+msgid "Automatic"
+msgstr ""
+
+#: settings-schema.json
+msgid "Evolution / Online Accounts"
+msgstr ""
+
+#: settings-schema.json
+msgid "Calendar app (Cinnamon 6.8+)"
+msgstr ""
+
+#: settings-schema.json
+msgid "Calendar source"
+msgstr ""
+
+#: settings-schema.json
+msgid "Automatic uses Online Accounts when connected, otherwise the Calendar app. Creating and editing events in the desklet requires Evolution / Online Accounts."
 msgstr ""

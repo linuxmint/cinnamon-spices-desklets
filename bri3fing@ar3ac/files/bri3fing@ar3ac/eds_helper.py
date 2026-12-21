@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Bri3fing EDS Helper Backend
+Bri3fing Calendar Helper Backend
 Interacts with Evolution Data Server (EDS) to query and create calendar events.
+Where EDS is missing or has no online account (e.g. a fresh Linux Mint 27), events are
+read from Clockenstein, the calendar service shipped with Cinnamon 6.8.
 Output is formatted in JSON for consumption by Cinnamon Desklet (GJS).
 """
 
@@ -19,30 +21,48 @@ try:
 except ImportError:
     ZoneInfo = None
 
+from gi.repository import Gio, GLib
+
 try:
     import gi
     gi.require_version('EDataServer', '1.2')
     gi.require_version('ECal', '2.0')
     gi.require_version('ICalGLib', '3.0')
     from gi.repository import EDataServer, ECal, ICalGLib
-except (ValueError, ImportError) as e:
-    err_payload = {
-        "status": "error",
-        "message": (
-            "Required Evolution Data Server libraries not found.\n"
-            "Install them via:\n"
-            "  • Ubuntu / Debian / Mint: sudo apt install gir1.2-ecal-2.0 gir1.2-edataserver-1.2\n"
-            "  • Fedora: sudo dnf install evolution-data-server\n"
-            "  • Arch Linux: sudo pacman -S evolution-data-server"
-        )
-    }
-    print(json.dumps(err_payload, indent=2))
-    sys.exit(1)
+    EDS_AVAILABLE = True
+except (ValueError, ImportError):
+    EDataServer = ECal = ICalGLib = None
+    EDS_AVAILABLE = False
+
+EDS_MISSING_MESSAGE = (
+    "Evolution Data Server was not found.\n"
+    "Install it via:\n"
+    "  • Ubuntu / Debian / Mint: sudo apt install evolution-data-server "
+    "gnome-online-accounts gnome-online-accounts-gtk gir1.2-ecal-2.0 gir1.2-edataserver-1.2\n"
+    "  • Fedora: sudo dnf install evolution-data-server\n"
+    "  • Arch Linux: sudo pacman -S evolution-data-server"
+)
+
+CLOCKENSTEIN_BUS_NAME = "org.x.clockenstein.Calendar.Service"
+CLOCKENSTEIN_BUS_PATH = "/org/x/clockenstein/Calendar/Service"
+CLOCKENSTEIN_TIMEOUT_MS = 10000
+
+
+class BackendUnavailable(Exception):
+    """Raised when a calendar backend is not installed or cannot be reached."""
 
 
 def get_source_registry():
     """Initializes and returns the EDataServer SourceRegistry."""
-    return EDataServer.SourceRegistry.new_sync(None)
+    if not EDS_AVAILABLE:
+        raise BackendUnavailable(EDS_MISSING_MESSAGE)
+    try:
+        return EDataServer.SourceRegistry.new_sync(None)
+    except GLib.Error as e:
+        # The introspection libraries can be installed without the service itself
+        if e.matches(Gio.dbus_error_quark(), Gio.DBusError.SERVICE_UNKNOWN):
+            raise BackendUnavailable(EDS_MISSING_MESSAGE) from e
+        raise BackendUnavailable(f"Evolution Data Server is not responding: {e.message}") from e
 
 
 def is_source_online(registry, source):
@@ -294,6 +314,130 @@ def ical_time_to_timestamp(ical_time, local_zone=None, fallback_tzid=None, clien
         return ical_time.as_timet_with_zone(ICalGLib.Timezone.get_utc_timezone())
 
 
+def classify_event_day(is_ongoing, is_all_day, start_date, end_date, today_date):
+    """Returns the agenda section an event belongs to."""
+    if is_ongoing or start_date == today_date:
+        return "today"
+    if is_all_day and start_date <= today_date <= end_date:
+        return "today"
+    if start_date == today_date + datetime.timedelta(days=1):
+        return "tomorrow"
+    if start_date < today_date:
+        return "past"
+    return "upcoming"
+
+
+def _call_clockenstein(since_ts, until_ts):
+    """Calls GetEvents on the Clockenstein session service and returns raw event tuples."""
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        reply = bus.call_sync(
+            CLOCKENSTEIN_BUS_NAME, CLOCKENSTEIN_BUS_PATH, CLOCKENSTEIN_BUS_NAME, "GetEvents",
+            GLib.Variant("(xx)", (since_ts, until_ts)), GLib.VariantType("(a(sssbxxx))"),
+            Gio.DBusCallFlags.NONE, CLOCKENSTEIN_TIMEOUT_MS, None
+        )
+    except GLib.Error as e:
+        raise BackendUnavailable(f"The Calendar service is not available: {e.message}") from e
+    return reply.unpack()[0]
+
+
+def get_clockenstein_events(days_ahead=7, include_past_today=False):
+    """
+    Queries events from Clockenstein, in the same format as get_events().
+    The service is read-only and does not expose location, notes or calendar names.
+    """
+    now_dt = datetime.datetime.now()
+    today_date = now_dt.date()
+    current_ts = int(now_dt.timestamp())
+    range_start_ts = int(datetime.datetime.combine(today_date, datetime.time.min).timestamp())
+    range_end_ts = int(datetime.datetime.combine(
+        today_date + datetime.timedelta(days=days_ahead), datetime.time.max).timestamp())
+
+    events = []
+    for uid, color, summary, is_all_day, start_ts, end_ts, _modified in _call_clockenstein(range_start_ts, range_end_ts):
+        start_dt = datetime.datetime.fromtimestamp(start_ts)
+        end_dt = datetime.datetime.fromtimestamp(end_ts)
+        start_date = start_dt.date()
+        # An event ending exactly at midnight does not occupy the following day
+        end_date = datetime.datetime.fromtimestamp(end_ts - 1).date() if end_ts > start_ts else start_date
+        if is_all_day:
+            # All-day events end at the following midnight: use the last second of the last day, as EDS events do
+            end_ts = int(datetime.datetime.combine(end_date, datetime.time.max).timestamp())
+
+        if end_ts < range_start_ts or (end_ts == range_start_ts and start_ts < range_start_ts):
+            continue
+        if not include_past_today and end_ts < current_ts:
+            continue
+
+        is_ongoing = start_ts <= current_ts <= end_ts
+        day_category = classify_event_day(is_ongoing, is_all_day, start_date, end_date, today_date)
+        section_date = today_date if day_category == "today" and start_date < today_date else start_date
+
+        events.append({
+            "uid": uid,
+            "summary": summary or "(Untitled event)",
+            "location": "",
+            "description": "",
+            "all_day": is_all_day,
+            "multi_day": end_date > start_date,
+            "is_recurring": False,
+            "recurrence_id": "",
+            "start_ts": start_ts,
+            "end_ts": end_ts,
+            "date_str": section_date.isoformat(),
+            "start_date_str": start_date.isoformat(),
+            "end_date_str": end_date.isoformat(),
+            "start_time_str": "" if is_all_day else start_dt.strftime("%H:%M"),
+            "end_time_str": "" if is_all_day else end_dt.strftime("%H:%M"),
+            "day_category": day_category,
+            "calendar_uid": "",
+            "calendar_name": "",
+            "calendar_color": validate_hex_color(color),
+            "calendar_writable": False,
+            "is_ongoing": is_ongoing,
+            "is_imminent": not is_ongoing and 0 < (start_ts - current_ts) <= 1800
+        })
+
+    events.sort(key=lambda x: (x["start_ts"], not x["all_day"], x["summary"]))
+
+    return {
+        "status": "success",
+        "source": "clockenstein",
+        "events": events,
+        "calendars": [],
+        "has_online_accounts": False,
+        "total_events": len(events),
+        "today_str": today_date.isoformat()
+    }
+
+
+def has_eds_online_calendars():
+    """Tells whether EDS is installed and has at least one online calendar."""
+    try:
+        registry = get_source_registry()
+    except BackendUnavailable:
+        return False
+    return any(is_source_online(registry, source)
+               for source in registry.list_sources(EDataServer.SOURCE_EXTENSION_CALENDAR))
+
+
+def get_briefing(source="auto", days_ahead=7, include_past_today=False, target_calendar_uids=None):
+    """
+    Retrieves events from the requested source.
+    "auto" prefers EDS when it has an online account, then Clockenstein, then local EDS calendars.
+    """
+    if source == "clockenstein":
+        return get_clockenstein_events(days_ahead, include_past_today)
+
+    if source == "auto" and not has_eds_online_calendars():
+        try:
+            return get_clockenstein_events(days_ahead, include_past_today)
+        except BackendUnavailable:
+            pass  # No Clockenstein either: use the local EDS calendars, or report how to install EDS
+
+    return get_events(days_ahead, include_past_today, target_calendar_uids)
+
+
 def get_events(days_ahead=7, include_past_today=False, target_calendar_uids=None):
     """
     Queries events across enabled calendars for the specified day range.
@@ -443,18 +587,9 @@ def get_events(days_ahead=7, include_past_today=False, target_calendar_uids=None
                 is_imminent = (not is_ongoing and 0 < (ev_start_ts - current_ts) <= 1800)
 
                 # Day classification with support for active multi-day events
-                if is_ongoing:
-                    day_category = "today"
-                elif is_all_day and (ev_start_date <= today_date <= display_end_date):
-                    day_category = "today"
-                elif event_date == today_date:
-                    day_category = "today"
-                elif event_date == today_date + datetime.timedelta(days=1):
-                    day_category = "tomorrow"
-                elif event_date < today_date:
-                    day_category = "past"
-                else:
-                    day_category = "upcoming"
+                day_category = classify_event_day(
+                    is_ongoing, is_all_day, event_date, display_end_date, today_date
+                )
 
                 # Group active multi-day events that started earlier under today's date
                 # so the UI never renders duplicate "TODAY" sections.
@@ -499,6 +634,7 @@ def get_events(days_ahead=7, include_past_today=False, target_calendar_uids=None
 
     return {
         "status": "success",
+        "source": "evolution",
         "events": events,
         "calendars": calendars_info,
         "has_online_accounts": has_online_accounts,
@@ -907,7 +1043,7 @@ def delete_event(calendar_uid, event_uid, recurrence_id=None, mod_type="all"):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Bri3fing EDS Calendar Helper")
+    parser = argparse.ArgumentParser(description="Bri3fing Calendar Helper")
     subparsers = parser.add_subparsers(dest="command")
 
     # Command: calendars
@@ -917,7 +1053,9 @@ def main():
     events_parser = subparsers.add_parser("events", help="Retrieve schedule briefing events")
     events_parser.add_argument("--days", type=int, default=7, help="Number of days ahead to look (default 7)")
     events_parser.add_argument("--include-past", action="store_true", help="Include past events for today")
-    events_parser.add_argument("--calendar", action="append", dest="calendars", help="Filter by calendar UID")
+    events_parser.add_argument("--calendar", action="append", dest="calendars", help="Filter by calendar UID (Evolution only)")
+    events_parser.add_argument("--source", choices=["auto", "evolution", "clockenstein"], default="auto",
+                               help="Calendar service to read from (default auto)")
 
     # Command: add
     add_parser = subparsers.add_parser("add", help="Create a new calendar event")
@@ -961,7 +1099,8 @@ def main():
         result = {"status": "success", "calendars": calendars}
 
     elif args.command == "events":
-        result = get_events(
+        result = get_briefing(
+            source=args.source,
             days_ahead=args.days,
             include_past_today=args.include_past,
             target_calendar_uids=args.calendars
@@ -1013,5 +1152,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BackendUnavailable as err:
+        print(json.dumps({"status": "error", "message": str(err)}, indent=2))
+        sys.exit(1)
 

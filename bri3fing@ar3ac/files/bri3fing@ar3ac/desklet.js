@@ -16,6 +16,10 @@ const Gettext = imports.gettext;
 
 const UUID = "bri3fing@ar3ac";
 
+// Calendar service shipped with Cinnamon 6.8 (Linux Mint 27)
+const CLOCKENSTEIN_BUS_NAME = "org.x.clockenstein.Calendar.Service";
+const CLOCKENSTEIN_BUS_PATH = "/org/x/clockenstein/Calendar/Service";
+
 // Setup gettext domain binding
 Gettext.bindtextdomain(UUID, GLib.build_filenamev([GLib.get_user_data_dir(), "locale"]));
 function _(str) {
@@ -46,6 +50,8 @@ Bri3fingDesklet.prototype = {
         this._cancellable = new Gio.Cancellable();
         this._calendars = [];
         this._events = [];
+        this._source = "evolution";
+        this._clockensteinSignalId = 0;
         this._notifiedEventIds = new Map();
         this._hiddenCalendarUids = new Set();
         this._searchQuery = "";
@@ -65,6 +71,7 @@ Bri3fingDesklet.prototype = {
         this.settings.bindProperty(Settings.BindingDirection.IN, "show-event-location", "showEventLocation", this._onConfigChanged.bind(this));
         this.settings.bindProperty(Settings.BindingDirection.IN, "time-format-24h", "timeFormat24h", this._onConfigChanged.bind(this));
         this.settings.bindProperty(Settings.BindingDirection.IN, "default-calendar-uid", "defaultCalendarUid", () => {});
+        this.settings.bindProperty(Settings.BindingDirection.IN, "calendar-source", "calendarSource", this._onConfigChanged.bind(this));
         this.settings.bindProperty(Settings.BindingDirection.IN, "hidden-calendars", "hiddenCalendarsStr", () => {
             this._parseHiddenCalendars();
             this._renderSchedule({ events: this._events, calendars: this._calendars });
@@ -293,15 +300,45 @@ Bri3fingDesklet.prototype = {
         return `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
     },
 
-    _openCalendarApp: function() {
-        try {
-            Util.trySpawn(["gnome-calendar"]);
-        } catch (e) {
+    _openCalendarApp: function(dateStr) {
+        let clockenstein = ["clockenstein-calendar"];
+        if (dateStr) clockenstein.push(`--date=${dateStr}`);
+        let evolutionApps = [["gnome-calendar"], ["evolution", "-c", "calendar"]];
+        let candidates = this._isClockenstein()
+            ? [clockenstein].concat(evolutionApps)
+            : evolutionApps.concat([clockenstein]);
+
+        for (let argv of candidates) {
             try {
-                Util.trySpawn(["evolution", "-c", "calendar"]);
-            } catch (e2) {
-                Main.notifyError(_("Bri3fing"), _("Could not launch calendar application"));
+                Util.trySpawn(argv);
+                return;
+            } catch (e) {
+                // Not installed: try the next one
             }
+        }
+        Main.notifyError(_("Bri3fing"), _("Could not launch calendar application"));
+    },
+
+    _isClockenstein: function() {
+        return this._source === "clockenstein";
+    },
+
+    // Clockenstein announces every change, so edits made in the Calendar app show up immediately
+    _updateClockensteinWatch: function() {
+        if (this._isClockenstein() && !this._clockensteinSignalId) {
+            this._clockensteinSignalId = Gio.DBus.session.signal_subscribe(
+                CLOCKENSTEIN_BUS_NAME, CLOCKENSTEIN_BUS_NAME, "Changed", CLOCKENSTEIN_BUS_PATH,
+                null, Gio.DBusSignalFlags.NONE, () => this._scheduleDelayedRefresh(500)
+            );
+        } else if (!this._isClockenstein()) {
+            this._removeClockensteinWatch();
+        }
+    },
+
+    _removeClockensteinWatch: function() {
+        if (this._clockensteinSignalId) {
+            Gio.DBus.session.signal_unsubscribe(this._clockensteinSignalId);
+            this._clockensteinSignalId = 0;
         }
     },
 
@@ -353,12 +390,11 @@ Bri3fingDesklet.prototype = {
     },
 
     _updateCalendarsContextMenu: function(calendars) {
-        if (!calendars || calendars.length === 0) return;
-
         if (this._calendarsSubmenu) {
             this._calendarsSubmenu.destroy();
             this._calendarsSubmenu = null;
         }
+        if (!calendars || calendars.length === 0) return;
 
         this._calendarsSubmenu = new PopupMenu.PopupSubMenuMenuItem(_("Visible Calendars"));
 
@@ -384,6 +420,8 @@ Bri3fingDesklet.prototype = {
 
     _checkImminentEventNotifications: function(events) {
         if (this.notifyImminentEvents === false) return;
+        // Cinnamon already shows its own reminders for Clockenstein events
+        if (this._isClockenstein()) return;
         if (!events || events.length === 0) return;
 
         let nowSec = Math.floor(Date.now() / 1000);
@@ -723,7 +761,7 @@ Bri3fingDesklet.prototype = {
         }
 
         let days = this.daysAhead || 14;
-        let args = ["events", "--days", String(days)];
+        let args = ["events", "--days", String(days), "--source", this.calendarSource || "auto"];
         if (this.showPastEvents) {
             args.push("--include-past");
         }
@@ -736,6 +774,8 @@ Bri3fingDesklet.prototype = {
 
             if (result.ok) {
                 let data = result.data;
+                this._source = data.source || "evolution";
+                this._updateClockensteinWatch();
                 this._calendars = data.calendars || [];
                 this._events = data.events || [];
                 this._hasOnlineAccounts = (data.has_online_accounts === true);
@@ -835,7 +875,8 @@ Bri3fingDesklet.prototype = {
         let visibleEvents = this._events.filter(e => !this._hiddenCalendarUids.has(e.calendar_uid));
         let todayCount = visibleEvents.filter(e => e.day_category === "today").length;
 
-        if (!this._hasOnlineAccounts && this._events.length === 0) {
+        let isLocalMode = !this._hasOnlineAccounts && !this._isClockenstein();
+        if (isLocalMode && this._events.length === 0) {
             this.subtitleLabel.set_text(_("No online account connected"));
             return;
         }
@@ -848,7 +889,7 @@ Bri3fingDesklet.prototype = {
             ? timedVisible.find(e => e.start_ts > nowSec && (e.start_ts - nowSec) <= 10800)
             : null;
 
-        let suffix = !this._hasOnlineAccounts ? _("Local mode") : updatedText;
+        let suffix = isLocalMode ? _("Local mode") : updatedText;
         if (this._getUnavailableCalendarNames()) {
             suffix = `⚠ ${_("Some calendars unavailable")}`;
         }
@@ -885,7 +926,10 @@ Bri3fingDesklet.prototype = {
             ? (data.has_online_accounts === true)
             : (this._hasOnlineAccounts === true);
 
-        if (calendars.length === 0 || (!hasOnlineAccounts && rawEvents.length === 0)) {
+        // Clockenstein manages its own accounts, so the Online Accounts onboarding does not apply
+        let isClockenstein = this._isClockenstein();
+
+        if (!isClockenstein && (calendars.length === 0 || (!hasOnlineAccounts && rawEvents.length === 0))) {
             this.scrollView.hide();
             this.messageBox.show();
             this._renderNoCalendarsCard();
@@ -913,7 +957,7 @@ Bri3fingDesklet.prototype = {
             this.messageBox.show();
             if (query) {
                 this._renderNoSearchResultsCard(this._searchQuery);
-            } else if (!hasOnlineAccounts) {
+            } else if (!hasOnlineAccounts && !isClockenstein) {
                 this._renderNoCalendarsCard();
             } else {
                 this._renderEmptySchedule();
@@ -926,7 +970,7 @@ Bri3fingDesklet.prototype = {
         this.scrollView.show();
 
         // If running in local mode (no online accounts synced), show a subtle top notice with a quick connect button
-        if (!hasOnlineAccounts) {
+        if (!hasOnlineAccounts && !isClockenstein) {
             this._renderLocalModeNotice();
         }
 
@@ -1302,7 +1346,7 @@ Bri3fingDesklet.prototype = {
         }
 
         let isReadOnly = (ev.calendar_writable === false);
-        if (isReadOnly) {
+        if (isReadOnly && !this._isClockenstein()) {
             let roLbl = new St.Label({
                 text: `🔒 ${_("Read-only calendar")}`,
                 style: "color: #94a3b8; font-size: 8.5pt; padding-top: 2px;"
@@ -1311,6 +1355,15 @@ Bri3fingDesklet.prototype = {
         }
 
         let buttons = [];
+        if (this._isClockenstein()) {
+            buttons.push({
+                label: _("Open in Calendar"),
+                action: () => {
+                    dlg.close();
+                    this._openCalendarApp(ev.start_date_str);
+                }
+            });
+        }
         if (!isReadOnly) {
             buttons.push(
                 {
@@ -1524,8 +1577,18 @@ Bri3fingDesklet.prototype = {
         desc.clutter_text.set_line_wrap(true);
         card.add_actor(desc);
 
+        if (this._isClockenstein()) {
+            let hint = new St.Label({
+                text: _("To see your Google or CalDAV events here, add your account in the Calendar app."),
+                style_class: "bri3fing-card-desc"
+            });
+            hint.clutter_text.set_line_wrap(true);
+            hint.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD);
+            card.add_actor(hint);
+        }
+
         let addBtn = new St.Button({
-            label: _("+ Create New Event"),
+            label: this._isClockenstein() ? _("Open Calendar") : _("+ Create New Event"),
             style_class: "bri3fing-secondary-button"
         });
         addBtn.connect("clicked", () => this._showAddEventDialog());
@@ -1608,6 +1671,11 @@ Bri3fingDesklet.prototype = {
     },
 
     _showAddEventDialog: function() {
+        // The Clockenstein service is read-only: events are created in the Calendar app
+        if (this._isClockenstein()) {
+            this._openCalendarApp();
+            return;
+        }
         this._showEventFormDialog({ mode: "create" });
     },
 
@@ -2132,6 +2200,11 @@ Bri3fingDesklet.prototype = {
     },
 
     _openOnlineAccounts: function() {
+        // Clockenstein accounts are added from the Calendar app
+        if (this._isClockenstein()) {
+            this._openCalendarApp();
+            return;
+        }
         try {
             Util.spawn(["cinnamon-settings", "online-accounts"]);
             this._startOnlineAccountsWatcher();
@@ -2163,6 +2236,7 @@ Bri3fingDesklet.prototype = {
     on_desklet_removed: function() {
         this._isRemoved = true;
         this._cancellable.cancel();
+        this._removeClockensteinWatch();
         if (this._timeoutId) {
             Mainloop.source_remove(this._timeoutId);
             this._timeoutId = null;

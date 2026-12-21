@@ -36,6 +36,7 @@
       "type": "section",
       "title": "Synchronization & Calendar",
       "keys": [
+        "calendar-source",
         "refresh-interval",
         "default-calendar-uid",
         "hidden-calendars"
@@ -98,6 +99,17 @@
     "type": "switch",
     "default": true,
     "description": "Use 24-hour time format (e.g. 14:30 vs 2:30 PM)"
+  },
+  "calendar-source": {
+    "type": "combobox",
+    "default": "auto",
+    "options": {
+      "Automatic": "auto",
+      "Evolution / Online Accounts": "evolution",
+      "Calendar app (Cinnamon 6.8+)": "clockenstein"
+    },
+    "description": "Calendar source",
+    "tooltip": "Automatic uses Online Accounts when connected, otherwise the Calendar app. Creating and editing events in the desklet requires Evolution / Online Accounts."
   },
   "refresh-interval": {
     "type": "spinbutton",

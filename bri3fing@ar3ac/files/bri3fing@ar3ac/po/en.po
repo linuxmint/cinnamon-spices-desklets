@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: bri3fing@ar3ac 1.1.1\n"
+"Project-Id-Version: bri3fing@ar3ac 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-25 07:37+0100\n"
 "PO-Revision-Date: 2026-10-25 07:26+0100\n"
@@ -502,8 +502,8 @@ msgstr "%dh %dm"
 msgid "+1 week"
 msgstr "+1 week"
 
-msgid "A Cinnamon desklet for your daily schedule briefing and fast event creation synced with Google Calendar via GNOME Online Accounts / EDS"
-msgstr "A Cinnamon desklet for your daily schedule briefing and fast event creation synced with Google Calendar via GNOME Online Accounts / EDS"
+msgid "A Cinnamon desklet for your daily schedule briefing, synced with Google Calendar and CalDAV via the Linux Mint Calendar app or Evolution / Online Accounts"
+msgstr "A Cinnamon desklet for your daily schedule briefing, synced with Google Calendar and CalDAV via the Linux Mint Calendar app or Evolution / Online Accounts"
 
 msgid "Appearance"
 msgstr "Appearance"
@@ -652,3 +652,31 @@ msgstr "Multi-day event: its length in days is kept when you change the start da
 #: desklet.js
 msgid "The date of an entire series cannot be changed here. Choose \"This Occurrence\" or use your calendar app."
 msgstr "The date of an entire series cannot be changed here. Choose \"This Occurrence\" or use your calendar app."
+
+#: desklet.js
+msgid "Open in Calendar"
+msgstr "Open in Calendar"
+
+#: desklet.js
+msgid "To see your Google or CalDAV events here, add your account in the Calendar app."
+msgstr "To see your Google or CalDAV events here, add your account in the Calendar app."
+
+#: settings-schema.json
+msgid "Automatic"
+msgstr "Automatic"
+
+#: settings-schema.json
+msgid "Evolution / Online Accounts"
+msgstr "Evolution / Online Accounts"
+
+#: settings-schema.json
+msgid "Calendar app (Cinnamon 6.8+)"
+msgstr "Calendar app (Cinnamon 6.8+)"
+
+#: settings-schema.json
+msgid "Calendar source"
+msgstr "Calendar source"
+
+#: settings-schema.json
+msgid "Automatic uses Online Accounts when connected, otherwise the Calendar app. Creating and editing events in the desklet requires Evolution / Online Accounts."
+msgstr "Automatic uses Online Accounts when connected, otherwise the Calendar app. Creating and editing events in the desklet requires Evolution / Online Accounts."
