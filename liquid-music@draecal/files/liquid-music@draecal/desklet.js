@@ -4,11 +4,10 @@ const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const Clutter = imports.gi.Clutter;
 const GdkPixbuf = imports.gi.GdkPixbuf;
+const MprisPlayer = imports.misc.mprisPlayer;
+const AlbumArt = imports.misc.albumArt;
 
-const MPRIS_PREFIX = 'org.mpris.MediaPlayer2.';
-const PLAYER_IFACE = 'org.mpris.MediaPlayer2.Player';
-const PROPS_IFACE = 'org.freedesktop.DBus.Properties';
-const CACHE_PATH = GLib.build_filenamev([GLib.get_tmp_dir(), 'apple-music-desklet-cover']);
+const COVER_SIZE = 300;
 const PROGRESS_WIDTH = 288;
 const VOL_WIDTH = 230;
 
@@ -33,15 +32,27 @@ function unpackVariant(val) {
 class AppleMusicDesklet extends Desklet.Desklet {
     constructor(metadata, deskletId) {
         super(metadata, deskletId);
-        this._activeBus = null;
-        this._proxy = null;
-        this._dbusProxy = null;
-        this._dbusSignalId = 0;
-        this._propsChangedId = 0;
-        this._gSignalId = 0;
+        this._removed = false;
+
+        this._playerManager = null;
+        this._playerAddedId = 0;
+        this._playerRemovedId = 0;
+        this._watchedPlayers = new Map();
+
+        this._player = null;
+        this._mediaServerPlayer = null;
+        this._prop = null;
+        this._playerIface = null;
+        this._statusChangedId = 0;
+        this._metadataChangedId = 0;
+        this._closedId = 0;
+        this._propChangedId = 0;
+        this._seekedId = 0;
+
+        this._artLoader = new AlbumArt.AlbumArtLoader();
+        this._tintRequestId = 0;
 
         this._currentArtUrl = '';
-        this._artRequestId = 0;
         this._trackId = null;
         this._lastTitle = '';
         this._lastArtist = '';
@@ -59,10 +70,7 @@ class AppleMusicDesklet extends Desklet.Desklet {
         this._skipRefreshId = 0;
 
         this._buildUI();
-        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
-            this._watchDBus();
-            return GLib.SOURCE_REMOVE;
-        });
+        this._initMpris();
     }
 
     _createSlider(bgClass, fillClass, fixedWidth, onRatioChange, onDragStateChange = null) {
@@ -237,7 +245,9 @@ class AppleMusicDesklet extends Desklet.Desklet {
 
         this._shuffleBtn = this._createControlButton('media-playlist-shuffle-symbolic', 15, () => this._toggleShuffle(), 'am-btn-secondary');
         this._prevBtn = this._createControlButton('media-skip-backward-symbolic', 18, () => this._skipTrack('Previous'));
-        this._playBtn = this._createControlButton('media-playback-start-symbolic', 22, () => this._callMethod('PlayPause'), 'am-btn am-btn-play');
+        this._playBtn = this._createControlButton('media-playback-start-symbolic', 22, () => {
+            if (this._player) this._player.playPause();
+        }, 'am-btn am-btn-play');
         this._nextBtn = this._createControlButton('media-skip-forward-symbolic', 18, () => this._skipTrack('Next'));
         this._loopBtn = this._createControlButton('media-playlist-repeat-symbolic', 15, () => this._cycleLoopStatus(), 'am-btn-secondary');
 
@@ -295,97 +305,183 @@ class AppleMusicDesklet extends Desklet.Desklet {
         return btn;
     }
 
-    _watchDBus() {
-        try {
-            this._dbusProxy = Gio.DBusProxy.new_for_bus_sync(
-                Gio.BusType.SESSION,
-                Gio.DBusProxyFlags.NONE,
-                null,
-                'org.freedesktop.DBus',
-                '/org/freedesktop/DBus',
-                'org.freedesktop.DBus',
-                null
-            );
+    _isPreferredCider(player) {
+        if (!player) return false;
+        let bus = (player.getBusName() || '').toLowerCase();
+        let id = (player.getIdentity() || '').toLowerCase();
+        return bus.includes('cider') || id.includes('cider');
+    }
 
-            this._dbusSignalId = this._dbusProxy.connect('g-signal', (proxy, sender, signalName, params) => {
-                if (signalName === 'NameOwnerChanged') {
-                    let [name, oldOwner, newOwner] = unpackVariant(params);
-                    if (name && name.startsWith(MPRIS_PREFIX)) {
-                        if (newOwner) {
-                            if (!this._activeBus || name.toLowerCase().includes('cider')) {
-                                this._connectPlayer(name);
-                            }
-                        } else if (!newOwner && name === this._activeBus) {
-                            this._disconnectPlayer();
-                            this._findActivePlayer();
-                        }
-                    }
+    _selectBestPlayer() {
+        if (!this._playerManager) return null;
+        let ready = this._playerManager.getPlayers().filter(p => p && p.isReady());
+        if (ready.length === 0) return null;
+
+        let ciderPlaying = ready.find(p => this._isPreferredCider(p) && p.isPlaying());
+        if (ciderPlaying) return ciderPlaying;
+
+        let ciderAny = ready.find(p => this._isPreferredCider(p));
+        if (ciderAny) return ciderAny;
+
+        let anyPlaying = ready.find(p => p.isPlaying());
+        if (anyPlaying) return anyPlaying;
+
+        return this._playerManager.getBestControllablePlayer()
+            || this._playerManager.getBestPlayer()
+            || ready[0];
+    }
+
+    _watchPlayer(player) {
+        if (!player || this._watchedPlayers.has(player)) return;
+        let statusId = player.connect('status-changed', () => this._onWatchedPlayerStatusChanged(player));
+        let closedId = player.connect('closed', () => this._unwatchPlayer(player));
+        this._watchedPlayers.set(player, { statusId, closedId });
+    }
+
+    _unwatchPlayer(player) {
+        let entry = this._watchedPlayers.get(player);
+        if (!entry) return;
+        this._watchedPlayers.delete(player);
+        player.disconnect(entry.statusId);
+        player.disconnect(entry.closedId);
+    }
+
+    _onWatchedPlayerStatusChanged(player) {
+        if (this._removed || player === this._player) return;
+        if (!this._player) {
+            this._connectPlayer(player);
+            return;
+        }
+        if (player.isPlaying()
+            && (!this._isPlaying || this._isPreferredCider(player))
+            && !(this._isPlaying && this._isPreferredCider(this._player))) {
+            this._connectPlayer(player);
+        }
+    }
+
+    _initMpris() {
+        try {
+            this._playerManager = MprisPlayer.getMprisPlayerManager();
+
+            this._playerAddedId = this._playerManager.connect('player-added', (manager, player) => {
+                if (this._removed || !player) return;
+                this._watchPlayer(player);
+
+                if (!this._player
+                    || (this._isPreferredCider(player) && !this._isPreferredCider(this._player))
+                    || (!this._isPlaying && player.isPlaying() && !this._isPreferredCider(this._player))) {
+                    this._connectPlayer(player);
                 }
             });
 
-            this._findActivePlayer();
-        } catch (e) {
-            global.logError('liquid-music@draecal DBus watch error: ' + e);
-        }
-    }
+            this._playerRemovedId = this._playerManager.connect('player-removed', (manager, busName, owner) => {
+                if (this._removed) return;
+                if (this._player && (this._player.getOwner() === owner || this._player.getBusName() === busName)) {
+                    this._disconnectPlayer();
+                    let next = this._selectBestPlayer();
+                    if (next) this._connectPlayer(next);
+                }
+            });
 
-    _findActivePlayer() {
-        try {
-            let [names] = this._dbusProxy.call_sync('ListNames', null, Gio.DBusCallFlags.NONE, -1, null).deep_unpack();
-            let mprisNames = names.filter(n => n.startsWith(MPRIS_PREFIX));
-            if (mprisNames.length > 0) {
-                let ciderBus = mprisNames.find(n => n.toLowerCase().includes('cider'));
-                this._connectPlayer(ciderBus || mprisNames[0]);
+            for (let p of this._playerManager.getPlayers()) {
+                if (p && p.isReady()) {
+                    this._watchPlayer(p);
+                }
+            }
+
+            let initial = this._selectBestPlayer();
+            if (initial) {
+                this._connectPlayer(initial);
             }
         } catch (e) {
-            global.logError('liquid-music@draecal ListNames error: ' + e);
+            global.logError('liquid-music@draecal MPRIS init error: ' + e);
         }
     }
 
-    _connectPlayer(busName) {
-        this._disconnectPlayer();
-        this._activeBus = busName;
+    _connectPlayer(player) {
+        if (this._removed || !player || !player.isReady()) return;
 
-        let rawName = busName.replace(MPRIS_PREFIX, '').split('.')[0];
-        let labelName = rawName.toLowerCase().includes('cider') ? 'APPLE MUSIC' : rawName.toUpperCase();
+        this._disconnectPlayer();
+        this._watchPlayer(player);
+
+        this._player = player;
+        this._mediaServerPlayer = player.getMediaServerPlayerProxy();
+        this._prop = player.getPropertiesProxy();
+        this._playerIface = this._mediaServerPlayer ? this._mediaServerPlayer.g_interface_name : null;
+
+        let identity = player.getIdentity();
+        let labelName;
+        if (this._isPreferredCider(player)) {
+            labelName = 'APPLE MUSIC';
+        } else if (identity) {
+            labelName = identity.toUpperCase();
+        } else {
+            let parts = (player.getBusName() || '').split('.');
+            labelName = (parts[3] || 'MUSIC').toUpperCase();
+        }
         this._badge.set_text(labelName);
 
-        try {
-            this._proxy = Gio.DBusProxy.new_for_bus_sync(
-                Gio.BusType.SESSION,
-                Gio.DBusProxyFlags.NONE,
-                null,
-                busName,
-                '/org/mpris/MediaPlayer2',
-                PLAYER_IFACE,
-                null
-            );
+        this._statusChangedId = player.connect('status-changed', () => {
+            if (!this._removed && this._player === player) {
+                this._syncPlaybackStatus();
+            }
+        });
 
-            this._propsChangedId = this._proxy.connect('g-properties-changed', (proxy, changed, invalidated) => {
-                let unpacked = unpackVariant(changed);
+        this._metadataChangedId = player.connect('metadata-changed', () => {
+            if (!this._removed && this._player === player) {
+                this._syncMetadataFromPlayer();
+            }
+        });
+
+        this._closedId = player.connect('closed', () => {
+            if (this._removed || this._player !== player) return;
+            this._disconnectPlayer();
+            let next = this._selectBestPlayer();
+            if (next) this._connectPlayer(next);
+        });
+
+        if (this._prop) {
+            this._propChangedId = this._prop.connectSignal('PropertiesChanged', (proxy, sender, [iface, props]) => {
+                if (this._removed || this._player !== player || !props) return;
+                let unpacked = unpackVariant(props);
                 this._applyUnpackedProperties(unpacked);
                 if (!this._isSeeking && GLib.get_monotonic_time() >= this._seekLockUntil) {
                     this._syncPositionFromDBus();
                 }
             });
+        }
 
-            this._gSignalId = this._proxy.connect('g-signal', (proxy, sender, signalName, params) => {
-                if (signalName === 'Seeked') {
-                    if (!this._isSeeking && GLib.get_monotonic_time() >= this._seekLockUntil) {
-                        let [pos] = unpackVariant(params);
-                        this._positionUs = Number(pos);
-                        this._renderProgress();
-                    }
+        if (this._mediaServerPlayer) {
+            this._seekedId = this._mediaServerPlayer.connectSignal('Seeked', (proxy, sender, params) => {
+                if (this._removed || this._player !== player) return;
+                if (!this._isSeeking && GLib.get_monotonic_time() >= this._seekLockUntil) {
+                    let pos = Array.isArray(params) ? params[0] : params;
+                    this._positionUs = Number(pos) || 0;
+                    this._renderProgress();
                 }
             });
-
-            this._updateMetadataFromCache();
-            this._fetchFreshMetadataFromDBus();
-            this._syncPositionFromDBus();
-            this._startTicker();
-        } catch (e) {
-            global.logError('liquid-music@draecal connect error: ' + e);
         }
+
+        this._syncPlaybackStatus();
+        this._syncMetadataFromPlayer();
+
+        if (this._mediaServerPlayer) {
+            let cachedProps = {};
+            if (this._mediaServerPlayer.Shuffle !== undefined && this._mediaServerPlayer.Shuffle !== null) {
+                cachedProps['Shuffle'] = this._mediaServerPlayer.Shuffle;
+            }
+            if (this._mediaServerPlayer.LoopStatus) {
+                cachedProps['LoopStatus'] = this._mediaServerPlayer.LoopStatus;
+            }
+            if (this._mediaServerPlayer.Volume !== undefined && this._mediaServerPlayer.Volume !== null) {
+                cachedProps['Volume'] = this._mediaServerPlayer.Volume;
+            }
+            this._applyUnpackedProperties(cachedProps);
+        }
+
+        this._fetchFreshPropertiesFromDBus();
+        this._syncPositionFromDBus();
+        this._startTicker();
     }
 
     _disconnectPlayer() {
@@ -394,18 +490,30 @@ class AppleMusicDesklet extends Desklet.Desklet {
             GLib.source_remove(this._skipRefreshId);
             this._skipRefreshId = 0;
         }
-        if (this._proxy && this._propsChangedId) {
-            this._proxy.disconnect(this._propsChangedId);
+        if (this._player) {
+            if (this._statusChangedId) this._player.disconnect(this._statusChangedId);
+            if (this._metadataChangedId) this._player.disconnect(this._metadataChangedId);
+            if (this._closedId) this._player.disconnect(this._closedId);
         }
-        if (this._proxy && this._gSignalId) {
-            this._proxy.disconnect(this._gSignalId);
+        if (this._prop && this._propChangedId) {
+            this._prop.disconnectSignal(this._propChangedId);
         }
-        this._activeBus = null;
-        this._proxy = null;
-        this._propsChangedId = 0;
-        this._gSignalId = 0;
+        if (this._mediaServerPlayer && this._seekedId) {
+            this._mediaServerPlayer.disconnectSignal(this._seekedId);
+        }
+
+        this._player = null;
+        this._mediaServerPlayer = null;
+        this._prop = null;
+        this._playerIface = null;
+        this._statusChangedId = 0;
+        this._metadataChangedId = 0;
+        this._closedId = 0;
+        this._propChangedId = 0;
+        this._seekedId = 0;
+
         this._currentArtUrl = '';
-        this._artRequestId++;
+        this._tintRequestId++;
         this._trackId = null;
         this._lastTitle = '';
         this._lastArtist = '';
@@ -434,18 +542,19 @@ class AppleMusicDesklet extends Desklet.Desklet {
         this._stopTicker();
         let syncCounter = 0;
         this._tickId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
-            if (!this._activeBus) return GLib.SOURCE_REMOVE;
+            if (this._removed || !this._player) {
+                this._tickId = 0;
+                return GLib.SOURCE_REMOVE;
+            }
             if (this._isPlaying && !this._isSeeking) {
                 this._positionUs = Math.min(this._positionUs + 1000000, this._lengthUs || this._positionUs + 1000000);
                 this._renderProgress();
-            }
-            syncCounter++;
-            if (syncCounter % 2 === 0) {
-                this._fetchFreshMetadataFromDBus();
-            }
-            if (syncCounter >= 4 && !this._isSeeking && GLib.get_monotonic_time() >= this._seekLockUntil) {
-                syncCounter = 0;
-                this._syncPositionFromDBus();
+                syncCounter++;
+                if (syncCounter >= 4 && GLib.get_monotonic_time() >= this._seekLockUntil) {
+                    syncCounter = 0;
+                    this._fetchFreshMetadataFromDBus();
+                    this._syncPositionFromDBus();
+                }
             }
             return GLib.SOURCE_CONTINUE;
         });
@@ -459,8 +568,21 @@ class AppleMusicDesklet extends Desklet.Desklet {
     }
 
     _skipTrack(direction) {
-        if (!this._proxy) return;
-        this._proxy.call(direction, null, Gio.DBusCallFlags.NONE, -1, null, null);
+        if (!this._player || !this._mediaServerPlayer) return;
+
+        if (direction === 'Next') {
+            if (this._player.canGoNext()) {
+                this._player.next();
+            } else {
+                this._mediaServerPlayer.NextRemote();
+            }
+        } else if (direction === 'Previous') {
+            if (this._player.canGoPrevious()) {
+                this._player.previous();
+            } else {
+                this._mediaServerPlayer.PreviousRemote();
+            }
+        }
 
         if (this._skipRefreshId) {
             GLib.source_remove(this._skipRefreshId);
@@ -468,6 +590,10 @@ class AppleMusicDesklet extends Desklet.Desklet {
         }
         let attempts = 0;
         this._skipRefreshId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
+            if (this._removed || !this._player) {
+                this._skipRefreshId = 0;
+                return GLib.SOURCE_REMOVE;
+            }
             attempts++;
             this._fetchFreshMetadataFromDBus();
             this._syncPositionFromDBus();
@@ -479,85 +605,59 @@ class AppleMusicDesklet extends Desklet.Desklet {
         });
     }
 
-    _fetchFreshMetadataFromDBus() {
-        if (!this._activeBus) return;
-        Gio.DBus.session.call(
-            this._activeBus,
-            '/org/mpris/MediaPlayer2',
-            PROPS_IFACE,
-            'Get',
-            new GLib.Variant('(ss)', [PLAYER_IFACE, 'Metadata']),
-            null,
-            Gio.DBusCallFlags.NONE,
-            -1,
-            null,
-            (conn, res) => {
-                try {
-                    let raw = conn.call_finish(res);
-                    let unpacked = unpackVariant(raw);
-                    let meta = Array.isArray(unpacked) ? unpacked[0] : unpacked;
-                    if (meta && typeof meta === 'object') {
-                        this._applyMetadataDict(meta);
-                    }
-                } catch (e) {
-                    // Ignore transient D-Bus errors during track switch
-                }
+    _fetchFreshPropertiesFromDBus() {
+        if (!this._prop || !this._playerIface) return;
+        let player = this._player;
+        this._prop.GetAllRemote(this._playerIface, (value, error) => {
+            if (this._removed || this._player !== player || error || !value || !value[0]) return;
+            let unpacked = unpackVariant(value[0]);
+            if (unpacked && typeof unpacked === 'object') {
+                this._applyUnpackedProperties(unpacked);
             }
-        );
+        });
+    }
+
+    _fetchFreshMetadataFromDBus() {
+        if (!this._prop || !this._playerIface) return;
+        let player = this._player;
+        this._prop.GetRemote(this._playerIface, 'Metadata', (value, error) => {
+            if (this._removed || this._player !== player || error || !value || !value[0]) return;
+            let meta = unpackVariant(value[0]);
+            if (meta && typeof meta === 'object') {
+                this._applyMetadataDict(meta);
+            }
+        });
     }
 
     _syncPositionFromDBus() {
-        if (!this._activeBus || this._isSeeking) return;
+        if (!this._prop || !this._playerIface || this._isSeeking) return;
         if (GLib.get_monotonic_time() < this._seekLockUntil) return;
 
-        Gio.DBus.session.call(
-            this._activeBus,
-            '/org/mpris/MediaPlayer2',
-            PROPS_IFACE,
-            'Get',
-            new GLib.Variant('(ss)', [PLAYER_IFACE, 'Position']),
-            null,
-            Gio.DBusCallFlags.NONE,
-            -1,
-            null,
-            (conn, res) => {
-                try {
-                    if (this._isSeeking || GLib.get_monotonic_time() < this._seekLockUntil) return;
-                    let unpacked = unpackVariant(conn.call_finish(res));
-                    let pos = Number(Array.isArray(unpacked) ? unpacked[0] : unpacked);
+        let player = this._player;
+        this._prop.GetRemote(this._playerIface, 'Position', (value, error) => {
+            if (this._removed || this._player !== player || error || !value || !value[0]) return;
+            if (this._isSeeking || GLib.get_monotonic_time() < this._seekLockUntil) return;
 
-                    if (pos === 0 && this._isPlaying && this._positionUs > 2000000) {
-                        return;
-                    }
+            let pos = Number(unpackVariant(value[0]));
+            if (!Number.isFinite(pos)) return;
 
-                    let driftUs = Math.abs(pos - this._positionUs);
-                    if (this._isPlaying && driftUs < 3500000) {
-                        return;
-                    }
-
-                    this._positionUs = pos;
-                    this._renderProgress();
-                } catch (e) {
-                    // Ignore when player does not report position
-                }
+            if (pos === 0 && this._isPlaying && this._positionUs > 2000000) {
+                return;
             }
-        );
+
+            let driftUs = Math.abs(pos - this._positionUs);
+            if (this._isPlaying && driftUs < 3500000) {
+                return;
+            }
+
+            this._positionUs = pos;
+            this._renderProgress();
+        });
     }
 
     _setDBusProperty(propName, variantVal) {
-        if (!this._activeBus) return;
-        Gio.DBus.session.call(
-            this._activeBus,
-            '/org/mpris/MediaPlayer2',
-            PROPS_IFACE,
-            'Set',
-            new GLib.Variant('(ssv)', [PLAYER_IFACE, propName, variantVal]),
-            null,
-            Gio.DBusCallFlags.NONE,
-            -1,
-            null,
-            null
-        );
+        if (!this._prop || !this._playerIface) return;
+        this._prop.SetRemote(this._playerIface, propName, variantVal, () => {});
     }
 
     _formatTime(us) {
@@ -593,40 +693,29 @@ class AppleMusicDesklet extends Desklet.Desklet {
     }
 
     _commitSeek(ratio) {
-        if (!this._proxy || this._lengthUs <= 0) return;
+        if (!this._mediaServerPlayer || this._lengthUs <= 0) return;
         let targetUs = Math.floor(ratio * this._lengthUs);
         let previousUs = this._positionUs;
+        let offsetUs = targetUs - previousUs;
 
         this._seekLockUntil = GLib.get_monotonic_time() + 4000000;
         this._positionUs = targetUs;
         this._renderProgress();
 
-        let trackPath = (this._trackId && typeof this._trackId === 'string' && this._trackId.startsWith('/'))
-            ? this._trackId
-            : '/org/mpris/MediaPlayer2/TrackList/NoTrack';
+        let hasValidPath = (typeof this._trackId === 'string'
+            && this._trackId.length > 0
+            && GLib.Variant.is_object_path(this._trackId));
 
-        this._proxy.call(
-            'SetPosition',
-            new GLib.Variant('(ox)', [trackPath, targetUs]),
-            Gio.DBusCallFlags.NONE,
-            -1,
-            null,
-            (proxy, res) => {
-                try {
-                    proxy.call_finish(res);
-                } catch (e) {
-                    let offsetUs = targetUs - previousUs;
-                    this._proxy.call(
-                        'Seek',
-                        new GLib.Variant('(x)', [offsetUs]),
-                        Gio.DBusCallFlags.NONE,
-                        -1,
-                        null,
-                        null
-                    );
+        if (hasValidPath) {
+            let playerProxy = this._mediaServerPlayer;
+            playerProxy.SetPositionRemote(this._trackId, targetUs, (result, error) => {
+                if (error && !this._removed && this._mediaServerPlayer === playerProxy) {
+                    playerProxy.SeekRemote(offsetUs);
                 }
-            }
-        );
+            });
+        } else {
+            this._mediaServerPlayer.SeekRemote(offsetUs);
+        }
     }
 
     _toggleMute() {
@@ -655,46 +744,74 @@ class AppleMusicDesklet extends Desklet.Desklet {
     }
 
     _applyDynamicTint(filePath) {
-        try {
-            let pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(filePath, 16, 16, false);
-            let pixels = pixbuf.get_pixels();
-            let channels = pixbuf.get_n_channels();
-            let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        let tintId = ++this._tintRequestId;
+        let file = Gio.File.new_for_path(filePath);
 
-            for (let i = 0; i < pixels.length; i += channels) {
-                rSum += pixels[i];
-                gSum += pixels[i + 1];
-                bSum += pixels[i + 2];
-                count++;
+        file.read_async(GLib.PRIORITY_DEFAULT, null, (f, res) => {
+            let stream;
+            try {
+                stream = f.read_finish(res);
+            } catch (e) {
+                if (!this._removed && tintId === this._tintRequestId) {
+                    this._card.set_style('');
+                }
+                return;
             }
 
-            if (count > 0) {
-                let avgR = rSum / count;
-                let avgG = gSum / count;
-                let avgB = bSum / count;
-
-                let topR = Math.min(255, Math.round(avgR * 0.45 + 140));
-                let topG = Math.min(255, Math.round(avgG * 0.45 + 140));
-                let topB = Math.min(255, Math.round(avgB * 0.45 + 145));
-
-                let botR = Math.round(avgR * 0.32 + 16);
-                let botG = Math.round(avgG * 0.32 + 16);
-                let botB = Math.round(avgB * 0.32 + 20);
-
-                let brdR = Math.min(255, Math.round(avgR * 0.35 + 165));
-                let brdG = Math.min(255, Math.round(avgG * 0.35 + 165));
-                let brdB = Math.min(255, Math.round(avgB * 0.35 + 170));
-
-                this._card.set_style(
-                    `background-gradient-direction: vertical; ` +
-                    `background-gradient-start: rgba(${topR}, ${topG}, ${topB}, 0.34); ` +
-                    `background-gradient-end: rgba(${botR}, ${botG}, ${botB}, 0.58); ` +
-                    `border-color: rgba(${brdR}, ${brdG}, ${brdB}, 0.36);`
-                );
+            if (this._removed || tintId !== this._tintRequestId) {
+                stream.close_async(GLib.PRIORITY_DEFAULT, null, null);
+                return;
             }
-        } catch (e) {
-            this._card.set_style('');
-        }
+
+            GdkPixbuf.Pixbuf.new_from_stream_at_scale_async(stream, 16, 16, false, null, (src, pixRes) => {
+                stream.close_async(GLib.PRIORITY_DEFAULT, null, null);
+
+                try {
+                    let pixbuf = GdkPixbuf.Pixbuf.new_from_stream_finish(pixRes);
+                    if (this._removed || tintId !== this._tintRequestId) return;
+
+                    let pixels = pixbuf.get_pixels();
+                    let channels = pixbuf.get_n_channels();
+                    let rSum = 0, gSum = 0, bSum = 0, count = 0;
+
+                    for (let i = 0; i < pixels.length; i += channels) {
+                        rSum += pixels[i];
+                        gSum += pixels[i + 1];
+                        bSum += pixels[i + 2];
+                        count++;
+                    }
+
+                    if (count > 0) {
+                        let avgR = rSum / count;
+                        let avgG = gSum / count;
+                        let avgB = bSum / count;
+
+                        let topR = Math.min(255, Math.round(avgR * 0.45 + 140));
+                        let topG = Math.min(255, Math.round(avgG * 0.45 + 140));
+                        let topB = Math.min(255, Math.round(avgB * 0.45 + 145));
+
+                        let botR = Math.round(avgR * 0.32 + 16);
+                        let botG = Math.round(avgG * 0.32 + 16);
+                        let botB = Math.round(avgB * 0.32 + 20);
+
+                        let brdR = Math.min(255, Math.round(avgR * 0.35 + 165));
+                        let brdG = Math.min(255, Math.round(avgG * 0.35 + 165));
+                        let brdB = Math.min(255, Math.round(avgB * 0.35 + 170));
+
+                        this._card.set_style(
+                            `background-gradient-direction: vertical; ` +
+                            `background-gradient-start: rgba(${topR}, ${topG}, ${topB}, 0.34); ` +
+                            `background-gradient-end: rgba(${botR}, ${botG}, ${botB}, 0.58); ` +
+                            `border-color: rgba(${brdR}, ${brdG}, ${brdB}, 0.36);`
+                        );
+                    }
+                } catch (e) {
+                    if (!this._removed && tintId === this._tintRequestId) {
+                        this._card.set_style('');
+                    }
+                }
+            });
+        });
     }
 
     _resetCover() {
@@ -704,9 +821,10 @@ class AppleMusicDesklet extends Desklet.Desklet {
     }
 
     _applyLocalCover(filePath) {
+        let escapedPath = filePath.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         this._cover.set_child(null);
         this._cover.set_style('');
-        this._cover.set_style(`background-image: url("${filePath}"); background-size: cover;`);
+        this._cover.set_style(`background-image: url("${escapedPath}"); background-size: cover;`);
         this._applyDynamicTint(filePath);
     }
 
@@ -717,60 +835,50 @@ class AppleMusicDesklet extends Desklet.Desklet {
             return;
         }
 
-        if (artUrl === this._currentArtUrl) {
+        let cleanUrl = artUrl
+            .replace('{w}', String(COVER_SIZE))
+            .replace('{h}', String(COVER_SIZE));
+
+        if (this._player && this._player.getIdentity().toLowerCase() === 'spotify') {
+            cleanUrl = cleanUrl.replace('open.spotify.com', 'i.scdn.co');
+        }
+
+        if (cleanUrl === this._currentArtUrl) {
             return;
         }
-        this._currentArtUrl = artUrl;
-        let requestId = ++this._artRequestId;
+        this._currentArtUrl = cleanUrl;
 
-        if (artUrl.startsWith('file://')) {
-            try {
-                let path = GLib.filename_from_uri(artUrl)[0];
-                this._applyLocalCover(path);
-            } catch (e) {
+        this._artLoader.load(cleanUrl, COVER_SIZE, (imageActor, localPath) => {
+            if (imageActor) {
+                imageActor.destroy();
+            }
+            if (this._removed || this._currentArtUrl !== cleanUrl) {
+                return;
+            }
+            if (localPath) {
+                this._applyLocalCover(localPath);
+            } else {
                 this._resetCover();
             }
-            return;
-        }
+        });
+    }
 
-        if (artUrl.startsWith('http://') || artUrl.startsWith('https://')) {
-            let cleanUrl = artUrl.replace('{w}', '300').replace('{h}', '300');
-            let remoteFile = Gio.File.new_for_uri(cleanUrl);
-            let localFile = Gio.File.new_for_path(`${CACHE_PATH}_${requestId}.img`);
+    _syncPlaybackStatus() {
+        if (!this._player) return;
+        this._isPlaying = this._player.isPlaying();
+        let playIcon = this._isPlaying ? 'media-playback-pause-symbolic' : 'media-playback-start-symbolic';
+        this._playBtn.get_child().set_icon_name(playIcon);
+    }
 
-            remoteFile.copy_async(
-                localFile,
-                Gio.FileCopyFlags.OVERWRITE,
-                GLib.PRIORITY_DEFAULT,
-                null,
-                null,
-                (source, res) => {
-                    try {
-                        source.copy_finish(res);
-                        if (requestId === this._artRequestId) {
-                            this._applyLocalCover(localFile.get_path());
-                        }
-                        let prevFile = Gio.File.new_for_path(`${CACHE_PATH}_${requestId - 1}.img`);
-                        prevFile.delete_async(GLib.PRIORITY_DEFAULT, null, (f, delRes) => {
-                            try {
-                                f.delete_finish(delRes);
-                            } catch (e) {
-                                if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
-                                    global.logError('liquid-music@draecal cache cleanup error: ' + e);
-                                }
-                            }
-                        });
-                    } catch (e) {
-                        if (requestId === this._artRequestId) {
-                            this._resetCover();
-                        }
-                    }
-                }
-            );
-            return;
-        }
-
-        this._resetCover();
+    _syncMetadataFromPlayer() {
+        if (!this._player) return;
+        this._applyTrackFields(
+            this._player.getTrackId() || this._trackId,
+            this._player.getTitle() || '',
+            this._player.getArtist() || '',
+            this._player.getProcessedArtUrl() || '',
+            this._player.getLength() || this._lengthUs
+        );
     }
 
     _applyUnpackedProperties(props) {
@@ -815,6 +923,10 @@ class AppleMusicDesklet extends Desklet.Desklet {
         let artUrl = meta['mpris:artUrl'] !== undefined ? String(meta['mpris:artUrl']) : '';
         let newLength = meta['mpris:length'] !== undefined ? Number(meta['mpris:length']) : this._lengthUs;
 
+        this._applyTrackFields(newTrackId, title, artist, artUrl, newLength);
+    }
+
+    _applyTrackFields(newTrackId, title, artist, artUrl, newLength) {
         if (!title) return;
 
         let trackChanged = (title !== this._lastTitle) || (artist !== this._lastArtist);
@@ -838,38 +950,31 @@ class AppleMusicDesklet extends Desklet.Desklet {
         this._loadArtwork(artUrl);
     }
 
-    _updateMetadataFromCache() {
-        if (!this._proxy) return;
-
-        let props = {};
-        let statusVar = this._proxy.get_cached_property('PlaybackStatus');
-        if (statusVar) props['PlaybackStatus'] = unpackVariant(statusVar);
-
-        let shuffleVar = this._proxy.get_cached_property('Shuffle');
-        if (shuffleVar) props['Shuffle'] = unpackVariant(shuffleVar);
-
-        let loopVar = this._proxy.get_cached_property('LoopStatus');
-        if (loopVar) props['LoopStatus'] = unpackVariant(loopVar);
-
-        let volVar = this._proxy.get_cached_property('Volume');
-        if (volVar) props['Volume'] = unpackVariant(volVar);
-
-        let metaVar = this._proxy.get_cached_property('Metadata');
-        if (metaVar) props['Metadata'] = unpackVariant(metaVar);
-
-        this._applyUnpackedProperties(props);
-    }
-
-    _callMethod(methodName) {
-        if (this._proxy) {
-            this._proxy.call(methodName, null, Gio.DBusCallFlags.NONE, -1, null, null);
-        }
-    }
-
     on_desklet_removed() {
+        this._removed = true;
         this._disconnectPlayer();
-        if (this._dbusProxy && this._dbusSignalId) {
-            this._dbusProxy.disconnect(this._dbusSignalId);
+
+        for (let [player, ids] of this._watchedPlayers.entries()) {
+            player.disconnect(ids.statusId);
+            player.disconnect(ids.closedId);
+        }
+        this._watchedPlayers.clear();
+
+        if (this._playerManager) {
+            if (this._playerAddedId) {
+                this._playerManager.disconnect(this._playerAddedId);
+                this._playerAddedId = 0;
+            }
+            if (this._playerRemovedId) {
+                this._playerManager.disconnect(this._playerRemovedId);
+                this._playerRemovedId = 0;
+            }
+            this._playerManager = null;
+        }
+
+        if (this._artLoader) {
+            this._artLoader.destroy();
+            this._artLoader = null;
         }
     }
 }
