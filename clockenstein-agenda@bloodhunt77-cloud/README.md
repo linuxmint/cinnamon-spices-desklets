@@ -20,3 +20,6 @@ The desklet reads events by session D-Bus, using Clockenstein's GetEvents method
 
 ## License
 GPL-3.0-or-later.
+
+## Author
+Developed by Ilan H (bloodhunt77-cloud).
