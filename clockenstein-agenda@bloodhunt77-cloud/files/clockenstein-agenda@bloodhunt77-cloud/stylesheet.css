@@ -1,0 +1,9 @@
+.ck-agenda-title { font-size: 1.25em; font-weight: bold; padding: 0; }
+.ck-agenda-muted { font-size: .85em; color: inherit; }
+.ck-agenda-warning { color: #f6c177; }
+.ck-agenda-list { spacing: 5px; padding-right: 6px; }
+.ck-agenda-day { font-weight: bold; padding-top: 10px; padding-bottom: 3px; }
+.ck-agenda-event { spacing: 9px; padding: 4px 0 6px 0; }
+.ck-agenda-body { spacing: 2px; }
+.ck-agenda-time { font-size: .85em; color: inherit; }
+.ck-agenda-event-title { font-weight: normal; }
