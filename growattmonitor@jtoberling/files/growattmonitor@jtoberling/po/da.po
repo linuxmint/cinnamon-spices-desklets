@@ -9,8 +9,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-18 18:41-0500\n"
-"PO-Revision-Date: 2025-11-06 17:39+0100\n"
-"Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
+"PO-Revision-Date: 2026-12-23 17:15+0100\n"
+"Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #. desklet.js:76
 msgid "PASSWORD_STORE_FAILED: keyring error, see logs."
-msgstr ""
+msgstr "PASSWORD_STORE_FAILED: nøgleringsfejl, se logge."
 
 #. desklet.js:102
 #, javascript-format
@@ -44,18 +44,20 @@ msgstr "LOGN_FEJL: Tjek dine legitimationsoplysninger!"
 msgid ""
 "NO_PASSWORD: Use \"Enter and save password\" in the desklet settings first!"
 msgstr ""
+"NO_PASSWORD: Brug først “Indtast og gem adgangskode” i "
+"skrivebordsprogrammets indstillinger!"
 
 #. desklet.js:624
 msgid "Save"
-msgstr ""
+msgstr "Gem"
 
 #. desklet.js:638
 msgid "Show/Hide password"
-msgstr ""
+msgstr "Vis/skjul adgangskode"
 
 #. desklet.js:649
 msgid "Cancel"
-msgstr ""
+msgstr "Annullér"
 
 #. metadata.json->description
 msgid "Growatt Solar Monitor"
@@ -100,7 +102,7 @@ msgstr "Growatt-konto"
 
 #. settings-schema.json->account->tooltip
 msgid "Login email address (not the display name)"
-msgstr ""
+msgstr "E-mailadresse til login (ikke visningsnavnet)"
 
 #. settings-schema.json->savepassword->description
 msgid "Enter and save password ..."
