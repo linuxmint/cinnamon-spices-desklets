@@ -10,7 +10,7 @@ msgstr ""
 "issues\n"
 "POT-Creation-Date: 2026-12-19 14:25-0500\n"
 "PO-Revision-Date: \n"
-"Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
+"Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
@@ -159,27 +159,32 @@ msgstr "Antallet af viste artikler i vinduet."
 
 #. settings-schema.json->cacheRetentionDays->units
 msgid "days"
-msgstr ""
+msgstr "dage"
 
 #. settings-schema.json->cacheRetentionDays->description
 msgid "Cache retention period in days"
-msgstr ""
+msgstr "Cacheopbevaringsperiode i dage"
 
 #. settings-schema.json->cacheRetentionDays->tooltip
 msgid ""
 "Cached articles and read status older than this are pruned by the hourly "
 "cleanup. Keeps the databases small."
 msgstr ""
+"Cachelagrede artikler og læsestatus, der er ældre end dette, slettes ved den "
+"timebaserede oprydning. Det sikrer, at databaserne forbliver små."
 
 #. settings-schema.json->enablePerfDebug->description
 msgid "Performance debug logging"
-msgstr ""
+msgstr "Logning af fejlfinding i forbindelse med ydeevne"
 
 #. settings-schema.json->enablePerfDebug->tooltip
 msgid ""
 "Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
 "cleanup prunes). Turn off for normal daily use."
 msgstr ""
+"Logger en oversigt over [Yarr PERF]-tælleren hvert 5. minut (genopbygning af "
+"brugergrænsefladen, gemme databasen, oprydning og fjernelse af unødvendige "
+"data). Slå funktionen fra ved almindelig daglig brug."
 
 #. settings-schema.json->filterlabel->description
 msgid "Exclude filters for articles"
@@ -231,33 +236,36 @@ msgstr "AI-udbyder"
 
 #. settings-schema.json->ai_provider->options
 msgid "OpenAI"
-msgstr ""
+msgstr "OpenAI"
 
 #. settings-schema.json->ai_provider->options
 msgid "Anthropic"
-msgstr ""
+msgstr "Anthropic"
 
 #. settings-schema.json->ai_provider->options
 msgid "Google"
-msgstr ""
+msgstr "Google"
 
 #. settings-schema.json->ai_provider->options
 msgid "Azure OpenAI"
-msgstr ""
+msgstr "Azure OpenAI"
 
 #. settings-schema.json->ai_provider->options
 msgid "DeepSeek"
-msgstr ""
+msgstr "DeepSeek"
 
 #. settings-schema.json->ai_provider->options
 msgid "Local"
-msgstr ""
+msgstr "Lokal"
 
 #. settings-schema.json->ai_provider->tooltip
 msgid ""
 "Select the API PROTOCOL/provider first; the model list below is only a "
 "curated shortcut (as of 2026-12). Any other model name works via Custom mode."
 msgstr ""
+"Vælg først API-protokollen/udbyderen; listen over modeller nedenfor er blot "
+"en udvalgt oversigt (pr. december 2026). Alle andre modelnavne fungerer via "
+"tilstanden “Brugerdefineret”."
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -498,68 +506,68 @@ msgstr ""
 "Genstarter skrivebordsprogrammet så al kode og alle indstillinger genindlæses"
 
 #. settings-schema.json->ai_endpoint->description
-#, fuzzy
 msgid "API endpoint URL"
-msgstr "Brugerdefineret API-slutpunkt"
+msgstr "URL til API-slutpunkt"
 
 #. settings-schema.json->ai_endpoint->tooltip
 msgid ""
 "BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
 "completions etc.) is appended automatically per provider."
 msgstr ""
+"Kun BASE-URL (f.eks. http://1.2.3.4:8000/v1). Protokolstien (/chat/"
+"completions osv.) tilføjes automatisk af den enkelte udbyder."
 
 #. settings-schema.json->ai_timeout_seconds->units
-#, fuzzy
 msgid "sec"
-msgstr "sekunder"
+msgstr "sek"
 
 #. settings-schema.json->ai_timeout_seconds->description
 msgid "AI request timeout"
-msgstr ""
+msgstr "Tidsudløb for AI-forespørgsel"
 
 #. settings-schema.json->ai_timeout_seconds->tooltip
 msgid ""
 "Timeout for AI summary and content fetch (seconds). Default 30; slow local "
 "models may need more."
 msgstr ""
+"Tidsudløb for AI-opsummering og hentning af indhold (sekunder). "
+"Standardværdi: 30; langsomme lokale modeller kan kræve længere tid."
 
 #. settings-schema.json->ai_model_choice->description
 msgid "Model"
-msgstr ""
+msgstr "Model"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "OpenAI GPT-6.2 Sol"
-msgstr "OpenAI (GPT-modeller)"
+msgstr "OpenAI GPT-6.2 Sol"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "OpenAI GPT-6.1 Terra"
-msgstr "OpenAI (GPT-modeller)"
+msgstr "OpenAI GPT-6.1 Terra"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "OpenAI GPT-6 Luna"
-msgstr "OpenAI (GPT-modeller)"
+msgstr "OpenAI GPT-6 Luna"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "Anthropic Claude Sonnet 4.5"
-msgstr "Anthropic (Claude-modeller)"
+msgstr "Anthropic Claude Sonnet 4.5"
 
 #. settings-schema.json->ai_model_choice->options
 msgid "Google Gemini 3 Flash"
-msgstr ""
+msgstr "Google Gemini 3 Flash"
 
 #. settings-schema.json->ai_model_choice->options
 msgid "Local provider"
-msgstr ""
+msgstr "Lokal udbyder"
 
 #. settings-schema.json->ai_model_choice->tooltip
 msgid ""
 "Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
 "id below."
 msgstr ""
+"Anbefalede forudindstillinger til slutningen af 2026; vælg “Brugerdefineret "
+"(fri tekst)” for at indtaste et hvilket som helst model-ID nedenfor."
 
 #. settings-schema.json->ai_model_custom->description
 msgid "Custom model name"
@@ -570,6 +578,8 @@ msgid ""
 "Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
 "when Model = Custom."
 msgstr ""
+"Dit eget model-ID der sendes ordret til API’et (f.eks. qwen4-35b-a3b-nvfp4). "
+"Anvendes, når Model = Brugerdefineret."
 
 #. settings-schema.json->ai_example1->description
 msgid "Concise (4 sentences)"
@@ -597,11 +607,11 @@ msgstr "Minimalt"
 
 #. settings-schema.json->ai_max_content_chars->units
 msgid "chars"
-msgstr ""
+msgstr "tegn"
 
 #. settings-schema.json->ai_max_content_chars->description
 msgid "Max content per LLM call"
-msgstr ""
+msgstr "Maks. indhold per LLM-kald"
 
 #. settings-schema.json->ai_max_content_chars->tooltip
 msgid ""
@@ -609,3 +619,6 @@ msgid ""
 "(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
 "log dial; extremes via direct typing)."
 msgstr ""
+"Maksimalt antal tegn i en artikel der sendes til udbyderen i én samlet "
+"anmodning (Cinnamon-skemaer har ingen widget til log-skala, så trin 4k "
+"fungerer som en grov log-skala; ekstreme værdier indtastes direkte)."
