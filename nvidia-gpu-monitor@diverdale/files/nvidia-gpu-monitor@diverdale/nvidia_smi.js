@@ -25,14 +25,21 @@ var runNvidiaSmi = function(args, timeoutMs, callback) {
         return cancellable;
     }
 
-    const timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, timeoutMs, () => {
+    // Cleared when the source fires: returning SOURCE_REMOVE already destroys
+    // it, so calling GLib.source_remove() on the stale id afterwards emits
+    // "Source ID N was not found when attempting to remove it".
+    let timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, timeoutMs, () => {
         timedOut = true;
+        timeoutId = 0;
         cancellable.cancel();
         return GLib.SOURCE_REMOVE;
     });
 
     proc.communicate_utf8_async(null, cancellable, (p, res) => {
-        GLib.source_remove(timeoutId);
+        if (timeoutId) {
+            GLib.source_remove(timeoutId);
+            timeoutId = 0;
+        }
         try {
             const [, stdout, stderr] = p.communicate_utf8_finish(res);
             if (!p.get_successful()) {

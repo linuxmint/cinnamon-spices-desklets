@@ -14,6 +14,13 @@ const GpuRowMod = imports.gpu_row;
 
 const REFRESH_SECONDS = 2;
 const STALE_AFTER_FAILURES = 5;
+// Generous on purpose. nvidia-smi normally answers in well under 100ms, but the
+// sensor fields (power.draw, fan.speed) can stall for seconds while the GPU is
+// busy or the driver re-initialises — persistence mode is off by default. The
+// old 1500ms budget cancelled those calls, so a busy GPU produced a run of
+// "timed out" errors instead of a late-but-correct reading. The _inFlight*
+// guards mean a slow query just skips ticks rather than piling up.
+const QUERY_TIMEOUT_MS = 4000;
 
 class NvidiaGpuMonitor extends Desklet.Desklet {
     constructor(metadata, deskletId) {
@@ -22,7 +29,12 @@ class NvidiaGpuMonitor extends Desklet.Desklet {
         this._timer = null;
         this._inFlightGpu = false;
         this._inFlightProc = false;
-        this._cancellables = [];
+        // One slot per concurrent query rather than an append-only list: the
+        // _inFlight* guards below mean at most one of each is ever live, so
+        // keeping a list just leaked a Gio.Cancellable on every tick.
+        this._discoveryCancellable = null;
+        this._gpuCancellable = null;
+        this._procCancellable = null;
         this._failCount = 0;
         this._uuidToIndex = new Map();
         this._rows = [];
@@ -83,7 +95,7 @@ class NvidiaGpuMonitor extends Desklet.Desklet {
             this._buildRows(rows);
             this._startTimer();
         });
-        this._cancellables.push(cancellable);
+        this._discoveryCancellable = cancellable;
     }
 
     _buildRows(initialSamples) {
@@ -125,7 +137,7 @@ class NvidiaGpuMonitor extends Desklet.Desklet {
             this._inFlightGpu = true;
             const args = ["--query-gpu=index,name,uuid,temperature.gpu,utilization.gpu,memory.used,memory.total,power.draw,power.limit,fan.speed",
                           "--format=csv,noheader,nounits"];
-            const c = NvSmi.runNvidiaSmi(args, 1500, (err, stdout) => {
+            const c = NvSmi.runNvidiaSmi(args, QUERY_TIMEOUT_MS, (err, stdout) => {
                 this._inFlightGpu = false;
                 if (err) { this._handleQueryFailure(err); return; }
                 this._failCount = 0;
@@ -139,14 +151,14 @@ class NvidiaGpuMonitor extends Desklet.Desklet {
                     row.setStatus(this._statusFor(s));
                 }
             });
-            this._cancellables.push(c);
+            this._gpuCancellable = c;
         }
 
         // Re-entrancy guard for the process-count query.
         if (!this._inFlightProc) {
             this._inFlightProc = true;
             const args2 = ["--query-compute-apps=gpu_uuid,pid", "--format=csv,noheader"];
-            const c2 = NvSmi.runNvidiaSmi(args2, 1500, (err, stdout) => {
+            const c2 = NvSmi.runNvidiaSmi(args2, QUERY_TIMEOUT_MS, (err, stdout) => {
                 this._inFlightProc = false;
                 if (err) { global.logError("[" + UUID + "] proc query: " + err.message); return; }
                 const counts = Parsers.parseProcessCsv(stdout);
@@ -155,7 +167,7 @@ class NvidiaGpuMonitor extends Desklet.Desklet {
                     this._rows[idx].setProcCount(counts.get(uuid) || 0);
                 }
             });
-            this._cancellables.push(c2);
+            this._procCancellable = c2;
         }
     }
 
@@ -193,10 +205,12 @@ class NvidiaGpuMonitor extends Desklet.Desklet {
 
     on_desklet_removed() {
         if (this._timer) { GLib.source_remove(this._timer); this._timer = null; }
-        for (const c of this._cancellables) {
-            try { c.cancel(); } catch (_) {}
+        for (const c of [this._discoveryCancellable, this._gpuCancellable, this._procCancellable]) {
+            if (c) { try { c.cancel(); } catch (_) {} }
         }
-        this._cancellables = [];
+        this._discoveryCancellable = null;
+        this._gpuCancellable = null;
+        this._procCancellable = null;
     }
 }
 
