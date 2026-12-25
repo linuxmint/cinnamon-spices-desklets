@@ -389,21 +389,21 @@ MyDesklet.prototype = {
 	/**
 	* This function should be executed when link is activated
 	* @param {string} command_line - Bash command to be executed
-	* @param {boolean} shell - if true execute command in a gnome-terminal shell, otherwise execute in background
+	* @param {boolean} shell - if true execute command in a shell inside the default terminal, otherwise execute in background
 	*/
 	runLinkCommand: function(command_line, shell = true) {
 		if (command_line.length < 0) {
 			return;
 		}
 
-		// Run command in gnome-terminal with bash -c if shell=true
-		const shell_argv  = ['gnome-terminal', '--', 'bash', '-c'];
-
 		let command_argv;
 
 		if (shell) {
-			command_argv = shell_argv;
-			command_argv.push(command_line);
+			// Run command with bash -c in the terminal chosen in Cinnamon's Preferred Applications
+			const terminal_settings = new Gio.Settings({ schema_id: "org.cinnamon.desktop.default-applications.terminal" });
+			const terminal_command = terminal_settings.get_string("exec") + " " + terminal_settings.get_string("exec-arg");
+			const [, terminal_argv] = GLib.shell_parse_argv(terminal_command);
+			command_argv = [...terminal_argv, "bash", "-c", command_line];
 		} else {
 			const [success_, argv] = GLib.shell_parse_argv(command_line);
 			if (success_) {
