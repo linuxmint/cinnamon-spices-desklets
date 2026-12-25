@@ -1,0 +1,152 @@
+# YET ANOTHER RSS READER
+# This file is put in the public domain.
+# jtoberling, 2023
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: yarr@jtoberling 1.2.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 14:25-0500\n"
+"PO-Revision-Date: 2026-10-22 20:33+0300\n"
+"Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
+"Language-Team: \n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#. settings-schema.json->cacheRetentionDays->units
+msgid "days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->description
+msgid "Cache retention period in days"
+msgstr ""
+
+#. settings-schema.json->cacheRetentionDays->tooltip
+msgid ""
+"Cached articles and read status older than this are pruned by the hourly "
+"cleanup. Keeps the databases small."
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->description
+msgid "Performance debug logging"
+msgstr ""
+
+#. settings-schema.json->enablePerfDebug->tooltip
+msgid ""
+"Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
+"cleanup prunes). Turn off for normal daily use."
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "OpenAI"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Anthropic"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Google"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Azure OpenAI"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "DeepSeek"
+msgstr ""
+
+#. settings-schema.json->ai_provider->options
+msgid "Local"
+msgstr ""
+
+#. settings-schema.json->ai_provider->tooltip
+msgid ""
+"Select the API PROTOCOL/provider first; the model list below is only a "
+"curated shortcut (as of 2026-12). Any other model name works via Custom mode."
+msgstr ""
+
+#. settings-schema.json->ai_endpoint->description
+msgid "API endpoint URL"
+msgstr ""
+
+#. settings-schema.json->ai_endpoint->tooltip
+msgid ""
+"BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
+"completions etc.) is appended automatically per provider."
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->units
+msgid "sec"
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->description
+msgid "AI request timeout"
+msgstr ""
+
+#. settings-schema.json->ai_timeout_seconds->tooltip
+msgid ""
+"Timeout for AI summary and content fetch (seconds). Default 30; slow local "
+"models may need more."
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->description
+msgid "Model"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "OpenAI GPT-6.2 Sol"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "OpenAI GPT-6.1 Terra"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "OpenAI GPT-6 Luna"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Anthropic Claude Sonnet 4.5"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Google Gemini 3 Flash"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Local provider"
+msgstr ""
+
+#. settings-schema.json->ai_model_choice->tooltip
+msgid ""
+"Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
+"id below."
+msgstr ""
+
+#. settings-schema.json->ai_model_custom->tooltip
+msgid ""
+"Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
+"when Model = Custom."
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->units
+msgid "chars"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->description
+msgid "Max content per LLM call"
+msgstr ""
+
+#. settings-schema.json->ai_max_content_chars->tooltip
+msgid ""
+"Maximum article characters sent to the provider in one summary request "
+"(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
+"log dial; extremes via direct typing)."
+msgstr ""

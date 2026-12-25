@@ -1,0 +1,624 @@
+# YET ANOTHER RSS READER
+# This file is put in the public domain.
+# jtoberling, 2023
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: yarr@jtoberling 2.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-19 14:25-0500\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
+"Language-Team: \n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#. metadata.json->description
+#. metadata.json->name
+msgid "Yet Another RSS Reader"
+msgstr "Endnu en RSS-læser"
+
+#. settings-schema.json->page1->title
+#. settings-schema.json->section0->title
+msgid "Feed settings"
+msgstr "Indstillinger for nyhedsstrøm"
+
+#. settings-schema.json->page2->title
+#. settings-schema.json->section1->title
+msgid "Display settings"
+msgstr "Indstillinger for visning"
+
+#. settings-schema.json->page3->title
+#. settings-schema.json->section2->title
+msgid "AI settings"
+msgstr "AI-indstillinger"
+
+#. settings-schema.json->page4->title
+#. settings-schema.json->section3->title
+msgid "Debug settings"
+msgstr "Indstillinger for fejlsøgning"
+
+#. settings-schema.json->section1ai->title
+msgid "Display settings for AI feature"
+msgstr "Visningsindstillinger for AI-funktion"
+
+#. settings-schema.json->feeds->description
+msgid "Feed settings (supports RSS and Atom)"
+msgstr "Indstillinger for nyhedsstrøm (understøtter RSS og Atom)"
+
+#. settings-schema.json->feeds->columns->title
+#. settings-schema.json->listfilter->columns->title
+msgid "Name"
+msgstr "Navn"
+
+#. settings-schema.json->feeds->columns->title
+#. settings-schema.json->listfilter->columns->title
+msgid "Active"
+msgstr "Aktiv"
+
+#. settings-schema.json->feeds->columns->title
+msgid "Feed URL"
+msgstr "Nyhedskilde-URL"
+
+#. settings-schema.json->feeds->columns->title
+msgid "Label Color (#rrggbb)"
+msgstr "Etiketfarve (#rrggbb)"
+
+#. settings-schema.json->feeds->columns->title
+msgid "ChannelFilter (Regexp eg: '.*')"
+msgstr "Kanalfilter (Regexp eg: “.*”)"
+
+#. settings-schema.json->backgroundColor->description
+msgid "Background color"
+msgstr "Baggrundsfarve"
+
+#. settings-schema.json->transparency->description
+msgid "Background transparency"
+msgstr "Baggrundens gennemsigtighed"
+
+#. settings-schema.json->transparency->tooltip
+msgid "The higher the value, the more solid the desklet background."
+msgstr "Jo højere værdi, desto mindre gennemsigtig er baggrunden."
+
+#. settings-schema.json->alternateRowTransparency->description
+msgid "Dim of every second rows"
+msgstr "Dæmpning af hver anden række"
+
+#. settings-schema.json->alternateRowTransparency->tooltip
+msgid "The higher the value, more dim on alternate row backgrounds."
+msgstr ""
+"Jo højere værdien er, desto mere dæmpet bliver baggrunden på hver anden "
+"række."
+
+#. settings-schema.json->refreshInterval-spinner->units
+msgid "seconds"
+msgstr "sekunder"
+
+#. settings-schema.json->refreshInterval-spinner->description
+msgid "Refresh Interval for Display"
+msgstr "Opdateringsinterval for visning"
+
+#. settings-schema.json->refreshInterval-spinner->tooltip
+msgid "Increase or decrease this spinner value to change the refresh interval"
+msgstr "Forøg eller formindsk denne værdi for at ændre opdateringsintervallet."
+
+#. settings-schema.json->width->description
+msgid "Width"
+msgstr "Bredde"
+
+#. settings-schema.json->width->units
+#. settings-schema.json->height->units
+msgid "pixels"
+msgstr "pixels"
+
+#. settings-schema.json->width->tooltip
+msgid "Desklet width in pixels."
+msgstr "Skrivebordsprogrammets bredde i pixel."
+
+#. settings-schema.json->height->description
+msgid "Height"
+msgstr "Højde"
+
+#. settings-schema.json->height->tooltip
+msgid "Desklet height in pixels."
+msgstr "Skrivebordsprogrammets højde i pixel."
+
+#. settings-schema.json->font->description
+msgid "Font"
+msgstr "Skrifttype"
+
+#. settings-schema.json->text-color->description
+msgid "Text color"
+msgstr "Tekstfarve"
+
+#. settings-schema.json->text-color->tooltip
+#. settings-schema.json->ai_text-color->tooltip
+msgid "Click the button to select a new text color"
+msgstr "Klik på knappen for at vælge en ny tekstfarve."
+
+#. settings-schema.json->ai_font->description
+msgid "Font for explanation text"
+msgstr "Skrifttype til forklarende tekst"
+
+#. settings-schema.json->ai_text-color->description
+msgid "Text color of explanation"
+msgstr "Tekstfarve til forklaring"
+
+#. settings-schema.json->numberofitems->description
+msgid "Number of displayed articles"
+msgstr "Antal viste artikler"
+
+#. settings-schema.json->numberofitems->tooltip
+msgid "Number of displayed articles in the list window."
+msgstr "Antallet af viste artikler i vinduet."
+
+#. settings-schema.json->cacheRetentionDays->units
+msgid "days"
+msgstr "dage"
+
+#. settings-schema.json->cacheRetentionDays->description
+msgid "Cache retention period in days"
+msgstr "Cacheopbevaringsperiode i dage"
+
+#. settings-schema.json->cacheRetentionDays->tooltip
+msgid ""
+"Cached articles and read status older than this are pruned by the hourly "
+"cleanup. Keeps the databases small."
+msgstr ""
+"Cachelagrede artikler og læsestatus, der er ældre end dette, slettes ved den "
+"timebaserede oprydning. Det sikrer, at databaserne forbliver små."
+
+#. settings-schema.json->enablePerfDebug->description
+msgid "Performance debug logging"
+msgstr "Logning af fejlfinding i forbindelse med ydeevne"
+
+#. settings-schema.json->enablePerfDebug->tooltip
+msgid ""
+"Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
+"cleanup prunes). Turn off for normal daily use."
+msgstr ""
+"Logger en oversigt over [Yarr PERF]-tælleren hvert 5. minut (genopbygning af "
+"brugergrænsefladen, gemme databasen, oprydning og fjernelse af unødvendige "
+"data). Slå funktionen fra ved almindelig daglig brug."
+
+#. settings-schema.json->filterlabel->description
+msgid "Exclude filters for articles"
+msgstr "Eksklusionsfiltre til artikler"
+
+#. settings-schema.json->listfilter->description
+msgid "Message RegExp filters"
+msgstr "Meddelelse for RegExp-filtre"
+
+#. settings-schema.json->listfilter->columns->title
+msgid "Unmatch"
+msgstr "Match ikke"
+
+#. settings-schema.json->listfilter->columns->title
+msgid "Filter (Regexp eg: '.*')"
+msgstr "Filter (Regexp f.eks.: “.*”)"
+
+#. settings-schema.json->listfilter->columns->title
+msgid "Match in Title"
+msgstr "Match i titel"
+
+#. settings-schema.json->listfilter->columns->title
+msgid "Match in Category"
+msgstr "Match i kategori"
+
+#. settings-schema.json->listfilter->columns->title
+msgid "Match in Description"
+msgstr "Match i beskrivelse"
+
+#. settings-schema.json->ai_label-info->description
+msgid ""
+"AI-powered article summarization using various language models. Configure "
+"your preferred AI service and summarization behavior."
+msgstr ""
+"AI-drevet artikelopsummering ved hjælp af forskellige sprogmodeller. "
+"Konfigurér din foretrukne AI-tjeneste og opsummeringsadfærd."
+
+#. settings-schema.json->ai_enablesummary->description
+msgid "Enable AI article summarization"
+msgstr "Aktivér AI-artikelopsummering"
+
+#. settings-schema.json->ai_add_description_to_summary->description
+msgid "Include article description"
+msgstr "Medtag artikelbeskrivelse"
+
+#. settings-schema.json->ai_provider->description
+msgid "AI Service Provider"
+msgstr "AI-udbyder"
+
+#. settings-schema.json->ai_provider->options
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#. settings-schema.json->ai_provider->options
+msgid "Anthropic"
+msgstr "Anthropic"
+
+#. settings-schema.json->ai_provider->options
+msgid "Google"
+msgstr "Google"
+
+#. settings-schema.json->ai_provider->options
+msgid "Azure OpenAI"
+msgstr "Azure OpenAI"
+
+#. settings-schema.json->ai_provider->options
+msgid "DeepSeek"
+msgstr "DeepSeek"
+
+#. settings-schema.json->ai_provider->options
+msgid "Local"
+msgstr "Lokal"
+
+#. settings-schema.json->ai_provider->tooltip
+msgid ""
+"Select the API PROTOCOL/provider first; the model list below is only a "
+"curated shortcut (as of 2026-12). Any other model name works via Custom mode."
+msgstr ""
+"Vælg først API-protokollen/udbyderen; listen over modeller nedenfor er blot "
+"en udvalgt oversigt (pr. december 2026). Alle andre modelnavne fungerer via "
+"tilstanden “Brugerdefineret”."
+
+#. settings-schema.json->ai_dumptool->description
+msgid "Content extractor"
+msgstr "Indholdsudtrækker"
+
+#. settings-schema.json->ai_dumptool->options
+msgid "w3m"
+msgstr "w3m"
+
+#. settings-schema.json->ai_dumptool->options
+msgid "lynx"
+msgstr "lynx"
+
+#. settings-schema.json->ai_dumptool->options
+msgid "links"
+msgstr "links"
+
+#. settings-schema.json->ai_dumptool->tooltip
+msgid ""
+"Tool to extract article content from web pages. Install: apt install w3m (or "
+"lynx/links)"
+msgstr ""
+"Værktøj til at udtrække artikelindhold fra websider. Installation: apt "
+"install w3m (eller lynx/links)."
+
+#. settings-schema.json->ai_systemprompt->description
+msgid "AI instructions"
+msgstr "AI-instruktioner"
+
+#. settings-schema.json->ai_systemprompt->tooltip
+msgid "Instructions sent to the AI model before processing each article"
+msgstr "Instruktioner sendt til AI-modellen før behandling af hver artikel."
+
+#. settings-schema.json->ai_apikey->description
+msgid "Set API key"
+msgstr "Angiv API-nøgle"
+
+#. settings-schema.json->refreshsettingsbutton->description
+msgid "Refresh settings"
+msgstr "Opdatér indstillinger"
+
+#. settings-schema.json->refreshsettingsbutton->tooltip
+msgid "Press this button to reload settings and update display immediately"
+msgstr ""
+"Tryk på denne knap for at genindlæse indstillingerne og opdatere visningen "
+"med det samme."
+
+#. settings-schema.json->refreshFeedsButton->description
+msgid "Refresh RSS Feeds"
+msgstr "Opdatér RSS-nyhedsstrøm"
+
+#. settings-schema.json->refreshFeedsButton->tooltip
+msgid ""
+"Press this button to immediately refresh all RSS feeds and download new "
+"articles"
+msgstr ""
+"Tryk på denne knap for straks at opdatere alle RSS-nyhedsstrømme og "
+"downloade nye artikler."
+
+#. settings-schema.json->searchRssButton->description
+msgid "Search for RSS & Atom feeds"
+msgstr "Søg efter RSS- og Atom-nyhedsstrømme"
+
+#. settings-schema.json->searchRssButton->tooltip
+msgid ""
+"Search for RSS and Atom feeds from a website URL. Automatically detects both "
+"feed formats."
+msgstr ""
+"Søg efter RSS- og Atom-nyhedsstrømme fra en websteds-URL. Registrerer "
+"automatisk begge nyhedsstrømsformater."
+
+#. settings-schema.json->enablecopy->description
+msgid "Enable Copy to clipboard button"
+msgstr "Aktivér Kopiér til udklipsholder-knappen"
+
+#. settings-schema.json->temperature->description
+msgid "Temperature for AI responses"
+msgstr "Temperatur for AI-svar"
+
+#. settings-schema.json->temperature->tooltip
+msgid ""
+"Controls the randomness of the AI's responses. Higher values mean more "
+"randomness."
+msgstr ""
+"Styrer tilfældigheden i AI'ens svar. Højere værdier betyder større "
+"tilfældighed."
+
+#. settings-schema.json->enableFeedButton->description
+msgid "Hide feed button"
+msgstr "Skjul nyhedsstrømsetiket"
+
+#. settings-schema.json->enableTimestamp->description
+msgid "Hide timestamp"
+msgstr "Skjul tidsstempel"
+
+#. settings-schema.json->enableFavoriteFeature->description
+msgid "Enable favorite feature"
+msgstr "Aktivér favoritfunktion"
+
+#. settings-schema.json->loadFavoritesOnStartup->description
+msgid "Load favorites on startup"
+msgstr "Indlæs favoritter ved opstart"
+
+#. settings-schema.json->articleSpacing->description
+msgid "Article spacing density"
+msgstr "Artikelafstand"
+
+#. settings-schema.json->articleSpacing->tooltip
+msgid ""
+"Adjust the spacing between articles. Lower values make the list more "
+"compact, higher values add more space between articles."
+msgstr ""
+"Justér afstanden mellem artiklerne. Lavere værdier gør listen mere kompakt, "
+"højere værdier tilføjer mere plads mellem artiklerne."
+
+#. settings-schema.json->showRefreshSeparators->description
+msgid "Show refresh separators between articles"
+msgstr "Vis opdateringsskillelinjer mellem artikler"
+
+#. settings-schema.json->showRefreshSeparators->tooltip
+msgid ""
+"Shows separator lines with timestamps between articles from different "
+"refresh batches"
+msgstr ""
+"Viser skillelinjer med tidsstempler mellem artikler fra forskellige "
+"opdateringer"
+
+#. settings-schema.json->enableDebugLogs->description
+msgid "Enable debug logs"
+msgstr "Aktivér fejlsøgningslogfiler"
+
+#. settings-schema.json->enableDebugLogs->tooltip
+msgid ""
+"When enabled, detailed debug information will be logged to the system logs. "
+"Only enable when troubleshooting issues."
+msgstr ""
+"Når denne funktion er aktiveret, logges detaljerede fejlfindingsoplysninger "
+"i systemlogfilerne. Aktivér kun denne funktion, når du fejlfinder problemer."
+
+#. settings-schema.json->debugVerbosity->description
+msgid "Debug verbosity level"
+msgstr "Uddybningsniveau for fejlsøgning"
+
+#. settings-schema.json->debugVerbosity->options
+msgid "minimal"
+msgstr "minimal"
+
+#. settings-schema.json->debugVerbosity->options
+msgid "basic"
+msgstr "basal"
+
+#. settings-schema.json->debugVerbosity->options
+msgid "verbose"
+msgstr "uddybende"
+
+#. settings-schema.json->debugVerbosity->tooltip
+msgid "Control how much debug information is logged"
+msgstr "Kontrollér, hvor meget fejlsøgningsinformation, der gemmes"
+
+#. settings-schema.json->databasePath->description
+msgid "Database base directory"
+msgstr "Basalmappe for database"
+
+#. settings-schema.json->databasePath->tooltip
+msgid ""
+"Base directory where separate Yarr databases are stored (yarr_favorites.db, "
+"yarr_read_status.db, etc.)"
+msgstr ""
+"Basismappe hvor separate Yarr-databaser gemmes (yarr_favorites.db, "
+"yarr_read_status.db osv.)"
+
+#. settings-schema.json->databaseInfo->description
+msgid ""
+"Yarr uses separate databases for different data types. Database names are "
+"fixed and cannot be changed: yarr_favorites.db, yarr_read_status.db, "
+"yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, "
+"yarr_readstatus.db"
+msgstr ""
+"Yarr bruger separate databaser til forskellige datatyper. Databasenavne er "
+"faste og kan ikke ændres: yarr_favorites.db, yarr_read_status.db, "
+"yarr_article_cache.db, yarr_feed_button_states.db, yarr_refresh.db, "
+"yarr_readstatus.db."
+
+#. settings-schema.json->showReadStatusCheckbox->description
+msgid "Show read status checkbox"
+msgstr "Vis afkrydsningsfelt for læsestatus"
+
+#. settings-schema.json->dimReadTitles->description
+msgid "Dim read article titles"
+msgstr "Dæmp læste artiklers titler"
+
+#. settings-schema.json->dimReadTitles->tooltip
+msgid ""
+"When enabled, read titles are slightly dimmed for better visual distinction"
+msgstr ""
+"Når denne funktion er aktiveret, vises læste titler dæmpet for bedre visuel "
+"skelnen."
+
+#. settings-schema.json->readTitleColor->description
+msgid "Color for read article titles"
+msgstr "Farve for læste artiklers titler"
+
+#. settings-schema.json->readTitleColor->tooltip
+msgid "Choose a color applied to read titles"
+msgstr "Vælg en farve, der bruges til læste titler"
+
+#. settings-schema.json->enableHeaderFeedButtons->description
+msgid "Enable header feed buttons"
+msgstr "Aktivér knapper til nyhedsstrømme"
+
+#. settings-schema.json->enableHeaderFeedButtons->tooltip
+msgid ""
+"Show toggleable feed buttons below the header to control which feeds are "
+"displayed in the article list"
+msgstr ""
+"Vis skiftbare nyhedsstrømsknapper under overskriften for at styre, hvilke "
+"nyhedsstrømme der vises i artikellisten."
+
+#. settings-schema.json->openLookingGlass->description
+msgid "Open Looking Glass"
+msgstr "Åbn Lup"
+
+#. settings-schema.json->openLookingGlass->tooltip
+msgid ""
+"Opens Cinnamon's Looking Glass debugger to inspect the desklet's JavaScript "
+"context"
+msgstr ""
+"Åbner Cinnamons Lup-fejlfindingsprogram for at inspicere "
+"skrivebordsprogrammets JavaScript-kontekst."
+
+#. settings-schema.json->restartDesklet->description
+msgid "Restart desklet"
+msgstr "Genstart skrivebordsprogram"
+
+#. settings-schema.json->restartDesklet->tooltip
+msgid "Restarts the desklet to reload all code and settings"
+msgstr ""
+"Genstarter skrivebordsprogrammet så al kode og alle indstillinger genindlæses"
+
+#. settings-schema.json->ai_endpoint->description
+msgid "API endpoint URL"
+msgstr "URL til API-slutpunkt"
+
+#. settings-schema.json->ai_endpoint->tooltip
+msgid ""
+"BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
+"completions etc.) is appended automatically per provider."
+msgstr ""
+"Kun BASE-URL (f.eks. http://1.2.3.4:8000/v1). Protokolstien (/chat/"
+"completions osv.) tilføjes automatisk af den enkelte udbyder."
+
+#. settings-schema.json->ai_timeout_seconds->units
+msgid "sec"
+msgstr "sek"
+
+#. settings-schema.json->ai_timeout_seconds->description
+msgid "AI request timeout"
+msgstr "Tidsudløb for AI-forespørgsel"
+
+#. settings-schema.json->ai_timeout_seconds->tooltip
+msgid ""
+"Timeout for AI summary and content fetch (seconds). Default 30; slow local "
+"models may need more."
+msgstr ""
+"Tidsudløb for AI-opsummering og hentning af indhold (sekunder). "
+"Standardværdi: 30; langsomme lokale modeller kan kræve længere tid."
+
+#. settings-schema.json->ai_model_choice->description
+msgid "Model"
+msgstr "Model"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "OpenAI GPT-6.2 Sol"
+msgstr "OpenAI GPT-6.2 Sol"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "OpenAI GPT-6.1 Terra"
+msgstr "OpenAI GPT-6.1 Terra"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "OpenAI GPT-6 Luna"
+msgstr "OpenAI GPT-6 Luna"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Anthropic Claude Sonnet 4.5"
+msgstr "Anthropic Claude Sonnet 4.5"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Google Gemini 3 Flash"
+msgstr "Google Gemini 3 Flash"
+
+#. settings-schema.json->ai_model_choice->options
+msgid "Local provider"
+msgstr "Lokal udbyder"
+
+#. settings-schema.json->ai_model_choice->tooltip
+msgid ""
+"Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
+"id below."
+msgstr ""
+"Anbefalede forudindstillinger til slutningen af 2026; vælg “Brugerdefineret "
+"(fri tekst)” for at indtaste et hvilket som helst model-ID nedenfor."
+
+#. settings-schema.json->ai_model_custom->description
+msgid "Custom model name"
+msgstr "Brugerdefineret modelnavn"
+
+#. settings-schema.json->ai_model_custom->tooltip
+msgid ""
+"Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
+"when Model = Custom."
+msgstr ""
+"Dit eget model-ID der sendes ordret til API’et (f.eks. qwen4-35b-a3b-nvfp4). "
+"Anvendes, når Model = Brugerdefineret."
+
+#. settings-schema.json->ai_example1->description
+msgid "Concise (4 sentences)"
+msgstr "Kortfattet (4 sætninger)"
+
+#. settings-schema.json->ai_example2->description
+msgid "Bullet points"
+msgstr "Punktopstilling"
+
+#. settings-schema.json->ai_example3->description
+msgid "Technical"
+msgstr "Teknisk"
+
+#. settings-schema.json->ai_example4->description
+msgid "Creative"
+msgstr "Kreativt"
+
+#. settings-schema.json->ai_example5->description
+msgid "Professional"
+msgstr "Professionelt"
+
+#. settings-schema.json->ai_example6->description
+msgid "Minimal"
+msgstr "Minimalt"
+
+#. settings-schema.json->ai_max_content_chars->units
+msgid "chars"
+msgstr "tegn"
+
+#. settings-schema.json->ai_max_content_chars->description
+msgid "Max content per LLM call"
+msgstr "Maks. indhold per LLM-kald"
+
+#. settings-schema.json->ai_max_content_chars->tooltip
+msgid ""
+"Maximum article characters sent to the provider in one summary request "
+"(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
+"log dial; extremes via direct typing)."
+msgstr ""
+"Maksimalt antal tegn i en artikel der sendes til udbyderen i én samlet "
+"anmodning (Cinnamon-skemaer har ingen widget til log-skala, så trin 4k "
+"fungerer som en grov log-skala; ekstreme værdier indtastes direkte)."
