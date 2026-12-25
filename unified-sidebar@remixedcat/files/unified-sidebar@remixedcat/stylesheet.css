@@ -1,0 +1,75 @@
+.usb-container {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: "Ubuntu", "Noto Sans", sans-serif;
+}
+
+.usb-column {
+    padding: 0 6px;
+}
+
+.usb-section {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    min-width: 160px;
+}
+
+.usb-section-title {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+.usb-clock-time {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.usb-clock-date {
+    font-size: 12px;
+}
+
+.usb-uptime {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.usb-cal-header {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.usb-cal-grid {
+    font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    font-size: 11px;
+}
+
+.usb-row-label {
+    font-size: 11px;
+}
+
+.usb-row-sub {
+    font-size: 10px;
+}
+
+.usb-row-val {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.usb-disk-card {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 7px;
+    margin-bottom: 6px;
+}
+
+.usb-weather-row {
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(71, 85, 105, 0.25);
+}
