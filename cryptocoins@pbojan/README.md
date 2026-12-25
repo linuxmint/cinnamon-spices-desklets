@@ -50,6 +50,8 @@ The desklet comes with more than 1000 icons bundled but if you use a cryptocurre
 2. Copy your icon to that folder usually 128x128 pixels
 3. Make sure the name of the icon is the SYMBOL name of the cryptocurrency and is a PNG format e.g. `btc.png`
 
+The icon name follows the symbol CoinMarketCap returns today, so a coin that changed its ticker needs the new name: Nano is `XNO` (formerly NANO), and the bundled `xno.png` covers it.
+
 ##### Using Coin ID
 
 In same rare cases the Cryptocurrency Symbol is not unique e.g. BTCV so you can use the CoinID to specify the exact Cryptocurrency you want to display.
