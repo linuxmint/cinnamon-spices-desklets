@@ -259,6 +259,12 @@
     "description": "Liquidity sweep / order block alarms",
     "dependency": "alarme-an"
   },
+  "alarm-indikator": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Indicator alarms",
+    "dependency": "alarme-an"
+  },
   "alarm-ton": {
     "type": "checkbox",
     "default": true,

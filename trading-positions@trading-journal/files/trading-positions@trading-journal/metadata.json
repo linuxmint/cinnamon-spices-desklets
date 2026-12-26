@@ -2,7 +2,7 @@
     "uuid": "trading-positions@trading-journal",
     "name": "AutarkTrade Positions",
     "description": "Shows open positions and bots from AutarkTrade",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "max-instances": 1,
     "cinnamon-version": [
         "5.0",

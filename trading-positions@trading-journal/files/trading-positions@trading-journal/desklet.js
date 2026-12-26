@@ -380,7 +380,8 @@ class TradingPositionsDesklet extends Desklet.Desklet {
         for (let [schluessel, name] of [
                 ["alarme-an", "alarmeAn"], ["alarm-intervall", "alarmIntervall"],
                 ["alarm-preis", "alarmPreis"], ["alarm-linie", "alarmLinie"], ["alarm-zone", "alarmZone"],
-                ["alarm-momentum", "alarmMomentum"], ["alarm-lsob", "alarmLsob"]]) {
+                ["alarm-momentum", "alarmMomentum"], ["alarm-lsob", "alarmLsob"],
+                ["alarm-indikator", "alarmIndikator"]]) {
             this._settings.bind(schluessel, name, () => this._startAlarme());
         }
         this._settings.bind("alarm-ton",        "alarmTon");
@@ -761,6 +762,7 @@ class TradingPositionsDesklet extends Desklet.Desklet {
                 return;
             }
             this._futures = data.openPositions || [];
+            this._ausfall = typeof data.ausfall === 'string' ? data.ausfall : '';   // Börsen ohne Antwort
             let bots = (this.showBots !== false) ? (data.bots || []) : [];
             this._letzteDaten = [this._futures, bots];   // für den %-Schalter ohne neuen Abruf
             this._renderAll(this._futures, bots);
@@ -800,9 +802,12 @@ class TradingPositionsDesklet extends Desklet.Desklet {
         positions = positions || [];
         bots      = bots || [];
 
+        if (this._ausfall) {
+            this._content.add_child(new St.Label({ text: _("No answer from: %s").format(this._ausfall), style_class: 'no-positions-label' }));
+        }
         if (positions.length === 0 && bots.length === 0) {
             this._content.add_child(
-                new St.Label({ text: _("No open positions"), style_class: 'no-positions-label' })
+                new St.Label({ text: this._ausfall ? _("Positions unknown") : _("No open positions"), style_class: 'no-positions-label' })
             );
             return;
         }
@@ -1105,6 +1110,7 @@ class TradingPositionsDesklet extends Desklet.Desklet {
         if (this.alarmZone)     arten.push('zone');
         if (this.alarmMomentum) arten.push('momentum');
         if (this.alarmLsob)     arten.push('lsob');
+        if (this.alarmIndikator) arten.push('indikator');
         return arten;
     }
 

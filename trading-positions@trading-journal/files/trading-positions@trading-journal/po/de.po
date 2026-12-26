@@ -546,3 +546,15 @@ msgstr "Bot-Werte in USDT"
 #. settings-schema.json->bot-usdt->tooltip
 msgid "Coin-margined bots (e.g. SOL) report profit in the coin. On: converted to USDT at the current price."
 msgstr "Coin-M-Bots (z. B. SOL) melden den Gewinn in der Coin. An: zum aktuellen Kurs in USDT umgerechnet."
+
+#. desklet.js
+msgid "No answer from: %s"
+msgstr "Keine Antwort von: %s"
+
+#. desklet.js
+msgid "Positions unknown"
+msgstr "Bestand unbekannt"
+
+#. settings-schema.json->alarm-indikator->description
+msgid "Indicator alarms"
+msgstr "Indikator-Alarme"

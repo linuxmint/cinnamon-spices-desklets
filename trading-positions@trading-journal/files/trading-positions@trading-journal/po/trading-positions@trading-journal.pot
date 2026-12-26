@@ -558,3 +558,15 @@ msgid ""
 "Coin-margined bots (e.g. SOL) report profit in the coin. On: converted to "
 "USDT at the current price."
 msgstr ""
+
+#. desklet.js
+msgid "No answer from: %s"
+msgstr ""
+
+#. desklet.js
+msgid "Positions unknown"
+msgstr ""
+
+#. settings-schema.json->alarm-indikator->description
+msgid "Indicator alarms"
+msgstr ""
