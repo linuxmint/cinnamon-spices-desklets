@@ -1,0 +1,31 @@
+.pi-box {
+    background-color: rgba(30, 41, 59, 0.8);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #e5e7eb;
+    min-width: 300px;
+}
+.pi-header { spacing: 8px; padding-bottom: 4px; }
+.pi-title { font-weight: bold; font-size: 1.05em; }
+.pi-summary { color: #9ca3af; font-size: 0.85em; }
+.pi-refresh { color: #9ca3af; padding: 0 4px; border-radius: 4px; }
+.pi-refresh:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.12); }
+.pi-stats { color: #cbd5e1; font-size: 0.85em; padding-bottom: 6px; spacing: 12px; }
+.pi-group { color: #94a3b8; font-size: 0.8em; font-weight: bold; padding-top: 6px; }
+.pi-row { padding: 2px 4px; border-radius: 5px; }
+.pi-row-top { spacing: 8px; }
+.pi-facts { spacing: 5px; padding-left: 18px; padding-bottom: 2px; }
+.pi-fact { color: #94a3b8; font-size: 0.8em; }
+.pi-fact-sep { color: #475569; font-size: 0.8em; }
+.pi-fact-warn { color: #f59e0b; }
+.pi-fact-bad { color: #ef4444; font-weight: bold; }
+.pi-row:hover { background-color: rgba(255, 255, 255, 0.10); }
+.pi-dot { font-size: 0.9em; }
+.pi-up { color: #22c55e; }
+.pi-slow { color: #eab308; }
+.pi-down { color: #ef4444; }
+.pi-unknown { color: #6b7280; }
+.pi-name { min-width: 120px; }
+.pi-latency { color: #9ca3af; font-size: 0.85em; }
+.pi-note { color: #f59e0b; font-size: 0.85em; }
+.pi-allup { color: #22c55e; padding: 4px; }
