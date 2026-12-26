@@ -1153,10 +1153,8 @@ TheLauncherDesklet.prototype = {
             stream.close(null);
             return false;
         } catch (e) {
-            const message = String(e);
-            return message.indexOf("IS_DIRECTORY") !== -1
-                || message.indexOf("Is a directory") !== -1
-                || message.indexOf("is a directory") !== -1;
+            return e instanceof GLib.Error
+                && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.IS_DIRECTORY);
         }
     },
 
