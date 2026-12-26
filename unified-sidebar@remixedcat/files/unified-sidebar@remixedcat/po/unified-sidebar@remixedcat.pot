@@ -1,0 +1,229 @@
+# UNIFIED SYSTEM SIDEBAR
+# This file is put in the public domain.
+# remixedcat, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: unified-sidebar@remixedcat 1.8.7\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-26 02:18-0500\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "Unified System Sidebar"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"All-in-one dark sidebar with clock, native JS calendar, 5-day weather with "
+"automatic IP geolocation, CPU/RAM, temperature sensors with independent "
+"units, network stats, live Cairo graphs for all disk partitions, selectable "
+"color palettes, and configurable columns."
+msgstr ""
+
+#. settings-schema.json->general_page->title
+msgid "General & Layout"
+msgstr ""
+
+#. settings-schema.json->disks_page->title
+msgid "Disk Partitions"
+msgstr ""
+
+#. settings-schema.json->sensors_page->title
+msgid "Sensors & Network"
+msgstr ""
+
+#. settings-schema.json->appearance_sec->title
+msgid "Appearance & Refresh"
+msgstr ""
+
+#. settings-schema.json->modules_sec->title
+msgid "Visible Sections"
+msgstr ""
+
+#. settings-schema.json->weather_sec->title
+msgid "Weather & Geolocation Settings"
+msgstr ""
+
+#. settings-schema.json->disk_master_sec->title
+msgid "Disk Partition Display Options"
+msgstr ""
+
+#. settings-schema.json->net_sec->title
+msgid "Network Interface"
+msgstr ""
+
+#. settings-schema.json->sensor_unit_sec->title
+msgid "Hardware Temperature Display"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Default Dark"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Ocean Blue"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Forest Green"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Purple Night"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Crimson"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Amber"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Pink"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Turquoise"
+msgstr ""
+
+#. settings-schema.json->color_palette->options
+msgid "Monochrome"
+msgstr ""
+
+#. settings-schema.json->color_palette->description
+msgid "Color Palette"
+msgstr ""
+
+#. settings-schema.json->sidebar_width->units
+msgid "px"
+msgstr ""
+
+#. settings-schema.json->sidebar_width->description
+msgid "Width per column"
+msgstr ""
+
+#. settings-schema.json->bg_opacity->description
+msgid "Dark background opacity"
+msgstr ""
+
+#. settings-schema.json->num_columns->description
+msgid "Number of columns"
+msgstr ""
+
+#. settings-schema.json->text_scale->description
+msgid "Text scale"
+msgstr ""
+
+#. settings-schema.json->update_interval->units
+msgid "sec"
+msgstr ""
+
+#. settings-schema.json->update_interval->description
+msgid "Refresh interval (seconds)"
+msgstr ""
+
+#. settings-schema.json->use_24h->description
+msgid "Use 24-hour clock format"
+msgstr ""
+
+#. settings-schema.json->show_clock->description
+msgid "Show Clock & System Uptime"
+msgstr ""
+
+#. settings-schema.json->show_calendar->description
+msgid "Show Monthly Calendar"
+msgstr ""
+
+#. settings-schema.json->show_weather->description
+msgid "Show 5-Day Weather Forecast"
+msgstr ""
+
+#. settings-schema.json->show_cpu->description
+msgid "Show CPU Usage & Per-Core Bars"
+msgstr ""
+
+#. settings-schema.json->show_memory->description
+msgid "Show RAM & Swap Usage"
+msgstr ""
+
+#. settings-schema.json->show_disks->description
+msgid "Show Disk Partitions Section"
+msgstr ""
+
+#. settings-schema.json->show_sensors->description
+msgid "Show Temperature Sensors"
+msgstr ""
+
+#. settings-schema.json->show_network->description
+msgid "Show Network Speeds & Totals"
+msgstr ""
+
+#. settings-schema.json->weather_auto_geo->description
+msgid ""
+"Automatic IP Geolocation (auto-updates coordinates on startup & periodically)"
+msgstr ""
+
+#. settings-schema.json->weather_geo_btn->description
+msgid "Detect Location from IP Now"
+msgstr ""
+
+#. settings-schema.json->weather_lat->description
+msgid "Weather Latitude"
+msgstr ""
+
+#. settings-schema.json->weather_lon->description
+msgid "Weather Longitude"
+msgstr ""
+
+#. settings-schema.json->weather_location_label->description
+msgid "Detected / Custom Location Name (optional)"
+msgstr ""
+
+#. settings-schema.json->weather_unit->options
+#. settings-schema.json->sensor_unit->options
+msgid "Fahrenheit (°F)"
+msgstr ""
+
+#. settings-schema.json->weather_unit->options
+#. settings-schema.json->sensor_unit->options
+msgid "Celsius (°C)"
+msgstr ""
+
+#. settings-schema.json->weather_unit->description
+msgid "Weather Temperature Unit"
+msgstr ""
+
+#. settings-schema.json->show_all_partitions->description
+msgid "Show all detected mounted partitions"
+msgstr ""
+
+#. settings-schema.json->show_unmounted_partitions->description
+msgid "Include unmounted block partitions"
+msgstr ""
+
+#. settings-schema.json->show_disk_space_graph->description
+msgid "Show visual space usage bar/graph per partition"
+msgstr ""
+
+#. settings-schema.json->show_disk_io_graph->description
+msgid "Show live Cairo Read/Write I/O history graph per partition"
+msgstr ""
+
+#. settings-schema.json->net_interface->description
+msgid "Network interface name (e.g., enp3s0, wlp2s0, or auto)"
+msgstr ""
+
+#. settings-schema.json->sensor_unit->description
+msgid "System Sensor Temperature Unit"
+msgstr ""

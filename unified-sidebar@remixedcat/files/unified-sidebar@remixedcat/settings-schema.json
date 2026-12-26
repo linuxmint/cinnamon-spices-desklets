@@ -1,0 +1,268 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "general_page",
+      "disks_page",
+      "sensors_page"
+    ],
+    "general_page": {
+      "type": "page",
+      "title": "General & Layout",
+      "sections": [
+        "appearance_sec",
+        "modules_sec",
+        "weather_sec"
+      ]
+    },
+    "disks_page": {
+      "type": "page",
+      "title": "Disk Partitions",
+      "sections": [
+        "disk_master_sec"
+      ]
+    },
+    "sensors_page": {
+      "type": "page",
+      "title": "Sensors & Network",
+      "sections": [
+        "net_sec",
+        "sensor_unit_sec"
+      ]
+    },
+    "appearance_sec": {
+      "type": "section",
+      "title": "Appearance & Refresh",
+      "keys": [
+        "color_palette",
+        "sidebar_width",
+        "bg_opacity",
+        "num_columns",
+        "text_scale",
+        "update_interval",
+        "use_24h"
+      ]
+    },
+    "modules_sec": {
+      "type": "section",
+      "title": "Visible Sections",
+      "keys": [
+        "show_clock",
+        "show_calendar",
+        "show_weather",
+        "show_cpu",
+        "show_memory",
+        "show_disks",
+        "show_sensors",
+        "show_network"
+      ]
+    },
+    "weather_sec": {
+      "type": "section",
+      "title": "Weather & Geolocation Settings",
+      "keys": [
+        "weather_auto_geo",
+        "weather_geo_btn",
+        "weather_lat",
+        "weather_lon",
+        "weather_location_label",
+        "weather_unit"
+      ]
+    },
+    "disk_master_sec": {
+      "type": "section",
+      "title": "Disk Partition Display Options",
+      "keys": [
+        "show_all_partitions",
+        "show_unmounted_partitions",
+        "show_disk_space_graph",
+        "show_disk_io_graph"
+      ]
+    },
+    "net_sec": {
+      "type": "section",
+      "title": "Network Interface",
+      "keys": [
+        "net_interface"
+      ]
+    },
+    "sensor_unit_sec": {
+      "type": "section",
+      "title": "Hardware Temperature Display",
+      "keys": [
+        "sensor_unit"
+      ]
+    }
+  },
+  "color_palette": {
+    "type": "combobox",
+    "default": "default",
+    "options": {
+      "Default Dark": "default",
+      "Ocean Blue": "ocean",
+      "Forest Green": "forest",
+      "Purple Night": "purple",
+      "Crimson": "crimson",
+      "Amber": "amber",
+      "Pink": "pink",
+      "Turquoise": "turquoise",
+      "Monochrome": "mono"
+    },
+    "description": "Color Palette"
+  },
+  "sidebar_width": {
+    "type": "spinbutton",
+    "default": 320,
+    "min": 240,
+    "max": 520,
+    "step": 10,
+    "units": "px",
+    "description": "Width per column"
+  },
+  "bg_opacity": {
+    "type": "scale",
+    "default": 0.9,
+    "min": 0.3,
+    "max": 1.0,
+    "step": 0.05,
+    "description": "Dark background opacity"
+  },
+  "num_columns": {
+    "type": "spinbutton",
+    "default": 1,
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "description": "Number of columns"
+  },
+  "text_scale": {
+    "type": "scale",
+    "default": 1.0,
+    "min": 0.7,
+    "max": 1.6,
+    "step": 0.1,
+    "description": "Text scale"
+  },
+  "update_interval": {
+    "type": "spinbutton",
+    "default": 2,
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "units": "sec",
+    "description": "Refresh interval (seconds)"
+  },
+  "use_24h": {
+    "type": "switch",
+    "default": false,
+    "description": "Use 24-hour clock format"
+  },
+  "show_clock": {
+    "type": "switch",
+    "default": true,
+    "description": "Show Clock & System Uptime"
+  },
+  "show_calendar": {
+    "type": "switch",
+    "default": true,
+    "description": "Show Monthly Calendar"
+  },
+  "show_weather": {
+    "type": "switch",
+    "default": true,
+    "description": "Show 5-Day Weather Forecast"
+  },
+  "show_cpu": {
+    "type": "switch",
+    "default": true,
+    "description": "Show CPU Usage & Per-Core Bars"
+  },
+  "show_memory": {
+    "type": "switch",
+    "default": true,
+    "description": "Show RAM & Swap Usage"
+  },
+  "show_disks": {
+    "type": "switch",
+    "default": true,
+    "description": "Show Disk Partitions Section"
+  },
+  "show_sensors": {
+    "type": "switch",
+    "default": true,
+    "description": "Show Temperature Sensors"
+  },
+  "show_network": {
+    "type": "switch",
+    "default": true,
+    "description": "Show Network Speeds & Totals"
+  },
+  "weather_auto_geo": {
+    "type": "switch",
+    "default": true,
+    "description": "Automatic IP Geolocation (auto-updates coordinates on startup & periodically)"
+  },
+  "weather_geo_btn": {
+    "type": "button",
+    "description": "Detect Location from IP Now",
+    "callback": "onGeoLocateButtonPressed"
+  },
+  "weather_lat": {
+    "type": "entry",
+    "default": "39.2667",
+    "description": "Weather Latitude"
+  },
+  "weather_lon": {
+    "type": "entry",
+    "default": "-81.5615",
+    "description": "Weather Longitude"
+  },
+  "weather_location_label": {
+    "type": "entry",
+    "default": "",
+    "description": "Detected / Custom Location Name (optional)"
+  },
+  "weather_unit": {
+    "type": "combobox",
+    "default": "fahrenheit",
+    "options": {
+      "Fahrenheit (\u00b0F)": "fahrenheit",
+      "Celsius (\u00b0C)": "celsius"
+    },
+    "description": "Weather Temperature Unit"
+  },
+  "show_all_partitions": {
+    "type": "switch",
+    "default": true,
+    "description": "Show all detected mounted partitions"
+  },
+  "show_unmounted_partitions": {
+    "type": "switch",
+    "default": false,
+    "description": "Include unmounted block partitions"
+  },
+  "show_disk_space_graph": {
+    "type": "switch",
+    "default": true,
+    "description": "Show visual space usage bar/graph per partition"
+  },
+  "show_disk_io_graph": {
+    "type": "switch",
+    "default": true,
+    "description": "Show live Cairo Read/Write I/O history graph per partition"
+  },
+  "net_interface": {
+    "type": "entry",
+    "default": "auto",
+    "description": "Network interface name (e.g., enp3s0, wlp2s0, or auto)"
+  },
+  "sensor_unit": {
+    "type": "combobox",
+    "default": "celsius",
+    "options": {
+      "Celsius (\u00b0C)": "celsius",
+      "Fahrenheit (\u00b0F)": "fahrenheit"
+    },
+    "description": "System Sensor Temperature Unit"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "uuid": "unified-sidebar@remixedcat",
+  "name": "Unified System Sidebar",
+  "description": "All-in-one dark sidebar with clock, native JS calendar, 5-day weather with automatic IP geolocation, CPU/RAM, temperature sensors with independent units, network stats, live Cairo graphs for all disk partitions, selectable color palettes, and configurable columns.",
+  "version": "1.8.7",
+  "prevent-decorations": true
+}
