@@ -1,0 +1,8 @@
+{
+  "uuid": "clockenstein-agenda@bloodhunt77-cloud",
+  "name": "Clockenstein Agenda",
+  "description": "Upcoming events from the local Clockenstein calendar",
+  "prevent-decorations": true,
+  "max-instances": 5,
+  "version": "1.2.0"
+}

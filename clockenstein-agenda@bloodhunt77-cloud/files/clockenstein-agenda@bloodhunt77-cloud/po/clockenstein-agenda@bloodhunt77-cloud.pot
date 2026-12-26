@@ -1,0 +1,145 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Clockenstein Agenda 1.2.0\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: Clockenstein Agenda contributors\n"
+"Language-Team: German\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(Untitled)"
+msgstr ""
+
+msgid "14 days"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "7 days"
+msgstr ""
+
+msgid "All day"
+msgstr ""
+
+msgid "Background color"
+msgstr ""
+
+msgid "Background opacity"
+msgstr ""
+
+msgid "Birthday"
+msgstr ""
+
+msgid "Calendar filters are partially unavailable"
+msgstr ""
+
+msgid "Calendar unavailable · last known events"
+msgstr ""
+
+msgid "Clockenstein unavailable"
+msgstr ""
+
+msgid "Could not open Calendar"
+msgstr ""
+
+msgid "Dinner"
+msgstr ""
+
+msgid "Font size"
+msgstr ""
+
+msgid "Fully transparent background"
+msgstr ""
+
+msgid "Hide calendar week entries"
+msgstr ""
+
+msgid "Hide events from holiday calendars. Other calendars remain unchanged."
+msgstr ""
+
+msgid "Hide holidays"
+msgstr ""
+
+msgid "Hide past events"
+msgstr ""
+
+msgid "Ignored when the background is fully transparent."
+msgstr ""
+
+msgid "Loading events …"
+msgstr ""
+
+msgid "Maximum list height"
+msgstr ""
+
+msgid "My events"
+msgstr ""
+
+msgid "Next %d days"
+msgstr ""
+
+msgid "No upcoming events"
+msgstr ""
+
+msgid "Ongoing · "
+msgstr ""
+
+msgid "Open Calendar or try again later"
+msgstr ""
+
+msgid "Open calendar"
+msgstr ""
+
+msgid "Period"
+msgstr ""
+
+msgid "Project meeting"
+msgstr ""
+
+msgid "Refresh interval"
+msgstr ""
+
+msgid "Refresh now"
+msgstr ""
+
+msgid "Sample data"
+msgstr ""
+
+msgid "Sample data preview"
+msgstr ""
+
+msgid "Shopping"
+msgstr ""
+
+msgid "Show last update"
+msgstr ""
+
+msgid "Show only fictional events (for previews and screenshots)."
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Today · "
+msgstr ""
+
+msgid "Tomorrow · "
+msgstr ""
+
+msgid "Upcoming events from the local Clockenstein calendar"
+msgstr ""
+
+msgid "Updated: %s"
+msgstr ""
+
+msgid "Walk"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "seconds"
+msgstr ""

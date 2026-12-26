@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Clockenstein Agenda 1.2.0\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: Clockenstein Agenda contributors\n"
+"Language-Team: Italian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: it\n"
+
+msgid "(Untitled)"
+msgstr "(Senza titolo)"
+
+msgid "14 days"
+msgstr "14 giorni"
+
+msgid "30 days"
+msgstr "30 giorni"
+
+msgid "7 days"
+msgstr "7 giorni"
+
+msgid "All day"
+msgstr "Tutto il giorno"
+
+msgid "Background color"
+msgstr "Colore dello sfondo"
+
+msgid "Background opacity"
+msgstr "Opacità dello sfondo"
+
+msgid "Birthday"
+msgstr "Compleanno"
+
+msgid "Calendar filters are partially unavailable"
+msgstr "I filtri del calendario sono parzialmente non disponibili"
+
+msgid "Calendar unavailable · last known events"
+msgstr "Calendario non disponibile · ultimi eventi noti"
+
+msgid "Clockenstein unavailable"
+msgstr "Clockenstein non disponibile"
+
+msgid "Could not open Calendar"
+msgstr "Impossibile aprire il calendario"
+
+msgid "Dinner"
+msgstr "Cena"
+
+msgid "Font size"
+msgstr "Dimensione del carattere"
+
+msgid "Fully transparent background"
+msgstr "Sfondo completamente trasparente"
+
+msgid "Hide calendar week entries"
+msgstr "Nascondi le voci dei numeri di settimana"
+
+msgid "Hide events from holiday calendars. Other calendars remain unchanged."
+msgstr "Nasconde gli eventi dei calendari delle festività. Gli altri calendari rimangono invariati."
+
+msgid "Hide holidays"
+msgstr "Nascondi le festività"
+
+msgid "Hide past events"
+msgstr "Nascondi gli eventi passati"
+
+msgid "Ignored when the background is fully transparent."
+msgstr "Ignorato quando lo sfondo è completamente trasparente."
+
+msgid "Loading events …"
+msgstr "Caricamento degli eventi…"
+
+msgid "Maximum list height"
+msgstr "Altezza massima dell’elenco"
+
+msgid "My events"
+msgstr "I miei eventi"
+
+msgid "Next %d days"
+msgstr "Prossimi %d giorni"
+
+msgid "No upcoming events"
+msgstr "Nessun evento in programma"
+
+msgid "Ongoing · "
+msgstr "In corso · "
+
+msgid "Open Calendar or try again later"
+msgstr "Apri il calendario o riprova più tardi"
+
+msgid "Open calendar"
+msgstr "Apri il calendario"
+
+msgid "Period"
+msgstr "Periodo"
+
+msgid "Project meeting"
+msgstr "Riunione di progetto"
+
+msgid "Refresh interval"
+msgstr "Intervallo di aggiornamento"
+
+msgid "Refresh now"
+msgstr "Aggiorna ora"
+
+msgid "Sample data"
+msgstr "Dati di esempio"
+
+msgid "Sample data preview"
+msgstr "Anteprima con dati di esempio"
+
+msgid "Shopping"
+msgstr "Spesa"
+
+msgid "Show last update"
+msgstr "Mostra l’ultimo aggiornamento"
+
+msgid "Show only fictional events (for previews and screenshots)."
+msgstr "Mostra solo eventi fittizi (per anteprime e schermate)."
+
+msgid "Text color"
+msgstr "Colore del testo"
+
+msgid "Today · "
+msgstr "Oggi · "
+
+msgid "Tomorrow · "
+msgstr "Domani · "
+
+msgid "Upcoming events from the local Clockenstein calendar"
+msgstr "Prossimi eventi del calendario locale Clockenstein"
+
+msgid "Updated: %s"
+msgstr "Aggiornato alle %s"
+
+msgid "Walk"
+msgstr "Passeggiata"
+
+msgid "Width"
+msgstr "Larghezza"
+
+msgid "seconds"
+msgstr "secondi"

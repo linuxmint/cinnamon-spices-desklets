@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Clockenstein Agenda 1.2.0\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: Clockenstein Agenda contributors\n"
+"Language-Team: French\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: fr\n"
+
+msgid "(Untitled)"
+msgstr "(Sans titre)"
+
+msgid "14 days"
+msgstr "14 jours"
+
+msgid "30 days"
+msgstr "30 jours"
+
+msgid "7 days"
+msgstr "7 jours"
+
+msgid "All day"
+msgstr "Toute la journée"
+
+msgid "Background color"
+msgstr "Couleur d’arrière-plan"
+
+msgid "Background opacity"
+msgstr "Opacité de l’arrière-plan"
+
+msgid "Birthday"
+msgstr "Anniversaire"
+
+msgid "Calendar filters are partially unavailable"
+msgstr "Les filtres de calendrier sont partiellement indisponibles"
+
+msgid "Calendar unavailable · last known events"
+msgstr "Calendrier indisponible · derniers événements connus"
+
+msgid "Clockenstein unavailable"
+msgstr "Clockenstein indisponible"
+
+msgid "Could not open Calendar"
+msgstr "Impossible d’ouvrir le calendrier"
+
+msgid "Dinner"
+msgstr "Dîner"
+
+msgid "Font size"
+msgstr "Taille de police"
+
+msgid "Fully transparent background"
+msgstr "Arrière-plan entièrement transparent"
+
+msgid "Hide calendar week entries"
+msgstr "Masquer les entrées de numéros de semaine"
+
+msgid "Hide events from holiday calendars. Other calendars remain unchanged."
+msgstr "Masque les événements des calendriers de jours fériés. Les autres calendriers restent inchangés."
+
+msgid "Hide holidays"
+msgstr "Masquer les jours fériés"
+
+msgid "Hide past events"
+msgstr "Masquer les événements passés"
+
+msgid "Ignored when the background is fully transparent."
+msgstr "Ignoré lorsque l’arrière-plan est entièrement transparent."
+
+msgid "Loading events …"
+msgstr "Chargement des événements…"
+
+msgid "Maximum list height"
+msgstr "Hauteur maximale de la liste"
+
+msgid "My events"
+msgstr "Mes événements"
+
+msgid "Next %d days"
+msgstr "Les %d prochains jours"
+
+msgid "No upcoming events"
+msgstr "Aucun événement à venir"
+
+msgid "Ongoing · "
+msgstr "En cours · "
+
+msgid "Open Calendar or try again later"
+msgstr "Ouvrez le calendrier ou réessayez plus tard"
+
+msgid "Open calendar"
+msgstr "Ouvrir le calendrier"
+
+msgid "Period"
+msgstr "Période"
+
+msgid "Project meeting"
+msgstr "Réunion de projet"
+
+msgid "Refresh interval"
+msgstr "Intervalle d’actualisation"
+
+msgid "Refresh now"
+msgstr "Actualiser maintenant"
+
+msgid "Sample data"
+msgstr "Données d’exemple"
+
+msgid "Sample data preview"
+msgstr "Aperçu avec des données d’exemple"
+
+msgid "Shopping"
+msgstr "Courses"
+
+msgid "Show last update"
+msgstr "Afficher la dernière actualisation"
+
+msgid "Show only fictional events (for previews and screenshots)."
+msgstr "Afficher uniquement des événements fictifs (pour les aperçus et les captures d’écran)."
+
+msgid "Text color"
+msgstr "Couleur du texte"
+
+msgid "Today · "
+msgstr "Aujourd’hui · "
+
+msgid "Tomorrow · "
+msgstr "Demain · "
+
+msgid "Upcoming events from the local Clockenstein calendar"
+msgstr "Événements à venir du calendrier local Clockenstein"
+
+msgid "Updated: %s"
+msgstr "Actualisé à %s"
+
+msgid "Walk"
+msgstr "Promenade"
+
+msgid "Width"
+msgstr "Largeur"
+
+msgid "seconds"
+msgstr "secondes"
