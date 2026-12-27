@@ -198,9 +198,30 @@ function builtinZone(tzid) {
  */
 
 // A rule with no end generates forever. The window bounds the loop in normal
-// use; this is the backstop for a rule that generates nothing but past dates
-// before the window, which would otherwise spin.
+// use, and skipToWindow() keeps the years before it out of the count; this is
+// the backstop for a rule that cannot skip, or that repeats every few seconds.
 const MAX_OCCURRENCES = 5000;
+
+// How far before the window expansion starts. The skip is given in UTC fields
+// and libical reads them in the series' own zone, up to 14 hours away, so this
+// only has to be comfortably more than that.
+const SKIP_MARGIN_MS = 2 * 86400000;
+
+/**
+ * Start a rule near the window instead of at the beginning of the series.
+ *
+ * A daily event entered in 2012 takes over 5,000 steps to reach today, which
+ * is past the limit above, so it was missing from every month on screen -- and
+ * the steps were taken on the compositor's thread. libical lands on the same
+ * dates it would have reached by walking, INTERVAL included. A rule with COUNT
+ * has to be counted from its start, so that one still walks.
+ */
+function skipToWindow(iterator, rule, first, masterMs, fromMs) {
+    const skipMs = fromMs - SKIP_MARGIN_MS;
+    if (skipMs <= masterMs || rule.get_count() > 0) return;
+    const stamp = toIcalUtc(skipMs);
+    iterator.set_start(ICalGLib.Time.new_from_string(stamp.slice(0, first.is_date() ? 8 : 15)));
+}
 
 /** The instant an ICalGLib.Time names, given the zone its component uses. */
 function civilMillis(time) {
@@ -298,7 +319,9 @@ function occurrencesOf(component, wrapper, startMs, endMs) {
     try {
         // The rule expands from the component's own DTSTART, which has to be
         // the ICalGLib.Time -- the ECal wrapper is not what libical iterates.
-        iterator = ICalGLib.RecurIterator.new(rule, component.get_icalcomponent().get_dtstart());
+        const first = component.get_icalcomponent().get_dtstart();
+        iterator = ICalGLib.RecurIterator.new(rule, first);
+        skipToWindow(iterator, rule, first, masterMs, startMs - duration);
     } catch (e) {
         return null;
     }
@@ -548,6 +571,7 @@ export function dedupeOccurrences(events) {
 export class CalendarFeed {
     constructor(onChanged = null, onError = null) {
         this._entries = [];       // [{uid, name, color, client}]
+        this._unopened = new Map();   // uid -> the last reported connection error
         this._cancellable = null;
         this._destroyed = false;
         this._openPromise = null;
@@ -716,9 +740,15 @@ export class CalendarFeed {
                     client
                 };
                 this._watchEntry(entry);
+                this._unopened.delete(uid);
                 return entry;
             } catch (e) {
-                // Account offline, removed mid-connect, or cancelled.
+                // Account offline or removed mid-connect. The next open() tries
+                // again; until then its events are missing, so say which
+                // calendar and why -- once, not on every retry.
+                if (!this._unopened.has(uid)) this._unopened.set(uid, {});
+                this._report(this._unopened.get(uid), new Error(
+                    'Could not open calendar "' + source.get_display_name() + '": ' + (e.message || e)));
                 return null;
             }
         }));

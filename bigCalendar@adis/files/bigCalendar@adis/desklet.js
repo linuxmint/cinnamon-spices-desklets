@@ -82,6 +82,9 @@ const INPUT_RECONCILE_MS = 200;
 // well to do any harm, and this one is ready 150 times less often.
 const INPUT_WATCHDOG_SEC = 30;
 
+// How long a change of system text size is left to settle before the redraw.
+const RENDER_SOON_MS = 100;
+
 // How many events a day tooltip lists before collapsing the rest into a
 // "+N more" line. Beyond this the tooltip stops being readable.
 const TOOLTIP_MAX_EVENTS = 10;
@@ -631,6 +634,7 @@ class BigCalendarDesklet extends Desklet.Desklet {
         this._dayTimer = 0;
         this._eventTimer = 0;
         this._eventChangeTimer = 0;
+        this._renderTimer = 0;
         this._refreshTask = null;
         this._refreshQueued = false;
         this._refreshForce = false;
@@ -889,32 +893,54 @@ class BigCalendarDesklet extends Desklet.Desklet {
     _watchSystemSettings() {
         if (this._systemSettingsSignals) return;
         this._systemSettingsSignals = [];
+        const watch = (object, signal, callback) => {
+            const id = object.connect(signal, () => {
+                if (!this._destroyed && this._ready) callback();
+            });
+            this._systemSettingsSignals.push([object, id]);
+        };
         try {
             if (!this._interfaceSettings)
                 this._interfaceSettings = new Gio.Settings({ schema_id: CLOCK_24H_SCHEMA });
-            const watch = (key, callback) => {
-                const id = this._interfaceSettings.connect("changed::" + key, () => {
-                    if (!this._destroyed && this._ready) callback();
-                });
-                this._systemSettingsSignals.push(id);
-            };
-            watch(WEEK_START_KEY, () => {
+            watch(this._interfaceSettings, "changed::" + WEEK_START_KEY, () => {
                 if (this.weekStartSetting !== "auto") return;
                 this._render();
                 this._refreshEventsSoon();
             });
-            watch(CLOCK_24H_KEY, () => {
+            watch(this._interfaceSettings, "changed::" + CLOCK_24H_KEY, () => {
                 if (this.eventTimeFormat !== "12" && this.eventTimeFormat !== "24") this._render();
             });
         } catch (e) {
             // Explicit desklet settings still work if the desktop schema is unavailable.
-            this._disconnectSystemSettings();
+        }
+        try {
+            // The text follows the system text size by itself; the widths
+            // worked out from it here do not.
+            watch(Clutter.Settings.get_default(), "notify::font-dpi", () => this._renderSoon());
+        } catch (e) {
+            // Without it the widths catch up on the next redraw.
         }
     }
 
     _disconnectSystemSettings() {
-        for (const id of this._systemSettingsSignals || []) this._interfaceSettings.disconnect(id);
+        for (const [object, id] of this._systemSettingsSignals || []) object.disconnect(id);
         this._systemSettingsSignals = null;
+        this._cancelTimer("_renderTimer");
+    }
+
+    /**
+     * Redraw in a moment, once for any number of calls.
+     *
+     * Not at once: the notification arrives while the toolkit is still taking
+     * the new size in, and dragging a size slider sends a stream of them.
+     */
+    _renderSoon() {
+        if (this._destroyed || this._timerAlive("_renderTimer")) return;
+        this._renderTimer = Mainloop.timeout_add(RENDER_SOON_MS, () => {
+            this._renderTimer = 0;
+            this._render();
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     /* -------------------------------------------------------------- *
@@ -1277,7 +1303,7 @@ class BigCalendarDesklet extends Desklet.Desklet {
             // the label will ever be in this cell -- the count only shrinks
             // from there, as dots win back the space.
             const label = this._moreLabelWidth(entries.length);
-            const withLabel = Math.floor((room - label) / (size + DOT_GAP_PX));
+            const withLabel = Math.floor((room - label) / (size + DOT_GAP_PX * this._uiScale()));
 
             if (withLabel >= 1) {
                 fits = withLabel;
@@ -1321,7 +1347,8 @@ class BigCalendarDesklet extends Desklet.Desklet {
      * if the desklet has been scaled down to where a dot only just fits.
      */
     _dotsThatFit(room, size) {
-        return Math.max(1, Math.floor((room + DOT_GAP_PX) / (size + DOT_GAP_PX)));
+        const gap = DOT_GAP_PX * this._uiScale();
+        return Math.max(1, Math.floor((room + gap) / (size + gap)));
     }
 
     /** An actor's natural width in pixels, before anything is allocated. */
@@ -1399,7 +1426,7 @@ class BigCalendarDesklet extends Desklet.Desklet {
             text: "+" + hidden
         });
         label.set_style("color: " + MORE_LABEL_COLOR +
-            "; font-size: " + this._emToPx(MORE_LABEL_EM) + "px;");
+            "; font-size: " + this._emToPx(MORE_LABEL_EM) / this._uiScale() + "px;");
         return label;
     }
 
@@ -1477,7 +1504,21 @@ class BigCalendarDesklet extends Desklet.Desklet {
     }
 
     _cellContentWidth() {
-        return Math.max(1, this._cellWidth() - 2 * (CELL_PADDING_X + (this.showGridLines ? 1 : 0)));
+        return Math.max(1, this._cellWidth() -
+            2 * (CELL_PADDING_X + (this.showGridLines ? 1 : 0)) * this._uiScale());
+    }
+
+    /**
+     * How many screen pixels St makes of one CSS px: 2 on a 2x display.
+     *
+     * Everything from _emToPx() is in screen pixels already, because the font
+     * dpi carries the scale. So a px length the stylesheet applies has to be
+     * multiplied by this before it is compared with one of those, and one of
+     * those divided by it before it is written into a style.
+     */
+    _uiScale() {
+        const scale = global.ui_scale;
+        return Number.isFinite(scale) && scale > 0 ? scale : 1;
     }
 
     /**
@@ -1763,24 +1804,21 @@ class BigCalendarDesklet extends Desklet.Desklet {
         this.settings.setValue(LAST_VIEW_KEY, this._view.year + "-" + this._view.month);
     }
 
+    /**
+     * Page by one month per wheel notch.
+     *
+     * Muffin reports one notch twice: as a smooth event and as an UP or DOWN
+     * one. A touchpad gets the same treatment, with an UP or DOWN for each
+     * whole step of its smooth movement. So the discrete event alone covers
+     * both devices, and acting on the smooth one as well moves two months.
+     * Cinnamon's own window switcher drops the smooth event for this reason.
+     */
     _onScroll(event) {
         if (!this.mouseWheelNavigation) return Clutter.EVENT_PROPAGATE;
         const direction = event.get_scroll_direction();
         if (direction === Clutter.ScrollDirection.UP) this._shiftMonth(-1);
         else if (direction === Clutter.ScrollDirection.DOWN) this._shiftMonth(1);
-        else if (direction === Clutter.ScrollDirection.SMOOTH) {
-            const [, dy] = event.get_scroll_delta();
-            if (!Number.isFinite(dy) || dy === 0) return Clutter.EVENT_PROPAGATE;
-            const now = GLib.get_monotonic_time();
-            if (!this._lastScroll || now - this._lastScroll > 500000 ||
-                Math.sign(dy) !== Math.sign(this._scrollDelta)) this._scrollDelta = 0;
-            this._lastScroll = now;
-            this._scrollDelta += dy;
-            if (Math.abs(this._scrollDelta) >= 1) {
-                this._shiftMonth(Math.sign(this._scrollDelta));
-                this._scrollDelta = 0;
-            }
-        } else return Clutter.EVENT_PROPAGATE;
+        else return Clutter.EVENT_PROPAGATE;
         return Clutter.EVENT_STOP;
     }
 
@@ -1825,7 +1863,12 @@ class BigCalendarDesklet extends Desklet.Desklet {
 
         for (const actor of global.get_window_actors()) {
             const win = actor.meta_window;
-            if (!win || win.minimized) continue;
+            if (!win) continue;
+            // Not `minimized`: Show Desktop hides every window without
+            // minimizing it, and that is exactly when the desklet is in use.
+            // Menus are override-redirect; Muffin says the same of an open one
+            // then, although it leaves it on screen.
+            if (!win.is_override_redirect() && !win.showing_on_its_workspace()) continue;
 
             const type = win.get_window_type();
             if (type === Meta.WindowType.DESKTOP || type === Meta.WindowType.DOCK)

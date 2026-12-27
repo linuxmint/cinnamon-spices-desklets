@@ -195,7 +195,8 @@ five-minute background refresh. It does not change calendar accounts or events.
 
 - RDATE-only recurrence, multiple RRULEs, custom VTIMEZONE definitions and
   THISANDFUTURE overrides are not fully supported. Expansion is limited to
-  5,000 steps, which can omit very old or high-frequency series.
+  5,000 steps, which can omit late occurrences of a series limited to a number
+  of occurrences, or of one repeating every few minutes.
 
 - **Calendar visibility follows the system calendar settings.** Disabled or
   deselected calendars, including calendars under disabled accounts, are hidden.
