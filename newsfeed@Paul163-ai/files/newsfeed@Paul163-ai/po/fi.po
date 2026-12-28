@@ -1,6 +1,6 @@
-# SOME DESCRIPTIVE TITLE.
+# NEWS FEED - MULTI-SOURCE
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Paul163-ai, 2026
 #
 #, fuzzy
 msgid ""
@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: newsfeed@Paul163-ai 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-28 18:46+0200\n"
+"POT-Creation-Date: 2026-12-28 15:44-0500\n"
 "PO-Revision-Date: 2026-12-28 19:01+0200\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
