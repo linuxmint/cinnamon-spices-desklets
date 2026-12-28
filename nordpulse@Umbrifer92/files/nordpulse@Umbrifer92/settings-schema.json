@@ -1,0 +1,904 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "page0",
+      "systemPage",
+      "storagePage",
+      "page2",
+      "page4",
+      "page1"
+    ],
+    "page0": {
+      "type": "page",
+      "title": "General",
+      "sections": [
+        "pair",
+        "page0group",
+        "floating",
+        "order"
+      ]
+    },
+    "page0group": {
+      "type": "section",
+      "title": "Main column options",
+      "keys": [
+        "mode",
+        "noteSide",
+        "theme"
+      ]
+    },
+    "page1": {
+      "type": "page",
+      "title": "Notes",
+      "sections": [
+        "page1group"
+      ]
+    },
+    "page1group": {
+      "type": "section",
+      "title": "Notes",
+      "keys": [
+        "heading",
+        "noteTitle",
+        "noteHeight",
+        "noteSize",
+        "noteFont",
+        "noteColor",
+        "readonly"
+      ]
+    },
+    "page2": {
+      "type": "page",
+      "title": "Network",
+      "sections": [
+        "page2group",
+        "page3group",
+        "plotSettings",
+        "appSettings",
+        "resetGroup"
+      ]
+    },
+    "page2group": {
+      "type": "section",
+      "title": "Main connection",
+      "keys": [
+        "mainPicker",
+        "traffic"
+      ]
+    },
+    "page3group": {
+      "type": "section",
+      "title": "VPN connection",
+      "keys": [
+        "vpnEnabled",
+        "vpnPicker",
+        "vpnTraffic",
+        "hideProfile",
+        "multiVPN",
+        "vpnAlert"
+      ]
+    },
+    "page4": {
+      "type": "page",
+      "title": "Processes",
+      "sections": [
+        "page4group"
+      ]
+    },
+    "page4group": {
+      "type": "section",
+      "title": "Processes",
+      "keys": [
+        "ranking",
+        "count"
+      ]
+    },
+    "show": {
+      "type": "section",
+      "title": "Visible panels in custom mode",
+      "keys": [
+        "showInfo",
+        "showSystem",
+        "showDisk",
+        "showWrites",
+        "showTasks",
+        "showNetwork",
+        "showNotes"
+      ]
+    },
+    "order": {
+      "type": "section",
+      "title": "Panel layout",
+      "keys": [
+        "panelOrder"
+      ]
+    },
+    "plotSettings": {
+      "type": "section",
+      "title": "Traffic graph",
+      "keys": [
+        "chart",
+        "vpnGraph",
+        "historySeconds",
+        "legend",
+        "rxColor",
+        "txColor"
+      ]
+    },
+    "appSettings": {
+      "type": "section",
+      "title": "Application monitoring",
+      "keys": [
+        "appsEnabled",
+        "limit",
+        "threshold",
+        "watch",
+        "freshAlert",
+        "download",
+        "rxAlarm",
+        "upload",
+        "alarm"
+      ]
+    },
+    "resetGroup": {
+      "type": "section",
+      "title": "Network settings",
+      "keys": [
+        "resetNetwork"
+      ]
+    },
+    "pair": {
+      "type": "section",
+      "title": "This column",
+      "keys": [
+        "linkPicker",
+        "columnWidth",
+        "density",
+        "opacity",
+        "bottomGap",
+        "heightLimit",
+        "lockColumn"
+      ]
+    },
+    "systemPage": {
+      "type": "page",
+      "title": "System",
+      "sections": [
+        "sensors",
+        "cpuGroup",
+        "gpuGroup",
+        "thermalColors"
+      ]
+    },
+    "sensors": {
+      "type": "section",
+      "title": "Temperature display",
+      "keys": [
+        "tempCPU",
+        "tempGPU",
+        "tempSystemDrive",
+        "tempOther"
+      ]
+    },
+    "cpuGroup": {
+      "type": "section",
+      "title": "Processor",
+      "keys": [
+        "warnCPU",
+        "highCPU"
+      ]
+    },
+    "gpuGroup": {
+      "type": "section",
+      "title": "Graphics card",
+      "keys": [
+        "warnGPU",
+        "highGPU"
+      ]
+    },
+    "thermalColors": {
+      "type": "section",
+      "title": "Temperature colors • all panels",
+      "keys": [
+        "tempNormal",
+        "tempWarn",
+        "tempHigh"
+      ]
+    },
+    "storagePage": {
+      "type": "page",
+      "title": "Storage",
+      "sections": [
+        "diskGroup",
+        "ssdGroup",
+        "hddGroup",
+        "diskGuide"
+      ]
+    },
+    "diskGroup": {
+      "type": "section",
+      "title": "Volumes and temperatures",
+      "keys": [
+        "diskSlots",
+        "tempVolumes"
+      ]
+    },
+    "ssdGroup": {
+      "type": "section",
+      "title": "Color thresholds • SSD and NVMe",
+      "keys": [
+        "warnSSD",
+        "highSSD"
+      ]
+    },
+    "hddGroup": {
+      "type": "section",
+      "title": "Color thresholds • hard drives",
+      "keys": [
+        "warnHDD",
+        "highHDD"
+      ]
+    },
+    "diskGuide": {
+      "type": "section",
+      "title": "Drive names",
+      "keys": [
+        "diskHelp"
+      ]
+    },
+    "floating": {
+      "type": "section",
+      "title": "Independent column 2",
+      "keys": [
+        "singlePair",
+        "secondColumnWidth",
+        "secondOpacity",
+        "secondDensity",
+        "secondBottomGap",
+        "secondHeightLimit",
+        "secondLockColumn"
+      ]
+    }
+  },
+  "mode": {
+    "type": "combobox",
+    "default": "all",
+    "description": "Panel",
+    "options": {
+      "Network": "net",
+      "System and storage": "sys",
+      "Storage": "disk",
+      "System information": "info",
+      "Top processes": "tasks",
+      "Disk writes": "writes",
+      "Notes": "notes",
+      "Custom selection": "all"
+    }
+  },
+  "theme": {
+    "type": "combobox",
+    "default": "nord",
+    "description": "Style",
+    "options": {
+      "Nord": "nord",
+      "Terminal": "term",
+      "Minimal": "min"
+    }
+  },
+  "opacity": {
+    "type": "scale",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 80,
+    "units": "%",
+    "description": "Opacity"
+  },
+  "iface": {
+    "type": "entry",
+    "default": "",
+    "description": "Graph interface (blank for automatic)"
+  },
+  "limit": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "default": 5,
+    "units": "rows",
+    "description": "Applications shown",
+    "dependency": "appsEnabled"
+  },
+  "threshold": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 1024,
+    "step": 1,
+    "default": 1,
+    "units": "KiB/s",
+    "description": "Minimum rate to display",
+    "dependency": "appsEnabled"
+  },
+  "watch": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Enable per-application alerts",
+    "dependency": "appsEnabled"
+  },
+  "alarm": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 50000,
+    "step": 10,
+    "default": 1024,
+    "units": "KiB/s",
+    "description": "Upload threshold",
+    "dependency": "upload"
+  },
+  "rxAlarm": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 1000000,
+    "step": 1,
+    "default": 10240,
+    "units": "KiB/s",
+    "description": "Download threshold (0 to disable)",
+    "dependency": "download"
+  },
+  "ranking": {
+    "type": "combobox",
+    "description": "Sort processes by",
+    "default": "cpu",
+    "options": {
+      "Processor": "cpu",
+      "Memory": "ram"
+    }
+  },
+  "count": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "default": 5,
+    "units": "rows",
+    "description": "Top processes"
+  },
+  "showInfo": {
+    "type": "checkbox",
+    "description": "System information",
+    "default": true
+  },
+  "showTasks": {
+    "type": "checkbox",
+    "description": "Top processes",
+    "default": true
+  },
+  "showWrites": {
+    "type": "checkbox",
+    "description": "Disk writes",
+    "default": true
+  },
+  "orderInfo": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "default": 10,
+    "description": "System information",
+    "units": ""
+  },
+  "orderSystem": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "default": 20,
+    "description": "System",
+    "units": ""
+  },
+  "orderDisk": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "default": 30,
+    "description": "Storage",
+    "units": ""
+  },
+  "orderWrites": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "default": 35,
+    "description": "Disk writes",
+    "units": ""
+  },
+  "orderTasks": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "default": 40,
+    "description": "Top processes",
+    "units": ""
+  },
+  "orderNetwork": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "default": 50,
+    "description": "Network",
+    "units": ""
+  },
+  "vpnEnabled": {
+    "type": "checkbox",
+    "description": "Monitor VPN connection",
+    "default": true
+  },
+  "vpnGraph": {
+    "type": "checkbox",
+    "description": "Plot VPN instead of main connection",
+    "default": false,
+    "dependency": "chart"
+  },
+  "vpnAlert": {
+    "type": "checkbox",
+    "description": "Notify when the VPN tunnel disappears",
+    "default": false,
+    "dependency": "vpnEnabled"
+  },
+  "showNotes": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Notes"
+  },
+  "showSystem": {
+    "type": "checkbox",
+    "default": true,
+    "description": "System"
+  },
+  "showDisk": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Storage"
+  },
+  "showNetwork": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Network"
+  },
+  "orderNotes": {
+    "type": "spinbutton",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "default": 60,
+    "description": "Notes",
+    "units": ""
+  },
+  "appsEnabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Show traffic by application (NetHogs)"
+  },
+  "download": {
+    "type": "switch",
+    "default": true,
+    "description": "Monitor downloads",
+    "dependency": "watch"
+  },
+  "upload": {
+    "type": "switch",
+    "default": true,
+    "description": "Monitor uploads",
+    "dependency": "watch"
+  },
+  "freshAlert": {
+    "type": "switch",
+    "default": true,
+    "description": "Notify about new processes",
+    "dependency": "watch"
+  },
+  "traffic": {
+    "type": "switch",
+    "default": true,
+    "description": "Show download and upload rates"
+  },
+  "chart": {
+    "type": "switch",
+    "default": true,
+    "description": "Show traffic graph"
+  },
+  "readonly": {
+    "type": "switch",
+    "default": false,
+    "description": "Read only"
+  },
+  "heading": {
+    "type": "switch",
+    "default": true,
+    "description": "Show panel title"
+  },
+  "noteHeight": {
+    "type": "spinbutton",
+    "description": "Height",
+    "min": 80,
+    "max": 600,
+    "step": 1,
+    "default": 120,
+    "units": "px"
+  },
+  "noteSize": {
+    "type": "spinbutton",
+    "description": "Text size",
+    "min": 9,
+    "max": 30,
+    "step": 1,
+    "default": 12,
+    "units": "px"
+  },
+  "noteTitle": {
+    "type": "entry",
+    "description": "Panel title",
+    "default": "Notes"
+  },
+  "noteFont": {
+    "type": "entry",
+    "description": "Font",
+    "default": "Sans"
+  },
+  "noteColor": {
+    "type": "entry",
+    "description": "Text color (#RRGGBB)",
+    "default": "#ECEFF4"
+  },
+  "panelOrder": {
+    "type": "custom",
+    "file": "panelorder.py",
+    "widget": "PanelOrder",
+    "description": "Panel order",
+    "default": ""
+  },
+  "noteSide": {
+    "type": "combobox",
+    "description": "Notes position",
+    "default": "inline",
+    "options": {
+      "In the panel list": "inline",
+      "Left": "left",
+      "Right": "right"
+    }
+  },
+  "diskSlots": {
+    "type": "spinbutton",
+    "description": "Volumes per page (0 for all)",
+    "default": 0,
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "units": ""
+  },
+  "density": {
+    "type": "combobox",
+    "description": "Panel spacing",
+    "default": "auto",
+    "options": {
+      "Compact with 6 or more panels": "auto",
+      "Compact": "compact",
+      "Normal": "normal"
+    }
+  },
+  "bottomGap": {
+    "type": "spinbutton",
+    "description": "Bottom margin",
+    "default": 12,
+    "min": 0,
+    "max": 250,
+    "step": 1,
+    "units": "px"
+  },
+  "mainPicker": {
+    "type": "custom",
+    "file": "panelorder.py",
+    "widget": "InterfacePicker",
+    "description": "Main interface",
+    "default": ""
+  },
+  "vpnPicker": {
+    "type": "custom",
+    "file": "panelorder.py",
+    "widget": "InterfacePicker",
+    "description": "VPN interface",
+    "default": "",
+    "dependency": "vpnEnabled"
+  },
+  "resetNetwork": {
+    "type": "custom",
+    "file": "panelorder.py",
+    "widget": "NetworkReset",
+    "description": "Reset network settings",
+    "default": ""
+  },
+  "vpnIface": {
+    "type": "entry",
+    "default": "",
+    "description": "vpnIface"
+  },
+  "vpnAliases": {
+    "type": "entry",
+    "default": "",
+    "description": "vpnAliases"
+  },
+  "vpnTraffic": {
+    "type": "checkbox",
+    "description": "Show VPN traffic",
+    "default": true,
+    "dependency": "vpnEnabled"
+  },
+  "hideProfile": {
+    "type": "checkbox",
+    "description": "Hide VPN profile name",
+    "default": false,
+    "dependency": "vpnEnabled"
+  },
+  "multiVPN": {
+    "type": "checkbox",
+    "description": "Show other detected tunnels",
+    "default": false,
+    "dependency": "vpnEnabled"
+  },
+  "legend": {
+    "type": "checkbox",
+    "description": "Show legend",
+    "default": false,
+    "dependency": "chart"
+  },
+  "historySeconds": {
+    "type": "spinbutton",
+    "description": "History length",
+    "min": 10,
+    "max": 300,
+    "step": 10,
+    "default": 60,
+    "units": "s",
+    "dependency": "chart"
+  },
+  "rxColor": {
+    "type": "colorchooser",
+    "description": "Download color ↓",
+    "default": "#7AE3EB",
+    "dependency": "chart"
+  },
+  "txColor": {
+    "type": "colorchooser",
+    "description": "Upload color ↑",
+    "default": "#C9A6E0",
+    "dependency": "chart"
+  },
+  "columnWidth": {
+    "type": "spinbutton",
+    "description": "Width",
+    "units": "px",
+    "default": 350,
+    "min": 350,
+    "max": 700,
+    "step": 10
+  },
+  "heightLimit": {
+    "type": "spinbutton",
+    "description": "Maximum height (0 for automatic)",
+    "units": "px",
+    "default": 0,
+    "min": 0,
+    "max": 4000,
+    "step": 20
+  },
+  "lockColumn": {
+    "type": "checkbox",
+    "description": "Lock position",
+    "default": false
+  },
+  "columnSource": {
+    "type": "entry",
+    "description": "Main instance",
+    "default": ""
+  },
+  "columnRight": {
+    "type": "entry",
+    "description": "Second column panels",
+    "default": "Tasks,Network,Notes"
+  },
+  "linkPicker": {
+    "type": "custom",
+    "file": "panelorder.py",
+    "widget": "LinkPicker",
+    "default": "",
+    "description": "Instance role"
+  },
+  "diskHelp": {
+    "type": "label",
+    "description": "Click a volume to edit its visibility, temperature and alerts. Right-click → Manage volumes… to find hidden or disconnected volumes."
+  },
+  "tempCPU": {
+    "type": "checkbox",
+    "description": "Processor",
+    "default": true
+  },
+  "tempGPU": {
+    "type": "checkbox",
+    "description": "Graphics card",
+    "default": true
+  },
+  "tempSystemDrive": {
+    "type": "checkbox",
+    "description": "System drive",
+    "default": false
+  },
+  "tempOther": {
+    "type": "checkbox",
+    "description": "Other physical drives in System",
+    "default": false
+  },
+  "tempVolumes": {
+    "type": "checkbox",
+    "description": "Show temperature on each volume",
+    "default": true
+  },
+  "warnCPU": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Warning (0 to disable)",
+    "default": 75
+  },
+  "highCPU": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Alert (0 to disable)",
+    "default": 90
+  },
+  "warnGPU": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Warning (0 to disable)",
+    "default": 75
+  },
+  "highGPU": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Alert (0 to disable)",
+    "default": 90
+  },
+  "warnSSD": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Warning (0 to disable)",
+    "default": 55
+  },
+  "highSSD": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Alert (0 to disable)",
+    "default": 70
+  },
+  "warnHDD": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Warning (0 to disable)",
+    "default": 45
+  },
+  "highHDD": {
+    "type": "spinbutton",
+    "min": 0,
+    "max": 149,
+    "step": 1,
+    "units": "°C",
+    "description": "Alert (0 to disable)",
+    "default": 55
+  },
+  "tempNormal": {
+    "type": "colorchooser",
+    "description": "Normal value",
+    "default": "#ECEFF4"
+  },
+  "tempWarn": {
+    "type": "colorchooser",
+    "description": "Warning",
+    "default": "#EBCB8B"
+  },
+  "tempHigh": {
+    "type": "colorchooser",
+    "description": "Alert",
+    "default": "#FF8993"
+  },
+  "singlePair": {
+    "type": "switch",
+    "description": "Two columns with one instance",
+    "default": false
+  },
+  "centerSecond": {
+    "type": "entry",
+    "default": "",
+    "description": "Recenter column 2"
+  },
+  "secondColumnWidth": {
+    "type": "spinbutton",
+    "description": "Width",
+    "units": "px",
+    "default": 350,
+    "min": 350,
+    "max": 700,
+    "step": 10,
+    "dependency": "singlePair"
+  },
+  "secondOpacity": {
+    "type": "scale",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "default": 80,
+    "units": "%",
+    "description": "Opacity",
+    "dependency": "singlePair"
+  },
+  "secondDensity": {
+    "type": "combobox",
+    "description": "Panel spacing",
+    "default": "auto",
+    "options": {
+      "Compact with 6 or more panels": "auto",
+      "Compact": "compact",
+      "Normal": "normal"
+    },
+    "dependency": "singlePair"
+  },
+  "secondBottomGap": {
+    "type": "spinbutton",
+    "description": "Bottom margin",
+    "default": 12,
+    "min": 0,
+    "max": 250,
+    "step": 1,
+    "units": "px",
+    "dependency": "singlePair"
+  },
+  "secondHeightLimit": {
+    "type": "spinbutton",
+    "description": "Maximum height (0 for automatic)",
+    "units": "px",
+    "default": 0,
+    "min": 0,
+    "max": 4000,
+    "step": 20,
+    "dependency": "singlePair"
+  },
+  "secondLockColumn": {
+    "type": "checkbox",
+    "description": "Lock position",
+    "default": false,
+    "dependency": "singlePair"
+  }
+}

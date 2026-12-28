@@ -1,0 +1,992 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: NordPulse 1.2.7\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 22:00+0100\n"
+"PO-Revision-Date: 2026-12-27 22:00+0100\n"
+"Last-Translator: NordPulse\n"
+"Language-Team: NordPulse\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "\nDefault name: "
+msgstr "\nNom par défaut : "
+
+msgid "\nLeave blank to restore this name."
+msgstr "\nLaisser vide pour rétablir ce nom."
+
+msgid "\nRequested VPN: "
+msgstr "\nVPN demandé : "
+
+msgid "   ↑ Upload"
+msgstr "   ↑ Envoi"
+
+msgid " (inactive)"
+msgstr " (inactive)"
+
+msgid " (manual)"
+msgstr " (manuel)"
+
+msgid " (unavailable)"
+msgstr " (indisponible)"
+
+#, python-format
+msgid " Column %d "
+msgstr " Colonne %d "
+
+msgid " d "
+msgstr " j "
+
+msgid " unavailable"
+msgstr " indisponible"
+
+msgid " without a stable ID • automatic name"
+msgstr " sans identifiant stable • nom automatique"
+
+msgid " °C (threshold "
+msgstr " °C (seuil "
+
+msgid " · Detected: "
+msgstr " · Détecté : "
+
+msgid " • disconnected"
+msgstr " • déconnecté"
+
+msgid " • hidden"
+msgstr " • masqué"
+
+msgid " • notebook "
+msgstr " • carnet "
+
+msgid " • volumes "
+msgstr " • volumes "
+
+#, python-format
+msgid "%d d %02d h %02d min"
+msgstr "%d j %02d h %02d min"
+
+msgid "+ Details and PID ("
+msgstr "+ Détails et PID ("
+
+msgid "0.5"
+msgstr "0,5"
+
+msgid "APPLICATIONS"
+msgstr "APPLICATIONS"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Add another instance and choose its role in General."
+msgstr "Ajoutez une seconde instance et choisissez son rôle dans Général."
+
+msgid "Alert"
+msgstr "Alerte"
+
+msgid "Alert (0 to disable)"
+msgstr "Alerte (0 pour désactiver)"
+
+msgid "All volumes"
+msgstr "Tous les volumes"
+
+msgid "Application monitoring"
+msgstr "Surveillance des applications"
+
+msgid "Applications shown"
+msgstr "Nombre d’applications affichées"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Automatic • volume name"
+msgstr "Automatique • nom du volume"
+
+msgid "Autosave"
+msgstr "Sauvegarde automatique"
+
+msgid "Available / total"
+msgstr "Disponible / total"
+
+msgid "Available RAM"
+msgstr "RAM disponible"
+
+msgid "B"
+msgstr "o"
+
+msgid "Bottom margin"
+msgstr "Marge sous le desklet"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Check Python and GTK 3"
+msgstr "Vérifier Python et GTK 3"
+
+msgid "Click a volume to edit its visibility, temperature and alerts. Right-click → Manage volumes… to find hidden or disconnected volumes."
+msgstr "Cliquez sur un volume pour régler son affichage, sa température et ses alertes. Clic droit → Gérer les volumes… pour retrouver les volumes masqués ou déconnectés."
+
+msgid "Click to write…"
+msgstr "Cliquer pour écrire…"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close without saving"
+msgstr "Fermer sans enregistrer"
+
+msgid "Color thresholds • SSD and NVMe"
+msgstr "Seuils visuels • SSD et NVMe"
+
+msgid "Color thresholds • hard drives"
+msgstr "Seuils visuels • disques mécaniques"
+
+msgid "Column 2"
+msgstr "Colonne 2"
+
+msgid "Column 2 of instance "
+msgstr "Colonne 2 de l’instance "
+
+msgid "Column 2 • source "
+msgstr "Colonne 2 • source "
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "Compact with 6 or more panels"
+msgstr "Compact dès 6 panneaux empilés"
+
+msgid "Continue editing"
+msgstr "Continuer à écrire"
+
+msgid "Could not launch organize.py"
+msgstr "Échec du lancement de organize.py"
+
+msgid "Custom selection"
+msgstr "Sélection personnalisée"
+
+msgid "Custom tunnel name (optional)"
+msgstr "Nom personnalisé du tunnel (facultatif)"
+
+msgid "Default layout"
+msgstr "Disposition initiale"
+
+msgid "Disconnected volume"
+msgstr "Volume déconnecté"
+
+msgid "Disk writes"
+msgstr "Écritures disque"
+
+msgid "Display order · smaller numbers first"
+msgstr "Ordre d’affichage · les petits nombres en premier"
+
+msgid "Done"
+msgstr "Terminer"
+
+msgid "Download color ↓"
+msgstr "Couleur de réception ↓"
+
+msgid "Download threshold (0 to disable)"
+msgstr "Seuil de réception (0 pour désactiver)"
+
+msgid "Drag the handle or click an arrow to move a panel."
+msgstr "Glissez la poignée ou cliquez sur une flèche pour déplacer un panneau."
+
+msgid "Drive "
+msgstr "Disque "
+
+msgid "Drive names"
+msgstr "Noms des disques"
+
+msgid "Drop here to place last"
+msgstr "Déposer ici en dernier"
+
+msgid "Edit current note…"
+msgstr "Écrire dans la note actuelle…"
+
+msgid "Edit shared options in the main instance."
+msgstr "Modifiez les options communes dans l’instance principale."
+
+msgid "Edit…"
+msgstr "Modifier…"
+
+msgid "Empty note"
+msgstr "Note vide"
+
+msgid "Enable per-application alerts"
+msgstr "Activer les alertes par application"
+
+msgid "Exact interface name"
+msgstr "Nom exact de l’interface"
+
+msgid "Failed"
+msgstr "Échec"
+
+msgid "First installation: add NordPulse in Desklets."
+msgstr "Première installation : ajouter NordPulse dans Desklets."
+
+msgid "Folder inaccessible"
+msgstr "Dossier inaccessible"
+
+msgid "Font"
+msgstr "Police"
+
+msgid "GTK editor failed"
+msgstr "Échec de l’éditeur GTK"
+
+msgid "General"
+msgstr "Général"
+
+msgid "General → Main or standalone"
+msgstr "Général → Principale ou autonome"
+
+msgid "GiB"
+msgstr "Gio"
+
+msgid "Graph interface (blank for automatic)"
+msgstr "Interface du graphique (vide = automatique)"
+
+msgid "Graphics card"
+msgstr "Carte graphique"
+
+msgid "Height"
+msgstr "Hauteur"
+
+msgid "Hide VPN profile name"
+msgstr "Masquer le nom du profil VPN"
+
+msgid "History length"
+msgstr "Durée de l’historique"
+
+msgid "INFORMATION"
+msgstr "INFORMATIONS"
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "In the panel list"
+msgstr "Dans la liste des panneaux"
+
+msgid "Inactive interface"
+msgstr "Interface inactive"
+
+msgid "Instance "
+msgstr "Instance "
+
+msgid "Instance role"
+msgstr "Rôle de cette instance"
+
+msgid "Instance settings not found. Open NordPulse on the desktop first."
+msgstr "Réglages introuvables. Ouvrez NordPulse sur le bureau au préalable."
+
+msgid "Interface unavailable"
+msgstr "Interface indisponible"
+
+msgid "Invalid notebook"
+msgstr "Carnet invalide"
+
+msgid "Kernel"
+msgstr "Noyau"
+
+msgid "KiB"
+msgstr "Kio"
+
+msgid "KiB/s"
+msgstr "Kio/s"
+
+msgid "Layout"
+msgstr "Disposition"
+
+msgid "Left"
+msgstr "À gauche"
+
+msgid "Link as column 2 / Detach"
+msgstr "Lier comme colonne 2 / Détacher"
+
+msgid "Local interfaces:"
+msgstr "Interfaces locales :"
+
+msgid "Lock position"
+msgstr "Verrouiller la position"
+
+msgid "Main column"
+msgstr "Colonne principale"
+
+msgid "Main column options"
+msgstr "Options de la colonne principale"
+
+msgid "Main connection"
+msgstr "Connexion principale"
+
+msgid "Main instance"
+msgstr "Instance principale"
+
+msgid "Main interface"
+msgstr "Interface principale"
+
+msgid "Main or standalone"
+msgstr "Principale ou autonome"
+
+msgid "Main • linked to "
+msgstr "Principale • liée à "
+
+msgid "Manage volumes…"
+msgstr "Gérer les volumes…"
+
+msgid "Maximum height (0 for automatic)"
+msgstr "Hauteur maximale (0 = automatique)"
+
+msgid "Memory"
+msgstr "Mémoire"
+
+msgid "MiB"
+msgstr "Mio"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Minimum rate to display"
+msgstr "Débit minimal affiché"
+
+msgid "Missing interface"
+msgstr "Interface absente"
+
+msgid "Monitor VPN connection"
+msgstr "Surveiller la connexion VPN"
+
+msgid "Monitor downloads"
+msgstr "Surveiller la réception"
+
+msgid "Monitor drive temperature"
+msgstr "Surveiller la température"
+
+msgid "Monitor uploads"
+msgstr "Surveiller l’envoi"
+
+msgid "Monitoring and alerts are shared by all volumes on this drive."
+msgstr "Surveillance et alertes communes aux volumes de ce disque."
+
+msgid "NETWORK"
+msgstr "RÉSEAU"
+
+msgid "NetHogs • check service"
+msgstr "NetHogs • service à vérifier"
+
+msgid "Network"
+msgstr "Réseau"
+
+msgid "Network "
+msgstr "Réseau "
+
+msgid "Network settings"
+msgstr "Réglages réseau"
+
+msgid "No activity above threshold"
+msgstr "Aucune activité au-dessus du seuil"
+
+msgid "No matching settings"
+msgstr "Aucun réglage trouvé"
+
+msgid "No panels selected"
+msgstr "Aucun panneau sélectionné"
+
+msgid "No saved or mounted volumes."
+msgstr "Aucun volume enregistré ou monté."
+
+msgid "No tunnel detected"
+msgstr "Aucun tunnel détecté"
+
+msgid "No visible volumes"
+msgstr "Aucun volume visible"
+
+msgid "Nord"
+msgstr "Nord"
+
+msgid "NordPulse 1.2.7 diagnostics • instance "
+msgstr "Diagnostic NordPulse 1.2.7 • instance "
+
+msgid "NordPulse 1.2.7 • files verified"
+msgstr "NordPulse 1.2.7 • fichiers vérifiés"
+
+msgid "NordPulse preferences…"
+msgstr "Préférences NordPulse…"
+
+msgid "NordPulse · Data unavailable"
+msgstr "NordPulse · Collecte indisponible"
+
+msgid "NordPulse · Unsaved notes"
+msgstr "NordPulse · Notes non enregistrées"
+
+msgid "NordPulse · Volume settings"
+msgstr "NordPulse · Réglages du volume"
+
+msgid "NordPulse • Column 2"
+msgstr "NordPulse • Colonne 2"
+
+msgid "NordPulse • High temperature"
+msgstr "NordPulse • Température élevée"
+
+msgid "NordPulse • Manage volumes"
+msgstr "NordPulse • Gérer les volumes"
+
+msgid "NordPulse • Note editor"
+msgstr "NordPulse • Éditeur de notes"
+
+msgid "NordPulse • Notes"
+msgstr "NordPulse • Notes"
+
+msgid "NordPulse • Panel layout"
+msgstr "NordPulse • Disposition des panneaux"
+
+msgid "NordPulse • Panels"
+msgstr "NordPulse • Panneaux"
+
+msgid "NordPulse • Rename failed"
+msgstr "NordPulse • Renommage impossible"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Normal value"
+msgstr "Valeur normale"
+
+msgid "Note "
+msgstr "Note "
+
+msgid "Note 1"
+msgstr "Note 1"
+
+msgid "Note title"
+msgstr "Titre de la note"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Notes only / Back • 1.2.7"
+msgstr "Notes seules / Retour • 1.2.7"
+
+msgid "Notes position"
+msgstr "Position du carnet avec les autres panneaux"
+
+msgid "Notes • editor error"
+msgstr "Notes • erreur de l’éditeur"
+
+msgid "Notify about high temperatures"
+msgstr "Signaler les températures élevées"
+
+msgid "Notify about new processes"
+msgstr "Signaler les nouveaux processus"
+
+msgid "Notify when the VPN tunnel disappears"
+msgstr "Signaler la disparition du tunnel VPN"
+
+msgid "OK ?"
+msgstr "OK ?"
+
+msgid "Observed for "
+msgstr "Observé "
+
+msgid "Observed for < 1 min"
+msgstr "Observé < 1 min"
+
+msgid "Opacity"
+msgstr "Opacité"
+
+msgid "Other interface…"
+msgstr "Autre interface…"
+
+msgid "Other panels and notes will be preserved. Reopen preferences after resetting."
+msgstr "Les autres panneaux et les notes seront conservés. Rouvrez les préférences après la réinitialisation."
+
+msgid "Other physical drives in System"
+msgstr "Autres disques physiques dans Système"
+
+msgid "PROCESSES"
+msgstr "PROCESSUS"
+
+msgid "Panel"
+msgstr "Panneau"
+
+msgid "Panel layout"
+msgstr "Disposition des panneaux"
+
+msgid "Panel order"
+msgstr "Ordre des panneaux"
+
+msgid "Panel spacing"
+msgstr "Espacement des panneaux"
+
+msgid "Panel title"
+msgstr "Titre du panneau"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Physical drive name ("
+msgstr "Nom du disque physique ("
+
+msgid "Plot VPN instead of main connection"
+msgstr "Tracer le VPN au lieu de la connexion principale"
+
+msgid "Processes"
+msgstr "Processus"
+
+msgid "Processor"
+msgstr "Processeur"
+
+msgid "Read only"
+msgstr "Lecture seule"
+
+msgid "Rename"
+msgstr "Renommer"
+
+msgid "Rename note"
+msgstr "Renommer la note"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Reset network settings"
+msgstr "Réinitialiser les paramètres réseau"
+
+msgid "Reset network settings and tunnel names?"
+msgstr "Réinitialiser les réglages réseau et les noms de tunnels ?"
+
+msgid "Reset section"
+msgstr "Réinitialiser la rubrique"
+
+msgid "Reset this section to its defaults?"
+msgstr "Rétablir les réglages par défaut de cette rubrique ?"
+
+msgid "Right"
+msgstr "À droite"
+
+msgid "Right-click → Configure → General"
+msgstr "Clic droit → Configurer → Général"
+
+msgid "Right-click → Reorder"
+msgstr "Clic droit → Réorganiser"
+
+msgid "Run without sudo"
+msgstr "Lancer sans sudo"
+
+msgid "STORAGE"
+msgstr "STOCKAGE"
+
+msgid "STORAGE  ·  "
+msgstr "STOCKAGE  ·  "
+
+msgid "SYSTEM"
+msgstr "SYSTÈME"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Save failed. Copy the text before closing."
+msgstr "Échec de sauvegarde. Copiez le texte avant de fermer."
+
+msgid "Saved"
+msgstr "Enregistré"
+
+msgid "Saving…"
+msgstr "Enregistrement…"
+
+msgid "Search settings"
+msgstr "Rechercher"
+
+msgid "Second column panels"
+msgstr "Panneaux de la seconde colonne"
+
+msgid "See TRANSLATING.md to contribute a translation."
+msgstr "Consultez TRANSLATING.md pour proposer une traduction."
+
+msgid "Select at least one panel."
+msgstr "Cochez au moins un panneau."
+
+msgid "Settings for this volume only."
+msgstr "Réglages propres à ce volume."
+
+msgid "Shared by volumes on this drive."
+msgstr "Commun aux volumes de ce disque."
+
+msgid "Show VPN traffic"
+msgstr "Afficher les débits du VPN"
+
+msgid "Show and reorder panels…"
+msgstr "Afficher et réorganiser les panneaux…"
+
+msgid "Show download and upload rates"
+msgstr "Afficher les débits de réception et d’envoi"
+
+msgid "Show legend"
+msgstr "Afficher la légende"
+
+msgid "Show other detected tunnels"
+msgstr "Afficher aussi les autres tunnels détectés"
+
+msgid "Show panel title"
+msgstr "Afficher le titre du panneau"
+
+msgid "Show temperature on each volume"
+msgstr "Afficher la température sur chaque volume"
+
+msgid "Show this volume"
+msgstr "Afficher ce volume"
+
+msgid "Show traffic by application (NetHogs)"
+msgstr "Afficher les débits par application (NetHogs)"
+
+msgid "Show traffic graph"
+msgstr "Afficher le graphique des débits"
+
+msgid "Sort processes by"
+msgstr "Trier les processus par"
+
+msgid "Source "
+msgstr "Source "
+
+msgid "Space unavailable"
+msgstr "Espace indisponible"
+
+msgid "Standalone"
+msgstr "Autonome"
+
+msgid "Storage"
+msgstr "Stockage"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Sync completed"
+msgstr "Commande sync terminée"
+
+msgid "Sync disks"
+msgstr "Synchroniser les disques"
+
+msgid "Sync failed"
+msgstr "Échec de la commande sync"
+
+msgid "Syncing…"
+msgstr "Synchronisation en cours…"
+
+msgid "System"
+msgstr "Système"
+
+msgid "System and storage"
+msgstr "Système et stockage"
+
+msgid "System drive"
+msgstr "Disque système"
+
+msgid "System drive temp."
+msgstr "Temp. disque système"
+
+msgid "System information"
+msgstr "Informations système"
+
+msgid "System sensors:"
+msgstr "Sondes système :"
+
+msgid "System temp. · "
+msgstr "Temp. système · "
+
+msgid "System, VPN and application data checked."
+msgstr "Collecte combinée système, VPN et applications vérifiée."
+
+msgid "System, network and notes • 1.2.7"
+msgstr "Système, réseau et carnets de notes • 1.2.7"
+
+msgid "Temp. "
+msgstr "Temp. "
+
+msgid "Temperature colors • all panels"
+msgstr "Couleurs des températures • tous les panneaux"
+
+msgid "Temperature display"
+msgstr "Températures affichées"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Text color (#RRGGBB)"
+msgstr "Couleur du texte (#RRGGBB)"
+
+msgid "Text size"
+msgstr "Taille du texte"
+
+msgid "This column"
+msgstr "Cette colonne"
+
+msgid "This notebook is read only."
+msgstr "Le carnet est en lecture seule."
+
+msgid "TiB"
+msgstr "Tio"
+
+msgid "Top processes"
+msgstr "Processus gourmands"
+
+msgid "Traffic graph"
+msgstr "Graphique des débits"
+
+msgid "Translations and credits"
+msgstr "Traductions et crédits"
+
+msgid "Tunnel"
+msgstr "Tunnel"
+
+msgid "Tunnel unavailable • "
+msgstr "Tunnel indisponible • "
+
+msgid "Tunnel:"
+msgstr "Tunnel :"
+
+msgid "Unknown status"
+msgstr "État inconnu"
+
+msgid "Unreadable notebook · file preserved"
+msgstr "Carnet illisible · fichier préservé"
+
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+msgid "Update complete. Log out and back in without removing the desklet."
+msgstr "Mise à jour terminée. Fermez puis rouvrez la session sans retirer le desklet."
+
+msgid "Upload color ↑"
+msgstr "Couleur d’envoi ↑"
+
+msgid "Upload threshold"
+msgstr "Seuil d’envoi"
+
+msgid "Uptime"
+msgstr "En marche depuis"
+
+msgid "VPN connection"
+msgstr "Connexion VPN"
+
+msgid "VPN interface"
+msgstr "Interface VPN"
+
+msgid "Visible panels in custom mode"
+msgstr "Panneaux visibles en sélection personnalisée"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Volume "
+msgstr "Volume "
+
+msgid "Volume management failed. Check Python GTK 3 and settings permissions."
+msgstr "Échec de la gestion des volumes. Vérifie Python GTK 3 et les droits de configuration."
+
+msgid "Volume name"
+msgstr "Nom du volume"
+
+msgid "Volumes and temperatures"
+msgstr "Volumes et températures"
+
+msgid "Volumes per page (0 for all)"
+msgstr "Stockage • volumes par page (0 = tous)"
+
+msgid "WRITES"
+msgstr "ÉCRITURES"
+
+msgid "Waiting for "
+msgstr "En attente de "
+
+msgid "Warning"
+msgstr "Avertissement"
+
+msgid "Warning (0 to disable)"
+msgstr "Avertissement (0 pour désactiver)"
+
+msgid "Width"
+msgstr "Largeur"
+
+msgid "Your system, at a glance."
+msgstr "Votre système, en un coup d’œil."
+
+msgid "active NetworkManager profile"
+msgstr "profil NetworkManager actif"
+
+msgid "active profile, inactive link"
+msgstr "profil actif, lien inactif"
+
+msgid "detected"
+msgstr "détectée"
+
+msgid "inactive"
+msgstr "inactive"
+
+msgid "inactive link"
+msgstr "lien inactif"
+
+msgid "link disabled"
+msgstr "lien désactivé"
+
+msgid "link up"
+msgstr "interface levée"
+
+msgid "missing"
+msgstr "absent"
+
+msgid "missing interface"
+msgstr "interface absente"
+
+msgid "monitoring disabled"
+msgstr "surveillance désactivée"
+
+msgid "no reading"
+msgstr "sans mesure"
+
+msgid "no tunnel detected"
+msgstr "aucun tunnel détecté"
+
+msgid "none"
+msgstr "aucune"
+
+msgid "none except loopback"
+msgstr "aucune hors boucle locale"
+
+msgid "not monitored"
+msgstr "non suivi"
+
+msgid "rows"
+msgstr "lignes"
+
+msgid "status not provided"
+msgstr "état non fourni"
+
+msgid "translator-credits"
+msgstr "NordPulse • Français"
+
+msgid "unknown"
+msgstr "indéterminé"
+
+msgid "unknown drive"
+msgstr "disque indéterminé"
+
+msgid "unknown status"
+msgstr "état inconnu"
+
+msgid "↑ Upload"
+msgstr "↑ Envoi"
+
+msgid "↓ Download"
+msgstr "↓ Réception"
+
+msgid "− Collapse"
+msgstr "− Réduire"
+
+msgid "Two columns with one instance"
+msgstr "Deux colonnes avec une seule instance"
+
+msgid "Two columns • one instance"
+msgstr "Deux colonnes • une instance"
+
+msgid "Recenter column 2"
+msgstr "Recentrer la colonne 2"
+
+msgid "Independent column 2"
+msgstr "Deuxième colonne indépendante"
+
+msgid "Column 2 unavailable. Using one column."
+msgstr "Colonne 2 indisponible. Retour à une colonne."
+
+msgid "Right-click to select panels"
+msgstr "Clic droit pour choisir les panneaux"
+
+msgid "Drag a panel heading or background to move column 2. A linked instance takes priority until removed."
+msgstr "Faites glisser le titre ou le fond d’un panneau pour déplacer la colonne 2. Une instance liée reste prioritaire tant qu’elle est présente."
+
+msgid "When column 2 is off, all selected panels appear together."
+msgstr "Sans seconde colonne, tous les panneaux cochés sont regroupés."
+
+msgid "Edit this layout on the main column."
+msgstr "Modifiez la disposition sur la colonne principale."
+
+msgid "For a single instance, open NordPulse preferences → Layout. Linking is optional."
+msgstr "Pour une seule instance, ouvrez Préférences NordPulse → Disposition. La liaison est facultative."
+
+msgid "Unlock position"
+msgstr "Déverrouiller la position"
+
+msgid "Diagnostics at opening"
+msgstr "Diagnostic à l’ouverture"
+
+msgid "Dependencies and sensor interfaces"
+msgstr "Dépendances et interfaces de mesure"
+
+msgid "Recent NetHogs data"
+msgstr "Données NetHogs récentes"
+
+msgid "Sensor detection"
+msgstr "Détection des sondes"
+
+msgid "drivetemp is active"
+msgstr "Pilote drivetemp actif"
+
+msgid "drivetemp is available but not loaded"
+msgstr "Pilote drivetemp disponible, mais non chargé"
+
+msgid "drivetemp not detected for this kernel"
+msgstr "Pilote drivetemp non détecté pour ce noyau"
+
+msgid "Startup enabled by NordPulse"
+msgstr "Chargement au démarrage activé par NordPulse"
+
+msgid "Startup configured elsewhere. Preserved."
+msgstr "Démarrage déjà configuré ailleurs. Fichier conservé."
+
+msgid "Existing configuration protected."
+msgstr "Configuration existante protégée."
+
+msgid "No startup entry detected"
+msgstr "Aucune configuration de démarrage détectée"
+
+msgid "SATA temperature readings may delay disk standby."
+msgstr "La lecture des températures SATA peut retarder la mise en veille des disques."
+
+msgid "System authentication unavailable (pkexec)."
+msgstr "Authentification système indisponible (pkexec)."
+
+msgid "Waiting for authentication…"
+msgstr "En attente de l’authentification…"
+
+msgid "Enable for this session"
+msgstr "Activer pour cette session"
+
+msgid "Enable at startup"
+msgstr "Activer au démarrage"
+
+msgid "Disable at startup"
+msgstr "Désactiver au démarrage"
+
+msgid "Refresh status"
+msgstr "Actualiser l’état"
+
+msgid "Load drivetemp now, until reboot?"
+msgstr "Charger drivetemp maintenant, jusqu’au redémarrage ?"
+
+msgid "Load drivetemp at future boots? The current session is unchanged."
+msgstr "Charger drivetemp aux prochains démarrages ? La session actuelle reste inchangée."
+
+msgid "Remove only the NordPulse startup entry? The current driver stays loaded."
+msgstr "Supprimer uniquement le réglage de démarrage de NordPulse ? Le pilote actuel reste chargé."
+
+msgid "This affects all users of this computer and requires administrator authorization."
+msgstr "Ce changement concerne tous les utilisateurs de cet ordinateur et requiert une autorisation administrateur."
+
+msgid "Authorization cancelled or denied."
+msgstr "Authentification annulée ou refusée."
+
+msgid "Operation failed. Check the driver and system permissions."
+msgstr "Échec de l’opération. Vérifiez le pilote et les autorisations système."
+
+msgid "Change verified."
+msgstr "Modification vérifiée."
