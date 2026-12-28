@@ -20,7 +20,7 @@ msgstr ""
 
 #. desklet.js:83
 msgid "Display Album Art at full size"
-msgstr "Näytä kansikuva täydessä koossa"
+msgstr "Näytä kansikuva täysikokoisena"
 
 #. desklet.js:84
 msgid "Do not display this image"
@@ -40,7 +40,7 @@ msgstr "Albumin kansikuvat Radio3.0:lle ja Enhanced Sound:lle"
 
 #. metadata.json->description
 msgid "A digital photo frame desklet to display an album art, if available"
-msgstr "Valokuvakehys näyttää albumien kansikuvat työpöydällä"
+msgstr "Näyttää albumien kansikuvat työpöydällä"
 
 #. settings-schema.json->height->description
 msgid "Height"
@@ -57,7 +57,7 @@ msgstr "Leveys"
 
 #. settings-schema.json->fade-effect->description
 msgid "Fade"
-msgstr "Häivytys"
+msgstr "Häivyttäminen"
 
 #. settings-schema.json->fade-effect->options
 msgid "None"
@@ -105,11 +105,11 @@ msgstr "Pomppiva"
 
 #. settings-schema.json->fade-delay->description
 msgid "Fade delay"
-msgstr "Häivytyksen viive"
+msgstr "Häivytysviive"
 
 #. settings-schema.json->fade-delay->units
 msgid "seconds"
-msgstr "sekuntia"
+msgstr " sekuntia"
 
 #. settings-schema.json->fade-delay->tooltip
 msgid "0 means no fade"
@@ -117,7 +117,7 @@ msgstr "0 (ei häivytystä)"
 
 #. settings-schema.json->enable-at-startup->description
 msgid "Activate Album Art display at startup"
-msgstr "Aktivoi Album Art käynnistyksen yhteydessä"
+msgstr "Album Art näyttö käyttöön käynnistyksessä"
 
 #. settings-schema.json->show-title->description
 msgid "Show the title"
@@ -125,7 +125,7 @@ msgstr "Näytä nimi"
 
 #. settings-schema.json->style-font-weight->description
 msgid "Font weight"
-msgstr "Fontin paksuus"
+msgstr "Fontin vahvuus"
 
 #. settings-schema.json->style-font-weight->options
 msgid "normal"
@@ -137,7 +137,7 @@ msgstr "vahva"
 
 #. settings-schema.json->style-font-family->description
 msgid "Font family"
-msgstr "Fonttiperhe"
+msgstr "Fonttityyli"
 
 #. settings-schema.json->style-font-family->options
 msgid "monospace"
@@ -161,15 +161,15 @@ msgstr "fantasia"
 
 #. settings-schema.json->style-font-size->description
 msgid "Font size"
-msgstr "Fontin koko"
+msgstr "Fonttikoko"
 
 #. settings-schema.json->style-font-size->options
 msgid "xx-small"
-msgstr "xx-pienin"
+msgstr "pienin"
 
 #. settings-schema.json->style-font-size->options
 msgid "x-small"
-msgstr "x-pieni"
+msgstr "pieni"
 
 #. settings-schema.json->style-font-size->options
 msgid "small"
@@ -185,11 +185,11 @@ msgstr "suuri"
 
 #. settings-schema.json->style-font-size->options
 msgid "x-large"
-msgstr "x-suuri"
+msgstr "suurempi"
 
 #. settings-schema.json->style-font-size->options
 msgid "xx-large"
-msgstr "xx-suurin"
+msgstr "suurin"
 
 #. settings-schema.json->style-color->description
 msgid "Font color"
