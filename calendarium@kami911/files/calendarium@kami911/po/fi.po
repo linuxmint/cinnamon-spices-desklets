@@ -40,11 +40,11 @@ msgstr "Täysikuu"
 
 #. desklet.js:82
 msgid "Waning Gibbous"
-msgstr "Hiipuva kuperakuu"
+msgstr "Vähenevä kuperakuu"
 
 #. desklet.js:82
 msgid "Last Quarter"
-msgstr "Hiipuva puolikuu"
+msgstr "Vähenevä puolikuu"
 
 #. desklet.js:82
 msgid "Waning Crescent"
@@ -318,11 +318,11 @@ msgstr "Huomenna"
 
 #. desklet.js:1584
 msgid "Moon always up"
-msgstr ""
+msgstr "Kuu nousee"
 
 #. desklet.js:1585
 msgid "Moon always down"
-msgstr ""
+msgstr "Kuu laskee"
 
 #. desklet.js:1625
 msgid "Julian date"
@@ -341,9 +341,8 @@ msgid "Persian date"
 msgstr "Persialainen päivämäärä"
 
 #. desklet.js:1629
-#, fuzzy
 msgid "French Republican date"
-msgstr "Juliaaninen päivämäärä"
+msgstr "Ranskan vallankumouskalenterin päivämäärä"
 
 #. metadata.json->name
 msgid "Calendarium"
@@ -609,7 +608,7 @@ msgstr "English"
 #. settings-schema.json->nameday-locale->options
 #. settings-schema.json->wikipedia-lang->options
 msgid "Finnish"
-msgstr ""
+msgstr "Suomi"
 
 #. settings-schema.json->folkday-locale->options
 #. settings-schema.json->holiday-locale->options
@@ -678,13 +677,16 @@ msgstr "Päiväntasaukset ja -seisaukset"
 
 #. settings-schema.json->use-manual-location->description
 msgid "Use manual location"
-msgstr ""
+msgstr "Valitse sijainti kirjoittamalla kaupungin nimi"
 
 #. settings-schema.json->use-manual-location->tooltip
 msgid ""
 "When off, the location is detected automatically from the computer's system "
 "timezone (falling back to Budapest, Hungary if it cannot be determined)."
 msgstr ""
+"Kun pois päältä, sijainti noudetaan automaattisesti tietokoneen antaman "
+"aikavyöhykkeen perusteella (jos sitä ei voida määrittää, käytetään "
+"oletuksena Unkarin Budapestia)."
 
 #. settings-schema.json->location-search->description
 msgid "Search city to auto-fill coordinates"
@@ -717,9 +719,8 @@ msgid "Longitude (positive = East)"
 msgstr "Pituusaste (positiivinen = itä)"
 
 #. settings-schema.json->primary-tz->description
-#, fuzzy
 msgid "Primary location timezone (IANA, e.g. Europe/Budapest)"
-msgstr "Kaupunki 1 aikavyöhyke (IANA, esim. Europe/Vienna)"
+msgstr "Ensisijainen aikavyöhyke (IANA, esim. Europe/Budapest)"
 
 #. settings-schema.json->primary-tz->tooltip
 msgid ""
@@ -727,10 +728,14 @@ msgid ""
 "times. Filled automatically when using city search. Leave empty to use the "
 "computer's system timezone."
 msgstr ""
+"Aikavyöhyke, jota käytetään ensisijaisen sijainnin auringonnousu- ja -"
+"laskuajoissa, sekä kuun nousu- ja laskuajoissa. Täyttyy automaattisesti "
+"kaupunkihaun yhteydessä. Jätä tyhjäksi, jos haluat käyttää tietokoneen "
+"antamaa vyöhykettä."
 
 #. settings-schema.json->use-primary-tz-for-clock->description
 msgid "Show the clock and date in the primary location's timezone"
-msgstr ""
+msgstr "Näytä kello ja päivämäärä ensisijaisen aikavyöhykkeen mukaisesti"
 
 #. settings-schema.json->use-primary-tz-for-clock->tooltip
 msgid ""
@@ -738,6 +743,9 @@ msgid ""
 "on, they use the primary location's timezone (from the field above, or the "
 "auto-detected system timezone)."
 msgstr ""
+"Kun pois päältä, kello, päivämäärä ja kalenteri noudattavat tietokoneen omaa "
+"aikaa. Kun se on päällä, käytetään ensisijaista aikavyöhykettä (joka "
+"määritetään yllä olevassa kentässä tai tunnistetaan automaattisesti)."
 
 #. settings-schema.json->city1-name->description
 msgid "City 1 name (leave empty to disable)"
@@ -943,17 +951,20 @@ msgstr ""
 
 #. settings-schema.json->font->description
 msgid "Font"
-msgstr ""
+msgstr "Fontti"
 
 #. settings-schema.json->font->tooltip
 msgid ""
 "Pick any font installed on your system. The size shown in the picker is "
 "ignored — use \"Text scale factor\" below to resize text."
 msgstr ""
+"Valitse mikä tahansa tietokoneeseen asennettu fontti. Valitsimessa näkyvää "
+"kokoa ei huomioida vaan käytä ”Tekstin skaalauskerrointa” tekstin koon "
+"muuttamiseen."
 
 #. settings-schema.json->font-reset->description
 msgid "Reset font to default"
-msgstr ""
+msgstr "Palauta fontti oletuksiin"
 
 #. settings-schema.json->icon-size->description
 msgid "Icon and symbol size"
@@ -989,57 +1000,63 @@ msgstr "Muuttaa tekstin kokoa kaikkialla."
 
 #. settings-schema.json->bg-opacity->description
 msgid "Background opacity"
-msgstr "Läpikuultavuus"
+msgstr "Taustan läpinäkyvyys"
 
 #. settings-schema.json->bg-opacity->tooltip
 msgid ""
 "0 = fully transparent (wallpaper shows through), 1 = solid black background"
-msgstr "0 = täysin läpinäkyvä (taustakuva näkyy läpi), 1 = täysin musta tausta"
+msgstr ""
+"0 = taustalaatikko on täysin läpinäkyvä, 1 = täysin musta taustalaatikko "
+"(säädä sopivaksi niin että teksti näkyy hyvin)"
 
 #. settings-schema.json->show-border->description
 msgid "Draw a border around the desklet"
-msgstr ""
+msgstr "Piirrä reunaviiva sovelman ympärille"
 
 #. settings-schema.json->border-width->units
 #. settings-schema.json->border-radius->units
 msgid "pixels"
-msgstr ""
+msgstr "pikseliä"
 
 #. settings-schema.json->border-width->description
 msgid "Border width"
-msgstr ""
+msgstr "Viivan paksuus"
 
 #. settings-schema.json->border-color->description
 msgid "Border color"
-msgstr ""
+msgstr "Reunaviivan väri"
 
 #. settings-schema.json->border-radius->description
 msgid "Corner radius"
-msgstr ""
+msgstr "Kulmien pyöristys"
 
 #. settings-schema.json->border-radius->tooltip
 msgid "0 = square corners"
-msgstr ""
+msgstr "0 = suorat kulmat"
 
 #. settings-schema.json->monochrome-mode->description
 msgid "Monochrome mode"
-msgstr ""
+msgstr "Mustavalkotila"
 
 #. settings-schema.json->monochrome-mode->tooltip
 msgid ""
 "Show all text in shades of a single colour instead of the multicoloured "
 "default. Emoji symbols turn grey."
 msgstr ""
+"Näyttää kaikki tekstit yhden värin sävyissä monivärisen oletuksen sijaan. "
+"Emojit muuttuvat harmaiksi."
 
 #. settings-schema.json->monochrome-color->description
 msgid "Monochrome base colour"
-msgstr ""
+msgstr "Mustavalkotilan pohjaväri"
 
 #. settings-schema.json->monochrome-color->tooltip
 msgid ""
 "Most important lines use this colour at full strength; less important lines "
 "are progressively dimmer."
 msgstr ""
+"Viivoissa käytetään tätä väriä täydellä voimakkuudella; vähemmän tärkeät "
+"viivat ovat asteittain himmeämpiä."
 
 #. settings-schema.json->show-julian->description
 msgid "Show Julian calendar date"
@@ -1058,9 +1075,8 @@ msgid "Show Persian calendar date"
 msgstr "Päivämäärä persialaisen kalenterin mukaan"
 
 #. settings-schema.json->show-french-republican->description
-#, fuzzy
 msgid "Show French Republican calendar date"
-msgstr "Päivämäärä juliaanisen kalenterin mukaan"
+msgstr "Päivämäärä Ranskan vallankumouskalenterin mukaan"
 
 #. settings-schema.json->show-french-republican->tooltip
 msgid ""
@@ -1068,3 +1084,7 @@ msgid ""
 "at the true autumnal equinox, so 5 or 6 intercalary days fall out naturally "
 "rather than from a fixed leap-year formula."
 msgstr ""
+"Päiväntasaukseen perustuva (historiallisesti tarkka sääntö): jokainen "
+"vallankumouskalenterin vuosi alkaa todellisena syyspäiväntasauksena, jolloin "
+"täydennyspäiviä kertyy luonnostaan 5 tai 6 kiinteän karkausvuosikaavan "
+"sijaan."

@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
 "POT-Creation-Date: 2026-04-03 13:08+0200\n"
-"PO-Revision-Date: 2026-10-21 17:19+0300\n"
+"PO-Revision-Date: 2026-12-28 18:07+0200\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: JTi65\n"
 "Language: fi\n"
@@ -70,7 +70,7 @@ msgstr "Ikkunan koko"
 
 #. settings-schema.json->countdown-date->description
 msgid "Date to which the countdown counts down"
-msgstr "Päivämäärä mistä laskenta alkaa"
+msgstr "Päivämäärä josta laskenta alkaa"
 
 #. settings-schema.json->refresh-interval->options
 msgid "only after starting"
@@ -106,7 +106,7 @@ msgstr "Päivitysväli"
 
 #. settings-schema.json->font-size-label->description
 msgid "Font size for the label text"
-msgstr "Otsikon tekstin koko"
+msgstr "Otsikon tekstikoko"
 
 #. settings-schema.json->color-label->description
 msgid "Label color"
@@ -122,4 +122,4 @@ msgstr "Laskennan numeroväri"
 
 #. settings-schema.json->hide-decorations->description
 msgid "Hide decorations"
-msgstr ""
+msgstr "Piilota reunukset"
