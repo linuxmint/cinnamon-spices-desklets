@@ -1,0 +1,7 @@
+{
+    "uuid": "grades-reviews@mikemelen",
+    "name": "Grades.com Reviews",
+    "description": "Your star rating, review count, reviews that need a reply and the latest reviews from Grades.com.",
+    "version": "1.0.0",
+    "max-instances": "5"
+}

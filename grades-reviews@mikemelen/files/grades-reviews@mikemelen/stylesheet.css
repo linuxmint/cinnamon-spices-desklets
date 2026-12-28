@@ -1,0 +1,87 @@
+.grades-desklet {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: rgba(11, 25, 44, 0.88);
+    color: #ffffff;
+    spacing: 4px;
+}
+
+.grades-name {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.grades-rating {
+    color: #ffd166;
+}
+
+.grades-reply {
+    color: #c7d0dc;
+}
+
+.grades-reply-open {
+    color: #ff9f43;
+    font-weight: bold;
+}
+
+.grades-message {
+    color: #ffb4b4;
+    font-size: 0.9em;
+}
+
+.grades-reviews {
+    padding-top: 6px;
+    spacing: 6px;
+}
+
+.grades-review-button {
+    border-radius: 6px;
+    padding: 6px 8px;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.grades-review-button:hover {
+    background-color: rgba(124, 92, 255, 0.25);
+}
+
+.grades-review {
+    spacing: 2px;
+}
+
+.grades-review-head {
+    font-size: 0.9em;
+    color: #ffd166;
+}
+
+.grades-review-flag {
+    font-size: 0.8em;
+    color: #ff9f43;
+}
+
+.grades-review-text {
+    font-size: 0.9em;
+    color: #e6ebf2;
+}
+
+.grades-footer {
+    padding-top: 8px;
+    spacing: 8px;
+}
+
+.grades-open {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: #6c4cff;
+    color: #ffffff;
+    font-size: 0.85em;
+}
+
+.grades-open:hover {
+    background-color: #7f63ff;
+}
+
+.grades-updated {
+    font-size: 0.8em;
+    color: #8f9bb0;
+    padding-top: 3px;
+}

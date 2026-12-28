@@ -1,0 +1,54 @@
+{
+    "account-header": {
+        "type": "header",
+        "description": "Grades.com account"
+    },
+    "api-key": {
+        "type": "entry",
+        "default": "",
+        "description": "API key",
+        "tooltip": "Create a key in my.grades.com > Reviews MCP (https://my.grades.com/connect) with the companies:read and reviews:read scopes, then paste it here."
+    },
+    "key-button": {
+        "type": "button",
+        "description": "Create an API key",
+        "callback": "openKeyPage"
+    },
+    "business": {
+        "type": "entry",
+        "default": "",
+        "description": "Business",
+        "tooltip": "Leave empty to combine all your businesses (up to 10), or enter a business name or ID to show just that one."
+    },
+    "display-header": {
+        "type": "header",
+        "description": "Display"
+    },
+    "review-count": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "units": "reviews",
+        "description": "Latest reviews to show"
+    },
+    "width": {
+        "type": "spinbutton",
+        "default": 320,
+        "min": 200,
+        "max": 800,
+        "step": 10,
+        "units": "pixels",
+        "description": "Width"
+    },
+    "refresh-minutes": {
+        "type": "spinbutton",
+        "default": 15,
+        "min": 5,
+        "max": 240,
+        "step": 5,
+        "units": "minutes",
+        "description": "Refresh every"
+    }
+}
