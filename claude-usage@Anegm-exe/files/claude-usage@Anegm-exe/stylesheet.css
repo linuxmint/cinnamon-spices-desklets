@@ -1,0 +1,95 @@
+/* DESKLET MAIN BOX */
+.claude-usage-box {
+    padding: .75em;
+    spacing: .5em;
+    background-color: transparent;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+/* HEADER (Title + Account Last Fetch) */
+.claude-usage-header {
+    spacing: .5em;
+}
+
+.claude-usage-divider {
+    width: .1em;
+    height: 2.5em;
+}
+
+.claude-usage-title {
+    font-size: 1.6em;
+}
+
+.claude-usage-lastseen {
+    font-size: .95em;
+}
+
+/* PILLS */
+.claude-usage-pills {
+    spacing: .8em;
+}
+
+.claude-usage-pill {
+    /* width and height match ICON_SIZE, so the icon sits exactly in the middle.
+       With the padding and the 2px border set in desklet.js, a pill is PILL_SIZE (42px). */
+    width: 24px;
+    height: 24px;
+    padding: 7px;
+    border-radius: .5em;
+}
+
+/* ACCOUNT DETAILS (NAME + STATUS) */
+.claude-usage-account {
+    spacing: .5em;
+}
+
+.claude-usage-account-name {
+    font-size: 1em;
+}
+
+/* WINDOW */
+.claude-usage-window {
+    spacing: 4px;
+}
+
+.claude-usage-window-label {
+    font-size: .95em;
+}
+
+.claude-usage-window-percent {
+    font-size: .95em;
+}
+
+.claude-usage-detail {
+    font-size: .8em;
+}
+
+/* TRACK */
+.claude-usage-track {
+    height: .5em;
+}
+
+.claude-usage-fill {
+    height: .5em;
+}
+
+/* Messages */
+.claude-usage-message {
+    font-size: .95em;
+}
+
+.claude-usage-note {
+    font-size: .8em;
+}
+
+/* Setup helper */
+.claude-usage-setup {
+    spacing: .5em;
+}
+
+.claude-usage-button {
+    padding: .5em;
+    border-radius: .5em;
+    font-size: .85em;
+}

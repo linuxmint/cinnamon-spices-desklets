@@ -1,0 +1,240 @@
+# CLAUDE USAGE
+# This file is put in the public domain.
+# Anegm-exe, 2017
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: claude-usage@Anegm-exe 0.9.2\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 22:49+0000\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. desklet.js:95
+#, javascript-format
+msgid "%sd %sh"
+msgstr ""
+
+#. desklet.js:97
+#, javascript-format
+msgid "%sh %sm"
+msgstr ""
+
+#. desklet.js:98 desklet.js:108
+#, javascript-format
+msgid "%sm"
+msgstr ""
+
+#. desklet.js:105
+msgid "just now"
+msgstr ""
+
+#. desklet.js:108 desklet.js:111 desklet.js:112
+#, javascript-format
+msgid "%s ago"
+msgstr ""
+
+#. desklet.js:111
+#, javascript-format
+msgid "%sh"
+msgstr ""
+
+#. desklet.js:112
+#, javascript-format
+msgid "%sd"
+msgstr ""
+
+#. metadata.json->name
+#. desklet.js:155 desklet.js:160
+msgid "Claude Usage"
+msgstr ""
+
+#. desklet.js:215
+msgid "Session"
+msgstr ""
+
+#. desklet.js:216
+msgid "Weekly"
+msgstr ""
+
+#. desklet.js:390 desklet.js:410 account_manager.py:34
+msgid "Copy setup"
+msgstr ""
+
+#. desklet.js:406
+msgid "Copied ✓"
+msgstr ""
+
+#. desklet.js:919
+msgid "Has reset"
+msgstr ""
+
+#. desklet.js:921
+#, javascript-format
+msgid "Resets in %s"
+msgstr ""
+
+#. desklet.js:926
+#, javascript-format
+msgid "Updated %s"
+msgstr ""
+
+#. desklet.js:949
+msgid "Not connected"
+msgstr ""
+
+#. desklet.js:950
+#, javascript-format
+msgid "Copy into %s, following the steps in the README."
+msgstr ""
+
+#. desklet.js:975
+msgid "Unsupported data format"
+msgstr ""
+
+#. desklet.js:976
+msgid "Schema mismatch; reinstall the latest desklet version."
+msgstr ""
+
+#. desklet.js:985
+#, javascript-format
+msgid "Last fetch %s"
+msgstr ""
+
+#. desklet.js:991 desklet.js:1001
+msgid "Receiving unreadable input"
+msgstr ""
+
+#. desklet.js:992
+msgid ""
+"The bridge ran, but Claude's data was not valid. Check the file bridge.log "
+"in the state folder."
+msgstr ""
+
+#. desklet.js:994
+msgid "Connected, no usage limits yet"
+msgstr ""
+
+#. desklet.js:995
+msgid ""
+"Limits appear after your first reply in Claude Code. Make sure your plan "
+"supports showing usage limits."
+msgstr ""
+
+#. desklet.js:1004
+msgid "Showing older data. Check the file bridge.log in the state folder."
+msgstr ""
+
+#. account_manager.py:127 account_manager.py:155
+msgid "Delete"
+msgstr ""
+
+#. account_manager.py:134
+msgid "No accounts yet"
+msgstr ""
+
+#. account_manager.py:151
+#, python-format
+msgid "Delete the account “%s”?"
+msgstr ""
+
+#. account_manager.py:152
+msgid ""
+"Its saved usage data is removed. If Claude Code still has its statusLine "
+"entry, the account comes back the next time it runs."
+msgstr ""
+
+#. account_manager.py:154
+msgid "Cancel"
+msgstr ""
+
+#. account_manager.py:172
+msgid "Could not delete the account"
+msgstr ""
+
+#. account_manager.py:202
+#, python-format
+msgid ""
+"Copied ✓ Entry for “%s”. Paste it into that account's Claude Code settings."
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Shows your Claude subscription usage limits (5-hour and 7-day) using data "
+"from Claude Code's status line"
+msgstr ""
+
+#. settings-schema.json->card-appearance->description
+msgid "Appearance"
+msgstr ""
+
+#. settings-schema.json->color->description
+msgid "Text and icon color"
+msgstr ""
+
+#. settings-schema.json->width->units
+msgid "px"
+msgstr ""
+
+#. settings-schema.json->width->description
+msgid "Width"
+msgstr ""
+
+#. settings-schema.json->text-size->units
+msgid "%"
+msgstr ""
+
+#. settings-schema.json->text-size->description
+msgid "Text size"
+msgstr ""
+
+#. settings-schema.json->use-custom-font->description
+msgid "Use a custom font"
+msgstr ""
+
+#. settings-schema.json->font->description
+msgid "Font (only the family is used)"
+msgstr ""
+
+#. settings-schema.json->card-updates->description
+msgid "Updates"
+msgstr ""
+
+#. settings-schema.json->quiet-after-minutes->units
+msgid "minutes"
+msgstr ""
+
+#. settings-schema.json->quiet-after-minutes->description
+msgid "Show as quiet after"
+msgstr ""
+
+#. settings-schema.json->card-accounts->description
+msgid "Accounts"
+msgstr ""
+
+#. settings-schema.json->account-manager->options
+msgid "Default"
+msgstr ""
+
+#. settings-schema.json->account-manager->options
+msgid "Work"
+msgstr ""
+
+#. settings-schema.json->account-manager->options
+msgid "Laptop"
+msgstr ""
+
+#. settings-schema.json->account-manager->options
+msgid "Coffee"
+msgstr ""
+
+#. settings-schema.json->account-manager->options
+msgid "Misc"
+msgstr ""
