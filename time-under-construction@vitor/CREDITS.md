@@ -1,3 +1,28 @@
-# Credits / Créditos
+# Credits and Asset Licensing
 
-Author and maintainer: Vitor Myra Moreira (vitor-help). Weather and geocoding: Open-Meteo. Desktop platform: Cinnamon. Audio uses local WAV files and supported system players. Existing documentation describes some audio as synthesized/original, but the provenance and redistribution rights of every WAV and graphical asset have not been independently established. Confirm these before submitting; the code license does not grant rights to third-party assets.
+## Author and Maintainer
+
+Vitor Myra Moreira
+GitHub: vitor-help
+Email: vitormyra@outlook.com
+
+## Original Assets
+
+All graphical assets, characters, animations, sound effects
+and music were originally created for Time Under Construction.
+
+No third-party media or externally sourced assets are included.
+
+The author authorizes redistribution of these original assets
+under the GPL-3.0-only license.
+
+## Development
+
+This project was developed with AI-assisted coding under
+the direction and supervision of the project author.
+
+## Copyright
+
+Copyright (C) 2026 Vitor Myra Moreira.
+
+Licensed under GPL-3.0-only.
