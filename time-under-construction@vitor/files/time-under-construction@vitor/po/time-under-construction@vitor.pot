@@ -705,4 +705,3 @@ msgstr ""
 
 msgid "Não foi possível abrir o link"
 msgstr ""
-

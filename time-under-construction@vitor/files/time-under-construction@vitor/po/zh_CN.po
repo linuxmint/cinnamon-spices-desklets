@@ -705,4 +705,3 @@ msgstr "开发者"
 
 msgid "Não foi possível abrir o link"
 msgstr "无法打开链接"
-

@@ -705,4 +705,3 @@ msgstr "Developed by"
 
 msgid "Não foi possível abrir o link"
 msgstr "Could not open link"
-
