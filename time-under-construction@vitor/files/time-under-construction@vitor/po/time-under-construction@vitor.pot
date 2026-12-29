@@ -1,0 +1,708 @@
+# English translations for Tempo em Obras.
+# Copyright (C) 2026 Vitor Myra Moreira
+# This file is distributed under the same license as the Tempo em Obras
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Time Under Construction 3.1.0-rc.1\n"
+"Report-Msgid-Bugs-To: vitormyra@outlook.com\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"PO-Revision-Date: 2026-12-29 00:10+0000\n"
+"Last-Translator: Vitor Myra Moreira\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Idioma do relógio / Clock language"
+msgstr ""
+
+msgid "Formato de hora"
+msgstr ""
+
+msgid "Formato de data"
+msgstr ""
+
+msgid "Unidade de temperatura"
+msgstr ""
+
+msgid "País para feriados fixos e prioridade na busca"
+msgstr ""
+
+msgid "Largura do Desklet (pixels; ajuste também pelos botões − e +)"
+msgstr ""
+
+msgid "Animação"
+msgstr ""
+
+msgid "Efeitos sonoros"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Conversas e piadas"
+msgstr ""
+
+msgid "Visitas do supervisor"
+msgstr ""
+
+msgid "Reforços"
+msgstr ""
+
+msgid "Clima externo (Open-Meteo)"
+msgstr ""
+
+msgid "Pesquisar cidade (nome; depois clique em Buscar)"
+msgstr ""
+
+msgid "Buscar cidade"
+msgstr ""
+
+msgid "Latitude"
+msgstr ""
+
+msgid "Longitude"
+msgstr ""
+
+msgid "Nome da cidade"
+msgstr ""
+
+msgid "Silêncio entre 22h e 8h"
+msgstr ""
+
+msgid "Aniversário (DD/MM; vazio desativa)"
+msgstr ""
+
+msgid "Modo demonstração (minuto a cada 12 segundos)"
+msgstr ""
+
+msgid "Automático / Automatic"
+msgstr ""
+
+msgid "24 horas"
+msgstr ""
+
+msgid "12 horas (AM/PM)"
+msgstr ""
+
+msgid "AAAA-MM-DD"
+msgstr ""
+
+msgid "Brasil"
+msgstr ""
+
+msgid "Estados Unidos"
+msgstr ""
+
+msgid "Espanha"
+msgstr ""
+
+msgid "China"
+msgstr ""
+
+msgid "Nenhum / Outros"
+msgstr ""
+
+msgid "Econômico (15 FPS)"
+msgstr ""
+
+msgid "Normal (30 FPS)"
+msgstr ""
+
+msgid "Fluido (60 FPS)"
+msgstr ""
+
+msgid "Relógio pixel art com trabalhadores animados e diálogos em quatro idiomas."
+msgstr ""
+
+msgid "Tempo em Obras"
+msgstr ""
+
+msgid "TEMPO EM OBRAS"
+msgstr ""
+
+msgid "NOITE"
+msgstr ""
+
+msgid "MANHÃ"
+msgstr ""
+
+msgid "TARDE"
+msgstr ""
+
+msgid "CLIMA"
+msgstr ""
+
+msgid "LOCAL"
+msgstr ""
+
+msgid "SEG"
+msgstr ""
+
+msgid "VISTORIA DO CHEFE"
+msgstr ""
+
+msgid "OBRA EM ANDAMENTO"
+msgstr ""
+
+msgid "EQUIPE PRONTA"
+msgstr ""
+
+msgid "FELIZ ANIVERSÁRIO!"
+msgstr ""
+
+msgid "FELIZ ANO NOVO!"
+msgstr ""
+
+msgid "FELIZ NATAL!"
+msgstr ""
+
+msgid "Chefe"
+msgstr ""
+
+msgid "SOM ON"
+msgstr ""
+
+msgid "SOM OFF"
+msgstr ""
+
+msgid "Aumentar tamanho"
+msgstr ""
+
+msgid "Diminuir tamanho"
+msgstr ""
+
+msgid "Ativar / desativar som"
+msgstr ""
+
+msgid "Testar áudio"
+msgstr ""
+
+msgid "Pesquisar cidade"
+msgstr ""
+
+msgid "Cidade não encontrada"
+msgstr ""
+
+msgid "Buscando cidade..."
+msgstr ""
+
+msgid "Cidade atualizada"
+msgstr ""
+
+msgid "Falha na pesquisa"
+msgstr ""
+
+msgid "LIMPO"
+msgstr ""
+
+msgid "NUVENS"
+msgstr ""
+
+msgid "NEBLINA"
+msgstr ""
+
+msgid "CHUVA"
+msgstr ""
+
+msgid "NEVE"
+msgstr ""
+
+msgid "TEMPORAL"
+msgstr ""
+
+msgid "SEM DADOS"
+msgstr ""
+
+msgid "FERIADO"
+msgstr ""
+
+msgid "FICHAS"
+msgstr ""
+
+msgid "PAUSAR"
+msgstr ""
+
+msgid "Modo seguro"
+msgstr ""
+
+msgid "Café"
+msgstr ""
+
+msgid "Água"
+msgstr ""
+
+msgid "Pizza"
+msgstr ""
+
+msgid "Carinho"
+msgstr ""
+
+msgid "Desculpa"
+msgstr ""
+
+msgid "Gorjeta"
+msgstr ""
+
+msgid "Conquistas"
+msgstr ""
+
+msgid "Diagnóstico"
+msgstr ""
+
+msgid "Cronômetro"
+msgstr ""
+
+msgid "Ferramenta"
+msgstr ""
+
+msgid "Guindaste"
+msgstr ""
+
+msgid "Máquina"
+msgstr ""
+
+msgid "Greve"
+msgstr ""
+
+msgid "OVNI"
+msgstr ""
+
+msgid "Aplicar configurações"
+msgstr ""
+
+msgid "Fichas dos funcionários"
+msgstr ""
+
+msgid "Interações da obra"
+msgstr ""
+
+msgid "Exportar backup"
+msgstr ""
+
+msgid "Restaurar backup"
+msgstr ""
+
+msgid "Energia"
+msgstr ""
+
+msgid "Fome"
+msgstr ""
+
+msgid "Sede"
+msgstr ""
+
+msgid "Humor"
+msgstr ""
+
+msgid "Paciência"
+msgstr ""
+
+msgid "Afinidade"
+msgstr ""
+
+msgid "Produtividade"
+msgstr ""
+
+msgid "Plantão noturno"
+msgstr ""
+
+msgid "Chegada"
+msgstr ""
+
+msgid "Trabalho"
+msgstr ""
+
+msgid "Almoço"
+msgstr ""
+
+msgid "Turno da noite"
+msgstr ""
+
+msgid "INTERAÇÕES"
+msgstr ""
+
+msgid "Obra"
+msgstr ""
+
+msgid "Canteiro"
+msgstr ""
+
+msgid "Selecione uma ação abaixo. O guindaste manual só atua quando livre."
+msgstr ""
+
+msgid "CONQUISTAS"
+msgstr ""
+
+msgid "DIAGNÓSTICO"
+msgstr ""
+
+msgid "FPS alvo"
+msgstr ""
+
+msgid "Quadro"
+msgstr ""
+
+msgid "Equipe"
+msgstr ""
+
+msgid "Áudio"
+msgstr ""
+
+msgid "Tempo ativo"
+msgstr ""
+
+msgid "Hora real"
+msgstr ""
+
+msgid "Parado"
+msgstr ""
+
+msgid "Clique em 25 min para iniciar ou cancelar."
+msgstr ""
+
+msgid "CRONÔMETRO"
+msgstr ""
+
+msgid "Clique em Cronômetro para iniciar ou zerar."
+msgstr ""
+
+msgid "Tempo em serviço"
+msgstr ""
+
+msgid "Peças"
+msgstr ""
+
+msgid "Última memória"
+msgstr ""
+
+msgid "Ladrão de capacetes"
+msgstr ""
+
+msgid "Fiscal do caos"
+msgstr ""
+
+msgid "Patrão do ano"
+msgstr ""
+
+msgid "Amigo dos gatos"
+msgstr ""
+
+msgid "Colecionador de histórias"
+msgstr ""
+
+msgid "Amizade na obra"
+msgstr ""
+
+msgid "CPU/RAM: desativado"
+msgstr ""
+
+msgid "leitura indisponível"
+msgstr ""
+
+msgid "coletando dados…"
+msgstr ""
+
+msgid "DESATUALIZADO"
+msgstr ""
+
+msgid "RISCO TEMPORAL"
+msgstr ""
+
+msgid "TROCA DE TURNO"
+msgstr ""
+
+msgid "CHEFE NA OBRA"
+msgstr ""
+
+msgid "PEÇAS"
+msgstr ""
+
+msgid "EM TRÂNSITO"
+msgstr ""
+
+msgid "Configurações aplicadas"
+msgstr ""
+
+msgid "Pomodoro concluído!"
+msgstr ""
+
+msgid "Falha no áudio"
+msgstr ""
+
+msgid "Escolher cidade"
+msgstr ""
+
+msgid "Pedreiro metódico"
+msgstr ""
+
+msgid "Ajudante brincalhão"
+msgstr ""
+
+msgid "Operadora cuidadosa"
+msgstr ""
+
+msgid "Técnica organizada"
+msgstr ""
+
+msgid "Mestre de obras"
+msgstr ""
+
+msgid "Construindo"
+msgstr ""
+
+msgid "Pausa / lazer"
+msgstr ""
+
+msgid "Caminhando"
+msgstr ""
+
+msgid "Disponível"
+msgstr ""
+
+msgid "Fora do turno"
+msgstr ""
+
+msgid "Geral"
+msgstr ""
+
+msgid "Funcionários e interações"
+msgstr ""
+
+msgid "Clima e cenário"
+msgstr ""
+
+msgid "Calendário e utilidades"
+msgstr ""
+
+msgid "Desempenho"
+msgstr ""
+
+msgid "Cenário"
+msgstr ""
+
+msgid "Urbano"
+msgstr ""
+
+msgid "Rural"
+msgstr ""
+
+msgid "Industrial"
+msgstr ""
+
+msgid "Futurista"
+msgstr ""
+
+msgid "Econômico (5 FPS)"
+msgstr ""
+
+msgid "Equilibrado (10 FPS)"
+msgstr ""
+
+msgid "Completo (15 FPS)"
+msgstr ""
+
+msgid "Modo seguro (relógio estático)"
+msgstr ""
+
+msgid "Monitorar CPU e RAM"
+msgstr ""
+
+msgid "Apply / Reload settings"
+msgstr ""
+
+msgid "Necessidades e personalidade / Living workers"
+msgstr ""
+
+msgid "Interação por cliques / Click interactions"
+msgstr ""
+
+msgid "Rotina diária / Daily routine"
+msgstr ""
+
+msgid "Turnos de 12 horas / 12-hour shifts"
+msgstr ""
+
+msgid "Mascote da obra / Site cat"
+msgstr ""
+
+msgid "Eventos surpresa / Surprise events"
+msgstr ""
+
+msgid "Equipamentos de transporte / Transport equipment"
+msgstr ""
+
+msgid "Efeitos físicos do clima / Physical weather"
+msgstr ""
+
+msgid "Cenário animado / Living scenery"
+msgstr ""
+
+msgid "Dançar com músicas originais / Dance with original music"
+msgstr ""
+
+msgid "Aniversariantes / Birthdays"
+msgstr ""
+
+msgid "Nome / Name"
+msgstr ""
+
+msgid "Data / Date (DD/MM)"
+msgstr ""
+
+msgid "Tratamento / Pronoun"
+msgstr ""
+
+msgid "Testar a festa agora / Preview birthday party"
+msgstr ""
+
+msgid "Testar tema de data / Preview holiday theme"
+msgstr ""
+
+msgid "Nenhum / None"
+msgstr ""
+
+msgid "Natal / Christmas"
+msgstr ""
+
+msgid "Ano Novo / New Year"
+msgstr ""
+
+msgid "Feriado / Holiday"
+msgstr ""
+
+msgid "Aniversário sem nome (DD/MM; opcional)"
+msgstr ""
+
+msgid "Alarme diário HH:MM (vazio desativa) / Daily alarm"
+msgstr ""
+
+msgid "Notificações nativas de alarmes"
+msgstr ""
+
+msgid "Ferramenta escondida"
+msgstr ""
+
+msgid "Recebeu café"
+msgstr ""
+
+msgid "Recebeu água"
+msgstr ""
+
+msgid "Recebeu pizza"
+msgstr ""
+
+msgid "Recebeu carinho"
+msgstr ""
+
+msgid "Recebeu pedido de desculpas"
+msgstr ""
+
+msgid "Recebeu gorjeta"
+msgstr ""
+
+msgid "Foi deslocado pelo usuário"
+msgstr ""
+
+msgid "Capacete devolvido"
+msgstr ""
+
+msgid "Capacete retirado"
+msgstr ""
+
+msgid "Relógio quebrado pelo usuário"
+msgstr ""
+
+msgid "Cliques repetidos"
+msgstr ""
+
+msgid "Alarme"
+msgstr ""
+
+msgid "Backup salvo"
+msgstr ""
+
+msgid "Backup restaurado"
+msgstr ""
+
+msgid "Nome funcionário 0"
+msgstr ""
+
+msgid "Cor uniforme #RRGGBB funcionário 0"
+msgstr ""
+
+msgid "Nome funcionário 1"
+msgstr ""
+
+msgid "Cor uniforme #RRGGBB funcionário 1"
+msgstr ""
+
+msgid "Nome funcionário 2"
+msgstr ""
+
+msgid "Cor uniforme #RRGGBB funcionário 2"
+msgstr ""
+
+msgid "Nome funcionário 3"
+msgstr ""
+
+msgid "Cor uniforme #RRGGBB funcionário 3"
+msgstr ""
+
+msgid "Nome funcionário 4"
+msgstr ""
+
+msgid "Cor uniforme #RRGGBB funcionário 4"
+msgstr ""
+
+msgid "Português (Brasil)"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Español"
+msgstr ""
+
+msgid "简体中文"
+msgstr ""
+
+msgid "DD/MM"
+msgstr ""
+
+msgid "MM/DD"
+msgstr ""
+
+msgid "Celsius (°C)"
+msgstr ""
+
+msgid "Fahrenheit (°F)"
+msgstr ""
+
+msgid "Sobre o projeto"
+msgstr ""
+
+msgid "Código-fonte"
+msgstr ""
+
+msgid "Reportar problema"
+msgstr ""
+
+msgid "Contato do desenvolvedor"
+msgstr ""
+
+msgid "Versão"
+msgstr ""
+
+msgid "Desenvolvido por"
+msgstr ""
+
+msgid "Não foi possível abrir o link"
+msgstr ""
+

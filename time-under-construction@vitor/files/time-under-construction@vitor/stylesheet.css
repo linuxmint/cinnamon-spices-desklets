@@ -1,0 +1,11 @@
+.teo-root { background-color: #101c29; border: 2px solid #53616b; border-radius: 5px; }
+.teo-bar { padding: 4px 8px; color: #e0e9ed; font-family: monospace; font-size: 11px; }
+.teo-button { padding: 2px 8px; border-radius: 4px; background-color: #24384a; color: white; }
+.teo-button:hover { background-color: #42617a; }
+
+.teo-button { margin-left: 4px; padding: 3px 7px; }
+
+.teo-profile { padding: 8px; spacing: 6px; color: #e0e9ed; background-color: #172738; font-family: monospace; font-size: 12px; }
+.teo-profile .teo-button { padding: 3px 4px; margin-left: 2px; font-size: 10px; }
+
+.teo-monitor { padding: 3px 8px; color: #9debaa; font-family: monospace; font-size: 11px; background-color: #172738; }

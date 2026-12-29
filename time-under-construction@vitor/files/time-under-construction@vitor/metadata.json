@@ -1,0 +1,9 @@
+{
+  "uuid": "time-under-construction@vitor",
+  "name": "Time Under Construction",
+  "description": "A living and interactive pixel art clock where workers build the current time. Features animated construction, worker profiles, real-time weather, interactive equipment, achievements, system monitoring, alarms and customizable scenery.",
+  "version": "3.1.0-rc.1",
+  "prevent-decorations": true,
+  "max-instances": 1,
+  "author": "Vitor Myra Moreira"
+}

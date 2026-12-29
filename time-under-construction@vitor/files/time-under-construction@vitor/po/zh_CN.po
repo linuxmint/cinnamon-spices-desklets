@@ -1,0 +1,708 @@
+# Chinese (Simplified, China) translations for Tempo em Obras.
+# Copyright (C) 2026 Vitor Myra Moreira
+# This file is distributed under the same license as the Tempo em Obras
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Time Under Construction 3.1.0-rc.1\n"
+"Report-Msgid-Bugs-To: vitormyra@outlook.com\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"PO-Revision-Date: 2026-12-29 00:10+0000\n"
+"Last-Translator: Vitor Myra Moreira\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Idioma do relógio / Clock language"
+msgstr "时钟语言"
+
+msgid "Formato de hora"
+msgstr "时间格式"
+
+msgid "Formato de data"
+msgstr "日期格式"
+
+msgid "Unidade de temperatura"
+msgstr "温度单位"
+
+msgid "País para feriados fixos e prioridade na busca"
+msgstr "固定节日及搜索优先国家"
+
+msgid "Largura do Desklet (pixels; ajuste também pelos botões − e +)"
+msgstr "桌面组件宽度（像素；也可用 − 和 + 调整）"
+
+msgid "Animação"
+msgstr "动画"
+
+msgid "Efeitos sonoros"
+msgstr "音效"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Conversas e piadas"
+msgstr "对话与笑话"
+
+msgid "Visitas do supervisor"
+msgstr "主管巡查"
+
+msgid "Reforços"
+msgstr "增援"
+
+msgid "Clima externo (Open-Meteo)"
+msgstr "室外天气（Open-Meteo）"
+
+msgid "Pesquisar cidade (nome; depois clique em Buscar)"
+msgstr "搜索城市（输入名称，然后点击搜索）"
+
+msgid "Buscar cidade"
+msgstr "搜索城市"
+
+msgid "Latitude"
+msgstr "纬度"
+
+msgid "Longitude"
+msgstr "经度"
+
+msgid "Nome da cidade"
+msgstr "城市名称"
+
+msgid "Silêncio entre 22h e 8h"
+msgstr "静音时段（22:00–08:00）"
+
+msgid "Aniversário (DD/MM; vazio desativa)"
+msgstr "生日（日/月；留空关闭）"
+
+msgid "Modo demonstração (minuto a cada 12 segundos)"
+msgstr "演示模式（每12秒一分钟）"
+
+msgid "Automático / Automatic"
+msgstr "自动"
+
+msgid "24 horas"
+msgstr "24小时制"
+
+msgid "12 horas (AM/PM)"
+msgstr "12小时制（AM/PM）"
+
+msgid "AAAA-MM-DD"
+msgstr "YYYY-MM-DD"
+
+msgid "Brasil"
+msgstr "巴西"
+
+msgid "Estados Unidos"
+msgstr "美国"
+
+msgid "Espanha"
+msgstr "西班牙"
+
+msgid "China"
+msgstr "中国"
+
+msgid "Nenhum / Outros"
+msgstr "无／其他"
+
+msgid "Econômico (15 FPS)"
+msgstr "节能（15 FPS）"
+
+msgid "Normal (30 FPS)"
+msgstr "普通（30 FPS）"
+
+msgid "Fluido (60 FPS)"
+msgstr "流畅（60 FPS）"
+
+msgid "Relógio pixel art com trabalhadores animados e diálogos em quatro idiomas."
+msgstr "像素风时钟，带有动画工人和四种语言的对话。"
+
+msgid "Tempo em Obras"
+msgstr "时间施工中"
+
+msgid "TEMPO EM OBRAS"
+msgstr "时间施工中"
+
+msgid "NOITE"
+msgstr "夜晚"
+
+msgid "MANHÃ"
+msgstr "早晨"
+
+msgid "TARDE"
+msgstr "下午"
+
+msgid "CLIMA"
+msgstr "天气"
+
+msgid "LOCAL"
+msgstr "本地"
+
+msgid "SEG"
+msgstr "秒"
+
+msgid "VISTORIA DO CHEFE"
+msgstr "主管巡查"
+
+msgid "OBRA EM ANDAMENTO"
+msgstr "施工中"
+
+msgid "EQUIPE PRONTA"
+msgstr "团队就绪"
+
+msgid "FELIZ ANIVERSÁRIO!"
+msgstr "生日快乐！"
+
+msgid "FELIZ ANO NOVO!"
+msgstr "新年快乐！"
+
+msgid "FELIZ NATAL!"
+msgstr "圣诞快乐！"
+
+msgid "Chefe"
+msgstr "主管"
+
+msgid "SOM ON"
+msgstr "声音开"
+
+msgid "SOM OFF"
+msgstr "声音关"
+
+msgid "Aumentar tamanho"
+msgstr "放大"
+
+msgid "Diminuir tamanho"
+msgstr "缩小"
+
+msgid "Ativar / desativar som"
+msgstr "开关声音"
+
+msgid "Testar áudio"
+msgstr "测试声音"
+
+msgid "Pesquisar cidade"
+msgstr "搜索城市"
+
+msgid "Cidade não encontrada"
+msgstr "未找到城市"
+
+msgid "Buscando cidade..."
+msgstr "正在搜索城市…"
+
+msgid "Cidade atualizada"
+msgstr "城市已更新"
+
+msgid "Falha na pesquisa"
+msgstr "搜索失败"
+
+msgid "LIMPO"
+msgstr "晴"
+
+msgid "NUVENS"
+msgstr "多云"
+
+msgid "NEBLINA"
+msgstr "雾"
+
+msgid "CHUVA"
+msgstr "雨"
+
+msgid "NEVE"
+msgstr "雪"
+
+msgid "TEMPORAL"
+msgstr "雷暴"
+
+msgid "SEM DADOS"
+msgstr "无数据"
+
+msgid "FERIADO"
+msgstr "节日"
+
+msgid "FICHAS"
+msgstr "档案"
+
+msgid "PAUSAR"
+msgstr "暂停"
+
+msgid "Modo seguro"
+msgstr "安全模式"
+
+msgid "Café"
+msgstr "咖啡"
+
+msgid "Água"
+msgstr "水"
+
+msgid "Pizza"
+msgstr "披萨"
+
+msgid "Carinho"
+msgstr "关爱"
+
+msgid "Desculpa"
+msgstr "道歉"
+
+msgid "Gorjeta"
+msgstr "小费"
+
+msgid "Conquistas"
+msgstr "成就"
+
+msgid "Diagnóstico"
+msgstr "诊断"
+
+msgid "Cronômetro"
+msgstr "秒表"
+
+msgid "Ferramenta"
+msgstr "工具"
+
+msgid "Guindaste"
+msgstr "起重机"
+
+msgid "Máquina"
+msgstr "机器"
+
+msgid "Greve"
+msgstr "罢工"
+
+msgid "OVNI"
+msgstr "不明飞行物"
+
+msgid "Aplicar configurações"
+msgstr "应用设置"
+
+msgid "Fichas dos funcionários"
+msgstr "工人档案"
+
+msgid "Interações da obra"
+msgstr "工地互动"
+
+msgid "Exportar backup"
+msgstr "导出备份"
+
+msgid "Restaurar backup"
+msgstr "恢复备份"
+
+msgid "Energia"
+msgstr "精力"
+
+msgid "Fome"
+msgstr "饥饿"
+
+msgid "Sede"
+msgstr "口渴"
+
+msgid "Humor"
+msgstr "心情"
+
+msgid "Paciência"
+msgstr "耐心"
+
+msgid "Afinidade"
+msgstr "好感"
+
+msgid "Produtividade"
+msgstr "生产率"
+
+msgid "Plantão noturno"
+msgstr "夜间值班"
+
+msgid "Chegada"
+msgstr "到岗"
+
+msgid "Trabalho"
+msgstr "工作"
+
+msgid "Almoço"
+msgstr "午餐"
+
+msgid "Turno da noite"
+msgstr "夜班"
+
+msgid "INTERAÇÕES"
+msgstr "互动"
+
+msgid "Obra"
+msgstr "工地"
+
+msgid "Canteiro"
+msgstr "施工现场"
+
+msgid "Selecione uma ação abaixo. O guindaste manual só atua quando livre."
+msgstr "请选择操作。起重机空闲时才能手动控制。"
+
+msgid "CONQUISTAS"
+msgstr "成就"
+
+msgid "DIAGNÓSTICO"
+msgstr "诊断"
+
+msgid "FPS alvo"
+msgstr "目标帧率"
+
+msgid "Quadro"
+msgstr "帧"
+
+msgid "Equipe"
+msgstr "团队"
+
+msgid "Áudio"
+msgstr "音频"
+
+msgid "Tempo ativo"
+msgstr "运行时间"
+
+msgid "Hora real"
+msgstr "实际时间"
+
+msgid "Parado"
+msgstr "已停止"
+
+msgid "Clique em 25 min para iniciar ou cancelar."
+msgstr "点击25分钟开始或取消。"
+
+msgid "CRONÔMETRO"
+msgstr "秒表"
+
+msgid "Clique em Cronômetro para iniciar ou zerar."
+msgstr "点击秒表开始或重置。"
+
+msgid "Tempo em serviço"
+msgstr "工作时长"
+
+msgid "Peças"
+msgstr "零件"
+
+msgid "Última memória"
+msgstr "最近记忆"
+
+msgid "Ladrão de capacetes"
+msgstr "头盔小偷"
+
+msgid "Fiscal do caos"
+msgstr "混乱检查员"
+
+msgid "Patrão do ano"
+msgstr "年度老板"
+
+msgid "Amigo dos gatos"
+msgstr "猫咪之友"
+
+msgid "Colecionador de histórias"
+msgstr "故事收藏家"
+
+msgid "Amizade na obra"
+msgstr "工地友谊"
+
+msgid "CPU/RAM: desativado"
+msgstr "CPU/RAM：已禁用"
+
+msgid "leitura indisponível"
+msgstr "读取不可用"
+
+msgid "coletando dados…"
+msgstr "正在收集数据…"
+
+msgid "DESATUALIZADO"
+msgstr "数据过期"
+
+msgid "RISCO TEMPORAL"
+msgstr "暴风雨风险"
+
+msgid "TROCA DE TURNO"
+msgstr "换班"
+
+msgid "CHEFE NA OBRA"
+msgstr "主管在场"
+
+msgid "PEÇAS"
+msgstr "零件"
+
+msgid "EM TRÂNSITO"
+msgstr "运输中"
+
+msgid "Configurações aplicadas"
+msgstr "设置已应用"
+
+msgid "Pomodoro concluído!"
+msgstr "番茄钟结束！"
+
+msgid "Falha no áudio"
+msgstr "音频失败"
+
+msgid "Escolher cidade"
+msgstr "选择城市"
+
+msgid "Pedreiro metódico"
+msgstr "有条理的建筑工"
+
+msgid "Ajudante brincalhão"
+msgstr "爱开玩笑的助手"
+
+msgid "Operadora cuidadosa"
+msgstr "细心的操作员"
+
+msgid "Técnica organizada"
+msgstr "有条理的技术员"
+
+msgid "Mestre de obras"
+msgstr "工头"
+
+msgid "Construindo"
+msgstr "施工中"
+
+msgid "Pausa / lazer"
+msgstr "休息 / 娱乐"
+
+msgid "Caminhando"
+msgstr "行走中"
+
+msgid "Disponível"
+msgstr "空闲"
+
+msgid "Fora do turno"
+msgstr "下班"
+
+msgid "Geral"
+msgstr "常规"
+
+msgid "Funcionários e interações"
+msgstr "工人与互动"
+
+msgid "Clima e cenário"
+msgstr "天气与场景"
+
+msgid "Calendário e utilidades"
+msgstr "日历与工具"
+
+msgid "Desempenho"
+msgstr "性能"
+
+msgid "Cenário"
+msgstr "场景"
+
+msgid "Urbano"
+msgstr "城市"
+
+msgid "Rural"
+msgstr "乡村"
+
+msgid "Industrial"
+msgstr "工业"
+
+msgid "Futurista"
+msgstr "未来"
+
+msgid "Econômico (5 FPS)"
+msgstr "节能 (5 FPS)"
+
+msgid "Equilibrado (10 FPS)"
+msgstr "均衡 (10 FPS)"
+
+msgid "Completo (15 FPS)"
+msgstr "完整 (15 FPS)"
+
+msgid "Modo seguro (relógio estático)"
+msgstr "安全模式（静态时钟）"
+
+msgid "Monitorar CPU e RAM"
+msgstr "监控 CPU 和内存"
+
+msgid "Apply / Reload settings"
+msgstr "应用 / 重新加载设置"
+
+msgid "Necessidades e personalidade / Living workers"
+msgstr "需求与个性"
+
+msgid "Interação por cliques / Click interactions"
+msgstr "点击互动"
+
+msgid "Rotina diária / Daily routine"
+msgstr "日常作息"
+
+msgid "Turnos de 12 horas / 12-hour shifts"
+msgstr "12 小时轮班"
+
+msgid "Mascote da obra / Site cat"
+msgstr "工地猫"
+
+msgid "Eventos surpresa / Surprise events"
+msgstr "惊喜事件"
+
+msgid "Equipamentos de transporte / Transport equipment"
+msgstr "运输设备"
+
+msgid "Efeitos físicos do clima / Physical weather"
+msgstr "天气物理效果"
+
+msgid "Cenário animado / Living scenery"
+msgstr "动态场景"
+
+msgid "Dançar com músicas originais / Dance with original music"
+msgstr "随原创音乐跳舞"
+
+msgid "Aniversariantes / Birthdays"
+msgstr "生日"
+
+msgid "Nome / Name"
+msgstr "姓名"
+
+msgid "Data / Date (DD/MM)"
+msgstr "日期（日/月）"
+
+msgid "Tratamento / Pronoun"
+msgstr "称谓"
+
+msgid "Testar a festa agora / Preview birthday party"
+msgstr "预览生日派对"
+
+msgid "Testar tema de data / Preview holiday theme"
+msgstr "预览节日主题"
+
+msgid "Nenhum / None"
+msgstr "无"
+
+msgid "Natal / Christmas"
+msgstr "圣诞节"
+
+msgid "Ano Novo / New Year"
+msgstr "新年"
+
+msgid "Feriado / Holiday"
+msgstr "节日"
+
+msgid "Aniversário sem nome (DD/MM; opcional)"
+msgstr "未命名生日（日/月，可选）"
+
+msgid "Alarme diário HH:MM (vazio desativa) / Daily alarm"
+msgstr "每日闹钟 HH:MM（留空禁用）"
+
+msgid "Notificações nativas de alarmes"
+msgstr "系统闹钟通知"
+
+msgid "Ferramenta escondida"
+msgstr "工具被藏起"
+
+msgid "Recebeu café"
+msgstr "收到咖啡"
+
+msgid "Recebeu água"
+msgstr "收到水"
+
+msgid "Recebeu pizza"
+msgstr "收到披萨"
+
+msgid "Recebeu carinho"
+msgstr "受到关爱"
+
+msgid "Recebeu pedido de desculpas"
+msgstr "收到道歉"
+
+msgid "Recebeu gorjeta"
+msgstr "收到小费"
+
+msgid "Foi deslocado pelo usuário"
+msgstr "被用户移动"
+
+msgid "Capacete devolvido"
+msgstr "安全帽已归还"
+
+msgid "Capacete retirado"
+msgstr "安全帽被取走"
+
+msgid "Relógio quebrado pelo usuário"
+msgstr "时钟被用户弄坏"
+
+msgid "Cliques repetidos"
+msgstr "重复点击"
+
+msgid "Alarme"
+msgstr "闹钟"
+
+msgid "Backup salvo"
+msgstr "备份已保存"
+
+msgid "Backup restaurado"
+msgstr "备份已恢复"
+
+msgid "Nome funcionário 0"
+msgstr "员工 0 姓名"
+
+msgid "Cor uniforme #RRGGBB funcionário 0"
+msgstr "员工 0 制服颜色 #RRGGBB"
+
+msgid "Nome funcionário 1"
+msgstr "员工 1 姓名"
+
+msgid "Cor uniforme #RRGGBB funcionário 1"
+msgstr "员工 1 制服颜色 #RRGGBB"
+
+msgid "Nome funcionário 2"
+msgstr "员工 2 姓名"
+
+msgid "Cor uniforme #RRGGBB funcionário 2"
+msgstr "员工 2 制服颜色 #RRGGBB"
+
+msgid "Nome funcionário 3"
+msgstr "员工 3 姓名"
+
+msgid "Cor uniforme #RRGGBB funcionário 3"
+msgstr "员工 3 制服颜色 #RRGGBB"
+
+msgid "Nome funcionário 4"
+msgstr "员工 4 姓名"
+
+msgid "Cor uniforme #RRGGBB funcionário 4"
+msgstr "员工 4 制服颜色 #RRGGBB"
+
+msgid "Português (Brasil)"
+msgstr "Português (Brasil)"
+
+msgid "English"
+msgstr "English"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "简体中文"
+msgstr "简体中文"
+
+msgid "DD/MM"
+msgstr "DD/MM"
+
+msgid "MM/DD"
+msgstr "MM/DD"
+
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+msgid "Sobre o projeto"
+msgstr "关于项目"
+
+msgid "Código-fonte"
+msgstr "源代码"
+
+msgid "Reportar problema"
+msgstr "报告问题"
+
+msgid "Contato do desenvolvedor"
+msgstr "联系开发者"
+
+msgid "Versão"
+msgstr "版本"
+
+msgid "Desenvolvido por"
+msgstr "开发者"
+
+msgid "Não foi possível abrir o link"
+msgstr "无法打开链接"
+
