@@ -1,0 +1,195 @@
+.am-card {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.22);
+    background-gradient-end: rgba(22, 22, 28, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 26px;
+    padding: 16px;
+    width: 320px;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.50),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.10),
+        0 18px 40px rgba(0, 0, 0, 0.48);
+    transition-duration: 300ms;
+}
+
+.am-header {
+    spacing: 14px;
+}
+
+.am-cover {
+    width: 72px;
+    height: 72px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.12);
+    background-size: cover;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.am-info {
+    vertical-align: middle;
+}
+
+.am-badge {
+    font-size: 9px;
+    font-weight: bold;
+    color: #ff375f;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.am-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
+}
+
+.am-artist {
+    font-size: 12px;
+    color: rgba(245, 245, 255, 0.80);
+    margin-top: 2px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Progress Scrubber */
+.am-progress-section {
+    margin-top: 14px;
+    spacing: 4px;
+}
+
+.am-slider-hit {
+    padding: 6px 0;
+}
+
+.am-bar-bg {
+    width: 288px;
+    height: 6px;
+    border-radius: 99px;
+    background-color: rgba(0, 0, 0, 0.30);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.am-bar-fill {
+    height: 6px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.40);
+}
+
+.am-slider-hit:hover .am-bar-fill {
+    background-color: #ff375f;
+    box-shadow: 0 0 10px rgba(255, 55, 95, 0.60);
+}
+
+.am-time-row {
+    margin-top: 2px;
+}
+
+.am-time-label {
+    font-size: 10px;
+    color: rgba(245, 245, 255, 0.72);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.50);
+}
+
+/* Transport Controls */
+.am-controls {
+    margin-top: 10px;
+    spacing: 14px;
+}
+
+.am-btn {
+    padding: 8px;
+    border-radius: 99px;
+    color: #ffffff;
+    border: 1px solid transparent;
+    transition-duration: 150ms;
+}
+
+.am-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.40);
+}
+
+.am-btn-secondary {
+    padding: 7px;
+    border-radius: 99px;
+    color: rgba(245, 245, 255, 0.68);
+    border: 1px solid transparent;
+    transition-duration: 150ms;
+}
+
+.am-btn-secondary:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.am-btn-active {
+    color: #ff375f;
+    background-color: rgba(255, 55, 95, 0.20);
+    border: 1px solid rgba(255, 55, 95, 0.40);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.am-btn-play {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.30);
+    background-gradient-end: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    padding: 11px;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.am-btn-play:hover {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 75, 108, 0.92);
+    background-gradient-end: rgba(230, 30, 65, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.50),
+        0 0 14px rgba(255, 55, 95, 0.50);
+}
+
+/* Volume Bar */
+.am-volume-row {
+    margin-top: 10px;
+    spacing: 8px;
+}
+
+.am-vol-icon-btn {
+    padding: 4px;
+    border-radius: 99px;
+    color: rgba(245, 245, 255, 0.78);
+}
+
+.am-vol-icon-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.am-vol-bg {
+    width: 230px;
+    height: 5px;
+    border-radius: 99px;
+    background-color: rgba(0, 0, 0, 0.30);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.am-vol-fill {
+    height: 5px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.82);
+}
+
+.am-slider-hit:hover .am-vol-fill {
+    background-color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+}

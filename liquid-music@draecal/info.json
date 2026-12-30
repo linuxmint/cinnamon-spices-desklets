@@ -1,0 +1,7 @@
+{
+    "author": "draecal",
+    "uuid": "liquid-music@draecal",
+    "version": "1.0.0",
+    "name": "Liquid Music",
+    "description": "Visualizes music with flowing gradients using CSS animations."
+}
