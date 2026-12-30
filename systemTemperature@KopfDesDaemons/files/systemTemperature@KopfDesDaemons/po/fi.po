@@ -21,11 +21,13 @@ msgstr ""
 #. metadata.json->name
 #. desklet.js:20
 msgid "System Temperature"
-msgstr "Tietokoneen lämpötila"
+msgstr "System Temperature"
 
 #. metadata.json->description
 msgid "Displays the temperature of a thermal zone in the system."
-msgstr "Näyttää tietokoneen lämpöalueen lämpötilan."
+msgstr ""
+"Näyttää tietokoneen lämpötiloja valitusta asetuksesta. Voit tarkasti "
+"määrittää mitä lämpöaluetta seuraat."
 
 #. settings-schema.json->general-page->title
 #. settings-schema.json->general-section->title
@@ -54,11 +56,11 @@ msgstr "Piilota reunukset"
 
 #. settings-schema.json->temp-file-path->description
 msgid "Path to file with temperature value (thermal zone)"
-msgstr "Polku tiedostoon, joka sisältää lämpötila-arvon (lämpövyöhyke)"
+msgstr "Polku tiedostoon joka sisältää lämpötilan arvot (tiedosto)"
 
 #. settings-schema.json->label-text->description
 msgid "Text for the label"
-msgstr "Näytettävä teksti"
+msgstr "Valitse näytettävä teksti"
 
 #. settings-schema.json->temperature-unit->options
 msgid "°C"
@@ -70,11 +72,11 @@ msgstr "°F"
 
 #. settings-schema.json->temperature-unit->description
 msgid "Temperature unit (Celsius or Fahrenheit)"
-msgstr "Lämpöyksikkö (Celsius tai Fahrenheit)"
+msgstr "Lämpötilayksikkö (Celsius tai Fahrenheit)"
 
 #. settings-schema.json->update-interval->description
 msgid "Update interval in seconds"
-msgstr "Päivitysväli (sekunteina)"
+msgstr "Päivitysväli (sekuntia)"
 
 #. settings-schema.json->font-size-label->description
 msgid "Font size for the label text"
