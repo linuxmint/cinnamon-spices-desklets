@@ -21,15 +21,15 @@ msgstr ""
 #. metadata.json->name
 #. desklet.js:39
 msgid "System Uptime"
-msgstr "Käyntiaika"
+msgstr "System Uptime"
 
 #. desklet.js:102
 msgid "Uptime:"
-msgstr "Käyntiaika:"
+msgstr "Käynnissä:"
 
 #. desklet.js:110
 msgid "Start time:"
-msgstr "Aloitusaika:"
+msgstr "Käynnistetty:"
 
 #. desklet.js:169
 msgid "days"
@@ -37,7 +37,7 @@ msgstr "päivää"
 
 #. desklet.js:169
 msgid "hrs"
-msgstr "t."
+msgstr "t"
 
 #. desklet.js:169
 msgid "min"
@@ -57,7 +57,8 @@ msgstr "Virhe"
 
 #. metadata.json->description
 msgid "Displays the current system uptime."
-msgstr "Näyttää tietokoneen toiminta-ajan."
+msgstr ""
+"Näyttää koska tietokone on käynnistetty ja ajan kauanko se on ollut päällä."
 
 #. settings-schema.json->head0->description
 msgid "Style"
@@ -85,8 +86,8 @@ msgstr "Arvon esitystapa"
 
 #. settings-schema.json->show-start-date->description
 msgid "Show start date"
-msgstr "Näytä aloitusaika"
+msgstr "Näytä tietokoneen käynnistymisen päivä ja kellonaika"
 
 #. settings-schema.json->show-uptime-in-days->description
 msgid "Show uptime in days"
-msgstr "Näytä käyntiaika päivinä"
+msgstr "Näytä tietokoneen käyntiaika päivinä"
