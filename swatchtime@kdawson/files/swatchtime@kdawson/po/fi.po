@@ -1,0 +1,67 @@
+# SWATCH INTERNET TIME
+# This file is put in the public domain.
+# kendawson-online, 2025
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: swatchtime@kdawson 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2025-11-24 19:22-0500\n"
+"PO-Revision-Date: \n"
+"Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
+"Language-Team: \n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.4.2\n"
+
+#. metadata.json->name
+msgid "Swatch Internet Time"
+msgstr "Swatch Internet Time"
+
+#. metadata.json->description
+msgid "A desklet which displays the Swatch Internet Time on your desktop"
+msgstr ""
+"Sveitsiläisen Swatchin vuonna 1998 esittelemä kymmenjärjestelmään perustuva "
+"aikajärjestelmä, joka jakaa vuorokauden 1000 osaan (.beat) ilman "
+"aikavyöhykkeitä tai kesäaikaa"
+
+#. settings-schema.json->show-centibeats->description
+msgid "Show centibeats"
+msgstr "Centibeat sadasosat"
+
+#. settings-schema.json->show-centibeats->tooltip
+msgid "Show centibeats (e.g. @123.45 instead of @123)"
+msgstr ""
+"Centibeat on yhden .beat-yksikön sadasosa eli 0,864 sekuntia, ja "
+"vuorokauteen mahtuu tasan 100 000 centibeatia. Ilmaistaan pisteen jälkeen "
+"kahtena numerona välillä .00-.99 (esim. @567.78), ja luvun @567.99 jälkeen "
+"aika vaihtuu muotoon @568.00"
+
+#. settings-schema.json->show-logo->description
+#. settings-schema.json->show-logo->tooltip
+msgid "Show logo"
+msgstr "Näytä logo"
+
+#. settings-schema.json->bg-color->description
+#. settings-schema.json->bg-color->tooltip
+msgid "Background color"
+msgstr "Taustaväri"
+
+#. settings-schema.json->font-color->description
+#. settings-schema.json->font-color->tooltip
+msgid "Font color"
+msgstr "Fontin väri"
+
+#. settings-schema.json->bg-opacity->description
+#. settings-schema.json->bg-opacity->tooltip
+msgid "Background opacity"
+msgstr "Taustan läpinäkyvyys"
+
+#. settings-schema.json->font-size->description
+#. settings-schema.json->font-size->tooltip
+msgid "Font size (px)"
+msgstr "Fonttikoko (px)"

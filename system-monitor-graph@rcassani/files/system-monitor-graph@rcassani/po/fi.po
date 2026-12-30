@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
 "POT-Creation-Date: 2026-08-08 22:04-0400\n"
-"PO-Revision-Date: 2024-11-09 13:32+0200\n"
+"PO-Revision-Date: 2026-12-30 11:43+0200\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
 "Language: fi\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 2.3\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #. settings-schema.json->type->options
 #. desklet.js:291
@@ -26,31 +26,31 @@ msgstr "CPU"
 
 #. desklet.js:300
 msgid "CPU Temperature"
-msgstr ""
+msgstr "CPU-lämpötila"
 
 #. desklet.js:312
 msgid "CPU Fan"
-msgstr ""
+msgstr "CPU-tuuletin"
 
 #. desklet.js:316
 msgid "RPM"
-msgstr ""
+msgstr "RPM"
 
 #. desklet.js:317
 msgid "On"
-msgstr ""
+msgstr "ON"
 
 #. desklet.js:319
 msgid "Off"
-msgstr ""
+msgstr "EI"
 
 #. desklet.js:322
 msgid "Not detected"
-msgstr ""
+msgstr "Ei havaittu"
 
 #. desklet.js:324
 msgid "Detecting..."
-msgstr ""
+msgstr "Tunnistetaan..."
 
 #. desklet.js:337 desklet.js:355 desklet.js:375 desklet.js:416 desklet.js:728
 msgid "GB"
@@ -68,7 +68,7 @@ msgstr "RAM"
 #. settings-schema.json->type->options
 #. desklet.js:360
 msgid "Swap"
-msgstr "Swap"
+msgstr "SWAP"
 
 #. desklet.js:383
 msgid "free of"
@@ -76,77 +76,73 @@ msgstr "vapaa"
 
 #. desklet.js:399
 msgid "GPU Usage"
-msgstr "GPU Käyttö"
+msgstr "Näytönohjaimen käyttöaste"
 
 #. desklet.js:421
 msgid "GPU Memory"
-msgstr "GPU Muisti"
+msgstr "Näytönohjaimen muisti"
 
 #. desklet.js:438
-#, fuzzy
 msgid "GPU Temperature"
-msgstr "GPU valmistaja"
+msgstr "Näytönohjaimen lämpötila"
 
 #. settings-schema.json->type->options
 #. desklet.js:456
 msgid "Network"
-msgstr ""
+msgstr "Verkko"
 
 #. settings-schema.json->type->options
 #. desklet.js:472
 msgid "Battery"
-msgstr ""
+msgstr "Akku"
 
 #. desklet.js:475
 msgid "Fully charged"
-msgstr ""
+msgstr "Ladattu täyteen"
 
 #. desklet.js:476
 msgid "Not charging"
-msgstr ""
+msgstr "Ei lataa"
 
 #. desklet.js:478
 msgid " hrs"
-msgstr ""
+msgstr " tuntia"
 
 #. desklet.js:699 desklet.js:722
 msgid "b"
-msgstr ""
+msgstr "b"
 
 #. desklet.js:701 desklet.js:736 desklet.js:750
-#, fuzzy
 msgid "B"
-msgstr "GB"
+msgstr "B"
 
 #. desklet.js:714
 msgid "Gb"
-msgstr ""
+msgstr "Gb"
 
 #. desklet.js:717
 msgid "Mb"
-msgstr ""
+msgstr "Mb"
 
 #. desklet.js:720
 msgid "Kb"
-msgstr ""
+msgstr "Kb"
 
 #. desklet.js:731
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #. desklet.js:734
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 #. desklet.js:745
-#, fuzzy
 msgid "MiB"
-msgstr "GiB"
+msgstr "MiB"
 
 #. desklet.js:748
-#, fuzzy
 msgid "KiB"
-msgstr "GiB"
+msgstr "KiB"
 
 #. metadata.json->name
 msgid "System monitor graph"
@@ -172,7 +168,7 @@ msgstr "Tehokäyrä"
 
 #. settings-schema.json->type->tooltip
 msgid "Select the system variable to monitor."
-msgstr "Valitse valvottava muuttuja."
+msgstr "Valitse surattava muuttuja."
 
 #. settings-schema.json->type->options
 msgid "HDD"
@@ -183,14 +179,12 @@ msgid "GPU"
 msgstr "GPU"
 
 #. settings-schema.json->cpu-variable->description
-#, fuzzy
 msgid "CPU variable to monitor"
-msgstr "Valvottavan GPU:n muuttuja"
+msgstr "Seurattava suorittimen muuttuja"
 
 #. settings-schema.json->cpu-variable->tooltip
-#, fuzzy
 msgid "Select the CPU variable to monitor."
-msgstr "Valitse valvottava GPU:n muuttuja näytölle."
+msgstr "Valitse mitä suorittimesta seurataan."
 
 #. settings-schema.json->cpu-variable->options
 #. settings-schema.json->gpu-variable->options
@@ -200,46 +194,45 @@ msgstr "Käyttö"
 #. settings-schema.json->cpu-variable->options
 #. settings-schema.json->gpu-variable->options
 msgid "Temperature"
-msgstr ""
+msgstr "Lämpötila"
 
 #. settings-schema.json->cpu-variable->options
 msgid "Fan"
-msgstr ""
+msgstr "Tuuletin"
 
 #. settings-schema.json->temperature-units-cpu->options
 #. settings-schema.json->temperature-units-gpu->options
 msgid "°C"
-msgstr ""
+msgstr "°C"
 
 #. settings-schema.json->temperature-units-cpu->options
 #. settings-schema.json->temperature-units-gpu->options
 msgid "°F"
-msgstr ""
+msgstr "°F"
 
 #. settings-schema.json->temperature-units-cpu->description
 #. settings-schema.json->temperature-units-gpu->description
 msgid "Temperature scale"
-msgstr ""
+msgstr "Lämpötilayksikkö"
 
 #. settings-schema.json->temperature-units-cpu->tooltip
 #. settings-schema.json->temperature-units-gpu->tooltip
-#, fuzzy
 msgid "Temperature scale for graph"
-msgstr "Tehokäyrä"
+msgstr "Lämpötilan esitysmuoto"
 
 #. settings-schema.json->data-prefix-ram->options
 #. settings-schema.json->data-prefix-swap->options
 #. settings-schema.json->data-prefix-hdd->options
 #. settings-schema.json->data-prefix-gpumem->options
 msgid "Binary prefix or IEC (1 GiB = 1024³ bytes)"
-msgstr "Binäärinen lukema tai IEC (1 GiB = 1024³ bytes)"
+msgstr "Binääri / IEC (1 GiB = 1 024³ t)"
 
 #. settings-schema.json->data-prefix-ram->options
 #. settings-schema.json->data-prefix-swap->options
 #. settings-schema.json->data-prefix-hdd->options
 #. settings-schema.json->data-prefix-gpumem->options
 msgid "Decimal prefix (1 GB = 1000³ bytes)"
-msgstr "Desimaalinen lukema (1 GB = 1000³ bytes)"
+msgstr "Desimaali (1 GB = 1 000³ t)"
 
 #. settings-schema.json->data-prefix-ram->description
 #. settings-schema.json->data-prefix-swap->description
@@ -251,64 +244,60 @@ msgstr "Mittayksiköt"
 
 #. settings-schema.json->data-prefix-ram->tooltip
 msgid "Unit prefix for RAM size."
-msgstr "Lukemat RAM-muistin kokoa varten."
+msgstr "Keskusmuistin kokoa varten."
 
 #. settings-schema.json->data-prefix-swap->tooltip
 msgid "Unit prefix for Swap size."
-msgstr "Lukemat Swap kokoa varten."
+msgstr "Swapin kokoa varten."
 
 #. settings-schema.json->data-prefix-hdd->tooltip
 msgid "Unit prefix for Filesystem size."
-msgstr "Lukemat kiintolevyn kokoa varten."
+msgstr "Kiintolevyn kokoa varten."
 
 #. settings-schema.json->data-prefix-network->options
-#, fuzzy
 msgid "Bytes - Binary prefix or IEC (1 KiB = 1024 bytes)"
-msgstr "Binäärinen lukema tai IEC (1 GiB = 1024³ bytes)"
+msgstr "Tavut - binääri / IEC (1 KiB = 1 024 t)"
 
 #. settings-schema.json->data-prefix-network->options
-#, fuzzy
 msgid "Bytes - Decimal prefix (1 KB = 1000 bytes)"
-msgstr "Desimaalinen lukema (1 GB = 1000³ bytes)"
+msgstr "Tavut - desimaali (1 kB = 1 000 t)"
 
 #. settings-schema.json->data-prefix-network->options
-#, fuzzy
 msgid "Bits - Decimal prefix (1 Kb = 1000 bits)"
-msgstr "Desimaalinen lukema (1 GB = 1000³ bytes)"
+msgstr "Bitit - desimaali (1 kb = 1 000 b)"
 
 #. settings-schema.json->data-prefix-network->tooltip
-#, fuzzy
 msgid "Unit prefix for network speed."
-msgstr "Lukemat Swap kokoa varten."
+msgstr "Verkkonopeutta varten."
 
 #. settings-schema.json->network-interface->description
-#, fuzzy
 msgid "Network interface to monitor"
-msgstr "Valitse valvottava GPU:n muuttuja näytölle."
+msgstr "Verkkokortti jota seuraat"
 
 #. settings-schema.json->network-interface->tooltip
 msgid ""
 "Leave empty to monitor all interfaces combined. Examples: eth0, wlan0, enp0s3"
 msgstr ""
+"Jätä tyhjäksi, jos haluat seurata kaikkia liitäntöjä yhdessä esim: eth0, "
+"wlan0, enp0s3"
 
 #. settings-schema.json->network-label->description
 msgid "Network label"
-msgstr ""
+msgstr "Verkkokortin nimi"
 
 #. settings-schema.json->network-label->tooltip
 msgid ""
 "Empty uses the network interface name or 'Network' if monitoring all "
 "interfaces."
-msgstr ""
+msgstr "Jätä tyhjäksi, jos seuraat kaikkia liitäntöjä yhdessä."
 
 #. settings-schema.json->battery-name->description
-#, fuzzy
 msgid "Name of battery name to monitor"
-msgstr "Valitse valvottava GPU:n muuttuja näytölle."
+msgstr "Akku jota seuraat"
 
 #. settings-schema.json->battery-name->tooltip
 msgid "Check battery name in /sys/class/power_supply/ Examples: BAT0, BAT1"
-msgstr ""
+msgstr "Tarkista akun nimi /sys/class/power_supply/ esim: BAT0, BAT1"
 
 #. settings-schema.json->filesystem->description
 msgid "Filesystem to monitor"
@@ -328,11 +317,11 @@ msgstr "Tyhjä käyttää oletusta."
 
 #. settings-schema.json->gpu-manufacturer->description
 msgid "GPU manufacturer"
-msgstr "GPU valmistaja"
+msgstr "Näytönohjain"
 
 #. settings-schema.json->gpu-manufacturer->tooltip
 msgid "Select the GPU manufacturer."
-msgstr "Valitse GPU valmistaja."
+msgstr "Valitse näytönojaimen valmistaja."
 
 #. settings-schema.json->gpu-manufacturer->options
 msgid "NVIDIA"
@@ -340,23 +329,23 @@ msgstr "NVIDIA"
 
 #. settings-schema.json->gpu-manufacturer->options
 msgid "AMDGPU"
-msgstr ""
+msgstr "AMDGPU"
 
 #. settings-schema.json->gpu-id->description
 msgid "Id of GPU to monitor"
-msgstr "Valvottavan GPU:n ID"
+msgstr "Seurattava näytönohjain"
 
 #. settings-schema.json->gpu-id->tooltip
 msgid "Check GPU id with nvidia-smi -L"
-msgstr "Tarkista GPU:n ID komennolla nvidia-smi -L"
+msgstr "Tarkista näytönohjaimen id-numero komennolla nvidia-smi -L"
 
 #. settings-schema.json->gpu-variable->description
 msgid "GPU variable to monitor"
-msgstr "Valvottavan GPU:n muuttuja"
+msgstr "Seurattava näytönojaimen muuttuja"
 
 #. settings-schema.json->gpu-variable->tooltip
 msgid "Select the GPU variable to monitor."
-msgstr "Valitse valvottava GPU:n muuttuja näytölle."
+msgstr "Valitse seurattava näytönohjaimen muuttuja."
 
 #. settings-schema.json->gpu-variable->options
 msgid "Memory"
@@ -364,7 +353,7 @@ msgstr "Muisti"
 
 #. settings-schema.json->data-prefix-gpumem->tooltip
 msgid "Unit prefix for GPU memory size."
-msgstr "Lukemat GPU-muistin kokoa varten."
+msgstr "Lukemat näytönohjaimen muistin kokoa varten."
 
 #. settings-schema.json->duration->description
 msgid "Duration of the graph"
@@ -372,7 +361,7 @@ msgstr "Kaavion pituus"
 
 #. settings-schema.json->duration->tooltip
 msgid "Maximum among of time to show in the graph."
-msgstr "Kaaviossa näytettävän ajan enimmäisaika."
+msgstr "Kaaviossa näytettävä enimmäisaika."
 
 #. settings-schema.json->duration->options
 #. settings-schema.json->refresh-interval->options
@@ -409,7 +398,7 @@ msgstr "Päivitysväli"
 
 #. settings-schema.json->refresh-interval->tooltip
 msgid "How often a new value of the variable will be calculated."
-msgstr "Kuinka usein muuttujan uusi arvo lasketaan."
+msgstr "Kuinka usein uusi arvo lasketaan."
 
 #. settings-schema.json->refresh-interval->options
 msgid " 1 s"
@@ -451,7 +440,7 @@ msgstr "Tekstin väri"
 
 #. settings-schema.json->line-color-cpu->description
 msgid "Line color CPU"
-msgstr "Viivan väri CPU:lle"
+msgstr "Viivan väri prosessorille"
 
 #. settings-schema.json->line-color-cpu->tooltip
 #. settings-schema.json->line-color-ram->tooltip
@@ -466,34 +455,31 @@ msgstr "RGB tai RGBA. Alfa jätetään huomioimatta"
 
 #. settings-schema.json->line-color-ram->description
 msgid "Line color RAM"
-msgstr "Viivan väri RAM:lle"
+msgstr "Viivan väri keskusmuistille"
 
 #. settings-schema.json->line-color-swap->description
 msgid "Line color Swap"
-msgstr "Viivan väri Swap:lle"
+msgstr "Viivan väri swapille"
 
 #. settings-schema.json->line-color-hdd->description
 msgid "Line color HDD"
-msgstr "Viivan väri HDD:lle"
+msgstr "Viivan väri kiintolevylle"
 
 #. settings-schema.json->line-color-gpu->description
 msgid "Line color GPU"
-msgstr "Viivan väri GPU:lle"
+msgstr "Viivan väri näytönohjaimelle"
 
 #. settings-schema.json->line-color-network-down->description
-#, fuzzy
 msgid "Line color Network Download"
-msgstr "Viivan väri Swap:lle"
+msgstr "Viivan väri verkon latausnopeudelle"
 
 #. settings-schema.json->line-color-network-up->description
-#, fuzzy
 msgid "Line color Network Upload"
-msgstr "Viivan väri Swap:lle"
+msgstr "Viivan väri verkon lähetysnopeudelle"
 
 #. settings-schema.json->line-color-battery->description
-#, fuzzy
 msgid "Line color Battery"
-msgstr "Viivan väri Swap:lle"
+msgstr "Viivan väri akulle"
 
 #. settings-schema.json->midline-color->description
 msgid "Grid color"
@@ -509,4 +495,4 @@ msgstr "Pystyviivojen määrä ruudukossa"
 
 #. settings-schema.json->scale-size->description
 msgid "Scale factor for desklet size (scale factor of 1 = 330 x 120 px)"
-msgstr "Skaalauskerroin sovelmalle (skaalattavissa 1 = 330 x 120 px)"
+msgstr "Sovelman skaalauskerroin (skaalattavissa 1 = 330 x 120 px)"

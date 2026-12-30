@@ -1,6 +1,6 @@
-# SOME DESCRIPTIVE TITLE.
+# XKCD COMICS VIEWER
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# rjanja, 2017
 #
 #, fuzzy
 msgid ""
@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: xkcd@rjanja 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-04-02 00:32+0300\n"
-"PO-Revision-Date: 2025-04-02 00:34+0300\n"
+"POT-Creation-Date: 2026-12-30 11:39-0500\n"
+"PO-Revision-Date: 2026-12-30 12:59+0200\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
 "Language: fi\n"
@@ -18,21 +18,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: desklet.js:219
+#. desklet.js:227
 msgid "xkcd"
 msgstr "xkcd"
 
-#: desklet.js:227
+#. desklet.js:272
 msgid "View latest xkcd"
 msgstr "Katso uusin xkcd-sarjakuva"
 
-#: desklet.js:230
+#. desklet.js:276
 msgid "Random xkcd"
 msgstr "Satunnainen xkcd"
 
-#: desklet.js:234
+#. desklet.js:281
 msgid "Open save folder"
 msgstr "Avaa tallennuskansio"
+
+#. desklet.js:285
+msgid "View in browser"
+msgstr "Näytä selaimessa"
 
 #. metadata.json->name
 msgid "xkcd comics viewer"
@@ -40,4 +44,68 @@ msgstr "xkcd comics viewer"
 
 #. metadata.json->description
 msgid "A viewer for today's xkcd comic"
-msgstr "Päivän kuva xkcd-sarjakuvasta"
+msgstr ""
+"Päivän kuva xkcd-sarjakuvasta. Voit tallentaa sarjakuvat tietokoneellesi "
+"latauksen yhteydessä"
+
+#. settings-schema.json->page_configuration->title
+msgid "Configuration"
+msgstr "Määritykset"
+
+#. settings-schema.json->section_background->title
+msgid "Background"
+msgstr "Tausta"
+
+#. settings-schema.json->section_text->title
+msgid "Text"
+msgstr "Teksti"
+
+#. settings-schema.json->bgColor->description
+msgid "Background color"
+msgstr "Taustaväri"
+
+#. settings-schema.json->transparency->description
+msgid "Transparency"
+msgstr "Läpinäkyvyys"
+
+#. settings-schema.json->cornerRadius->description
+msgid "Corner radius"
+msgstr "Kulmien pyöristys"
+
+#. settings-schema.json->cornerRadius->units
+#. settings-schema.json->altTextFontSize->units
+#. settings-schema.json->altTextPadding->units
+msgid "px"
+msgstr "px"
+
+#. settings-schema.json->textColor->description
+msgid "Text color"
+msgstr "Tekstiväri"
+
+#. settings-schema.json->altTextFontSize->description
+msgid "Alt text font size"
+msgstr "Vaihtoehtoinen tekstin fonttikoko"
+
+#. settings-schema.json->altTextPadding->description
+msgid "Alt text padding"
+msgstr "Vaihtoehtoinen tekstin sisämarginaali"
+
+#. settings-schema.json->labelScale->description
+msgid "Label scale"
+msgstr "Nimen skaalaus"
+
+#. settings-schema.json->altTextAlign->description
+msgid "Alt text alignment"
+msgstr "Vaihtoehtoinen tekstin tasaus"
+
+#. settings-schema.json->altTextAlign->options
+msgid "left"
+msgstr "vasen"
+
+#. settings-schema.json->altTextAlign->options
+msgid "center"
+msgstr "keskitä"
+
+#. settings-schema.json->altTextAlign->options
+msgid "right"
+msgstr "oikea"
