@@ -75,7 +75,7 @@ IcsDesklet.prototype = {
 
 
     _errorMessage: function(msg) {
-        this.label.set_text(_(msg));
+        this.label.set_text(msg);
     },
 
 
@@ -217,7 +217,7 @@ IcsDesklet.prototype = {
             this._loadFromUrl(this.icsUrl, callback);
         } else {
             global.logError(_("ICS Today: Unknown source type: ") + this.sourceType);
-            this._errorMessage("Calendar source type not recognised.");
+            this._errorMessage(_("Calendar source type not recognised."));
             callback(null);
         }        
     },    
@@ -226,7 +226,7 @@ IcsDesklet.prototype = {
     _loadFromFile: function(filePath, callback) {
         
         if (!filePath) {
-            this._errorMessage("Error reading calendar. Try 'right click, configure...'");
+            this._errorMessage(_("No calendar set."));
             callback(null);
             return;
         }
@@ -250,14 +250,26 @@ IcsDesklet.prototype = {
             global.logError(_("ICS Today: Failed to read file: ") + e);
         }
 
-        this._errorMessage("Error reading calendar. Try 'right click, configure...'");            
+        this._errorMessage(_("Could not read calendar file."));
         callback(null);
     },
 
 
-    _loadFromUrl: function(url, callback) {        
-        const message = Soup.Message.new('GET', url);        
-    
+    _loadFromUrl: function(url, callback) {
+        if (!url) {
+            this._errorMessage(_("No calendar set."));
+            callback(null);
+            return;
+        }
+
+        // Soup returns null, rather than throwing, when it can't parse the URL.
+        const message = Soup.Message.new('GET', url);
+        if (!message) {
+            this._errorMessage(_("Calendar address not valid."));
+            callback(null);
+            return;
+        }
+
         this._httpSession.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (source, res) => {
             try {
                 const bytes = this._httpSession.send_and_read_finish(res);
@@ -265,7 +277,7 @@ IcsDesklet.prototype = {
                 callback(eventsText);
             } catch (e) {
                 global.logError(_("ICS Today: Failed to fetch calendar from URL: ") + e.message);
-                this._errorMessage("Could not fetch calendar from URL.");
+                this._errorMessage(_("Could not fetch calendar from URL."));
                 callback(null);
             }
         });
