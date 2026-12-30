@@ -396,8 +396,6 @@ class IcsHelperImpl {
         const overridesByUidAndRecurrenceId = {}; // [ADDED] Track RECURRENCE-ID overrides
         const masterEventsByUid = {};             // [ADDED] Track master events
 
-        console.log("starting list of event text:",events);//TODO: remove me.
-
         // First pass: parse overrides and masters
         for (let eventText of events) {
             const { uid, recurrenceId } = this._extractUidAndRecurrenceId(eventText);
@@ -425,8 +423,6 @@ class IcsHelperImpl {
                 dtendMatch, dtendparams, dtendvalue,
                 summary, rruleLine, exdateStrArr
             } = this._extractEventFields(eventText);
-
-            console.log("eventText:",eventText);//TODO: remove me.
 
             if (!dtstartMatch || !summary) continue;
 
