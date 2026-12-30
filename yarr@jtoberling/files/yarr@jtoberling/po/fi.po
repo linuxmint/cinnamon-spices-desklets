@@ -8,7 +8,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-19 14:25-0500\n"
-"PO-Revision-Date: 2026-10-22 20:33+0300\n"
+"PO-Revision-Date: 2026-12-30 13:46+0200\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
 "Language: fi\n"
@@ -49,7 +49,7 @@ msgstr "Tekoälyn asetukset"
 
 #. settings-schema.json->feeds->description
 msgid "Feed settings (supports RSS and Atom)"
-msgstr "Syöte-määritykset (tukee RSS/Atom)"
+msgstr "Syötteen määritykset (tukee RSS/Atom)"
 
 #. settings-schema.json->feeds->columns->title
 #. settings-schema.json->listfilter->columns->title
@@ -157,27 +157,32 @@ msgstr "Ikkunassa näytettyjen artikkelien määrä."
 
 #. settings-schema.json->cacheRetentionDays->units
 msgid "days"
-msgstr ""
+msgstr "päivää"
 
 #. settings-schema.json->cacheRetentionDays->description
 msgid "Cache retention period in days"
-msgstr ""
+msgstr "Välimuistin säilytysaika päivinä"
 
 #. settings-schema.json->cacheRetentionDays->tooltip
 msgid ""
 "Cached articles and read status older than this are pruned by the hourly "
 "cleanup. Keeps the databases small."
 msgstr ""
+"Tuntipohjainen siivousprosessi poistaa tätä vanhemmat välimuistiin "
+"tallennetut artikkelit ja lukutilatiedot. Tämä pitää tietokannat pieninä."
 
 #. settings-schema.json->enablePerfDebug->description
 msgid "Performance debug logging"
-msgstr ""
+msgstr "Suorituskyvyn vianmääritysloki"
 
 #. settings-schema.json->enablePerfDebug->tooltip
 msgid ""
 "Logs a [Yarr PERF] counter summary every 5 minutes (UI rebuilds, DB saves, "
 "cleanup prunes). Turn off for normal daily use."
 msgstr ""
+"Kirjaa [Yarr PERF] -laskureista 5 min välein (käyttöliittymän päivitys, "
+"tietokannan tallennukset, siivouksen toimenpiteet). Kytke pois päältä "
+"normaalissa päivittäisessä käytössä."
 
 #. settings-schema.json->filterlabel->description
 msgid "Exclude filters for articles"
@@ -213,7 +218,7 @@ msgid ""
 "your preferred AI service and summarization behavior."
 msgstr ""
 "Tekoälyllä toimiva artikkelin tiivistäminen eri kielimalleilla. Määritä "
-"tekoälypalvelu ja tiivistämisen toimintatapa."
+"palvelu ja toimintatapa."
 
 #. settings-schema.json->ai_enablesummary->description
 msgid "Enable AI article summarization"
@@ -229,33 +234,36 @@ msgstr "Tekoälypalvelu"
 
 #. settings-schema.json->ai_provider->options
 msgid "OpenAI"
-msgstr ""
+msgstr "OpenAI"
 
 #. settings-schema.json->ai_provider->options
 msgid "Anthropic"
-msgstr ""
+msgstr "Anthropic"
 
 #. settings-schema.json->ai_provider->options
 msgid "Google"
-msgstr ""
+msgstr "Google"
 
 #. settings-schema.json->ai_provider->options
 msgid "Azure OpenAI"
-msgstr ""
+msgstr "Azure OpenAI"
 
 #. settings-schema.json->ai_provider->options
 msgid "DeepSeek"
-msgstr ""
+msgstr "DeepSeek"
 
 #. settings-schema.json->ai_provider->options
 msgid "Local"
-msgstr ""
+msgstr "Paikallinen"
 
 #. settings-schema.json->ai_provider->tooltip
 msgid ""
 "Select the API PROTOCOL/provider first; the model list below is only a "
 "curated shortcut (as of 2026-12). Any other model name works via Custom mode."
 msgstr ""
+"Valitse ensin API-protokolla; tekoälymalliluettelo on vain pikavalinta "
+"(tilanne joulukuussa 2026). Mikä tahansa muu mallin nimi toimii "
+"”Mukautetussa”-tilassa."
 
 #. settings-schema.json->ai_dumptool->description
 msgid "Content extractor"
@@ -496,68 +504,68 @@ msgstr ""
 "uudelleen"
 
 #. settings-schema.json->ai_endpoint->description
-#, fuzzy
 msgid "API endpoint URL"
-msgstr "Mukautettu API-osoite"
+msgstr "API-päätepisteen URL-osoite"
 
 #. settings-schema.json->ai_endpoint->tooltip
 msgid ""
 "BASE url only (e.g. http://1.2.3.4:8000/v1). The protocol path (/chat/"
 "completions etc.) is appended automatically per provider."
 msgstr ""
+"Vain BASE-osoite (esim. http://1.2.3.4:8000/v1). Protokollapolku (esim. /"
+"chat/completions) lisätään automaattisesti palveluntarjoajakohtaisesti."
 
 #. settings-schema.json->ai_timeout_seconds->units
-#, fuzzy
 msgid "sec"
 msgstr "sekuntia"
 
 #. settings-schema.json->ai_timeout_seconds->description
 msgid "AI request timeout"
-msgstr ""
+msgstr "Tekoälypyynnön aikakatkaisu"
 
 #. settings-schema.json->ai_timeout_seconds->tooltip
 msgid ""
 "Timeout for AI summary and content fetch (seconds). Default 30; slow local "
 "models may need more."
 msgstr ""
+"Tekoälyn tekemän yhteenvedon ja sisällön noutamisen aikakatkaisu (sekuntia). "
+"Oletus on 30 ja hitaat paikalliset mallit saattavat vaatia enemmän."
 
 #. settings-schema.json->ai_model_choice->description
 msgid "Model"
-msgstr ""
+msgstr "Malli"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "OpenAI GPT-6.2 Sol"
-msgstr "OpenAI (GPT models)"
+msgstr "OpenAI GPT-6.2 Sol"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "OpenAI GPT-6.1 Terra"
-msgstr "OpenAI (GPT models)"
+msgstr "OpenAI GPT-6.1 Terra"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "OpenAI GPT-6 Luna"
-msgstr "OpenAI (GPT models)"
+msgstr "OpenAI GPT-6 Luna"
 
 #. settings-schema.json->ai_model_choice->options
-#, fuzzy
 msgid "Anthropic Claude Sonnet 4.5"
-msgstr "Anthropic (Claude models)"
+msgstr "Anthropic Claude Sonnet 4.5"
 
 #. settings-schema.json->ai_model_choice->options
 msgid "Google Gemini 3 Flash"
-msgstr ""
+msgstr "Google Gemini 3 Flash"
 
 #. settings-schema.json->ai_model_choice->options
 msgid "Local provider"
-msgstr ""
+msgstr "Paikallinen tarjoaja"
 
 #. settings-schema.json->ai_model_choice->tooltip
 msgid ""
 "Recommended end-of-2026 presets; pick 'Custom (free text)' to type any model "
 "id below."
 msgstr ""
+"Suositellut esiasetukset loppuvuodesta 2026; valitse ”Mukautettu (vapaa "
+"teksti)” ja syötä minkä tahansa alla olevan mallitunniste."
 
 #. settings-schema.json->ai_model_custom->description
 msgid "Custom model name"
@@ -568,14 +576,16 @@ msgid ""
 "Your own model id, sent verbatim to the API (e.g. qwen4-35b-a3b-nvfp4). Used "
 "when Model = Custom."
 msgstr ""
+"Oma mallitunnuksesi, joka lähetetään sanatarkasti API:lle (esim. qwen4-35b-"
+"a3b-nvfp4). Käytetään, kun malli on mukautettu (Model = Custom)."
 
 #. settings-schema.json->ai_example1->description
 msgid "Concise (4 sentences)"
-msgstr "Ytimekäs (4 lausetta)"
+msgstr "Tiivis (4 lausetta)"
 
 #. settings-schema.json->ai_example2->description
 msgid "Bullet points"
-msgstr "Ranskalaiset viivat"
+msgstr "Luettelomerkitty lista"
 
 #. settings-schema.json->ai_example3->description
 msgid "Technical"
@@ -591,15 +601,15 @@ msgstr "Ammattimainen"
 
 #. settings-schema.json->ai_example6->description
 msgid "Minimal"
-msgstr "Minimaalinen"
+msgstr "Lyhyt tai pelkistetty"
 
 #. settings-schema.json->ai_max_content_chars->units
 msgid "chars"
-msgstr ""
+msgstr "merkkiä"
 
 #. settings-schema.json->ai_max_content_chars->description
 msgid "Max content per LLM call"
-msgstr ""
+msgstr "Sisältöä yhtä LLM-kutsua kohden"
 
 #. settings-schema.json->ai_max_content_chars->tooltip
 msgid ""
@@ -607,3 +617,7 @@ msgid ""
 "(cinnamon schemas have no log-scale widget, so step 4k acts like a coarse "
 "log dial; extremes via direct typing)."
 msgstr ""
+"Yhdessä tiivistelmäpyynnössä tarjoajalle lähetettävä artikkelin merkkien "
+"enimmäismäärä (Cinnamon-skeemoissa ei ole logaritmisen asteikon säädintä, "
+"joten vaihe 4k toimii karkeana logaritmisena säätimenä; ääriarvot voidaan "
+"asettaa antamalla luku suoraan)."
