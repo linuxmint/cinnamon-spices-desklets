@@ -1,6 +1,6 @@
-# SOME DESCRIPTIVE TITLE.
+# XKCD COMICS VIEWER
 # This file is put in the public domain.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# rjanja, 2017
 #
 #, fuzzy
 msgid ""
@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: xkcd@rjanja 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2026-12-30 12:49+0200\n"
+"POT-Creation-Date: 2026-12-30 11:39-0500\n"
 "PO-Revision-Date: 2026-12-30 12:59+0200\n"
 "Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>\n"
 "Language-Team: \n"
@@ -18,23 +18,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: desklet.js:227
+#. desklet.js:227
 msgid "xkcd"
 msgstr "xkcd"
 
-#: desklet.js:272
+#. desklet.js:272
 msgid "View latest xkcd"
 msgstr "Katso uusin xkcd-sarjakuva"
 
-#: desklet.js:276
+#. desklet.js:276
 msgid "Random xkcd"
 msgstr "Satunnainen xkcd"
 
-#: desklet.js:281
+#. desklet.js:281
 msgid "Open save folder"
 msgstr "Avaa tallennuskansio"
 
-#: desklet.js:285
+#. desklet.js:285
 msgid "View in browser"
 msgstr "Näytä selaimessa"
 
