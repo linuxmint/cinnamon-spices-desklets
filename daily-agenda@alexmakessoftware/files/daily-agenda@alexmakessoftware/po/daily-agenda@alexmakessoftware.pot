@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: daily-agenda@alexmakessoftware 1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-07-07 21:15+0100\n"
+"POT-Creation-Date: 2026-12-30 09:36+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -26,6 +26,14 @@ msgstr ""
 msgid "ICS Today: Unknown source type: "
 msgstr ""
 
+#. desklet.js:220
+msgid "Calendar source type not recognised."
+msgstr ""
+
+#. desklet.js:229 desklet.js:260
+msgid "No calendar set."
+msgstr ""
+
 #. desklet.js:246
 msgid "ICS Today: problem reading calendar file, result = "
 msgstr ""
@@ -34,27 +42,39 @@ msgstr ""
 msgid "ICS Today: Failed to read file: "
 msgstr ""
 
-#. desklet.js:267
+#. desklet.js:253
+msgid "Could not read calendar file."
+msgstr ""
+
+#. desklet.js:268
+msgid "Calendar address not valid."
+msgstr ""
+
+#. desklet.js:279
 msgid "ICS Today: Failed to fetch calendar from URL: "
 msgstr ""
 
-#. desklet.js:277
+#. desklet.js:280
+msgid "Could not fetch calendar from URL."
+msgstr ""
+
+#. desklet.js:289
 msgid "Last checked"
 msgstr ""
 
-#. desklet.js:282
+#. desklet.js:294
 msgid "Next"
 msgstr ""
 
-#. desklet.js:302
+#. desklet.js:314
 msgid "All day"
 msgstr ""
 
-#. desklet.js:305
+#. desklet.js:317
 msgid "Today's Events:"
 msgstr ""
 
-#. desklet.js:309
+#. desklet.js:321
 msgid "No events today."
 msgstr ""
 
