@@ -9,14 +9,14 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
 "POT-Creation-Date: 2026-12-30 11:39-0500\n"
-"PO-Revision-Date: 2023-07-20 20:57-0400\n"
+"PO-Revision-Date: 2026-12-30 16:57-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.3.1\n"
+"X-Generator: Poedit 3.10\n"
 
 #. desklet.js:227
 msgid "xkcd"
@@ -28,7 +28,7 @@ msgstr "Ver el último xkcd"
 
 #. desklet.js:276
 msgid "Random xkcd"
-msgstr ""
+msgstr "xkcd al azar"
 
 #. desklet.js:281
 msgid "Open save folder"
@@ -36,7 +36,7 @@ msgstr "Abrir carpeta de guardado"
 
 #. desklet.js:285
 msgid "View in browser"
-msgstr ""
+msgstr "Ver en el navegador"
 
 #. metadata.json->name
 msgid "xkcd comics viewer"
@@ -48,62 +48,62 @@ msgstr "Un visor para el cómic xkcd de hoy"
 
 #. settings-schema.json->page_configuration->title
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. settings-schema.json->section_background->title
 msgid "Background"
-msgstr ""
+msgstr "Fondo"
 
 #. settings-schema.json->section_text->title
 msgid "Text"
-msgstr ""
+msgstr "Texto"
 
 #. settings-schema.json->bgColor->description
 msgid "Background color"
-msgstr ""
+msgstr "Color de fondo"
 
 #. settings-schema.json->transparency->description
 msgid "Transparency"
-msgstr ""
+msgstr "Transparencia"
 
 #. settings-schema.json->cornerRadius->description
 msgid "Corner radius"
-msgstr ""
+msgstr "Radio de la esquina"
 
 #. settings-schema.json->cornerRadius->units
 #. settings-schema.json->altTextFontSize->units
 #. settings-schema.json->altTextPadding->units
 msgid "px"
-msgstr ""
+msgstr "px"
 
 #. settings-schema.json->textColor->description
 msgid "Text color"
-msgstr ""
+msgstr "Color del texto"
 
 #. settings-schema.json->altTextFontSize->description
 msgid "Alt text font size"
-msgstr ""
+msgstr "Tamaño de fuente del texto alternativo"
 
 #. settings-schema.json->altTextPadding->description
 msgid "Alt text padding"
-msgstr ""
+msgstr "Espaciado del texto alternativo"
 
 #. settings-schema.json->labelScale->description
 msgid "Label scale"
-msgstr ""
+msgstr "Escala de etiquetas"
 
 #. settings-schema.json->altTextAlign->description
 msgid "Alt text alignment"
-msgstr ""
+msgstr "Alineación del texto alternativo"
 
 #. settings-schema.json->altTextAlign->options
 msgid "left"
-msgstr ""
+msgstr "izquierda"
 
 #. settings-schema.json->altTextAlign->options
 msgid "center"
-msgstr ""
+msgstr "centro"
 
 #. settings-schema.json->altTextAlign->options
 msgid "right"
-msgstr ""
+msgstr "derecha"
