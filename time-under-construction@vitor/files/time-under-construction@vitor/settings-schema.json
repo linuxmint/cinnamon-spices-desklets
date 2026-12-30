@@ -1,0 +1,352 @@
+{
+  "section0": {
+    "type": "header",
+    "description": "Geral"
+  },
+  "applySettings": {
+    "type": "button",
+    "description": "Apply / Reload settings",
+    "callback": "applySettings"
+  },
+  "language": {
+    "type": "combobox",
+    "default": "en",
+    "description": "Idioma do relógio / Clock language",
+    "options": {
+      "Automático / Automatic": "auto",
+      "Português (Brasil)": "pt",
+      "English": "en",
+      "Español": "es",
+      "简体中文": "zh"
+    }
+  },
+  "clockFormat": {
+    "type": "combobox",
+    "default": "24",
+    "description": "Formato de hora",
+    "options": {
+      "24 horas": "24",
+      "12 horas (AM/PM)": "12"
+    }
+  },
+  "dateFormat": {
+    "type": "combobox",
+    "default": "DM",
+    "description": "Formato de data",
+    "options": {
+      "DD/MM": "DM",
+      "MM/DD": "MD",
+      "AAAA-MM-DD": "ISO"
+    }
+  },
+  "unit": {
+    "type": "combobox",
+    "default": "C",
+    "description": "Unidade de temperatura",
+    "options": {
+      "Celsius (°C)": "C",
+      "Fahrenheit (°F)": "F"
+    }
+  },
+  "country": {
+    "type": "combobox",
+    "default": "none",
+    "description": "País para feriados fixos e prioridade na busca",
+    "options": {
+      "Brasil": "BR",
+      "Estados Unidos": "US",
+      "Espanha": "ES",
+      "China": "CN",
+      "Nenhum / Outros": "none"
+    }
+  },
+  "width": {
+    "type": "spinbutton",
+    "default": 640,
+    "min": 320,
+    "max": 1200,
+    "step": 40,
+    "description": "Largura do Desklet (pixels; ajuste também pelos botões − e +)"
+  },
+  "demo": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Modo demonstração (minuto a cada 12 segundos)"
+  },
+  "section1": {
+    "type": "header",
+    "description": "Funcionários e interações"
+  },
+  "dialogues": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Conversas e piadas"
+  },
+  "supervisor": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Visitas do supervisor"
+  },
+  "reinforcements": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Reforços"
+  },
+  "livingWorkers": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Necessidades e personalidade / Living workers"
+  },
+  "interactiveWorld": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Interação por cliques / Click interactions"
+  },
+  "dailyRoutine": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Rotina diária / Daily routine"
+  },
+  "longShifts": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Turnos de 12 horas / 12-hour shifts"
+  },
+  "mascot": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Mascote da obra / Site cat"
+  },
+  "surprises": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Eventos surpresa / Surprise events"
+  },
+  "equipment": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Equipamentos de transporte / Transport equipment"
+  },
+  "workerName0": {
+    "default": "Léo",
+    "description": "Nome funcionário 0",
+    "type": "entry"
+  },
+  "workerColor0": {
+    "default": "#e69b40",
+    "description": "Cor uniforme #RRGGBB funcionário 0",
+    "type": "entry"
+  },
+  "workerName1": {
+    "default": "Zeca",
+    "description": "Nome funcionário 1",
+    "type": "entry"
+  },
+  "workerColor1": {
+    "default": "#61b879",
+    "description": "Cor uniforme #RRGGBB funcionário 1",
+    "type": "entry"
+  },
+  "workerName2": {
+    "default": "Lia",
+    "description": "Nome funcionário 2",
+    "type": "entry"
+  },
+  "workerColor2": {
+    "default": "#b08cde",
+    "description": "Cor uniforme #RRGGBB funcionário 2",
+    "type": "entry"
+  },
+  "workerName3": {
+    "default": "Bia",
+    "description": "Nome funcionário 3",
+    "type": "entry"
+  },
+  "workerColor3": {
+    "default": "#50b7df",
+    "description": "Cor uniforme #RRGGBB funcionário 3",
+    "type": "entry"
+  },
+  "workerName4": {
+    "default": "Chefe",
+    "description": "Nome funcionário 4",
+    "type": "entry"
+  },
+  "workerColor4": {
+    "default": "#497eaa",
+    "description": "Cor uniforme #RRGGBB funcionário 4",
+    "type": "entry"
+  },
+  "section2": {
+    "type": "header",
+    "description": "Clima e cenário"
+  },
+  "weather": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Clima externo (Open-Meteo)"
+  },
+  "cityQuery": {
+    "type": "entry",
+    "default": "",
+    "description": "Pesquisar cidade (nome; depois clique em Buscar)"
+  },
+  "citySearch": {
+    "type": "button",
+    "description": "Buscar cidade",
+    "callback": "searchCity"
+  },
+  "latitude": {
+    "type": "entry",
+    "default": "",
+    "description": "Latitude"
+  },
+  "longitude": {
+    "type": "entry",
+    "default": "",
+    "description": "Longitude"
+  },
+  "city": {
+    "type": "entry",
+    "default": "",
+    "description": "Nome da cidade"
+  },
+  "physicalWeather": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Efeitos físicos do clima / Physical weather"
+  },
+  "livingScenery": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Cenário animado / Living scenery"
+  },
+  "scenery": {
+    "default": "urban",
+    "description": "Cenário",
+    "type": "combobox",
+    "options": {
+      "Urbano": "urban",
+      "Rural": "rural",
+      "Industrial": "industrial",
+      "Futurista": "future"
+    }
+  },
+  "section3": {
+    "type": "header",
+    "description": "Áudio"
+  },
+  "sound": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Efeitos sonoros"
+  },
+  "volume": {
+    "type": "scale",
+    "default": 35,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "description": "Volume"
+  },
+  "quiet": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Silêncio entre 22h e 8h"
+  },
+  "music": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Dançar com músicas originais / Dance with original music"
+  },
+  "section4": {
+    "type": "header",
+    "description": "Calendário e utilidades"
+  },
+  "birthdays": {
+    "type": "list",
+    "description": "Aniversariantes / Birthdays",
+    "height": 180,
+    "columns": [
+      {
+        "id": "name",
+        "title": "Nome / Name",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "id": "date",
+        "title": "Data / Date (DD/MM)",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "id": "gender",
+        "title": "Tratamento / Pronoun",
+        "type": "string",
+        "default": "n",
+        "options": {
+          "Neutro / Neutral": "n",
+          "Feminino / Female": "f",
+          "Masculino / Male": "m"
+        }
+      }
+    ],
+    "default": []
+  },
+  "birthdayPreview": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Testar a festa agora / Preview birthday party"
+  },
+  "themePreview": {
+    "type": "combobox",
+    "default": "none",
+    "description": "Testar tema de data / Preview holiday theme",
+    "options": {
+      "Nenhum / None": "none",
+      "Natal / Christmas": "xmas",
+      "Ano Novo / New Year": "newyear",
+      "Feriado / Holiday": "holiday"
+    }
+  },
+  "birthday": {
+    "type": "entry",
+    "default": "",
+    "description": "Aniversário sem nome (DD/MM; opcional)"
+  },
+  "alarmTime": {
+    "type": "entry",
+    "default": "",
+    "description": "Alarme diário HH:MM (vazio desativa) / Daily alarm"
+  },
+  "nativeNotices": {
+    "default": false,
+    "description": "Notificações nativas de alarmes",
+    "type": "checkbox"
+  },
+  "section5": {
+    "type": "header",
+    "description": "Desempenho"
+  },
+  "fps": {
+    "type": "combobox",
+    "default": 10,
+    "options": {
+      "Econômico (5 FPS)": 5,
+      "Equilibrado (10 FPS)": 10,
+      "Completo (15 FPS)": 15
+    },
+    "description": "Animação"
+  },
+  "safeMode": {
+    "default": false,
+    "description": "Modo seguro (relógio estático)",
+    "type": "checkbox"
+  },
+  "systemMonitor": {
+    "default": false,
+    "description": "Monitorar CPU e RAM",
+    "type": "checkbox"
+  }
+}

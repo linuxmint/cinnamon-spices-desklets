@@ -1,0 +1,707 @@
+# English translations for Tempo em Obras.
+# Copyright (C) 2026 Vitor Myra Moreira
+# This file is distributed under the same license as the Tempo em Obras
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Time Under Construction 3.1.0-rc.1\n"
+"Report-Msgid-Bugs-To: vitormyra@outlook.com\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"PO-Revision-Date: 2026-12-29 00:10+0000\n"
+"Last-Translator: Vitor Myra Moreira\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Idioma do relógio / Clock language"
+msgstr "Clock language"
+
+msgid "Formato de hora"
+msgstr "Time format"
+
+msgid "Formato de data"
+msgstr "Date format"
+
+msgid "Unidade de temperatura"
+msgstr "Temperature unit"
+
+msgid "País para feriados fixos e prioridade na busca"
+msgstr "Country for selected fixed holidays and search priority"
+
+msgid "Largura do Desklet (pixels; ajuste também pelos botões − e +)"
+msgstr "Desklet width (pixels; also adjustable with − and +)"
+
+msgid "Animação"
+msgstr "Animation"
+
+msgid "Efeitos sonoros"
+msgstr "Sound effects"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Conversas e piadas"
+msgstr "Conversations and jokes"
+
+msgid "Visitas do supervisor"
+msgstr "Supervisor visits"
+
+msgid "Reforços"
+msgstr "Reinforcements"
+
+msgid "Clima externo (Open-Meteo)"
+msgstr "Outdoor weather (Open-Meteo)"
+
+msgid "Pesquisar cidade (nome; depois clique em Buscar)"
+msgstr "Find city (name; then click Search)"
+
+msgid "Buscar cidade"
+msgstr "Search city"
+
+msgid "Latitude"
+msgstr "Latitude"
+
+msgid "Longitude"
+msgstr "Longitude"
+
+msgid "Nome da cidade"
+msgstr "City name"
+
+msgid "Silêncio entre 22h e 8h"
+msgstr "Quiet hours (22:00–08:00)"
+
+msgid "Aniversário (DD/MM; vazio desativa)"
+msgstr "Birthday (DD/MM; blank disables)"
+
+msgid "Modo demonstração (minuto a cada 12 segundos)"
+msgstr "Demo mode (minute every 12 seconds)"
+
+msgid "Automático / Automatic"
+msgstr "Automatic"
+
+msgid "24 horas"
+msgstr "24 hours"
+
+msgid "12 horas (AM/PM)"
+msgstr "12 hours (AM/PM)"
+
+msgid "AAAA-MM-DD"
+msgstr "YYYY-MM-DD"
+
+msgid "Brasil"
+msgstr "Brazil"
+
+msgid "Estados Unidos"
+msgstr "United States"
+
+msgid "Espanha"
+msgstr "Spain"
+
+msgid "China"
+msgstr "China"
+
+msgid "Nenhum / Outros"
+msgstr "None / Other"
+
+msgid "Econômico (15 FPS)"
+msgstr "Economy (15 FPS)"
+
+msgid "Normal (30 FPS)"
+msgstr "Normal (30 FPS)"
+
+msgid "Fluido (60 FPS)"
+msgstr "Smooth (60 FPS)"
+
+msgid "Relógio pixel art com trabalhadores animados e diálogos em quatro idiomas."
+msgstr "Pixel art clock with animated workers and dialogues in four languages."
+
+msgid "Tempo em Obras"
+msgstr "Time Under Construction"
+
+msgid "TEMPO EM OBRAS"
+msgstr "TIME UNDER CONSTRUCTION"
+
+msgid "NOITE"
+msgstr "NIGHT"
+
+msgid "MANHÃ"
+msgstr "MORNING"
+
+msgid "TARDE"
+msgstr "AFTERNOON"
+
+msgid "CLIMA"
+msgstr "WEATHER"
+
+msgid "LOCAL"
+msgstr "LOCAL"
+
+msgid "SEG"
+msgstr "SEC"
+
+msgid "VISTORIA DO CHEFE"
+msgstr "BOSS INSPECTION"
+
+msgid "OBRA EM ANDAMENTO"
+msgstr "WORK IN PROGRESS"
+
+msgid "EQUIPE PRONTA"
+msgstr "CREW READY"
+
+msgid "FELIZ ANIVERSÁRIO!"
+msgstr "HAPPY BIRTHDAY!"
+
+msgid "FELIZ ANO NOVO!"
+msgstr "HAPPY NEW YEAR!"
+
+msgid "FELIZ NATAL!"
+msgstr "MERRY CHRISTMAS!"
+
+msgid "Chefe"
+msgstr "Boss"
+
+msgid "SOM ON"
+msgstr "SOUND ON"
+
+msgid "SOM OFF"
+msgstr "SOUND OFF"
+
+msgid "Aumentar tamanho"
+msgstr "Increase size"
+
+msgid "Diminuir tamanho"
+msgstr "Decrease size"
+
+msgid "Ativar / desativar som"
+msgstr "Toggle sound"
+
+msgid "Testar áudio"
+msgstr "Test sound"
+
+msgid "Pesquisar cidade"
+msgstr "Find city"
+
+msgid "Cidade não encontrada"
+msgstr "City not found"
+
+msgid "Buscando cidade..."
+msgstr "Searching for city..."
+
+msgid "Cidade atualizada"
+msgstr "City updated"
+
+msgid "Falha na pesquisa"
+msgstr "Search failed"
+
+msgid "LIMPO"
+msgstr "CLEAR"
+
+msgid "NUVENS"
+msgstr "CLOUDY"
+
+msgid "NEBLINA"
+msgstr "FOG"
+
+msgid "CHUVA"
+msgstr "RAIN"
+
+msgid "NEVE"
+msgstr "SNOW"
+
+msgid "TEMPORAL"
+msgstr "STORM"
+
+msgid "SEM DADOS"
+msgstr "NO DATA"
+
+msgid "FERIADO"
+msgstr "HOLIDAY"
+
+msgid "FICHAS"
+msgstr "PROFILES"
+
+msgid "PAUSAR"
+msgstr "PAUSE"
+
+msgid "Modo seguro"
+msgstr "Safe mode"
+
+msgid "Café"
+msgstr "Coffee"
+
+msgid "Água"
+msgstr "Water"
+
+msgid "Pizza"
+msgstr "Pizza"
+
+msgid "Carinho"
+msgstr "Affection"
+
+msgid "Desculpa"
+msgstr "Apology"
+
+msgid "Gorjeta"
+msgstr "Tip"
+
+msgid "Conquistas"
+msgstr "Achievements"
+
+msgid "Diagnóstico"
+msgstr "Diagnostics"
+
+msgid "Cronômetro"
+msgstr "Stopwatch"
+
+msgid "Ferramenta"
+msgstr "Tool"
+
+msgid "Guindaste"
+msgstr "Crane"
+
+msgid "Máquina"
+msgstr "Machine"
+
+msgid "Greve"
+msgstr "Strike"
+
+msgid "OVNI"
+msgstr "UFO"
+
+msgid "Aplicar configurações"
+msgstr "Apply settings"
+
+msgid "Fichas dos funcionários"
+msgstr "Worker profiles"
+
+msgid "Interações da obra"
+msgstr "Site interactions"
+
+msgid "Exportar backup"
+msgstr "Export backup"
+
+msgid "Restaurar backup"
+msgstr "Restore backup"
+
+msgid "Energia"
+msgstr "Energy"
+
+msgid "Fome"
+msgstr "Hunger"
+
+msgid "Sede"
+msgstr "Thirst"
+
+msgid "Humor"
+msgstr "Mood"
+
+msgid "Paciência"
+msgstr "Patience"
+
+msgid "Afinidade"
+msgstr "Affinity"
+
+msgid "Produtividade"
+msgstr "Productivity"
+
+msgid "Plantão noturno"
+msgstr "Night duty"
+
+msgid "Chegada"
+msgstr "Arrival"
+
+msgid "Trabalho"
+msgstr "Work"
+
+msgid "Almoço"
+msgstr "Lunch"
+
+msgid "Turno da noite"
+msgstr "Night shift"
+
+msgid "INTERAÇÕES"
+msgstr "INTERACTIONS"
+
+msgid "Obra"
+msgstr "Site"
+
+msgid "Canteiro"
+msgstr "Construction site"
+
+msgid "Selecione uma ação abaixo. O guindaste manual só atua quando livre."
+msgstr "Choose an action below. Manual crane control requires an idle crane."
+
+msgid "CONQUISTAS"
+msgstr "ACHIEVEMENTS"
+
+msgid "DIAGNÓSTICO"
+msgstr "DIAGNOSTICS"
+
+msgid "FPS alvo"
+msgstr "Target FPS"
+
+msgid "Quadro"
+msgstr "Frame"
+
+msgid "Equipe"
+msgstr "Crew"
+
+msgid "Áudio"
+msgstr "Audio"
+
+msgid "Tempo ativo"
+msgstr "Active time"
+
+msgid "Hora real"
+msgstr "Real time"
+
+msgid "Parado"
+msgstr "Stopped"
+
+msgid "Clique em 25 min para iniciar ou cancelar."
+msgstr "Click 25 min to start or cancel."
+
+msgid "CRONÔMETRO"
+msgstr "STOPWATCH"
+
+msgid "Clique em Cronômetro para iniciar ou zerar."
+msgstr "Click Stopwatch to start or reset."
+
+msgid "Tempo em serviço"
+msgstr "Time on duty"
+
+msgid "Peças"
+msgstr "Pieces"
+
+msgid "Última memória"
+msgstr "Last memory"
+
+msgid "Ladrão de capacetes"
+msgstr "Helmet thief"
+
+msgid "Fiscal do caos"
+msgstr "Chaos inspector"
+
+msgid "Patrão do ano"
+msgstr "Boss of the year"
+
+msgid "Amigo dos gatos"
+msgstr "Cat friend"
+
+msgid "Colecionador de histórias"
+msgstr "Story collector"
+
+msgid "Amizade na obra"
+msgstr "Site friendship"
+
+msgid "CPU/RAM: desativado"
+msgstr "CPU/RAM: disabled"
+
+msgid "leitura indisponível"
+msgstr "reading unavailable"
+
+msgid "coletando dados…"
+msgstr "collecting data…"
+
+msgid "DESATUALIZADO"
+msgstr "OUTDATED"
+
+msgid "RISCO TEMPORAL"
+msgstr "STORM RISK"
+
+msgid "TROCA DE TURNO"
+msgstr "SHIFT CHANGE"
+
+msgid "CHEFE NA OBRA"
+msgstr "BOSS ON SITE"
+
+msgid "PEÇAS"
+msgstr "PIECES"
+
+msgid "EM TRÂNSITO"
+msgstr "IN TRANSIT"
+
+msgid "Configurações aplicadas"
+msgstr "Settings applied"
+
+msgid "Pomodoro concluído!"
+msgstr "Pomodoro complete!"
+
+msgid "Falha no áudio"
+msgstr "Audio failed"
+
+msgid "Escolher cidade"
+msgstr "Choose city"
+
+msgid "Pedreiro metódico"
+msgstr "Methodical builder"
+
+msgid "Ajudante brincalhão"
+msgstr "Playful assistant"
+
+msgid "Operadora cuidadosa"
+msgstr "Careful operator"
+
+msgid "Técnica organizada"
+msgstr "Organized technician"
+
+msgid "Mestre de obras"
+msgstr "Foreman"
+
+msgid "Construindo"
+msgstr "Building"
+
+msgid "Pausa / lazer"
+msgstr "Break / leisure"
+
+msgid "Caminhando"
+msgstr "Walking"
+
+msgid "Disponível"
+msgstr "Available"
+
+msgid "Fora do turno"
+msgstr "Off duty"
+
+msgid "Geral"
+msgstr "General"
+
+msgid "Funcionários e interações"
+msgstr "Workers and interactions"
+
+msgid "Clima e cenário"
+msgstr "Weather and scenery"
+
+msgid "Calendário e utilidades"
+msgstr "Calendar and utilities"
+
+msgid "Desempenho"
+msgstr "Performance"
+
+msgid "Cenário"
+msgstr "Scenery"
+
+msgid "Urbano"
+msgstr "Urban"
+
+msgid "Rural"
+msgstr "Rural"
+
+msgid "Industrial"
+msgstr "Industrial"
+
+msgid "Futurista"
+msgstr "Futuristic"
+
+msgid "Econômico (5 FPS)"
+msgstr "Economy (5 FPS)"
+
+msgid "Equilibrado (10 FPS)"
+msgstr "Balanced (10 FPS)"
+
+msgid "Completo (15 FPS)"
+msgstr "Full (15 FPS)"
+
+msgid "Modo seguro (relógio estático)"
+msgstr "Safe mode (static clock)"
+
+msgid "Monitorar CPU e RAM"
+msgstr "Monitor CPU and RAM"
+
+msgid "Apply / Reload settings"
+msgstr "Apply / Reload settings"
+
+msgid "Necessidades e personalidade / Living workers"
+msgstr "Needs and personality"
+
+msgid "Interação por cliques / Click interactions"
+msgstr "Click interactions"
+
+msgid "Rotina diária / Daily routine"
+msgstr "Daily routine"
+
+msgid "Turnos de 12 horas / 12-hour shifts"
+msgstr "12-hour shifts"
+
+msgid "Mascote da obra / Site cat"
+msgstr "Site cat"
+
+msgid "Eventos surpresa / Surprise events"
+msgstr "Surprise events"
+
+msgid "Equipamentos de transporte / Transport equipment"
+msgstr "Transport equipment"
+
+msgid "Efeitos físicos do clima / Physical weather"
+msgstr "Physical weather effects"
+
+msgid "Cenário animado / Living scenery"
+msgstr "Animated scenery"
+
+msgid "Dançar com músicas originais / Dance with original music"
+msgstr "Dance with original music"
+
+msgid "Aniversariantes / Birthdays"
+msgstr "Birthdays"
+
+msgid "Nome / Name"
+msgstr "Name"
+
+msgid "Data / Date (DD/MM)"
+msgstr "Date (DD/MM)"
+
+msgid "Tratamento / Pronoun"
+msgstr "Pronoun"
+
+msgid "Testar a festa agora / Preview birthday party"
+msgstr "Preview birthday party"
+
+msgid "Testar tema de data / Preview holiday theme"
+msgstr "Preview holiday theme"
+
+msgid "Nenhum / None"
+msgstr "None"
+
+msgid "Natal / Christmas"
+msgstr "Christmas"
+
+msgid "Ano Novo / New Year"
+msgstr "New Year"
+
+msgid "Feriado / Holiday"
+msgstr "Holiday"
+
+msgid "Aniversário sem nome (DD/MM; opcional)"
+msgstr "Unnamed birthday (DD/MM; optional)"
+
+msgid "Alarme diário HH:MM (vazio desativa) / Daily alarm"
+msgstr "Daily alarm HH:MM (blank disables)"
+
+msgid "Notificações nativas de alarmes"
+msgstr "Native alarm notifications"
+
+msgid "Ferramenta escondida"
+msgstr "Tool hidden"
+
+msgid "Recebeu café"
+msgstr "Received coffee"
+
+msgid "Recebeu água"
+msgstr "Received water"
+
+msgid "Recebeu pizza"
+msgstr "Received pizza"
+
+msgid "Recebeu carinho"
+msgstr "Received affection"
+
+msgid "Recebeu pedido de desculpas"
+msgstr "Received an apology"
+
+msgid "Recebeu gorjeta"
+msgstr "Received a tip"
+
+msgid "Foi deslocado pelo usuário"
+msgstr "Moved by the user"
+
+msgid "Capacete devolvido"
+msgstr "Helmet returned"
+
+msgid "Capacete retirado"
+msgstr "Helmet removed"
+
+msgid "Relógio quebrado pelo usuário"
+msgstr "Clock broken by user"
+
+msgid "Cliques repetidos"
+msgstr "Repeated clicks"
+
+msgid "Alarme"
+msgstr "Alarm"
+
+msgid "Backup salvo"
+msgstr "Backup saved"
+
+msgid "Backup restaurado"
+msgstr "Backup restored"
+
+msgid "Nome funcionário 0"
+msgstr "Worker 0 name"
+
+msgid "Cor uniforme #RRGGBB funcionário 0"
+msgstr "Worker 0 uniform color #RRGGBB"
+
+msgid "Nome funcionário 1"
+msgstr "Worker 1 name"
+
+msgid "Cor uniforme #RRGGBB funcionário 1"
+msgstr "Worker 1 uniform color #RRGGBB"
+
+msgid "Nome funcionário 2"
+msgstr "Worker 2 name"
+
+msgid "Cor uniforme #RRGGBB funcionário 2"
+msgstr "Worker 2 uniform color #RRGGBB"
+
+msgid "Nome funcionário 3"
+msgstr "Worker 3 name"
+
+msgid "Cor uniforme #RRGGBB funcionário 3"
+msgstr "Worker 3 uniform color #RRGGBB"
+
+msgid "Nome funcionário 4"
+msgstr "Worker 4 name"
+
+msgid "Cor uniforme #RRGGBB funcionário 4"
+msgstr "Worker 4 uniform color #RRGGBB"
+
+msgid "Português (Brasil)"
+msgstr "Português (Brasil)"
+
+msgid "English"
+msgstr "English"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "简体中文"
+msgstr "简体中文"
+
+msgid "DD/MM"
+msgstr "DD/MM"
+
+msgid "MM/DD"
+msgstr "MM/DD"
+
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+msgid "Sobre o projeto"
+msgstr "About the project"
+
+msgid "Código-fonte"
+msgstr "Source code"
+
+msgid "Reportar problema"
+msgstr "Report a bug"
+
+msgid "Contato do desenvolvedor"
+msgstr "Contact developer"
+
+msgid "Versão"
+msgstr "Version"
+
+msgid "Desenvolvido por"
+msgstr "Developed by"
+
+msgid "Não foi possível abrir o link"
+msgstr "Could not open link"

@@ -1,0 +1,707 @@
+# Spanish translations for Tempo em Obras.
+# Copyright (C) 2026 Vitor Myra Moreira
+# This file is distributed under the same license as the Tempo em Obras
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Time Under Construction 3.1.0-rc.1\n"
+"Report-Msgid-Bugs-To: vitormyra@outlook.com\n"
+"POT-Creation-Date: 2026-12-28 01:05+0000\n"
+"PO-Revision-Date: 2026-12-29 00:10+0000\n"
+"Last-Translator: Vitor Myra Moreira\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Idioma do relógio / Clock language"
+msgstr "Idioma del reloj"
+
+msgid "Formato de hora"
+msgstr "Formato de hora"
+
+msgid "Formato de data"
+msgstr "Formato de fecha"
+
+msgid "Unidade de temperatura"
+msgstr "Unidad de temperatura"
+
+msgid "País para feriados fixos e prioridade na busca"
+msgstr "País para festivos fijos y prioridad de búsqueda"
+
+msgid "Largura do Desklet (pixels; ajuste também pelos botões − e +)"
+msgstr "Ancho del desklet (píxeles; también con − y +)"
+
+msgid "Animação"
+msgstr "Animación"
+
+msgid "Efeitos sonoros"
+msgstr "Efectos de sonido"
+
+msgid "Volume"
+msgstr "Volumen"
+
+msgid "Conversas e piadas"
+msgstr "Conversaciones y bromas"
+
+msgid "Visitas do supervisor"
+msgstr "Visitas del supervisor"
+
+msgid "Reforços"
+msgstr "Refuerzos"
+
+msgid "Clima externo (Open-Meteo)"
+msgstr "Tiempo exterior (Open-Meteo)"
+
+msgid "Pesquisar cidade (nome; depois clique em Buscar)"
+msgstr "Buscar ciudad (nombre; luego pulsa Buscar)"
+
+msgid "Buscar cidade"
+msgstr "Buscar ciudad"
+
+msgid "Latitude"
+msgstr "Latitud"
+
+msgid "Longitude"
+msgstr "Longitud"
+
+msgid "Nome da cidade"
+msgstr "Nombre de la ciudad"
+
+msgid "Silêncio entre 22h e 8h"
+msgstr "Silencio entre 22:00 y 08:00"
+
+msgid "Aniversário (DD/MM; vazio desativa)"
+msgstr "Cumpleaños (DD/MM; vacío desactiva)"
+
+msgid "Modo demonstração (minuto a cada 12 segundos)"
+msgstr "Modo demostración (minuto cada 12 segundos)"
+
+msgid "Automático / Automatic"
+msgstr "Automático"
+
+msgid "24 horas"
+msgstr "24 horas"
+
+msgid "12 horas (AM/PM)"
+msgstr "12 horas (AM/PM)"
+
+msgid "AAAA-MM-DD"
+msgstr "AAAA-MM-DD"
+
+msgid "Brasil"
+msgstr "Brasil"
+
+msgid "Estados Unidos"
+msgstr "Estados Unidos"
+
+msgid "Espanha"
+msgstr "España"
+
+msgid "China"
+msgstr "China"
+
+msgid "Nenhum / Outros"
+msgstr "Ninguno / Otros"
+
+msgid "Econômico (15 FPS)"
+msgstr "Económico (15 FPS)"
+
+msgid "Normal (30 FPS)"
+msgstr "Normal (30 FPS)"
+
+msgid "Fluido (60 FPS)"
+msgstr "Fluido (60 FPS)"
+
+msgid "Relógio pixel art com trabalhadores animados e diálogos em quatro idiomas."
+msgstr "Reloj pixel art con trabajadores animados y diálogos en cuatro idiomas."
+
+msgid "Tempo em Obras"
+msgstr "Tiempo en Obras"
+
+msgid "TEMPO EM OBRAS"
+msgstr "TIEMPO EN OBRAS"
+
+msgid "NOITE"
+msgstr "NOCHE"
+
+msgid "MANHÃ"
+msgstr "MAÑANA"
+
+msgid "TARDE"
+msgstr "TARDE"
+
+msgid "CLIMA"
+msgstr "CLIMA"
+
+msgid "LOCAL"
+msgstr "LOCAL"
+
+msgid "SEG"
+msgstr "SEG"
+
+msgid "VISTORIA DO CHEFE"
+msgstr "INSPECCIÓN"
+
+msgid "OBRA EM ANDAMENTO"
+msgstr "OBRA EN CURSO"
+
+msgid "EQUIPE PRONTA"
+msgstr "EQUIPO LISTO"
+
+msgid "FELIZ ANIVERSÁRIO!"
+msgstr "¡FELIZ CUMPLEAÑOS!"
+
+msgid "FELIZ ANO NOVO!"
+msgstr "¡FELIZ AÑO NUEVO!"
+
+msgid "FELIZ NATAL!"
+msgstr "¡FELIZ NAVIDAD!"
+
+msgid "Chefe"
+msgstr "Jefe"
+
+msgid "SOM ON"
+msgstr "SONIDO SÍ"
+
+msgid "SOM OFF"
+msgstr "SONIDO NO"
+
+msgid "Aumentar tamanho"
+msgstr "Aumentar tamaño"
+
+msgid "Diminuir tamanho"
+msgstr "Reducir tamaño"
+
+msgid "Ativar / desativar som"
+msgstr "Activar / desactivar sonido"
+
+msgid "Testar áudio"
+msgstr "Probar sonido"
+
+msgid "Pesquisar cidade"
+msgstr "Buscar ciudad"
+
+msgid "Cidade não encontrada"
+msgstr "Ciudad no encontrada"
+
+msgid "Buscando cidade..."
+msgstr "Buscando ciudad..."
+
+msgid "Cidade atualizada"
+msgstr "Ciudad actualizada"
+
+msgid "Falha na pesquisa"
+msgstr "Error de búsqueda"
+
+msgid "LIMPO"
+msgstr "DESPEJADO"
+
+msgid "NUVENS"
+msgstr "NUBLADO"
+
+msgid "NEBLINA"
+msgstr "NIEBLA"
+
+msgid "CHUVA"
+msgstr "LLUVIA"
+
+msgid "NEVE"
+msgstr "NIEVE"
+
+msgid "TEMPORAL"
+msgstr "TORMENTA"
+
+msgid "SEM DADOS"
+msgstr "SIN DATOS"
+
+msgid "FERIADO"
+msgstr "FESTIVO"
+
+msgid "FICHAS"
+msgstr "FICHAS"
+
+msgid "PAUSAR"
+msgstr "PAUSAR"
+
+msgid "Modo seguro"
+msgstr "Modo seguro"
+
+msgid "Café"
+msgstr "Café"
+
+msgid "Água"
+msgstr "Agua"
+
+msgid "Pizza"
+msgstr "Pizza"
+
+msgid "Carinho"
+msgstr "Cariño"
+
+msgid "Desculpa"
+msgstr "Disculpa"
+
+msgid "Gorjeta"
+msgstr "Propina"
+
+msgid "Conquistas"
+msgstr "Logros"
+
+msgid "Diagnóstico"
+msgstr "Diagnóstico"
+
+msgid "Cronômetro"
+msgstr "Cronómetro"
+
+msgid "Ferramenta"
+msgstr "Herramienta"
+
+msgid "Guindaste"
+msgstr "Grúa"
+
+msgid "Máquina"
+msgstr "Máquina"
+
+msgid "Greve"
+msgstr "Huelga"
+
+msgid "OVNI"
+msgstr "OVNI"
+
+msgid "Aplicar configurações"
+msgstr "Aplicar ajustes"
+
+msgid "Fichas dos funcionários"
+msgstr "Fichas de trabajadores"
+
+msgid "Interações da obra"
+msgstr "Interacciones de obra"
+
+msgid "Exportar backup"
+msgstr "Exportar copia"
+
+msgid "Restaurar backup"
+msgstr "Restaurar copia"
+
+msgid "Energia"
+msgstr "Energía"
+
+msgid "Fome"
+msgstr "Hambre"
+
+msgid "Sede"
+msgstr "Sed"
+
+msgid "Humor"
+msgstr "Ánimo"
+
+msgid "Paciência"
+msgstr "Paciencia"
+
+msgid "Afinidade"
+msgstr "Afinidad"
+
+msgid "Produtividade"
+msgstr "Productividad"
+
+msgid "Plantão noturno"
+msgstr "Guardia nocturna"
+
+msgid "Chegada"
+msgstr "Llegada"
+
+msgid "Trabalho"
+msgstr "Trabajo"
+
+msgid "Almoço"
+msgstr "Almuerzo"
+
+msgid "Turno da noite"
+msgstr "Turno nocturno"
+
+msgid "INTERAÇÕES"
+msgstr "INTERACCIONES"
+
+msgid "Obra"
+msgstr "Obra"
+
+msgid "Canteiro"
+msgstr "Obra"
+
+msgid "Selecione uma ação abaixo. O guindaste manual só atua quando livre."
+msgstr "Elija una acción. La grúa manual solo funciona cuando está libre."
+
+msgid "CONQUISTAS"
+msgstr "LOGROS"
+
+msgid "DIAGNÓSTICO"
+msgstr "DIAGNÓSTICO"
+
+msgid "FPS alvo"
+msgstr "FPS objetivo"
+
+msgid "Quadro"
+msgstr "Fotograma"
+
+msgid "Equipe"
+msgstr "Equipo"
+
+msgid "Áudio"
+msgstr "Audio"
+
+msgid "Tempo ativo"
+msgstr "Tiempo activo"
+
+msgid "Hora real"
+msgstr "Hora real"
+
+msgid "Parado"
+msgstr "Detenido"
+
+msgid "Clique em 25 min para iniciar ou cancelar."
+msgstr "Pulse 25 min para iniciar o cancelar."
+
+msgid "CRONÔMETRO"
+msgstr "CRONÓMETRO"
+
+msgid "Clique em Cronômetro para iniciar ou zerar."
+msgstr "Pulse Cronómetro para iniciar o reiniciar."
+
+msgid "Tempo em serviço"
+msgstr "Tiempo de servicio"
+
+msgid "Peças"
+msgstr "Piezas"
+
+msgid "Última memória"
+msgstr "Último recuerdo"
+
+msgid "Ladrão de capacetes"
+msgstr "Ladrón de cascos"
+
+msgid "Fiscal do caos"
+msgstr "Inspector del caos"
+
+msgid "Patrão do ano"
+msgstr "Jefe del año"
+
+msgid "Amigo dos gatos"
+msgstr "Amigo de los gatos"
+
+msgid "Colecionador de histórias"
+msgstr "Coleccionista de historias"
+
+msgid "Amizade na obra"
+msgstr "Amistad en la obra"
+
+msgid "CPU/RAM: desativado"
+msgstr "CPU/RAM: desactivado"
+
+msgid "leitura indisponível"
+msgstr "lectura no disponible"
+
+msgid "coletando dados…"
+msgstr "recopilando datos…"
+
+msgid "DESATUALIZADO"
+msgstr "DESACTUALIZADO"
+
+msgid "RISCO TEMPORAL"
+msgstr "RIESGO DE TORMENTA"
+
+msgid "TROCA DE TURNO"
+msgstr "CAMBIO DE TURNO"
+
+msgid "CHEFE NA OBRA"
+msgstr "JEFE EN OBRA"
+
+msgid "PEÇAS"
+msgstr "PIEZAS"
+
+msgid "EM TRÂNSITO"
+msgstr "EN TRÁNSITO"
+
+msgid "Configurações aplicadas"
+msgstr "Ajustes aplicados"
+
+msgid "Pomodoro concluído!"
+msgstr "¡Pomodoro terminado!"
+
+msgid "Falha no áudio"
+msgstr "Error de audio"
+
+msgid "Escolher cidade"
+msgstr "Elegir ciudad"
+
+msgid "Pedreiro metódico"
+msgstr "Albañil metódico"
+
+msgid "Ajudante brincalhão"
+msgstr "Ayudante bromista"
+
+msgid "Operadora cuidadosa"
+msgstr "Operadora cuidadosa"
+
+msgid "Técnica organizada"
+msgstr "Técnica organizada"
+
+msgid "Mestre de obras"
+msgstr "Capataz"
+
+msgid "Construindo"
+msgstr "Construyendo"
+
+msgid "Pausa / lazer"
+msgstr "Pausa / ocio"
+
+msgid "Caminhando"
+msgstr "Caminando"
+
+msgid "Disponível"
+msgstr "Disponible"
+
+msgid "Fora do turno"
+msgstr "Fuera de turno"
+
+msgid "Geral"
+msgstr "General"
+
+msgid "Funcionários e interações"
+msgstr "Trabajadores e interacciones"
+
+msgid "Clima e cenário"
+msgstr "Clima y paisaje"
+
+msgid "Calendário e utilidades"
+msgstr "Calendario y utilidades"
+
+msgid "Desempenho"
+msgstr "Rendimiento"
+
+msgid "Cenário"
+msgstr "Paisaje"
+
+msgid "Urbano"
+msgstr "Urbano"
+
+msgid "Rural"
+msgstr "Rural"
+
+msgid "Industrial"
+msgstr "Industrial"
+
+msgid "Futurista"
+msgstr "Futurista"
+
+msgid "Econômico (5 FPS)"
+msgstr "Económico (5 FPS)"
+
+msgid "Equilibrado (10 FPS)"
+msgstr "Equilibrado (10 FPS)"
+
+msgid "Completo (15 FPS)"
+msgstr "Completo (15 FPS)"
+
+msgid "Modo seguro (relógio estático)"
+msgstr "Modo seguro (reloj estático)"
+
+msgid "Monitorar CPU e RAM"
+msgstr "Monitorizar CPU y RAM"
+
+msgid "Apply / Reload settings"
+msgstr "Aplicar / recargar ajustes"
+
+msgid "Necessidades e personalidade / Living workers"
+msgstr "Necesidades y personalidad"
+
+msgid "Interação por cliques / Click interactions"
+msgstr "Interacciones por clic"
+
+msgid "Rotina diária / Daily routine"
+msgstr "Rutina diaria"
+
+msgid "Turnos de 12 horas / 12-hour shifts"
+msgstr "Turnos de 12 horas"
+
+msgid "Mascote da obra / Site cat"
+msgstr "Gato de la obra"
+
+msgid "Eventos surpresa / Surprise events"
+msgstr "Eventos sorpresa"
+
+msgid "Equipamentos de transporte / Transport equipment"
+msgstr "Equipos de transporte"
+
+msgid "Efeitos físicos do clima / Physical weather"
+msgstr "Efectos físicos del clima"
+
+msgid "Cenário animado / Living scenery"
+msgstr "Escenario animado"
+
+msgid "Dançar com músicas originais / Dance with original music"
+msgstr "Bailar con música original"
+
+msgid "Aniversariantes / Birthdays"
+msgstr "Cumpleaños"
+
+msgid "Nome / Name"
+msgstr "Nombre"
+
+msgid "Data / Date (DD/MM)"
+msgstr "Fecha (DD/MM)"
+
+msgid "Tratamento / Pronoun"
+msgstr "Pronombre"
+
+msgid "Testar a festa agora / Preview birthday party"
+msgstr "Vista previa de la fiesta"
+
+msgid "Testar tema de data / Preview holiday theme"
+msgstr "Vista previa del tema festivo"
+
+msgid "Nenhum / None"
+msgstr "Ninguno"
+
+msgid "Natal / Christmas"
+msgstr "Navidad"
+
+msgid "Ano Novo / New Year"
+msgstr "Año Nuevo"
+
+msgid "Feriado / Holiday"
+msgstr "Festivo"
+
+msgid "Aniversário sem nome (DD/MM; opcional)"
+msgstr "Cumpleaños sin nombre (DD/MM; opcional)"
+
+msgid "Alarme diário HH:MM (vazio desativa) / Daily alarm"
+msgstr "Alarma diaria HH:MM (vacío desactiva)"
+
+msgid "Notificações nativas de alarmes"
+msgstr "Notificaciones nativas de alarmas"
+
+msgid "Ferramenta escondida"
+msgstr "Herramienta escondida"
+
+msgid "Recebeu café"
+msgstr "Recibió café"
+
+msgid "Recebeu água"
+msgstr "Recibió agua"
+
+msgid "Recebeu pizza"
+msgstr "Recibió pizza"
+
+msgid "Recebeu carinho"
+msgstr "Recibió cariño"
+
+msgid "Recebeu pedido de desculpas"
+msgstr "Recibió disculpas"
+
+msgid "Recebeu gorjeta"
+msgstr "Recibió propina"
+
+msgid "Foi deslocado pelo usuário"
+msgstr "Desplazado por el usuario"
+
+msgid "Capacete devolvido"
+msgstr "Casco devuelto"
+
+msgid "Capacete retirado"
+msgstr "Casco retirado"
+
+msgid "Relógio quebrado pelo usuário"
+msgstr "Reloj roto por el usuario"
+
+msgid "Cliques repetidos"
+msgstr "Clics repetidos"
+
+msgid "Alarme"
+msgstr "Alarma"
+
+msgid "Backup salvo"
+msgstr "Copia guardada"
+
+msgid "Backup restaurado"
+msgstr "Copia restaurada"
+
+msgid "Nome funcionário 0"
+msgstr "Nombre del trabajador 0"
+
+msgid "Cor uniforme #RRGGBB funcionário 0"
+msgstr "Color de uniforme #RRGGBB del trabajador 0"
+
+msgid "Nome funcionário 1"
+msgstr "Nombre del trabajador 1"
+
+msgid "Cor uniforme #RRGGBB funcionário 1"
+msgstr "Color de uniforme #RRGGBB del trabajador 1"
+
+msgid "Nome funcionário 2"
+msgstr "Nombre del trabajador 2"
+
+msgid "Cor uniforme #RRGGBB funcionário 2"
+msgstr "Color de uniforme #RRGGBB del trabajador 2"
+
+msgid "Nome funcionário 3"
+msgstr "Nombre del trabajador 3"
+
+msgid "Cor uniforme #RRGGBB funcionário 3"
+msgstr "Color de uniforme #RRGGBB del trabajador 3"
+
+msgid "Nome funcionário 4"
+msgstr "Nombre del trabajador 4"
+
+msgid "Cor uniforme #RRGGBB funcionário 4"
+msgstr "Color de uniforme #RRGGBB del trabajador 4"
+
+msgid "Português (Brasil)"
+msgstr "Português (Brasil)"
+
+msgid "English"
+msgstr "English"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "简体中文"
+msgstr "简体中文"
+
+msgid "DD/MM"
+msgstr "DD/MM"
+
+msgid "MM/DD"
+msgstr "MM/DD"
+
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+msgid "Sobre o projeto"
+msgstr "Acerca del proyecto"
+
+msgid "Código-fonte"
+msgstr "Código fuente"
+
+msgid "Reportar problema"
+msgstr "Informar de un error"
+
+msgid "Contato do desenvolvedor"
+msgstr "Contactar al desarrollador"
+
+msgid "Versão"
+msgstr "Versión"
+
+msgid "Desenvolvido por"
+msgstr "Desarrollado por"
+
+msgid "Não foi possível abrir o link"
+msgstr "No se pudo abrir el enlace"
