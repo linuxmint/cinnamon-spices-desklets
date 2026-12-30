@@ -257,6 +257,13 @@ IcsDesklet.prototype = {
 
     _loadFromUrl: function(url, callback) {        
         const message = Soup.Message.new('GET', url);        
+
+        if (!message) {
+            // The URL is empty (as it is when the desklet is first added) or not valid.
+            this._errorMessage("Error reading calendar. Try 'right click, configure...'");
+            callback(null);
+            return;
+        }
     
         this._httpSession.send_and_read_async(message, GLib.PRIORITY_DEFAULT, null, (source, res) => {
             try {
