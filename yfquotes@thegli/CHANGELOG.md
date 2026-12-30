@@ -1,3 +1,9 @@
+### 0.18.4 - December 30, 2026
+
+Bugfixes:
+
+- fix retry and error message when no authorization cookie is received
+
 ### 0.18.3 - March 5, 2026
 
 Features:

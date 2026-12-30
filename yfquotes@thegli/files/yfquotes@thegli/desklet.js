@@ -1551,7 +1551,7 @@ StockQuoteDesklet.prototype = {
             } else {
                 _that.quoteUtils.logWarning("Failed to retrieve auth cookie!");
                 _that.authAttempts++;
-                _that.processFailedFetch(_("Failed to retrieve authorization parameter! Unable to fetch quotes data. Status: %s").format(that.quoteUtils.getMessageStatusInfo(authResponseMessage)));
+                _that.processFailedFetch(_("Failed to retrieve authorization parameter! Unable to fetch quotes data. Status: %s").format(_that.quoteUtils.getMessageStatusInfo(authResponseMessage)));
             }
         });
     },
