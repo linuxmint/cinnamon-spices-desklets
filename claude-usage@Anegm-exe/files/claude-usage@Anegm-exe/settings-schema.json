@@ -1,0 +1,73 @@
+{
+    "card-appearance": {
+        "type": "section",
+        "description": "Appearance"
+    },
+    "color": {
+        "type": "colorchooser",
+        "default": "#ffffff",
+        "description": "Text and icon color"
+    },
+    "width": {
+        "type": "spinbutton",
+        "default": 200,
+        "min": 200,
+        "max": 800,
+        "step": 1,
+        "units": "px",
+        "description": "Width"
+    },
+    "text-size": {
+        "type": "spinbutton",
+        "default": 100,
+        "min": 80,
+        "max": 150,
+        "step": 5,
+        "units": "%",
+        "description": "Text size"
+    },
+    "use-custom-font": {
+        "type": "switch",
+        "default": false,
+        "description": "Use a custom font"
+    },
+    "font": {
+        "type": "fontchooser",
+        "default": "Sans 10",
+        "description": "Font (only the family is used)",
+        "dependency": "use-custom-font"
+    },
+    "card-updates": {
+        "type": "section",
+        "description": "Updates"
+    },
+    "quiet-after-minutes": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 1,
+        "max": 1440,
+        "step": 1,
+        "units": "minutes",
+        "description": "Show as quiet after"
+    },
+    "card-accounts": {
+        "type": "section",
+        "description": "Accounts"
+    },
+    "account-icons": {
+        "type": "generic",
+        "default": []
+    },
+    "account-manager": {
+        "type": "custom",
+        "file": "account_manager.py",
+        "widget": "AccountManager",
+        "options": {
+            "Default": "default.svg",
+            "Work": "work.svg",
+            "Laptop": "laptop.svg",
+            "Coffee": "coffee.svg",
+            "Misc": "misc.svg"
+        }
+    }
+}
