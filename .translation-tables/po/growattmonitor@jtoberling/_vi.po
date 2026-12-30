@@ -1,0 +1,31 @@
+# GROWATT MONITOR
+# This file is put in the public domain.
+# jtoberling, 2022
+#
+msgid ""
+msgstr ""
+
+#. desklet.js:76
+msgid "PASSWORD_STORE_FAILED: keyring error, see logs."
+msgstr ""
+
+#. desklet.js:362
+msgid ""
+"NO_PASSWORD: Use \"Enter and save password\" in the desklet settings first!"
+msgstr ""
+
+#. desklet.js:624
+msgid "Save"
+msgstr ""
+
+#. desklet.js:638
+msgid "Show/Hide password"
+msgstr ""
+
+#. desklet.js:649
+msgid "Cancel"
+msgstr ""
+
+#. settings-schema.json->account->tooltip
+msgid "Login email address (not the display name)"
+msgstr ""

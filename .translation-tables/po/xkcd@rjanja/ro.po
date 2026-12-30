@@ -1,0 +1,110 @@
+# Romanian translations for PACKAGE package.
+# Copyright (C) 2023 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2023.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-30 11:39-0500\n"
+"PO-Revision-Date: 2017-04-25 21:49+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
+
+#. desklet.js:227
+msgid "xkcd"
+msgstr "xkcd"
+
+#. desklet.js:272
+msgid "View latest xkcd"
+msgstr "Vezi cele mai recente xkcd"
+
+#. desklet.js:276
+msgid "Random xkcd"
+msgstr ""
+
+#. desklet.js:281
+msgid "Open save folder"
+msgstr "Deschide dosarul de salvare"
+
+#. desklet.js:285
+msgid "View in browser"
+msgstr ""
+
+#. metadata.json->name
+msgid "xkcd comics viewer"
+msgstr "vizualizator de benzi desenate xkcd"
+
+#. metadata.json->description
+msgid "A viewer for today's xkcd comic"
+msgstr "Un vizualizator pentru banda desenată xkcd de astăzi"
+
+#. settings-schema.json->page_configuration->title
+msgid "Configuration"
+msgstr ""
+
+#. settings-schema.json->section_background->title
+msgid "Background"
+msgstr ""
+
+#. settings-schema.json->section_text->title
+msgid "Text"
+msgstr ""
+
+#. settings-schema.json->bgColor->description
+msgid "Background color"
+msgstr ""
+
+#. settings-schema.json->transparency->description
+msgid "Transparency"
+msgstr ""
+
+#. settings-schema.json->cornerRadius->description
+msgid "Corner radius"
+msgstr ""
+
+#. settings-schema.json->cornerRadius->units
+#. settings-schema.json->altTextFontSize->units
+#. settings-schema.json->altTextPadding->units
+msgid "px"
+msgstr ""
+
+#. settings-schema.json->textColor->description
+msgid "Text color"
+msgstr ""
+
+#. settings-schema.json->altTextFontSize->description
+msgid "Alt text font size"
+msgstr ""
+
+#. settings-schema.json->altTextPadding->description
+msgid "Alt text padding"
+msgstr ""
+
+#. settings-schema.json->labelScale->description
+msgid "Label scale"
+msgstr ""
+
+#. settings-schema.json->altTextAlign->description
+msgid "Alt text alignment"
+msgstr ""
+
+#. settings-schema.json->altTextAlign->options
+msgid "left"
+msgstr ""
+
+#. settings-schema.json->altTextAlign->options
+msgid "center"
+msgstr ""
+
+#. settings-schema.json->altTextAlign->options
+msgid "right"
+msgstr ""
