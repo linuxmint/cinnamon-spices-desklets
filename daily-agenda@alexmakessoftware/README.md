@@ -2,10 +2,6 @@
 
 This is a lightweight Cinnamon desklet that displays today’s calendar events from an `.ics` feed, provided by most popular calendar systems, (e.g. Proton Calendar, Google Calendar, etc.). You just need the calendar invite url.
 
-## Requirements
-
-Please note that this requires libsoup 3.0+. You should have it if your system is up to date, but on older systems, maybe not.
-
 ## Features
 
 - Shows events for **today only**
@@ -57,7 +53,20 @@ The 'File' option is just for if you're hosting entirely locally or downloading 
 * Timezone transitions and daylight saving handling beyond what GLib supports
 * Calendar subcomponents such as `VALARM` or non-VEVENT types
 
-## ☕ Support
-If you find this desklet useful, do please consider buying me a coffee to say thanks, it would mean a lot to me:
-[Buy me a coffee](buymeacoffee.com/alexmakessoftware)
+## Support
 
+### Reporting a bug
+
+Please report bugs on the [cinnamon-spices-desklets issues page](https://github.com/linuxmint/cinnamon-spices-desklets/issues). It's for bugs only, please, not feature requests.
+
+1. Search the existing issues first, in case it's already been reported.
+2. If it hasn't, open a [bug report](https://github.com/linuxmint/cinnamon-spices-desklets/issues/new?template=01_bug_report.yml) and choose `daily-agenda@alexmakessoftware` from the list of desklets.
+3. Give it a title in the form `daily-agenda@alexmakessoftware: short description of the problem`.
+4. Say how to reproduce it, what you expected and what happened instead.
+5. Mention @AlexMakesSoftware in the report, so that I'm notified.
+
+Please don't include your calendar address or private events, as issues are public.
+
+### ☕ Buy me a coffee
+
+If you find this desklet useful, please consider [buying me a coffee](https://buymeacoffee.com/alexmakessoftware) to say thanks. It would mean a lot to me.
