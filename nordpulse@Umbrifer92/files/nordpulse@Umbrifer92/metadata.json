@@ -1,0 +1,8 @@
+{
+  "uuid": "nordpulse@Umbrifer92",
+  "name": "NordPulse",
+  "description": "Customizable system monitor with hardware temperatures, network traffic, storage and notes",
+  "prevent-decorations": true,
+  "max-instances": 8,
+  "hide-configuration": true
+}

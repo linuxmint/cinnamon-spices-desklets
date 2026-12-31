@@ -1,0 +1,992 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: NordPulse 1.2.7\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 22:00+0100\n"
+"PO-Revision-Date: 2026-12-27 22:00+0100\n"
+"Last-Translator: NordPulse\n"
+"Language-Team: NordPulse\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "\nDefault name: "
+msgstr ""
+
+msgid "\nLeave blank to restore this name."
+msgstr ""
+
+msgid "\nRequested VPN: "
+msgstr ""
+
+msgid "   ↑ Upload"
+msgstr ""
+
+msgid " (inactive)"
+msgstr ""
+
+msgid " (manual)"
+msgstr ""
+
+msgid " (unavailable)"
+msgstr ""
+
+#, python-format
+msgid " Column %d "
+msgstr ""
+
+msgid " d "
+msgstr ""
+
+msgid " unavailable"
+msgstr ""
+
+msgid " without a stable ID • automatic name"
+msgstr ""
+
+msgid " °C (threshold "
+msgstr ""
+
+msgid " · Detected: "
+msgstr ""
+
+msgid " • disconnected"
+msgstr ""
+
+msgid " • hidden"
+msgstr ""
+
+msgid " • notebook "
+msgstr ""
+
+msgid " • volumes "
+msgstr ""
+
+#, python-format
+msgid "%d d %02d h %02d min"
+msgstr ""
+
+msgid "+ Details and PID ("
+msgstr ""
+
+msgid "0.5"
+msgstr ""
+
+msgid "APPLICATIONS"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Add another instance and choose its role in General."
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Alert (0 to disable)"
+msgstr ""
+
+msgid "All volumes"
+msgstr ""
+
+msgid "Application monitoring"
+msgstr ""
+
+msgid "Applications shown"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic • volume name"
+msgstr ""
+
+msgid "Autosave"
+msgstr ""
+
+msgid "Available / total"
+msgstr ""
+
+msgid "Available RAM"
+msgstr ""
+
+msgid "B"
+msgstr ""
+
+msgid "Bottom margin"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Check Python and GTK 3"
+msgstr ""
+
+msgid "Click a volume to edit its visibility, temperature and alerts. Right-click → Manage volumes… to find hidden or disconnected volumes."
+msgstr ""
+
+msgid "Click to write…"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Close without saving"
+msgstr ""
+
+msgid "Color thresholds • SSD and NVMe"
+msgstr ""
+
+msgid "Color thresholds • hard drives"
+msgstr ""
+
+msgid "Column 2"
+msgstr ""
+
+msgid "Column 2 of instance "
+msgstr ""
+
+msgid "Column 2 • source "
+msgstr ""
+
+msgid "Compact"
+msgstr ""
+
+msgid "Compact with 6 or more panels"
+msgstr ""
+
+msgid "Continue editing"
+msgstr ""
+
+msgid "Could not launch organize.py"
+msgstr ""
+
+msgid "Custom selection"
+msgstr ""
+
+msgid "Custom tunnel name (optional)"
+msgstr ""
+
+msgid "Default layout"
+msgstr ""
+
+msgid "Disconnected volume"
+msgstr ""
+
+msgid "Disk writes"
+msgstr ""
+
+msgid "Display order · smaller numbers first"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Download color ↓"
+msgstr ""
+
+msgid "Download threshold (0 to disable)"
+msgstr ""
+
+msgid "Drag the handle or click an arrow to move a panel."
+msgstr ""
+
+msgid "Drive "
+msgstr ""
+
+msgid "Drive names"
+msgstr ""
+
+msgid "Drop here to place last"
+msgstr ""
+
+msgid "Edit current note…"
+msgstr ""
+
+msgid "Edit shared options in the main instance."
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Empty note"
+msgstr ""
+
+msgid "Enable per-application alerts"
+msgstr ""
+
+msgid "Exact interface name"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "First installation: add NordPulse in Desklets."
+msgstr ""
+
+msgid "Folder inaccessible"
+msgstr ""
+
+msgid "Font"
+msgstr ""
+
+msgid "GTK editor failed"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "General → Main or standalone"
+msgstr ""
+
+msgid "GiB"
+msgstr ""
+
+msgid "Graph interface (blank for automatic)"
+msgstr ""
+
+msgid "Graphics card"
+msgstr ""
+
+msgid "Height"
+msgstr ""
+
+msgid "Hide VPN profile name"
+msgstr ""
+
+msgid "History length"
+msgstr ""
+
+msgid "INFORMATION"
+msgstr ""
+
+msgid "In progress"
+msgstr ""
+
+msgid "In the panel list"
+msgstr ""
+
+msgid "Inactive interface"
+msgstr ""
+
+msgid "Instance "
+msgstr ""
+
+msgid "Instance role"
+msgstr ""
+
+msgid "Instance settings not found. Open NordPulse on the desktop first."
+msgstr ""
+
+msgid "Interface unavailable"
+msgstr ""
+
+msgid "Invalid notebook"
+msgstr ""
+
+msgid "Kernel"
+msgstr ""
+
+msgid "KiB"
+msgstr ""
+
+msgid "KiB/s"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Link as column 2 / Detach"
+msgstr ""
+
+msgid "Local interfaces:"
+msgstr ""
+
+msgid "Lock position"
+msgstr ""
+
+msgid "Main column"
+msgstr ""
+
+msgid "Main column options"
+msgstr ""
+
+msgid "Main connection"
+msgstr ""
+
+msgid "Main instance"
+msgstr ""
+
+msgid "Main interface"
+msgstr ""
+
+msgid "Main or standalone"
+msgstr ""
+
+msgid "Main • linked to "
+msgstr ""
+
+msgid "Manage volumes…"
+msgstr ""
+
+msgid "Maximum height (0 for automatic)"
+msgstr ""
+
+msgid "Memory"
+msgstr ""
+
+msgid "MiB"
+msgstr ""
+
+msgid "Minimal"
+msgstr ""
+
+msgid "Minimum rate to display"
+msgstr ""
+
+msgid "Missing interface"
+msgstr ""
+
+msgid "Monitor VPN connection"
+msgstr ""
+
+msgid "Monitor downloads"
+msgstr ""
+
+msgid "Monitor drive temperature"
+msgstr ""
+
+msgid "Monitor uploads"
+msgstr ""
+
+msgid "Monitoring and alerts are shared by all volumes on this drive."
+msgstr ""
+
+msgid "NETWORK"
+msgstr ""
+
+msgid "NetHogs • check service"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Network "
+msgstr ""
+
+msgid "Network settings"
+msgstr ""
+
+msgid "No activity above threshold"
+msgstr ""
+
+msgid "No matching settings"
+msgstr ""
+
+msgid "No panels selected"
+msgstr ""
+
+msgid "No saved or mounted volumes."
+msgstr ""
+
+msgid "No tunnel detected"
+msgstr ""
+
+msgid "No visible volumes"
+msgstr ""
+
+msgid "Nord"
+msgstr ""
+
+msgid "NordPulse 1.2.7 diagnostics • instance "
+msgstr ""
+
+msgid "NordPulse 1.2.7 • files verified"
+msgstr ""
+
+msgid "NordPulse preferences…"
+msgstr ""
+
+msgid "NordPulse · Data unavailable"
+msgstr ""
+
+msgid "NordPulse · Unsaved notes"
+msgstr ""
+
+msgid "NordPulse · Volume settings"
+msgstr ""
+
+msgid "NordPulse • Column 2"
+msgstr ""
+
+msgid "NordPulse • High temperature"
+msgstr ""
+
+msgid "NordPulse • Manage volumes"
+msgstr ""
+
+msgid "NordPulse • Note editor"
+msgstr ""
+
+msgid "NordPulse • Notes"
+msgstr ""
+
+msgid "NordPulse • Panel layout"
+msgstr ""
+
+msgid "NordPulse • Panels"
+msgstr ""
+
+msgid "NordPulse • Rename failed"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Normal value"
+msgstr ""
+
+msgid "Note "
+msgstr ""
+
+msgid "Note 1"
+msgstr ""
+
+msgid "Note title"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Notes only / Back • 1.2.7"
+msgstr ""
+
+msgid "Notes position"
+msgstr ""
+
+msgid "Notes • editor error"
+msgstr ""
+
+msgid "Notify about high temperatures"
+msgstr ""
+
+msgid "Notify about new processes"
+msgstr ""
+
+msgid "Notify when the VPN tunnel disappears"
+msgstr ""
+
+msgid "OK ?"
+msgstr ""
+
+msgid "Observed for "
+msgstr ""
+
+msgid "Observed for < 1 min"
+msgstr ""
+
+msgid "Opacity"
+msgstr ""
+
+msgid "Other interface…"
+msgstr ""
+
+msgid "Other panels and notes will be preserved. Reopen preferences after resetting."
+msgstr ""
+
+msgid "Other physical drives in System"
+msgstr ""
+
+msgid "PROCESSES"
+msgstr ""
+
+msgid "Panel"
+msgstr ""
+
+msgid "Panel layout"
+msgstr ""
+
+msgid "Panel order"
+msgstr ""
+
+msgid "Panel spacing"
+msgstr ""
+
+msgid "Panel title"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Physical drive name ("
+msgstr ""
+
+msgid "Plot VPN instead of main connection"
+msgstr ""
+
+msgid "Processes"
+msgstr ""
+
+msgid "Processor"
+msgstr ""
+
+msgid "Read only"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Rename note"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Reset network settings"
+msgstr ""
+
+msgid "Reset network settings and tunnel names?"
+msgstr ""
+
+msgid "Reset section"
+msgstr ""
+
+msgid "Reset this section to its defaults?"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Right-click → Configure → General"
+msgstr ""
+
+msgid "Right-click → Reorder"
+msgstr ""
+
+msgid "Run without sudo"
+msgstr ""
+
+msgid "STORAGE"
+msgstr ""
+
+msgid "STORAGE  ·  "
+msgstr ""
+
+msgid "SYSTEM"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save failed. Copy the text before closing."
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search settings"
+msgstr ""
+
+msgid "Second column panels"
+msgstr ""
+
+msgid "See TRANSLATING.md to contribute a translation."
+msgstr ""
+
+msgid "Select at least one panel."
+msgstr ""
+
+msgid "Settings for this volume only."
+msgstr ""
+
+msgid "Shared by volumes on this drive."
+msgstr ""
+
+msgid "Show VPN traffic"
+msgstr ""
+
+msgid "Show and reorder panels…"
+msgstr ""
+
+msgid "Show download and upload rates"
+msgstr ""
+
+msgid "Show legend"
+msgstr ""
+
+msgid "Show other detected tunnels"
+msgstr ""
+
+msgid "Show panel title"
+msgstr ""
+
+msgid "Show temperature on each volume"
+msgstr ""
+
+msgid "Show this volume"
+msgstr ""
+
+msgid "Show traffic by application (NetHogs)"
+msgstr ""
+
+msgid "Show traffic graph"
+msgstr ""
+
+msgid "Sort processes by"
+msgstr ""
+
+msgid "Source "
+msgstr ""
+
+msgid "Space unavailable"
+msgstr ""
+
+msgid "Standalone"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Sync completed"
+msgstr ""
+
+msgid "Sync disks"
+msgstr ""
+
+msgid "Sync failed"
+msgstr ""
+
+msgid "Syncing…"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "System and storage"
+msgstr ""
+
+msgid "System drive"
+msgstr ""
+
+msgid "System drive temp."
+msgstr ""
+
+msgid "System information"
+msgstr ""
+
+msgid "System sensors:"
+msgstr ""
+
+msgid "System temp. · "
+msgstr ""
+
+msgid "System, VPN and application data checked."
+msgstr ""
+
+msgid "System, network and notes • 1.2.7"
+msgstr ""
+
+msgid "Temp. "
+msgstr ""
+
+msgid "Temperature colors • all panels"
+msgstr ""
+
+msgid "Temperature display"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Text color (#RRGGBB)"
+msgstr ""
+
+msgid "Text size"
+msgstr ""
+
+msgid "This column"
+msgstr ""
+
+msgid "This notebook is read only."
+msgstr ""
+
+msgid "TiB"
+msgstr ""
+
+msgid "Top processes"
+msgstr ""
+
+msgid "Traffic graph"
+msgstr ""
+
+msgid "Translations and credits"
+msgstr ""
+
+msgid "Tunnel"
+msgstr ""
+
+msgid "Tunnel unavailable • "
+msgstr ""
+
+msgid "Tunnel:"
+msgstr ""
+
+msgid "Unknown status"
+msgstr ""
+
+msgid "Unreadable notebook · file preserved"
+msgstr ""
+
+msgid "Unsaved changes"
+msgstr ""
+
+msgid "Update complete. Log out and back in without removing the desklet."
+msgstr ""
+
+msgid "Upload color ↑"
+msgstr ""
+
+msgid "Upload threshold"
+msgstr ""
+
+msgid "Uptime"
+msgstr ""
+
+msgid "VPN connection"
+msgstr ""
+
+msgid "VPN interface"
+msgstr ""
+
+msgid "Visible panels in custom mode"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Volume "
+msgstr ""
+
+msgid "Volume management failed. Check Python GTK 3 and settings permissions."
+msgstr ""
+
+msgid "Volume name"
+msgstr ""
+
+msgid "Volumes and temperatures"
+msgstr ""
+
+msgid "Volumes per page (0 for all)"
+msgstr ""
+
+msgid "WRITES"
+msgstr ""
+
+msgid "Waiting for "
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Warning (0 to disable)"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "Your system, at a glance."
+msgstr ""
+
+msgid "active NetworkManager profile"
+msgstr ""
+
+msgid "active profile, inactive link"
+msgstr ""
+
+msgid "detected"
+msgstr ""
+
+msgid "inactive"
+msgstr ""
+
+msgid "inactive link"
+msgstr ""
+
+msgid "link disabled"
+msgstr ""
+
+msgid "link up"
+msgstr ""
+
+msgid "missing"
+msgstr ""
+
+msgid "missing interface"
+msgstr ""
+
+msgid "monitoring disabled"
+msgstr ""
+
+msgid "no reading"
+msgstr ""
+
+msgid "no tunnel detected"
+msgstr ""
+
+msgid "none"
+msgstr ""
+
+msgid "none except loopback"
+msgstr ""
+
+msgid "not monitored"
+msgstr ""
+
+msgid "rows"
+msgstr ""
+
+msgid "status not provided"
+msgstr ""
+
+msgid "translator-credits"
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+msgid "unknown drive"
+msgstr ""
+
+msgid "unknown status"
+msgstr ""
+
+msgid "↑ Upload"
+msgstr ""
+
+msgid "↓ Download"
+msgstr ""
+
+msgid "− Collapse"
+msgstr ""
+
+msgid "Two columns with one instance"
+msgstr ""
+
+msgid "Two columns • one instance"
+msgstr ""
+
+msgid "Recenter column 2"
+msgstr ""
+
+msgid "Independent column 2"
+msgstr ""
+
+msgid "Column 2 unavailable. Using one column."
+msgstr ""
+
+msgid "Right-click to select panels"
+msgstr ""
+
+msgid "Drag a panel heading or background to move column 2. A linked instance takes priority until removed."
+msgstr ""
+
+msgid "When column 2 is off, all selected panels appear together."
+msgstr ""
+
+msgid "Edit this layout on the main column."
+msgstr ""
+
+msgid "For a single instance, open NordPulse preferences → Layout. Linking is optional."
+msgstr ""
+
+msgid "Unlock position"
+msgstr ""
+
+msgid "Diagnostics at opening"
+msgstr ""
+
+msgid "Dependencies and sensor interfaces"
+msgstr ""
+
+msgid "Recent NetHogs data"
+msgstr ""
+
+msgid "Sensor detection"
+msgstr ""
+
+msgid "drivetemp is active"
+msgstr ""
+
+msgid "drivetemp is available but not loaded"
+msgstr ""
+
+msgid "drivetemp not detected for this kernel"
+msgstr ""
+
+msgid "Startup enabled by NordPulse"
+msgstr ""
+
+msgid "Startup configured elsewhere. Preserved."
+msgstr ""
+
+msgid "Existing configuration protected."
+msgstr ""
+
+msgid "No startup entry detected"
+msgstr ""
+
+msgid "SATA temperature readings may delay disk standby."
+msgstr ""
+
+msgid "System authentication unavailable (pkexec)."
+msgstr ""
+
+msgid "Waiting for authentication…"
+msgstr ""
+
+msgid "Enable for this session"
+msgstr ""
+
+msgid "Enable at startup"
+msgstr ""
+
+msgid "Disable at startup"
+msgstr ""
+
+msgid "Refresh status"
+msgstr ""
+
+msgid "Load drivetemp now, until reboot?"
+msgstr ""
+
+msgid "Load drivetemp at future boots? The current session is unchanged."
+msgstr ""
+
+msgid "Remove only the NordPulse startup entry? The current driver stays loaded."
+msgstr ""
+
+msgid "This affects all users of this computer and requires administrator authorization."
+msgstr ""
+
+msgid "Authorization cancelled or denied."
+msgstr ""
+
+msgid "Operation failed. Check the driver and system permissions."
+msgstr ""
+
+msgid "Change verified."
+msgstr ""
