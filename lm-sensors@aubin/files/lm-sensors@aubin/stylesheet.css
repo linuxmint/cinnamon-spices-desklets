@@ -1,0 +1,25 @@
+.icon {
+   background-image: url("icon.png");
+   width: 24px;
+}
+
+.label,
+.value,
+.unit {
+   font-family: Ubuntu, sans-serif;
+   font-size: 14px;
+   text-align: right;
+}
+
+.label {
+   width: 60px;
+}
+
+.value {
+   font-weight: bold;
+   width: 32px;
+}
+
+.unit {
+   text-align: left;
+}

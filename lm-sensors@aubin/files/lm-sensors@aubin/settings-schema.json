@@ -1,0 +1,56 @@
+{
+   "head0": {
+      "type": "header",
+      "description": "Settings of lm-sensors@aubin Desklet"
+   },
+   "cpu": {
+      "type": "checkbox",
+      "description": "Display temperature of CPU as a whole",
+      "default": true
+   },
+   "core-0": {
+      "type": "checkbox",
+      "description": "Display temperature of CPU core 0",
+      "default": true
+   },
+   "core-1": {
+      "type": "checkbox",
+      "description": "Display temperature of CPU core 1",
+      "default": true
+   },
+   "core-2": {
+      "type": "checkbox",
+      "description": "Display temperature of CPU core 2",
+      "default": true
+   },
+   "core-3": {
+      "type": "checkbox",
+      "description": "Display temperature of CPU core 3",
+      "default": true
+   },
+   "pch": {
+      "type": "checkbox",
+      "description": "Display temperature of Platform Controller Hub",
+      "default": true
+   },
+   "wifi": {
+      "type": "checkbox",
+      "description": "Display temperature of WiFi controller chip",
+      "default": true
+   },
+   "gpu": {
+      "type": "checkbox",
+      "description": "Display temperature of GPU board",
+      "default": true
+   },
+   "refresh-interval": {
+      "type": "spinbutton",
+      "default": 10,
+      "step": 1,
+      "min": 2,
+      "max": 60,
+      "units": "seconds",
+      "description": "Refresh interval",
+      "tooltip": "Increase or decrease refresh interval in seconds."
+   }
+}

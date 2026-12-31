@@ -1,0 +1,8 @@
+{
+    "max-instances": "1",
+    "description": "Displays the values of 'sensors -j' command.",
+    "name": "Hardware Temperatures",
+    "version": "0.0.1",
+    "uuid": "lm-sensors@aubin",
+    "author": "aubin"
+}

@@ -1,0 +1,87 @@
+# Cinnamon Desklet to display temperatures of CPU, Cores, GPU...
+# Copyright (C) 2024
+# This file is distributed under the same license as the lm-sensors@aubin package.
+# Aubin MAHE <aubin.mahe@gmail.com>, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: lm-sensors@aubin 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-08-10 22:01+0200\n"
+"PO-Revision-Date: 2024-08-11 09:22+0200\n"
+"Report-Msgid-Bugs-To: Aubin Mahé <aubin.mahe@gmail.com>\n"
+"Last-Translator: Aubin Mahé <aubin.mahe@gmail.com>\n"
+"Language-Team: French <traduc@traduc.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: files/lm-sensors@aubin/desklet.js:74 files/lm-sensors@aubin/desklet.js:75
+msgid "Core 0"
+msgstr "Coeur 0"
+
+#: files/lm-sensors@aubin/desklet.js:78 files/lm-sensors@aubin/desklet.js:79
+msgid "Core 1"
+msgstr "Coeur 1"
+
+#: files/lm-sensors@aubin/desklet.js:82 files/lm-sensors@aubin/desklet.js:83
+msgid "Core 2"
+msgstr "Coeur 2"
+
+#: files/lm-sensors@aubin/desklet.js:86 files/lm-sensors@aubin/desklet.js:87
+msgid "Core 3"
+msgstr "Coeur 3"
+
+#: files/lm-sensors@aubin/settings-schema.json:8
+msgid "Display temperature of CPU as a whole"
+msgstr "Affiche la température du CPU dans son ensemble"
+
+#: files/lm-sensors@aubin/settings-schema.json:13
+msgid "Display temperature of CPU core 0"
+msgstr "Affiche la température du coeur 0"
+
+#: files/lm-sensors@aubin/settings-schema.json:18
+msgid "Display temperature of CPU core 1"
+msgstr "Affiche la température du coeur 1"
+
+#: files/lm-sensors@aubin/settings-schema.json:23
+msgid "Display temperature of CPU core 2"
+msgstr "Affiche la température du coeur 2"
+
+#: files/lm-sensors@aubin/settings-schema.json:28
+msgid "Display temperature of CPU core 3"
+msgstr "Affiche la température du coeur 3"
+
+#: files/lm-sensors@aubin/settings-schema.json:43
+msgid "Display temperature of GPU board"
+msgstr "Affiche la température du GPU"
+
+#: files/lm-sensors@aubin/settings-schema.json:33
+msgid "Display temperature of Platform Controller Hub"
+msgstr "Affiche la température du contrôleur de CPU et GPU intégrés"
+
+#: files/lm-sensors@aubin/settings-schema.json:38
+msgid "Display temperature of WiFi controller chip"
+msgstr "Affiche la température du contrôleur WiFi"
+
+#: files/lm-sensors@aubin/metadata.json:3
+msgid "Displays the values of 'sensors -j' command."
+msgstr "Affiche les valeurs retournées par la commande 'sensors -j'."
+
+#: files/lm-sensors@aubin/metadata.json:4
+msgid "Hardware Temperatures"
+msgstr "Températures du matériel"
+
+#: files/lm-sensors@aubin/settings-schema.json:54
+msgid "Increase or decrease refresh interval in seconds."
+msgstr "Augmente ou réduit l'intervale de rafraîchissement, en secondes"
+
+#: files/lm-sensors@aubin/settings-schema.json:53
+msgid "Refresh interval"
+msgstr "Intervale de rafraîchissement"
+
+#: files/lm-sensors@aubin/settings-schema.json:4
+msgid "Settings of lm-sensors@aubin Desklet"
+msgstr "Réglages du Desklet lm-sensors@aubin"
