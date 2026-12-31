@@ -15,13 +15,8 @@ function sidecarFilePresent(directoryPath) {
         stream.close(null);
         return true;
     } catch (e) {
-        const message = String(e);
-        if (message.indexOf("IS_DIRECTORY") !== -1
-            || message.indexOf("Is a directory") !== -1
-            || message.indexOf("is a directory") !== -1) {
-            return true;
-        }
-        return false;
+        return e instanceof GLib.Error
+            && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.IS_DIRECTORY);
     }
 }
 
