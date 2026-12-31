@@ -1,0 +1,114 @@
+# MAIL CHECKER
+# Copyright (C) 2026
+# This file is distributed under the same license as the mail-checker@aubin package.
+# AubinMahe, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: mail-checker@aubin 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/issues\n"
+"POT-Creation-Date: 2026-12-20 10:33+0100\n"
+"PO-Revision-Date: 2026-12-20 10:33+0100\n"
+"Last-Translator: Aubin Mahé <aubin.mahe@gmail.com>\n"
+"Language-Team: Portuguese\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(No subject)"
+msgstr "(Sem assunto)"
+
+msgid "Configure IMAP mail accounts. Leave IMAP host empty to auto-detect from providers.json or DNS SRV (_imaps._tcp). For Gmail, use a Google App Password."
+msgstr "Configure as contas de e-mail IMAP. Deixe o servidor IMAP vazio para deteção automática a partir de providers.json ou DNS SRV (_imaps._tcp). Para o Gmail, utilize uma palavra-passe de aplicação do Google."
+
+msgid "Credentials file (.json or .env)"
+msgstr "Ficheiro de credenciais (.json ou .env)"
+
+msgid "Displays unread mail counts for IMAP accounts with subject preview on hover."
+msgstr "Mostra o número de e-mails não lidos em contas IMAP com pré-visualização dos assuntos ao passar o cursor."
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Enabled"
+msgstr "Ativo"
+
+msgid "Error"
+msgstr "Erro"
+
+msgid "Folder"
+msgstr "Pasta"
+
+msgid "Hide desklet decorations"
+msgstr "Ocultar decorações do desklet"
+
+msgid "IMAP host"
+msgstr "Servidor IMAP"
+
+msgid "Increase or decrease refresh interval in minutes."
+msgstr "Aumenta ou diminui o intervalo de atualização em minutos."
+
+msgid "Label"
+msgstr "Rótulo"
+
+msgid "Leave empty to launch the default mail client (e.g. Thunderbird) on double-click. Otherwise specify a custom command."
+msgstr "Deixe vazio para abrir o cliente de e-mail predefinido (ex.: Thunderbird) com duplo clique. Caso contrário, indique um comando personalizado."
+
+msgid "Loading…"
+msgstr "A carregar…"
+
+msgid "Mail"
+msgstr "Correio"
+
+msgid "Mail Checker"
+msgstr "Verificador de e-mail"
+
+msgid "Mail accounts"
+msgstr "Contas de e-mail"
+
+msgid "Mail client command (optional)"
+msgstr "Comando do cliente de e-mail (opcional)"
+
+msgid "Maximum number of unread message subjects displayed when hovering over an account."
+msgstr "Número máximo de assuntos de mensagens não lidas apresentados ao passar o cursor sobre uma conta."
+
+msgid "Maximum subjects on hover"
+msgstr "Máximo de assuntos ao passar o cursor"
+
+msgid "Missing IMAP host"
+msgstr "Servidor IMAP em falta"
+
+msgid "Missing password"
+msgstr "Palavra-passe em falta"
+
+msgid "No accounts configured"
+msgstr "Nenhuma conta configurada"
+
+msgid "No unread messages"
+msgstr "Sem mensagens não lidas"
+
+msgid "Open mail client"
+msgstr "Abrir cliente de e-mail"
+
+msgid "Optional JSON file listing accounts or .env file supplying passwords by email or MAIL_PASSWORD_<LABEL> (Ctrl+H in dialog to show hidden files)."
+msgstr "Ficheiro JSON opcional com a lista de contas ou ficheiro .env com palavras-passe por e-mail ou MAIL_PASSWORD_<RÓTULO> (Ctrl+H no diálogo para mostrar ficheiros ocultos)."
+
+msgid "Password"
+msgstr "Palavra-passe"
+
+msgid "Port"
+msgstr "Porta"
+
+msgid "Refresh interval"
+msgstr "Intervalo de atualização"
+
+msgid "Refresh now"
+msgstr "Atualizar agora"
+
+msgid "Settings of mail-checker@aubin Desklet"
+msgstr "Definições do desklet mail-checker@aubin"
+
+msgid "more"
+msgstr "mais"
