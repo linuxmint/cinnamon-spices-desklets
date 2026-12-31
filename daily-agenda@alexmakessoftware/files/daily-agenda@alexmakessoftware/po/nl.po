@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: daily-agenda@alexmakessoftware 1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-07-07 21:15+0100\n"
+"POT-Creation-Date: 2026-12-30 09:36+0000\n"
 "PO-Revision-Date: 2025-08-25 15:25+0200\n"
 "Last-Translator: qadzek\n"
 "Language-Team: \n"
@@ -25,6 +25,15 @@ msgstr "Dagelijkse Agenda"
 msgid "ICS Today: Unknown source type: "
 msgstr "ICS Vandaag: Onbekend brontype: "
 
+#. desklet.js:220
+msgid "Calendar source type not recognised."
+msgstr ""
+
+#. desklet.js:229 desklet.js:260
+#, fuzzy
+msgid "No calendar set."
+msgstr "Kalenderbron"
+
 #. desklet.js:246
 msgid "ICS Today: problem reading calendar file, result = "
 msgstr "ICS Vandaag: probleem bij lezen van kalenderbestand, resultaat = "
@@ -33,27 +42,41 @@ msgstr "ICS Vandaag: probleem bij lezen van kalenderbestand, resultaat = "
 msgid "ICS Today: Failed to read file: "
 msgstr "ICS Vandaag: Lezen van bestand mislukt: "
 
-#. desklet.js:267
+#. desklet.js:253
+#, fuzzy
+msgid "Could not read calendar file."
+msgstr "ICS Vandaag: probleem bij lezen van kalenderbestand, resultaat = "
+
+#. desklet.js:268
+msgid "Calendar address not valid."
+msgstr ""
+
+#. desklet.js:279
 msgid "ICS Today: Failed to fetch calendar from URL: "
 msgstr "ICS Vandaag: Kon kalender niet ophalen van URL:"
 
-#. desklet.js:277
+#. desklet.js:280
+#, fuzzy
+msgid "Could not fetch calendar from URL."
+msgstr "ICS Vandaag: Kon kalender niet ophalen van URL:"
+
+#. desklet.js:289
 msgid "Last checked"
 msgstr "Laatst gecontroleerd"
 
-#. desklet.js:282
+#. desklet.js:294
 msgid "Next"
 msgstr "Volgende"
 
-#. desklet.js:302
+#. desklet.js:314
 msgid "All day"
 msgstr "Hele dag"
 
-#. desklet.js:305
+#. desklet.js:317
 msgid "Today's Events:"
 msgstr "Evenementen vandaag:"
 
-#. desklet.js:309
+#. desklet.js:321
 msgid "No events today."
 msgstr "Geen evenementen vandaag."
 

@@ -393,10 +393,8 @@ class IcsHelperImpl {
         eventsText = unfoldIcs(eventsText);
         const eventList = [];
         const events = eventsText.split("BEGIN:VEVENT").slice(1);
-        const overridesByUidAndRecurrenceId = {}; // [ADDED] Track RECURRENCE-ID overrides
-        const masterEventsByUid = {};             // [ADDED] Track master events
-
-        console.log("starting list of event text:",events);//TODO: remove me.
+        const overridesByUidAndRecurrenceId = {}; // Track RECURRENCE-ID overrides
+        const masterEventsByUid = {};             // Track master events
 
         // First pass: parse overrides and masters
         for (let eventText of events) {
@@ -426,8 +424,6 @@ class IcsHelperImpl {
                 summary, rruleLine, exdateStrArr
             } = this._extractEventFields(eventText);
 
-            console.log("eventText:",eventText);//TODO: remove me.
-
             if (!dtstartMatch || !summary) continue;
 
             const { datetime: eventDate, hasTime } = this._parseToLocalisedDate(dtstartvalue, dtstartparams.TZID);
@@ -453,7 +449,7 @@ class IcsHelperImpl {
                 if (!this._byDayMatches(rruleParams, todayDate, eventDate)) continue;
 
                 if (this._isRecurringInstanceValid(rruleParams.freq, eventDate, todayDate, repeatCount, interval)) {
-                    // [ADDED] Check if there's an override for this instance
+                    // Check if there's an override for this instance
                     const recurrenceKey = `${uid}|${eventDate.format("%Y%m%dT%H%M%S")}`;
                     if (overridesByUidAndRecurrenceId[recurrenceKey]) {
                         this._log(`Skipping overridden instance at ${eventDate} for UID ${uid}`);
@@ -479,7 +475,7 @@ class IcsHelperImpl {
             }
         }
 
-        // [ADDED] Add the overrides themselves as standalone events
+        // Add the overrides themselves as standalone events
         for (let key in overridesByUidAndRecurrenceId) {
             const eventText = overridesByUidAndRecurrenceId[key];
 

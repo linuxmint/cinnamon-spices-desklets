@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: daily-agenda@alexmakessoftware 1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-07-07 21:15+0100\n"
+"POT-Creation-Date: 2026-12-30 09:36+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: \n"
@@ -27,6 +27,15 @@ msgstr "Dagsplan"
 msgid "ICS Today: Unknown source type: "
 msgstr "ICS i dag: ukendt kildetype: "
 
+#. desklet.js:220
+msgid "Calendar source type not recognised."
+msgstr ""
+
+#. desklet.js:229 desklet.js:260
+#, fuzzy
+msgid "No calendar set."
+msgstr "Kalenderkilde"
+
 #. desklet.js:246
 msgid "ICS Today: problem reading calendar file, result = "
 msgstr "ICS i dag: problem med læsning af kalenderfil; resultat = "
@@ -35,27 +44,41 @@ msgstr "ICS i dag: problem med læsning af kalenderfil; resultat = "
 msgid "ICS Today: Failed to read file: "
 msgstr "ICS i dag: kunne ikke læse fil: "
 
-#. desklet.js:267
+#. desklet.js:253
+#, fuzzy
+msgid "Could not read calendar file."
+msgstr "ICS i dag: problem med læsning af kalenderfil; resultat = "
+
+#. desklet.js:268
+msgid "Calendar address not valid."
+msgstr ""
+
+#. desklet.js:279
 msgid "ICS Today: Failed to fetch calendar from URL: "
 msgstr "ICS i dag: kunne ikke hente kalender fra URL: "
 
-#. desklet.js:277
+#. desklet.js:280
+#, fuzzy
+msgid "Could not fetch calendar from URL."
+msgstr "ICS i dag: kunne ikke hente kalender fra URL: "
+
+#. desklet.js:289
 msgid "Last checked"
 msgstr "Sidst tjekket"
 
-#. desklet.js:282
+#. desklet.js:294
 msgid "Next"
 msgstr "Næste gang"
 
-#. desklet.js:302
+#. desklet.js:314
 msgid "All day"
 msgstr "Hele dagen"
 
-#. desklet.js:305
+#. desklet.js:317
 msgid "Today's Events:"
 msgstr "Dagens begivenheder:"
 
-#. desklet.js:309
+#. desklet.js:321
 msgid "No events today."
 msgstr "Ingen begivenheder i dag."
 
@@ -88,8 +111,8 @@ msgid ""
 "Only used if source is set to 'From URL'. Paste a public .ics (calendar "
 "share) link from Proton, Google, etc."
 msgstr ""
-"Anvendes kun, hvis kilden er indstillet til “Fra URL”. Indsæt et "
-"offentligt .ics-link (kalenderdeling) fra Proton, Google osv."
+"Anvendes kun, hvis kilden er indstillet til “Fra URL”. Indsæt et offentligt ."
+"ics-link (kalenderdeling) fra Proton, Google osv."
 
 #. settings-schema.json->icsFilePath->description
 msgid "Path to local .ics file"

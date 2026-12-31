@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: daily-agenda@alexmakessoftware 1\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/issues\n"
-"POT-Creation-Date: 2025-07-07 21:15+0100\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-30 09:36+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Dragone2 <dragone2@risposteinformatiche.it>\n"
 "Language-Team: \n"
@@ -26,6 +27,15 @@ msgstr "Agenda Giornaliera"
 msgid "ICS Today: Unknown source type: "
 msgstr "ICS Oggi: tipo sorgente sconosciuto: "
 
+#. desklet.js:220
+msgid "Calendar source type not recognised."
+msgstr ""
+
+#. desklet.js:229 desklet.js:260
+#, fuzzy
+msgid "No calendar set."
+msgstr "Fonte calendario"
+
 #. desklet.js:246
 msgid "ICS Today: problem reading calendar file, result = "
 msgstr "ICS Oggi: problema nella lettura del file calendario, risultato = "
@@ -34,27 +44,41 @@ msgstr "ICS Oggi: problema nella lettura del file calendario, risultato = "
 msgid "ICS Today: Failed to read file: "
 msgstr "ICS Oggi: impossibile leggere il file: "
 
-#. desklet.js:267
+#. desklet.js:253
+#, fuzzy
+msgid "Could not read calendar file."
+msgstr "ICS Oggi: problema nella lettura del file calendario, risultato = "
+
+#. desklet.js:268
+msgid "Calendar address not valid."
+msgstr ""
+
+#. desklet.js:279
 msgid "ICS Today: Failed to fetch calendar from URL: "
 msgstr "ICS Oggi: impossibile recuperare il calendario dall'URL: "
 
-#. desklet.js:277
+#. desklet.js:280
+#, fuzzy
+msgid "Could not fetch calendar from URL."
+msgstr "ICS Oggi: impossibile recuperare il calendario dall'URL: "
+
+#. desklet.js:289
 msgid "Last checked"
 msgstr "Ultimo controllo"
 
-#. desklet.js:282
+#. desklet.js:294
 msgid "Next"
 msgstr "Successivo"
 
-#. desklet.js:302
+#. desklet.js:314
 msgid "All day"
 msgstr "Tutto il giorno"
 
-#. desklet.js:305
+#. desklet.js:317
 msgid "Today's Events:"
 msgstr "Eventi di oggi:"
 
-#. desklet.js:309
+#. desklet.js:321
 msgid "No events today."
 msgstr "Nessun evento oggi."
 
@@ -74,6 +98,7 @@ msgstr "Fonte calendario"
 msgid "From URL"
 msgstr "Da URL"
 
+#. settings-schema.json->sourceType->options
 msgid "From local file"
 msgstr "Da file locale"
 
@@ -82,8 +107,12 @@ msgid "Calendar URL"
 msgstr "URL calendario"
 
 #. settings-schema.json->icsUrl->tooltip
-msgid "Only used if source is set to 'From URL'. Paste a public .ics (calendar share) link from Proton, Google, etc."
-msgstr "Usato solo se la fonte è 'Da URL'. Incolla un link pubblico .ics (condivisione calendario) da Proton, Google, ecc."
+msgid ""
+"Only used if source is set to 'From URL'. Paste a public .ics (calendar "
+"share) link from Proton, Google, etc."
+msgstr ""
+"Usato solo se la fonte è 'Da URL'. Incolla un link pubblico .ics "
+"(condivisione calendario) da Proton, Google, ecc."
 
 #. settings-schema.json->icsFilePath->description
 msgid "Path to local .ics file"
@@ -119,8 +148,12 @@ msgid "Override desktop theme (enables the settings below)"
 msgstr "Ignora tema del desktop (abilita le impostazioni sotto)"
 
 #. settings-schema.json->overrideTheme->tooltip
-msgid "Check this to override the desktop theme and configure the appearance manually"
-msgstr "Seleziona per ignorare il tema del desktop e configurare manualmente l'aspetto"
+msgid ""
+"Check this to override the desktop theme and configure the appearance "
+"manually"
+msgstr ""
+"Seleziona per ignorare il tema del desktop e configurare manualmente "
+"l'aspetto"
 
 #. settings-schema.json->font->description
 msgid "Font family"

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: daily-agenda@alexmakessoftware 1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
 "issues\n"
-"POT-Creation-Date: 2025-07-07 21:15+0100\n"
+"POT-Creation-Date: 2026-12-30 09:36+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: loccun <huynhloc.contact@gmail.com>\n"
 "Language-Team: \n"
@@ -27,6 +27,15 @@ msgstr "Lịch trình hàng ngày"
 msgid "ICS Today: Unknown source type: "
 msgstr "ICS Hôm nay: Loại nguồn không xác định: "
 
+#. desklet.js:220
+msgid "Calendar source type not recognised."
+msgstr ""
+
+#. desklet.js:229 desklet.js:260
+#, fuzzy
+msgid "No calendar set."
+msgstr "Nguồn lịch"
+
 #. desklet.js:246
 msgid "ICS Today: problem reading calendar file, result = "
 msgstr "ICS Hôm nay: Lỗi đọc tập tin lịch, kết quả = "
@@ -35,27 +44,41 @@ msgstr "ICS Hôm nay: Lỗi đọc tập tin lịch, kết quả = "
 msgid "ICS Today: Failed to read file: "
 msgstr "ICS Hôm nay: Không thể đọc tập tin: "
 
-#. desklet.js:267
+#. desklet.js:253
+#, fuzzy
+msgid "Could not read calendar file."
+msgstr "ICS Hôm nay: Lỗi đọc tập tin lịch, kết quả = "
+
+#. desklet.js:268
+msgid "Calendar address not valid."
+msgstr ""
+
+#. desklet.js:279
 msgid "ICS Today: Failed to fetch calendar from URL: "
 msgstr "ICS Hôm nay: Không thể tải lịch từ URL: "
 
-#. desklet.js:277
+#. desklet.js:280
+#, fuzzy
+msgid "Could not fetch calendar from URL."
+msgstr "ICS Hôm nay: Không thể tải lịch từ URL: "
+
+#. desklet.js:289
 msgid "Last checked"
 msgstr "Kiểm tra lần cuối"
 
-#. desklet.js:282
+#. desklet.js:294
 msgid "Next"
 msgstr "Tiếp theo"
 
-#. desklet.js:302
+#. desklet.js:314
 msgid "All day"
 msgstr "Cả ngày"
 
-#. desklet.js:305
+#. desklet.js:317
 msgid "Today's Events:"
 msgstr "Sự kiện hôm nay:"
 
-#. desklet.js:309
+#. desklet.js:321
 msgid "No events today."
 msgstr "Không có sự kiện hôm nay."
 
@@ -87,7 +110,9 @@ msgstr "URL lịch"
 msgid ""
 "Only used if source is set to 'From URL'. Paste a public .ics (calendar "
 "share) link from Proton, Google, etc."
-msgstr "Chỉ được sử dụng nếu nguồn được đặt thành 'Từ URL'. Dán liên kết .ics công khai (chia sẻ lịch) từ Proton, Google, v.v."
+msgstr ""
+"Chỉ được sử dụng nếu nguồn được đặt thành 'Từ URL'. Dán liên kết .ics công "
+"khai (chia sẻ lịch) từ Proton, Google, v.v."
 
 #. settings-schema.json->icsFilePath->description
 msgid "Path to local .ics file"
@@ -95,7 +120,9 @@ msgstr "Đường dẫn đến tập tin .ics cục bộ"
 
 #. settings-schema.json->icsFilePath->tooltip
 msgid "Only used if source is set to 'From local file', point to an ICS file."
-msgstr "Chỉ được sử dụng nếu nguồn được đặt thành 'Từ tập tin cục bộ', trỏ đến một tập tin ICS."
+msgstr ""
+"Chỉ được sử dụng nếu nguồn được đặt thành 'Từ tập tin cục bộ', trỏ đến một "
+"tập tin ICS."
 
 #. settings-schema.json->head1->description
 msgid "Widget Dimensions"
@@ -126,7 +153,9 @@ msgstr "Ghi đè chủ đề desktop (bật các cài đặt bên dưới)"
 msgid ""
 "Check this to override the desktop theme and configure the appearance "
 "manually"
-msgstr "Chọn mục này để ghi đè chủ đề desktop và cấu hình giao diện theo cách thủ công"
+msgstr ""
+"Chọn mục này để ghi đè chủ đề desktop và cấu hình giao diện theo cách thủ "
+"công"
 
 #. settings-schema.json->font->description
 msgid "Font family"
