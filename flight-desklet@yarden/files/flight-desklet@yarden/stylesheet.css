@@ -1,0 +1,30 @@
+.flights-box {
+    background-color: rgba(20, 22, 28, 0.78);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #e8e8ea;
+    min-width: 300px;
+}
+.flights-header { spacing: 8px; padding-bottom: 6px; }
+.flights-title { font-weight: bold; font-size: 1.05em; }
+.flights-updated { color: #9aa0a6; font-size: 0.85em; }
+.flights-refresh {
+    color: #9aa0a6;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+.flights-refresh:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.12); }
+.flights-row {
+    padding: 3px 4px;
+    border-radius: 5px;
+    spacing: 10px;
+}
+.flights-row:hover { background-color: rgba(255, 255, 255, 0.10); }
+.flights-city { min-width: 110px; }
+.flights-nights { color: #9aa0a6; min-width: 28px; }
+.flights-dates { min-width: 100px; }
+.flights-price { font-weight: bold; color: #8ee6a0; }
+.flights-drop { color: #8ee6a0; font-size: 0.85em; }
+.flights-stale { color: #7a7f86; }
+.flights-note { color: #e0a56a; font-size: 0.85em; }
+.flights-hint { color: #9aa0a6; font-style: italic; padding: 4px; }
