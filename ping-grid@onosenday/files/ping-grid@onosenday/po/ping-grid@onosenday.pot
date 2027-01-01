@@ -1,0 +1,260 @@
+# PING GRID
+# This file is put in the public domain.
+# onosenday, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ping-grid@onosenday 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-desklets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-21 19:06+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. desklet.js:107
+msgid "Invalid URL"
+msgstr ""
+
+#. desklet.js:113
+msgid "No host"
+msgstr ""
+
+#. desklet.js:115
+msgid "Invalid port"
+msgstr ""
+
+#. metadata.json->name
+#. desklet.js:189
+msgid "Ping Grid"
+msgstr ""
+
+#. desklet.js:209
+msgid "Pending"
+msgstr ""
+
+#. desklet.js:285
+msgid "No sites. Right click → Configure."
+msgstr ""
+
+#. desklet.js:332
+#, javascript-format
+msgid "TCP port %s"
+msgstr ""
+
+#. desklet.js:332
+msgid "ICMP ping"
+msgstr ""
+
+#. desklet.js:335
+#, javascript-format
+msgid "Last check: %s"
+msgstr ""
+
+#. desklet.js:375
+#, javascript-format
+msgid "%s is online"
+msgstr ""
+
+#. desklet.js:375
+#, javascript-format
+msgid "%s is not responding"
+msgstr ""
+
+#. desklet.js:402
+#, javascript-format
+msgid "Cannot run ping: %s"
+msgstr ""
+
+#. desklet.js:416
+msgid "Replies to ping"
+msgstr ""
+
+#. desklet.js:421
+msgid "No reply to ping"
+msgstr ""
+
+#. desklet.js:434
+#, javascript-format
+msgid "Port %s is open"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Shows whether a list of sites is online (ICMP ping or TCP port), as a "
+"vertical list, a horizontal row or a grid."
+msgstr ""
+
+#. settings-schema.json->page-sites->title
+#. settings-schema.json->sites->description
+msgid "Sites"
+msgstr ""
+
+#. settings-schema.json->page-view->title
+msgid "Appearance"
+msgstr ""
+
+#. settings-schema.json->sec-sites->title
+msgid "Sites to check"
+msgstr ""
+
+#. settings-schema.json->sec-check->title
+msgid "Checks"
+msgstr ""
+
+#. settings-schema.json->sec-layout->title
+msgid "Layout"
+msgstr ""
+
+#. settings-schema.json->sec-look->title
+msgid "Display"
+msgstr ""
+
+#. settings-schema.json->sites->columns->title
+msgid "Enabled"
+msgstr ""
+
+#. settings-schema.json->sites->columns->title
+msgid "Name"
+msgstr ""
+
+#. settings-schema.json->sites->columns->title
+msgid "IP, host or URL"
+msgstr ""
+
+#. settings-schema.json->sites->columns->title
+msgid "Port (0 = ping)"
+msgstr ""
+
+#. settings-schema.json->sites-help->description
+msgid ""
+"Without a port, an ICMP ping is sent. With a port, or with an http/https "
+"URL, the desklet checks that the TCP port accepts connections (a URL uses "
+"its own port, or 80/443)."
+msgstr ""
+
+#. settings-schema.json->interval->units
+msgid "minutes"
+msgstr ""
+
+#. settings-schema.json->interval->description
+msgid "Check every"
+msgstr ""
+
+#. settings-schema.json->timeout->units
+#. settings-schema.json->startup-delay->units
+msgid "seconds"
+msgstr ""
+
+#. settings-schema.json->timeout->description
+msgid "Timeout per site"
+msgstr ""
+
+#. settings-schema.json->startup-delay->description
+msgid "Delay before the first check"
+msgstr ""
+
+#. settings-schema.json->startup-delay->tooltip
+msgid "So the checks do not compete with the desktop while it starts."
+msgstr ""
+
+#. settings-schema.json->notify->description
+msgid "Notify when a site changes state"
+msgstr ""
+
+#. settings-schema.json->refresh-now->description
+msgid "Check now"
+msgstr ""
+
+#. settings-schema.json->orientation->description
+msgid "Orientation"
+msgstr ""
+
+#. settings-schema.json->orientation->options
+msgid "Vertical"
+msgstr ""
+
+#. settings-schema.json->orientation->options
+msgid "Horizontal"
+msgstr ""
+
+#. settings-schema.json->orientation->options
+msgid "Grid (N columns)"
+msgstr ""
+
+#. settings-schema.json->columns->units
+msgid "columns"
+msgstr ""
+
+#. settings-schema.json->columns->description
+msgid "Columns (N)"
+msgstr ""
+
+#. settings-schema.json->columns->tooltip
+msgid ""
+"The number of rows (M) follows from the number of sites: M = sites / N, "
+"rounded up."
+msgstr ""
+
+#. settings-schema.json->title->description
+msgid "Title (empty = no title)"
+msgstr ""
+
+#. settings-schema.json->show-host->description
+msgid "Show the IP or URL under the name"
+msgstr ""
+
+#. settings-schema.json->show-latency->description
+msgid "Show latency"
+msgstr ""
+
+#. settings-schema.json->scale->units
+msgid "×"
+msgstr ""
+
+#. settings-schema.json->scale->description
+msgid "Size"
+msgstr ""
+
+#. settings-schema.json->language->description
+msgid "Desklet language"
+msgstr ""
+
+#. settings-schema.json->language->tooltip
+msgid ""
+"Language of the texts shown by the desklet. This settings window always "
+"follows the system language."
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "System language"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "English"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Español"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Français"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Italiano"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Deutsch"
+msgstr ""
+
+#. settings-schema.json->language->options
+msgid "Português"
+msgstr ""

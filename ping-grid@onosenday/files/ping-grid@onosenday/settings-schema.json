@@ -1,0 +1,155 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-sites", "page-view"],
+        "page-sites": {
+            "type": "page",
+            "title": "Sites",
+            "sections": ["sec-sites", "sec-check"]
+        },
+        "page-view": {
+            "type": "page",
+            "title": "Appearance",
+            "sections": ["sec-layout", "sec-look"]
+        },
+        "sec-sites": {
+            "type": "section",
+            "title": "Sites to check",
+            "keys": ["sites", "sites-help"]
+        },
+        "sec-check": {
+            "type": "section",
+            "title": "Checks",
+            "keys": ["interval", "timeout", "startup-delay", "notify", "refresh-now"]
+        },
+        "sec-layout": {
+            "type": "section",
+            "title": "Layout",
+            "keys": ["orientation", "columns"]
+        },
+        "sec-look": {
+            "type": "section",
+            "title": "Display",
+            "keys": ["title", "show-host", "show-latency", "scale", "language"]
+        }
+    },
+
+    "sites": {
+        "type": "list",
+        "description": "Sites",
+        "columns": [
+            {"id": "enabled", "title": "Enabled", "type": "boolean", "default": true, "align": 0.5},
+            {"id": "name", "title": "Name", "type": "string", "default": ""},
+            {"id": "host", "title": "IP, host or URL", "type": "string", "default": ""},
+            {"id": "port", "title": "Port (0 = ping)", "type": "integer", "default": 0, "min": 0, "max": 65535, "align": 1.0}
+        ],
+        "default": [
+            {"enabled": true, "name": "Router", "host": "192.168.1.1", "port": 0},
+            {"enabled": true, "name": "Cloudflare DNS", "host": "1.1.1.1", "port": 0},
+            {"enabled": true, "name": "Linux Mint", "host": "https://linuxmint.com", "port": 0}
+        ]
+    },
+    "sites-help": {
+        "type": "label",
+        "description": "Without a port, an ICMP ping is sent. With a port, or with an http/https URL, the desklet checks that the TCP port accepts connections (a URL uses its own port, or 80/443)."
+    },
+    "interval": {
+        "type": "spinbutton",
+        "default": 5,
+        "min": 1,
+        "max": 1440,
+        "step": 1,
+        "units": "minutes",
+        "description": "Check every"
+    },
+    "timeout": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "units": "seconds",
+        "description": "Timeout per site"
+    },
+    "startup-delay": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 0,
+        "max": 300,
+        "step": 1,
+        "units": "seconds",
+        "description": "Delay before the first check",
+        "tooltip": "So the checks do not compete with the desktop while it starts."
+    },
+    "notify": {
+        "type": "switch",
+        "default": false,
+        "description": "Notify when a site changes state"
+    },
+    "refresh-now": {
+        "type": "button",
+        "description": "Check now",
+        "callback": "refreshNow"
+    },
+
+    "orientation": {
+        "type": "combobox",
+        "default": "vertical",
+        "description": "Orientation",
+        "options": {
+            "Vertical": "vertical",
+            "Horizontal": "horizontal",
+            "Grid (N columns)": "grid"
+        }
+    },
+    "columns": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "units": "columns",
+        "description": "Columns (N)",
+        "tooltip": "The number of rows (M) follows from the number of sites: M = sites / N, rounded up.",
+        "dependency": "orientation=grid"
+    },
+    "title": {
+        "type": "entry",
+        "default": "",
+        "description": "Title (empty = no title)"
+    },
+    "show-host": {
+        "type": "switch",
+        "default": false,
+        "description": "Show the IP or URL under the name"
+    },
+    "show-latency": {
+        "type": "switch",
+        "default": true,
+        "description": "Show latency"
+    },
+    "scale": {
+        "type": "spinbutton",
+        "default": 1.0,
+        "min": 0.5,
+        "max": 3.0,
+        "step": 0.1,
+        "units": "×",
+        "description": "Size"
+    },
+    "language": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Desklet language",
+        "tooltip": "Language of the texts shown by the desklet. This settings window always follows the system language.",
+        "options": {
+            "System language": "auto",
+            "English": "en",
+            "Español": "es",
+            "Français": "fr",
+            "Italiano": "it",
+            "Deutsch": "de",
+            "Português": "pt"
+        }
+    }
+}
