@@ -1,0 +1,8 @@
+{
+    "uuid": "immich-frame@lausebart",
+    "name": "Immich Photo Frame",
+    "description": "Shows random photos from your Immich server in a round frame, cropped around faces.",
+    "version": "1.0.0",
+    "max-instances": "10",
+    "prevent-decorations": true
+}

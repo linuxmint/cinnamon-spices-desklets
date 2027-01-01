@@ -1,0 +1,266 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 21:26+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: desklet.js:138
+msgid "Next photo"
+msgstr ""
+
+#: desklet.js:139
+msgid "Open in Immich"
+msgstr ""
+
+#: desklet.js:442
+msgid "Right-click and choose Configure to connect to Immich."
+msgstr ""
+
+#: desklet.js:444
+msgid "The Immich server is not reachable."
+msgstr ""
+
+#: desklet.js:446
+msgid "Immich rejected the API key."
+msgstr ""
+
+#: desklet.js:448
+#, javascript-format
+msgid "The API key lacks a permission: %s"
+msgstr ""
+
+#: desklet.js:450 desklet.js:526
+#, javascript-format
+msgid "No album found for: %s"
+msgstr ""
+
+#: desklet.js:452
+msgid "No matching photos found."
+msgstr ""
+
+#: desklet.js:454
+#, javascript-format
+msgid "Please install the package %s."
+msgstr ""
+
+#: desklet.js:456
+#, javascript-format
+msgid "Error: %s"
+msgstr ""
+
+#. metadata.json->name
+#: desklet.js:515 desklet.js:520 desklet.js:527
+msgid "Immich Photo Frame"
+msgstr ""
+
+#: desklet.js:515
+msgid "Please enter the server address and the API key."
+msgstr ""
+
+#: desklet.js:524
+#, javascript-format
+msgid "Connected to Immich %s at %s."
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Shows random photos from your Immich server in a round frame, cropped around"
+" faces."
+msgstr ""
+
+#. settings-schema.json->page_photos->title
+msgid "Photos"
+msgstr ""
+
+#. settings-schema.json->page_look->title
+msgid "Appearance"
+msgstr ""
+
+#. settings-schema.json->sec_server->title
+msgid "Immich server"
+msgstr ""
+
+#. settings-schema.json->sec_selection->title
+msgid "Photo selection"
+msgstr ""
+
+#. settings-schema.json->sec_look->title
+#. settings-schema.json->frame->description
+msgid "Frame"
+msgstr ""
+
+#. settings-schema.json->sec_crop->title
+msgid "Cropping"
+msgstr ""
+
+#. settings-schema.json->server_url->description
+msgid "Server address"
+msgstr ""
+
+#. settings-schema.json->server_url->tooltip
+msgid ""
+"For example http://192.168.1.10:2283. Several addresses can be separated by "
+"commas (e.g. home network first, then the public address); the first "
+"reachable one is used."
+msgstr ""
+
+#. settings-schema.json->api_key->description
+msgid "API key"
+msgstr ""
+
+#. settings-schema.json->api_key->tooltip
+msgid ""
+"Immich: Account Settings > API Keys. The key is stored in this desklet's "
+"settings file."
+msgstr ""
+
+#. settings-schema.json->key_help->description
+msgid ""
+"The API key needs the permissions asset.read, asset.view and album.read, and"
+" face.read for cropping around faces."
+msgstr ""
+
+#. settings-schema.json->test_connection->description
+msgid "Test connection"
+msgstr ""
+
+#. settings-schema.json->albums->description
+msgid "Only these albums"
+msgstr ""
+
+#. settings-schema.json->albums->tooltip
+msgid ""
+"Album names separated by semicolons, * as wildcard, e.g. \"Holidays*; "
+"Family\". Empty: the whole library."
+msgstr ""
+
+#. settings-schema.json->exclude_albums->description
+msgid "Never from these albums"
+msgstr ""
+
+#. settings-schema.json->exclude_albums->tooltip
+msgid ""
+"Album names separated by semicolons, * as wildcard, e.g. \"Screenshots; "
+"WhatsApp\"."
+msgstr ""
+
+#. settings-schema.json->favorites_only->description
+msgid "Favorites only"
+msgstr ""
+
+#. settings-schema.json->camera_only->description
+msgid "Camera photos only"
+msgstr ""
+
+#. settings-schema.json->camera_only->tooltip
+msgid ""
+"Skip pictures without a camera maker in their metadata, such as screenshots "
+"and downloaded images."
+msgstr ""
+
+#. settings-schema.json->max_aspect->description
+msgid "Skip photos wider than"
+msgstr ""
+
+#. settings-schema.json->max_aspect->units
+msgid ": 1"
+msgstr ""
+
+#. settings-schema.json->max_aspect->tooltip
+msgid "Skips panoramas and other extreme formats. 0 shows all formats."
+msgstr ""
+
+#. settings-schema.json->interval->units
+msgid "minutes"
+msgstr ""
+
+#. settings-schema.json->interval->description
+msgid "Change photo every"
+msgstr ""
+
+#. settings-schema.json->frame->options
+msgid "Eclipse"
+msgstr ""
+
+#. settings-schema.json->frame->options
+msgid "Moon halo"
+msgstr ""
+
+#. settings-schema.json->frame->options
+msgid "Neon"
+msgstr ""
+
+#. settings-schema.json->frame->options
+msgid "Wood"
+msgstr ""
+
+#. settings-schema.json->frame->options
+msgid "Brushed silver"
+msgstr ""
+
+#. settings-schema.json->frame->options
+msgid "Ice"
+msgstr ""
+
+#. settings-schema.json->frame_width->units
+msgid "%"
+msgstr ""
+
+#. settings-schema.json->frame_width->description
+msgid "Frame width"
+msgstr ""
+
+#. settings-schema.json->frame_width->tooltip
+msgid ""
+"Below 100 % the ring of the frame gets narrower with smaller ornaments, "
+"above 100 % a mat is placed between photo and frame."
+msgstr ""
+
+#. settings-schema.json->mat_color->description
+msgid "Mat color"
+msgstr ""
+
+#. settings-schema.json->size->units
+msgid "px"
+msgstr ""
+
+#. settings-schema.json->size->description
+msgid "Size"
+msgstr ""
+
+#. settings-schema.json->fade->units
+msgid "ms"
+msgstr ""
+
+#. settings-schema.json->fade->description
+msgid "Cross-fade"
+msgstr ""
+
+#. settings-schema.json->show_info->description
+msgid "Show date and place"
+msgstr ""
+
+#. settings-schema.json->fit_whole->description
+msgid "Show the whole photo instead of a crop"
+msgstr ""
+
+#. settings-schema.json->face_margin->description
+msgid "Space around faces"
+msgstr ""
+
+#. settings-schema.json->face_margin->tooltip
+msgid "Margin around the group of faces, relative to its size."
+msgstr ""
