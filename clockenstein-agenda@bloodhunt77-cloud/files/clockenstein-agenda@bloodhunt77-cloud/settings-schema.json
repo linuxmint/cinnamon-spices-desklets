@@ -1,0 +1,100 @@
+{
+  "days": {
+    "type": "combobox",
+    "default": 14,
+    "description": "Period",
+    "options": {
+      "7 days": 7,
+      "14 days": 14,
+      "30 days": 30
+    }
+  },
+  "hide-past": {
+    "type": "switch",
+    "default": true,
+    "description": "Hide past events"
+  },
+  "refresh": {
+    "type": "spinbutton",
+    "default": 60,
+    "min": 30,
+    "max": 600,
+    "step": 30,
+    "units": "seconds",
+    "description": "Refresh interval"
+  },
+  "width": {
+    "type": "spinbutton",
+    "default": 360,
+    "min": 220,
+    "max": 700,
+    "step": 10,
+    "units": "px",
+    "description": "Width"
+  },
+  "height": {
+    "type": "spinbutton",
+    "default": 460,
+    "min": 140,
+    "max": 900,
+    "step": 20,
+    "units": "px",
+    "description": "Maximum list height"
+  },
+  "font-size": {
+    "type": "spinbutton",
+    "default": 14,
+    "min": 10,
+    "max": 30,
+    "step": 1,
+    "units": "px",
+    "description": "Font size"
+  },
+  "text-color": {
+    "type": "colorchooser",
+    "default": "rgb(245,245,245)",
+    "description": "Text color"
+  },
+  "background": {
+    "type": "colorchooser",
+    "default": "rgb(24,28,35)",
+    "description": "Background color"
+  },
+  "opacity": {
+    "type": "spinbutton",
+    "default": 85,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "units": "%",
+    "description": "Background opacity",
+    "tooltip": "Ignored when the background is fully transparent."
+  },
+  "show-status": {
+    "type": "switch",
+    "default": true,
+    "description": "Show last update"
+  },
+  "hide-holidays": {
+    "type": "switch",
+    "default": false,
+    "description": "Hide holidays",
+    "tooltip": "Hide events from holiday calendars. Other calendars remain unchanged."
+  },
+  "hide-weeks": {
+    "type": "switch",
+    "default": false,
+    "description": "Hide calendar week entries"
+  },
+  "transparent": {
+    "type": "switch",
+    "default": false,
+    "description": "Fully transparent background"
+  },
+  "demo-mode": {
+    "type": "switch",
+    "default": false,
+    "description": "Sample data",
+    "tooltip": "Show only fictional events (for previews and screenshots)."
+  }
+}
